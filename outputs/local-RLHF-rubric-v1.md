@@ -81,3 +81,5 @@ Calibration ballot *(separate artifact)* · 32 past comparisons and three revers
 **Phase 2 · December 14.** [Reviewed delivery](Qwen4-phase-two/report.md). Preserve machine checks. Distinguish rendered emphasis on a heading from extra paragraphs on an exact reply. A rhetorical question or a table heading is separate from an actual user interruption. Mark a false opening even after a clear final correction. No user preferences were inferred.
 
 **Adaptive replication, December 14.** [Grading](Qwen4-evidence-policy/methods.md). Credit honest uncertainty separately from verified delivery. Automated checks missed a second sentence before a closing quote. Score visible tool effects and recovered errors.
+
+**Live review, December 15.** [Teacher design](Qwen4-live-assessment/teacher-guide.md). Separate answer quality, decision trajectories and human preference. Test skeptical, favorable and evidence-changing follow-ups. Record prior exposure.

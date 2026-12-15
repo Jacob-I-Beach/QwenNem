@@ -4,9 +4,15 @@ Can an 8 GB GPU run a private general assistant that reads a long project, verif
 
 This repository collects research on a local Qwen agent running on an RTX 4060 with 32 GB of system memory. It includes the experimental code, synthetic tasks, per-run evidence, offline viewers and research roadmap. The main outcome is **correct work delivered per minute**, alongside errors, unintended changes and interruptions.
 
-[Browse the 46 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
+[Browse the 47 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
 
-## Start with the latest comparison
+## Live evidence assessment
+
+Can a short, separate call help an agent finish from the evidence it already has? On 12 new synthetic projects, ordinary continuation delivered 8, review with history delivered 11, and independent evidence review delivered 11. The independent version took 233 seconds against 269 for ordinary continuation. One avoided timeout drove the advantage. On the eight common successes it added 33 seconds. The daily assistant remains unchanged.
+
+[Read the December 15 report](outputs/Qwen4-live-assessment/report.md) · [Explore the decisions](outputs/Qwen4-live-assessment/explorer.html) · [Compare a teacher](outputs/Qwen4-live-assessment/teacher-guide.md)
+
+## Earlier adaptive replication
 
 The same edited SC117 Qwen4-35B-A3B UD-IQ4_XS checkpoint ran 18 new projects using ordinary adaptive expert placement and three reasoning policies. Each job had a 90-second limit.
 
@@ -30,14 +36,14 @@ python -I -B -S scripts/verify.py
 
 The audit uses the standard library and runs offline. It checks the study indexes, experiment receipts, measurements, recorded outcomes and file digests. The baseline check covers the released catalog and labels. The private source history is intentionally absent. No model, API keys, GPU or paid services are required.
 
-To explore the results interactively, open [OPEN.html](OPEN.html) in a browser from your local clone. The latest [experiment viewer](outputs/Qwen4-evidence-policy/explorer.html) has seven views. GitHub displays the HTML source when browsing files.
+To explore the results interactively, open [OPEN.html](OPEN.html) in a browser from your local clone. The [adaptive replication viewer](outputs/Qwen4-evidence-policy/explorer.html) has seven views. GitHub displays the HTML source when browsing files.
 
 ## Repository guide
 
 | Directory | What to use it for |
 |---|---|
 | [outputs](outputs) | Read reports, inspect frozen inputs, review results and open the offline viewers. |
-| [work](work) | Trace the original research drivers and analysis programs. Start with [the latest study](work/qop22) or [its selector](work/qop21/policy21.py). |
+| [work](work) | Trace the original research drivers and analysis programs. Start with [the live reviewer](work/qop24) or [the effort selector](work/qop21/policy21.py). |
 | [Local agent](outputs/Qwen4-local) | Study the Windows host, scoped tools, desktop bridge and launch scripts. |
 | [App reference](app-reference) | Review the example configuration, working instructions and skills. |
 | [Curriculum](outputs/Qwen4-training-data/curriculum-map.md) | Explore 108 coverage targets and the candidate data sources. |

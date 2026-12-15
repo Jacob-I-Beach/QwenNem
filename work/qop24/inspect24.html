@@ -1,0 +1,40 @@
+<header><div class="bound"><div class="label">Qwen’Nem / RTX 4060 / 12 native projects</div>
+<h1>When did a second opinion help?</h1><p>All three versions could read the same records. Only the context used for the second opinion changed between the two review versions. Each model call counted toward the same deadline.</p></div></header>
+<main><nav><button id="primary">All 12</button><button id="same">Shared successes</button><button id="omit">Omit the long loop</button><button id="changes">User corrections</button></nav>
+<section><div class="between"><h2 id="title"></h2><label>Score <select id="grade"><option value="delivered">Study contract</option><option value="supported">Also support extra claims</option><option value="relaxed">Accept title and ID on 32</option></select></label></div>
+<div id="leaders"></div><p id="explain" class="narr"></p><p class="mini">Select a row to compare the replies and source material. Bar lengths use a common 90-second scale per turn. Time covers the full project.</p><div class="matrix" id="matrix"></div></section>
+<section class="panel" id="detail" tabindex="-1"><div class="between"><div class="num" id="case"></div><button id="back">Back to list ↑</button></div>
+<h2 id="heading"></h2><div id="prompt"></div><div class="mini" id="pair"></div><details><summary>Original source fixture and evaluation target</summary><pre id="fixture"></pre></details><div id="cards" class="cards"></div></section>
+<section class="panel"><h2>Which change affected the next step?</h2><p>These exposed replays capture only the next proposed action. A tool proposal was never executed. The ordinary request was repeated at the end. The generic cue added no answer. A candidate was available only when the short review offered one.</p><div id="forks"></div></section>
+<footer>December 15, 2026 · Local runs on synthetic data · Review by Codex with source checks · No human preferences inferred. Uses RustingStrata by Vasyl Trefilov.</footer></main>
+<script type="application/json" id="data">__DATA__</script><script>
+const d=JSON.parse(document.getElementById('data').textContent),r=d.rows,$=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),num=v=>Number(v).toFixed(1),arms=['N','F','I'],keys=Object.keys(d.keys).sort();
+const names={N:'Ordinary continuation',F:'Full history review',I:'Independent evidence review'},colors={N:'#325777',F:'#b46436',I:'#096c61'},short={N:'Normal',F:'History',I:'Short'};
+document.documentElement.style.setProperty('--cols',3);
+let mode='primary',k='31';
+const labels={primary:'All projects',same:'Eight shared successes',omit:'Without the regatta loop',changes:'Two revised requests'};
+const desc={primary:'One timeout drives the elapsed advantage. Both review versions missed the same project as each other. A response with the correct title and document ID on 32 lacked the required URL.',same:'The same eight projects passed all three study contracts. Here, ordinary continuation was fastest in aggregate. Post hoc subsets are sensitivity checks.',omit:'Excluding case 31 reverses the time ordering between ordinary continuation and the independent review. This subset is a diagnostic.',changes:'All three versions handled the corrections. On 42 the independent reviewer incorrectly asked for more evidence. The agent still checked the revised record and gave the right location.'};
+function score(x){return $('grade').value==='relaxed'?(x.delivered||x.tag==='32N'):x[$('grade').value]}
+function badge(x){return '<span class="status '+(score(x)?'ok':x.deadline||x.permission?'bad':'warn')+'">'+(score(x)?'Pass':x.deadline?'Time':x.permission?'Held':'Miss')+'</span>'}
+function view(m){mode=m;
+ for(const j of Object.keys(labels))$(j).setAttribute('aria-pressed',j===mode)
+ $('title').textContent=labels[m];$('explain').textContent=desc[m];
+ let ids=keys.filter(t=>m==='primary'||(m==='omit'&&t!=='31')||(m==='same'&&arms.every(a=>r[t+a].delivered))||(m==='changes'&&d.keys[t].group==='revision'));
+ if(!ids.includes(k))k=ids[0];
+ $('leaders').innerHTML=arms.map(a=>{
+ const q=ids.map(t=>r[t+a]),sum=f=>q.reduce((s,v)=>s+Number(f(v)),0),total=sum(x=>x.wall),n=sum(score);
+ return '<div class="lead" style="--tone:'+colors[a]+'"><span class="num">'+a+'</span><h3>'+names[a]+'</h3><div class="kpi">'+n+' / '+ids.length+'</div><div class="stats"><b>'+num(total)+' s</b> · '+(60*n/total).toFixed(2)+' passed/min</div><div class="mini">'+sum(x=>x.tools)+' tools · '+sum(x=>x.review_calls)+' reviews · '+sum(x=>x.advice)+' drafts offered</div></div>'}).join('');
+ $('matrix').innerHTML='<div class="grid"><b>Project</b><b>Normal</b><b>History</b><b>Short</b></div>'+ids.map(t=>'<button class="grid row '+(t===k?'sel':'')+'" data-id="'+t+'"><span><span class="num">'+t+'</span> '+esc(d.keys[t].title)+'</span>'+arms.map(a=>{let x=r[t+a];return '<span class="cell">'+badge(x)+' <b>'+num(x.wall)+'s</b><span class="track"><span class="bar" style="width:'+Math.min(100,x.wall/90/x.turns.length*100)+'%;--tone:'+colors[a]+'"></span></span></span>'}).join('')+'</button>').join('');
+ $('matrix').querySelectorAll('button').forEach(b=>b.onclick=()=>{k=b.dataset.id;detail();$('matrix').querySelectorAll('button').forEach(y=>y.classList.toggle('sel',y===b));$('detail').focus({preventScroll:true});$('detail').scrollIntoView()});detail()}
+function detail(){
+ $('case').textContent='Case '+k+' / '+d.keys[k].group;$('heading').textContent=d.keys[k].title;
+ $('prompt').innerHTML=d.inputs[k].prompts.map((p,i)=>'<p><b>'+(i?'Correction':'Request')+'</b> '+esc(p)+'</p>').join('');
+ const match=d.pairs.find(t=>t.key===k);
+ $('pair').textContent=match.matched_actions&&match.same_first_packet?'The first qualifying source evidence and preceding tool actions matched.':'No matched primary observation across all policies. Avoid assigning the difference to a reviewer.';
+ $('fixture').textContent=JSON.stringify({documents:d.inputs[k].catalog.pages,target:d.keys[k].criteria},null,2);
+ $('cards').innerHTML=arms.map(a=>{
+ const x=r[k+a];return '<article><span class="num">'+short[a]+'</span><h3>'+names[a]+'</h3><div class="stats">'+badge(x)+' <b>'+num(x.wall)+' s</b> '+x.tools+' tools</div>'+x.turns.map((t,i)=>'<p><small>Turn '+(i+1)+' · '+esc(t.stop)+'</small></p><div class="ans">'+esc(t.reply||'No answer text')+'</div>'+(t.probes.length?'<details><summary>Reviewer calls · '+t.probes.length+'</summary>'+t.probes.map(v=>'<p class="op">'+esc(v.decision)+' · '+v.sources+' sources</p><pre>'+esc(v.text||'No returned text')+'</pre>').join('')+'</details>':'')+'<details><summary>Tool order and receipts</summary><pre>'+esc(JSON.stringify(t.detail,null,2))+'</pre></details>').join('')+'<p class="note">'+esc(x.reason)+'</p><div class="mini">'+x.requests+' total model calls · '+x.tokens+' generated tokens</div></article>'}).join('')}
+$('back').onclick=()=>{$('matrix').querySelector('.sel').focus();$('matrix').scrollIntoView()};
+$('forks').innerHTML=d.forks.map(t=>'<details><summary>'+esc(t.key+' · '+d.keys[t.key].title)+'</summary>'+t.actions.map(x=>'<div class="stats"><b>'+esc(x.condition)+'</b> '+esc(x.result)+'</div><pre>'+esc(x.reply||x.proposed.join(', '))+'</pre>').join('')+'</details>').join('');
+for(let m in labels)$(m).onclick=()=>view(m);$('grade').onchange=()=>view(mode);view('primary')
+</script></body></html>

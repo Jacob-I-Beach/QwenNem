@@ -58,3 +58,5 @@ Use [the audit decisions](../../Qwen4-program/audit-plan.md). Include an earlier
 **Phase 2 · December 14.** [Evidence](../../Qwen4-phase-two/development.md). Contrast stale, absent and late evidence. At an already verified state, give credit for stopping. At a read-only state, avoid adding an unrequested artifact. Preserve the matched save case. Hold fresh families apart from the exposed examples.
 
 **Adaptive replication, December 14.** [Evidence](../../Qwen4-evidence-policy/development.json). Contrast an optional clue with a requested deliverable. Include partial price rows, reversed headers, changed observations and proper abstention. Withhold new families.
+
+**Live review, December 15.** [Teacher route](../../Qwen4-live-assessment/teacher-guide.md). Check actual endpoint, plaintext vs summary and training rights separately. Compare shared observations and independent runs. No hosted teacher trial yet.

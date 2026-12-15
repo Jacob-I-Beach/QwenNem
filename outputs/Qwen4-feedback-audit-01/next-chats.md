@@ -52,6 +52,6 @@ The [daily placement comparison](../Qwen4-daily-controls/report.md) ran at 4,096
 
 **V1 result.** [2026-12-14](../Qwen4-program/report.md). Next use new tasks to compare the three effort policies during limited evidence, conflicting records, verified completion and clear authorization. Keep two-compaction, foreground priority and image continuity separate.
 
-**Phase 2 · December 14.** [Three policies and two small diagnostics](../Qwen4-phase-two/report.md) completed. Search reminder 3→5 of 6. Scope rule 6/6 in both settings. All four replays of the old measurement task still altered the source. Keep daily unchanged. Compare choose-once with always direct and Extra High under ordinary adaptive placement. Check new evidence, sufficiency and action authority before extra work. Keep two genuine compactions, background work, image selection and sustained adaptation as distinct studies.
+**December 14.** [First live comparison](../Qwen4-phase-two/report.md).
 
-**Adaptive replication, December 14.** [Current results](../Qwen4-evidence-policy/report.md). Preserve ordinary adaptive repeats, complete project decisions, user changes, foreground priority and real compaction testing as separate tracks.
+**Live review, December 15.** [Review](../Qwen4-live-assessment/report.md). Next test when to trigger a second opinion. Keep multi-turn evidence, profile memory, foreground priority and media continuity active.

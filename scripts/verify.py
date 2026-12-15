@@ -49,7 +49,7 @@ def main():
     studies = set(re.findall(r'\]\(\.\./outputs/([^/()\s]+)/', index))
     linked = {url.split('/')[1] for url in catalog.links
               if url.startswith('outputs/') and url.count('/') >= 2}
-    ensure(studies == linked and len(studies) == catalog.studies == 46,
+    ensure(studies == linked and len(studies) == catalog.studies == 47,
            'Study index is incomplete.')
     for doc in [ROOT / 'README.md', ROOT / 'NOTICE.md', ROOT / 'CONTRIBUTING.md',
                 *(ROOT / 'docs').glob('*.md')]:
@@ -60,12 +60,14 @@ def main():
     ensure(len(ids) >= 124 and ids == list(range(1, len(ids)+1)), 'Check roadmap numbering.')
     print(f'{catalog.studies} study areas, {len(catalog.links)} local catalog links, {len(ids)} research items', flush=True)
     for area, script in [('Qwen4-program', 'verify20.py'), ('Qwen4-phase-two', 'verify21.py'),
-                         ('Qwen4-evidence-policy', 'verify22.py')]:
+                         ('Qwen4-evidence-policy', 'verify22.py'),
+                         ('Qwen4-live-assessment', 'verify24.py')]:
         location = OUT / area
         print(f'\n{area}', flush=True)
         subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],
                        cwd=location, check=True)
-    # Prevent the summary from silently diverging from the final raw run.
+    subprocess.run([sys.executable, '-I', '-B', '-S', str(ROOT / 'work/qop24/inspect_teacher.py'), '--test'], check=True)
+    # Prevent the summary from silently diverging from the recorded runs.
     study = OUT / 'Qwen4-evidence-policy'
     read = lambda name: json.loads((study / name).read_bytes())
     result = read('results.json')

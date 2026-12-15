@@ -1,6 +1,8 @@
-# the user local Qwen project · resume here
+# Local Qwen research · current findings and open questions
 
-Updated December 14, 2026. [Master roadmap and all 124 items](local-AI-master-roadmap.md)
+Updated December 15, 2026. [Master roadmap and all 124 items](local-AI-master-roadmap.md)
+
+**Live review, December 15.** [Report](Qwen4-live-assessment/report.md) · [Inspect](Qwen4-live-assessment/explorer.html). Normal, history and short review delivered 8/11/11 of 12 in 269/281/233 s. A single timeout drove the speed win. The eight shared successes took 103/177/136 s. No promotion. Next compare selective triggering, a cue and a short review with matched cache reuse. Verify coverage across compaction and priority over memory work. Keep teacher grading local and separate from training.
 
 **Adaptive replication, December 14.** [Results](Qwen4-evidence-policy/report.md) · [Explorer](Qwen4-evidence-policy/explorer.html). 18 fresh adaptive projects. High 13 in 585 s, direct 12 in 419 s, choose-once 12 in 503 s. Selector missed both gates. Reader 2→4/4. Fixed search reminder 2/4 each. Short evidence call cited 3/4 prior timeouts, deferred on the deadline. Pre-write hold rescued one known report but failed wording controls. Keep daily unchanged.
 
@@ -16,7 +18,7 @@ Updated December 14, 2026. [Master roadmap and all 124 items](local-AI-master-ro
 
 **December 12 decisions.** [48 trials + 12 diagnostics](Qwen4-decision-stage/report.md). Four routes decided 9/7/10/10 of 12. No voluntary handoff. Forced retry improved 8/12 to 11/12 on exposed work at 2.6× cost. Pairs *(separate artifact)* · [Candidates](Qwen4-decision-stage/teaching-candidates.json)
 
-**Live selective test, December 12.** [42 fresh native sessions](Qwen4-selective-live/report.md) on ten families gave ordinary, fast checked and selective policies 9, 9 and 10 of 12 decisions. Both ordinary and selective delivered 9/11 answerable requests. The extra decision was a focused clarification. Fast finished in 178 s, selective 291 s, ordinary 463 s. The old retrospective saving failed against the correct comparator. On six numerical prompts S and always-synthesize H each got 5/6, S took 190 s versus 171 s. Only one early S numerical proposal certified. One identical final request finished in one branch and timed out in another. The CSV trial exposed a rejected deep answer that still displayed. A candidate guard passed 162 generated cases and a scripted Desktop replay. It has no new live validation. The ordinary 4060 installation is unchanged. [GPU timing](Qwen4-selective-live/gpu-timing.md)
+**December 12 selective policy.** [42 sessions](Qwen4-selective-live/report.md) yielded 9/9/10 decisions out of 12 in 463/178/291 s for ordinary, fast checked and selective. Both ordinary and selective delivered 9/11 answerable requests. The extra decision was a question. On six numerical prompts S and H tied 5/6 in 190 vs 171 s. Only one early S proposal certified. A rejected answer still displayed. The guard passed 162 generated cases and a scripted replay. [GPU timing](Qwen4-selective-live/gpu-timing.md)
 
 **Routing, items 95–109.** [Research](Qwen4-routing-research/report.md) · [Live observer](Qwen4-routing-observer/report.md) · [Width pilot](Qwen4-routing-observer/width-pilot/report.md). Observation preserved replies on 160 matched requests. Nine nearly tied eight in about 79% of layer decisions. Twelve deserved a reasoning trial. On [16 new projects](Qwen4-reasoning-width/report.md), eight got 11 in 176 s, twelve got 10 in 235 s. Full retries from shared drafts produced 13 at either width. The wider model corrected dry sample mass and missed a better schedule. Keep eight daily. Recheck sampling separately.
 
