@@ -1,0 +1,262 @@
+{
+  "mix": {
+    "trace/one4096-1": {
+      "window": 5.355063,
+      "htod_gib": 30.15778125,
+      "htod_ms": 2614.19919,
+      "integer_ms": 1271.0246,
+      "float_ms": 32.89996,
+      "attention_ms": 85.30357,
+      "combine_ms": 69.38762,
+      "copies_only_ms": 2065.66487,
+      "attention_pct": 1.5929517542557388,
+      "float_pct": 0.6143711101064544,
+      "illustrative_seconds": 0.059101765
+    },
+    "trace/one32768-1": {
+      "window": 35.392620900000004,
+      "htod_gib": 199.0820517578125,
+      "htod_ms": 17317.45792,
+      "integer_ms": 9634.93176,
+      "float_ms": 247.21438,
+      "attention_ms": 4388.95478,
+      "combine_ms": 70.99993,
+      "copies_only_ms": 11986.11732,
+      "attention_pct": 12.400762273019458,
+      "float_pct": 0.6984913061355115,
+      "illustrative_seconds": 2.3180845800000003
+    },
+    "tracewide/one4096-1": {
+      "window": 4.7350779,
+      "htod_gib": 18.1842568359375,
+      "htod_ms": 1560.59656,
+      "integer_ms": 1145.06409,
+      "float_ms": 31.2315,
+      "attention_ms": 84.05067,
+      "combine_ms": 64.27379,
+      "copies_only_ms": 1313.20537,
+      "attention_pct": 1.7750641441400574,
+      "float_pct": 0.6595773218430049,
+      "illustrative_seconds": 0.057641084999999995
+    },
+    "tracewide/one32768-1": {
+      "window": 27.5170003,
+      "htod_gib": 106.962908203125,
+      "htod_ms": 9275.63174,
+      "integer_ms": 8779.68294,
+      "float_ms": 231.58341,
+      "attention_ms": 4344.79275,
+      "combine_ms": 68.40716,
+      "copies_only_ms": 5348.21952,
+      "attention_pct": 15.789485418583215,
+      "float_pct": 0.8416012191561446,
+      "illustrative_seconds": 2.28818808
+    },
+    "tracefloat/one4096-1": {
+      "window": 5.403638,
+      "htod_gib": 30.219671875,
+      "htod_ms": 2613.02143,
+      "integer_ms": 0,
+      "float_ms": 1849.29021,
+      "attention_ms": 84.49303,
+      "combine_ms": 66.63791,
+      "copies_only_ms": 1833.87044,
+      "attention_pct": 1.5636323158583165,
+      "float_pct": 34.223058798535355,
+      "illustrative_seconds": 0.96689162
+    },
+    "longtrace/one131072-1": {
+      "window": 163.1211376,
+      "htod_gib": 407.37015234375,
+      "htod_ms": 35347.21679,
+      "integer_ms": 34723.99316,
+      "float_ms": 916.47062,
+      "attention_ms": 60127.81449,
+      "combine_ms": 69.53927,
+      "copies_only_ms": 19479.91306,
+      "attention_pct": 36.860835679949304,
+      "float_pct": 0.5618343725920657,
+      "illustrative_seconds": 30.522142555
+    }
+  },
+  "adaptive": {
+    "4096": {
+      "first_saved": 1.2370230000000002,
+      "wall_saved": 1.600148,
+      "read_rate_gain_pct": 31.238693726010712,
+      "write_rate_gain_pct": 11.288953831280434,
+      "response_bytes_equal": false
+    },
+    "32768": {
+      "first_saved": 7.318377000000002,
+      "wall_saved": 6.9703180000000025,
+      "read_rate_gain_pct": 27.7380308915977,
+      "write_rate_gain_pct": -11.401213717905033,
+      "response_bytes_equal": false
+    },
+    "131072": {
+      "first_saved": 27.367032999999992,
+      "wall_saved": 27.074787999999984,
+      "read_rate_gain_pct": 17.046582274126052,
+      "write_rate_gain_pct": -9.28236345810297,
+      "response_bytes_equal": false
+    }
+  },
+  "threads": {
+    "threads4": {
+      "median_speed": 42.882365253565744,
+      "median_combine_us": 722.2323423151889,
+      "median_cpu": 5.415,
+      "samples": [
+        {
+          "tokens_s": 43.59824341314843,
+          "hit_pct": 3.916,
+          "cpu": 5.39,
+          "calls": 5242,
+          "ms": 3694.57611,
+          "average_us": 704.8027680274704,
+          "window_share": 0.6193081103921749,
+          "drafts": [
+            128,
+            128
+          ],
+          "reply": "bafed7a9f10786fe726a5f7d3bea77cfd18fe22262edeb0b9c5265ebd9b0b2ea"
+        },
+        {
+          "tokens_s": 42.16648709398306,
+          "hit_pct": 3.916,
+          "cpu": 5.44,
+          "calls": 5228,
+          "ms": 3866.9525,
+          "average_us": 739.6619166029075,
+          "window_share": 0.6261372760744406,
+          "drafts": [
+            128,
+            128
+          ],
+          "reply": "bafed7a9f10786fe726a5f7d3bea77cfd18fe22262edeb0b9c5265ebd9b0b2ea"
+        }
+      ]
+    },
+    "threads8": {
+      "median_speed": 45.91787915121037,
+      "median_combine_us": 633.4805912954951,
+      "median_cpu": 8.85,
+      "samples": [
+        {
+          "tokens_s": 45.28949131303328,
+          "hit_pct": 3.916,
+          "cpu": 8.93,
+          "calls": 5219,
+          "ms": 3383.46061,
+          "average_us": 648.2967254263268,
+          "window_share": 0.5919596664937219,
+          "drafts": [
+            128,
+            128
+          ],
+          "reply": "bafed7a9f10786fe726a5f7d3bea77cfd18fe22262edeb0b9c5265ebd9b0b2ea"
+        },
+        {
+          "tokens_s": 46.546266989387455,
+          "hit_pct": 3.916,
+          "cpu": 8.77,
+          "calls": 5241,
+          "ms": 3242.42042,
+          "average_us": 618.6644571646632,
+          "window_share": 0.5814378150757498,
+          "drafts": [
+            128,
+            128
+          ],
+          "reply": "bafed7a9f10786fe726a5f7d3bea77cfd18fe22262edeb0b9c5265ebd9b0b2ea"
+        }
+      ]
+    },
+    "threads12": {
+      "median_speed": 46.3229784317418,
+      "median_combine_us": 623.7610999634095,
+      "median_cpu": 12.155000000000001,
+      "samples": [
+        {
+          "tokens_s": 45.77363777475179,
+          "hit_pct": 3.916,
+          "cpu": 12.1,
+          "calls": 5246,
+          "ms": 3339.15696,
+          "average_us": 636.5148608463592,
+          "window_share": 0.5822407753220329,
+          "drafts": [
+            128,
+            128
+          ],
+          "reply": "bafed7a9f10786fe726a5f7d3bea77cfd18fe22262edeb0b9c5265ebd9b0b2ea"
+        },
+        {
+          "tokens_s": 46.87231908873181,
+          "hit_pct": 3.916,
+          "cpu": 12.21,
+          "calls": 5220,
+          "ms": 3189.45831,
+          "average_us": 611.0073390804598,
+          "window_share": 0.5781037449051393,
+          "drafts": [
+            128,
+            128
+          ],
+          "reply": "bafed7a9f10786fe726a5f7d3bea77cfd18fe22262edeb0b9c5265ebd9b0b2ea"
+        }
+      ]
+    },
+    "normal8": {
+      "median_speed": 76.60651495664052,
+      "median_combine_us": 141.77739558173883,
+      "median_cpu": 7.67,
+      "samples": [
+        {
+          "tokens_s": 69.583757302727,
+          "hit_pct": 67.139,
+          "cpu": 7.92,
+          "calls": 5227,
+          "ms": 1016.19698,
+          "average_us": 194.41304381098146,
+          "window_share": 0.27201100189000293,
+          "drafts": [
+            128,
+            128
+          ],
+          "reply": "bafed7a9f10786fe726a5f7d3bea77cfd18fe22262edeb0b9c5265ebd9b0b2ea"
+        },
+        {
+          "tokens_s": 83.62927261055405,
+          "hit_pct": 78.107,
+          "cpu": 7.42,
+          "calls": 5288,
+          "ms": 471.38156,
+          "average_us": 89.14174735249621,
+          "window_share": 0.15033381695685724,
+          "drafts": [
+            128,
+            127
+          ],
+          "reply": "bafed7a9f10786fe726a5f7d3bea77cfd18fe22262edeb0b9c5265ebd9b0b2ea"
+        }
+      ]
+    }
+  },
+  "synchronized": {
+    "total": 6333.8,
+    "pre": 951.1999999999999,
+    "moe": 4198.7,
+    "attn": 111.39999999999999,
+    "delta": 594.8,
+    "post": 311.5,
+    "share_moe": 0.6629037860368183
+  },
+  "requests": 69,
+  "activities": 2563399,
+  "traced": 24,
+  "recalls": 14,
+  "warm": 14,
+  "note": "One-token timing probes are distinct from the capped 160-token answer and warm follow-up. CUPTI durations are unions within a named family. These are kernel labels, not instruction counters. Intervals in different groups can overlap. The illustrative time saving halves total attention and floating GEMM durations, assumes no hiding, and is a sensitivity calculation only."
+}

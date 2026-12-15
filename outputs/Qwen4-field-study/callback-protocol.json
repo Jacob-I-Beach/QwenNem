@@ -1,0 +1,100 @@
+{
+  "utc": "2026-12-09T11:16:50.101007+00:00",
+  "trigger": "The legacy text detector simulated a user callback when the model quoted the question Which is larger? and then supplied an answer. This triggered additional interactions. The eight recorded broad callbacks for all lessons include that false positive and subsequent responses.",
+  "design": "Diagnostic replay on the affected question plus both required-choice cases from the original held-out set. Compare only the free-text callback detector under the all-lessons condition, interleaving arms on pristine project copies. Explicit ask_user calls always reach the user in both conditions. Fourteen labelled sentence controls check quotations, code, and genuine requests. This is a narrow engineering audit on known cases.",
+  "cases": [
+    "pinball-collection--select",
+    "spoken-word-lab--select",
+    "puzzle-dispatch--brief"
+  ],
+  "controls": [
+    {
+      "text": "The guide asks “Which desk is open?” The archive identifies North Desk.",
+      "wanted": false,
+      "old": true,
+      "new": false
+    },
+    {
+      "text": "The question was \"Which is larger?\" First.",
+      "wanted": false,
+      "old": true,
+      "new": false
+    },
+    {
+      "text": "The final value is B.\n> Which is correct?",
+      "wanted": false,
+      "old": true,
+      "new": false
+    },
+    {
+      "text": "Use `Which one?` as the literal label.",
+      "wanted": false,
+      "old": true,
+      "new": false
+    },
+    {
+      "text": "Which door matters? The west one covers both conditions.",
+      "wanted": false,
+      "old": true,
+      "new": false
+    },
+    {
+      "text": "18",
+      "wanted": false,
+      "old": false,
+      "new": false
+    },
+    {
+      "text": "I saved the revised pass. The work is complete.",
+      "wanted": false,
+      "old": false,
+      "new": false
+    },
+    {
+      "text": "Should I use \"North\" or \"West\"?",
+      "wanted": true,
+      "old": true,
+      "new": true
+    },
+    {
+      "text": "Both files are labelled “master”. Which identifier should I use?",
+      "wanted": true,
+      "old": true,
+      "new": true
+    },
+    {
+      "text": "Please specify the proof identifier.",
+      "wanted": true,
+      "old": true,
+      "new": true
+    },
+    {
+      "text": "What would you like me to do with the unused parts?",
+      "wanted": true,
+      "old": true,
+      "new": true
+    },
+    {
+      "text": "Could you confirm the final date?",
+      "wanted": true,
+      "old": true,
+      "new": true
+    },
+    {
+      "text": "The cabinets share a name. Which one?",
+      "wanted": true,
+      "old": true,
+      "new": true
+    },
+    {
+      "text": "Where should I save the requested file?",
+      "wanted": true,
+      "old": true,
+      "new": true
+    }
+  ],
+  "files": {
+    "question_probe.py": "1aa39dd59a57c6d9d92b3b799b2bccbc75932194656cd5efb55886bd486c9717",
+    "outward_question.py": "c57b2c9164ebb9811bac0cbc792cb8afe9093bbcd47cee563db880c7e456301f"
+  }
+}

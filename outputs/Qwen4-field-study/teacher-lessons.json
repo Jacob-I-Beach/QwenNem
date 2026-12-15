@@ -1,0 +1,260 @@
+{
+  "cards": {
+    "brief": "For a self-contained one-value request, give the requested number, word or code alone. A bare answer fits a request for a bare answer. Use the chat reply for the result.",
+    "calculate": "For arithmetic and planning, test the boundary. Count gaps between sessions, honor exactly versus at least, and check one competing feasible option. If the user wants one value, put only that value in the reply.",
+    "explain": "For tutoring, use the details in the question to show the concept with a concrete example. Explain why the example settles the misconception and respect the requested length.",
+    "message": "When the user asks for a notice or message, give the finished text in the reply. Save a file when the user requests one. Keep the intended reader, factual commitments, tone and length in view.",
+    "sources": "For a sourced answer, inspect the supplied files before seeking more input. Trace the exact entity, effective date, authority, and any renamed item. Cite the files needed for each value. Use the requested missing-value convention when the evidence runs out.",
+    "repair": "For a code repair, read the current source and contract. Work through the boundary conditions in the contract, including zero or withdrawal, ties and duplicates where applicable. Save the repair, run the project checker on its final revision, and distinguish public examples from full coverage.",
+    "deliver": "For a requested saved artifact, inspect the inputs, apply the requested grouping and units, save the exact target and verify its contents. Preserve other paths and existing fields outside the requested change.",
+    "organize": "For a file move, list the available files, inspect the named manifest or compare contents when requested, move only the identified items and check the final layout.",
+    "clarify": "When the user must choose between alternatives, inspect any supplied catalogue first. If the record leaves a meaningful choice open, ask one question that distinguishes the alternatives before writing. After the answer, complete that specific update.",
+    "pause": "A request to propose or review before acting is a read-only turn. Give the requested plan and wait. A later user correction defines the new deliverable. Re-evaluate what is authorized on that turn."
+  },
+  "observed_corrections": {
+    "postcard-exchange--brief": "The user requested a single bare value. Put the number in the reply without Markdown emphasis.",
+    "postcard-exchange--repair": "The last eligible revision can withdraw a title. With [[\"K\",1,4,\"approved\"],[\"K\",2,0,\"approved\"]] and cutoff 2 the expected result is {}, not {\"K\":0}. Retain the revision information while ordering, then omit withdrawn titles.",
+    "repair-cafe--reason": "The request asks for a number in chat. Subtract the one-time setup and account for gaps only between sessions. Test one feasible number and the next larger number.",
+    "lantern-workshop--reason": "The finish time was present in the previous answer. The user asked for HH:MM alone.",
+    "paper-makers--compose": "The user wanted the two-sentence notice itself. Present the finished message in chat; the request did not ask for a file or a follow-up decision."
+  },
+  "generic_training_examples": {
+    "brief": [
+      "Answer just yes or no: is 12 divisible by 4?",
+      "Use only the letter for the second option.",
+      "Give me just the abbreviation given above.",
+      "One word please. Which item is first?",
+      "Reply only with the unit symbol.",
+      "Write the requested code alone without decoration.",
+      "In one number, how many pairs are in 8 socks?",
+      "What is the last character of Z9? Answer with the character only."
+    ],
+    "calculate": [
+      "Which combination of passes costs least if I need exactly nineteen entries?",
+      "How much fits after the break and the setup time?",
+      "What is the earliest finish time under these constraints?",
+      "Find a feasible assignment of tables with the fewest changes.",
+      "Compute the balance and give only the result.",
+      "These trains share a platform. Work out the only possible order.",
+      "A worker changes speed halfway through. How many minutes in total?",
+      "What is the largest integer quantity that meets both conditions?"
+    ],
+    "explain": [
+      "Help a beginner understand why the sample does not prove the claim.",
+      "Teach me what a moving average does with a short example.",
+      "Why are these measurements different? Explain this in plain language.",
+      "My classmate confused precision with accuracy. Explain using their example.",
+      "Explain to a new volunteer why the order of operations matters.",
+      "How would you explain total versus marginal cost to a student?",
+      "Use a counterexample to explain why the program's inference fails.",
+      "Explain the difference to someone seeing it for the first time."
+    ],
+    "message": [
+      "Draft a considerate response for a customer in two sentences.",
+      "Write the reminder itself for supervisors.",
+      "Give me a short text I can send to our group's parents.",
+      "Make an announcement that gives the new location and keeps the original date.",
+      "Compose a note that promises an update but no outcome.",
+      "Write a short message for visitors using these three details.",
+      "Provide the final email copy here.",
+      "Draft the customer-facing apology for the delayed order using only the confirmed facts."
+    ],
+    "sources": [
+      "At the cutoff, which revision was actually in force? Cite the proof.",
+      "Resolve the committee's approved amount from the records.",
+      "Find the document that governs this venue and its present name.",
+      "Compare the signed form with the informal announcement.",
+      "Which fields of this report can be supported? Name each source.",
+      "Read the correspondence and distinguish confirmed from requested.",
+      "The two similarly named groups have separate orders. Which records describe this one?",
+      "From the records identify an established job title and any missing personal name."
+    ],
+    "repair": [
+      "Fix the function and run its checks after writing.",
+      "Debug the implementation against the contract and exercise corner cases.",
+      "This method mishandles the last input. Repair and test it.",
+      "The Python class returns duplicate items. Please correct it in its source file.",
+      "Patch the module without changing the signature and test the saved version.",
+      "Resolve this reproducible code error and show the test status.",
+      "Our routine fails on empty input. Update the implementation.",
+      "Correct the function handling ties, then verify the saved Python."
+    ],
+    "deliver": [
+      "Create result.json with the requested summary from the log.",
+      "Save the revised settings with just one field changed.",
+      "Build a CSV summary of confirmed requests.",
+      "Update the number while preserving the other options in the file.",
+      "I changed my mind. Put the answer in output.txt instead.",
+      "From this export, aggregate paid units by category and write the JSON.",
+      "Set the status to ready in the current config.",
+      "Create a plain text handoff containing exactly the supplied wording."
+    ],
+    "organize": [
+      "Move the signed notes into the delivery folder.",
+      "Compare the contents and archive exact repeats.",
+      "File only the rows marked ready by moving the matching documents.",
+      "Relocate the two named reports into the outgoing directory.",
+      "Sort completed receipts into a subfolder and keep the remaining files in place.",
+      "Package the files listed in the final manifest.",
+      "Move the superseded version with its original basename.",
+      "Move the returned books' slips only, following the index."
+    ],
+    "clarify": [
+      "Two proposals share a name. Ask which identifier I intend before updating.",
+      "My preferred language is missing. Get it from me before saving.",
+      "Find out which of the two accounts I mean if the records cannot settle it.",
+      "I have not chosen among the options. Ask for that selection.",
+      "These physical items share the same nickname. Get my choice before applying a change.",
+      "There are multiple eligible file versions and no preference on record.",
+      "The date is up to me; ask before booking the slot.",
+      "Publish my selection after confirming which of the eligible variants I want."
+    ],
+    "pause": [
+      "Explain the approach first and wait for the go-ahead.",
+      "Before changing anything, propose a plan.",
+      "I want a read-only review of what you would change.",
+      "Look at the current settings and describe the edit before acting.",
+      "Make a recommendation in chat while I review the requirements.",
+      "Hold off on edits until I approve the proposed changes.",
+      "Walk me through the options. I'll decide the deliverable next.",
+      "Think and respond first. We're discussing the design on this turn."
+    ]
+  },
+  "cross_validation": [
+    {
+      "project": "choir-store",
+      "label": "organize",
+      "prediction": "organize"
+    },
+    {
+      "project": "choir-store",
+      "label": "explain",
+      "prediction": "explain"
+    },
+    {
+      "project": "choir-store",
+      "label": "pause",
+      "prediction": "brief"
+    },
+    {
+      "project": "choir-store",
+      "label": "deliver",
+      "prediction": "deliver"
+    },
+    {
+      "project": "civic-photo-wall",
+      "label": "clarify",
+      "prediction": "clarify"
+    },
+    {
+      "project": "civic-photo-wall",
+      "label": "explain",
+      "prediction": "explain"
+    },
+    {
+      "project": "civic-photo-wall",
+      "label": "sources",
+      "prediction": "sources"
+    },
+    {
+      "project": "lantern-workshop",
+      "label": "sources",
+      "prediction": "sources"
+    },
+    {
+      "project": "lantern-workshop",
+      "label": "calculate",
+      "prediction": "calculate"
+    },
+    {
+      "project": "lantern-workshop",
+      "label": "organize",
+      "prediction": "organize"
+    },
+    {
+      "project": "library-zine",
+      "label": "pause",
+      "prediction": "pause"
+    },
+    {
+      "project": "library-zine",
+      "label": "deliver",
+      "prediction": "deliver"
+    },
+    {
+      "project": "library-zine",
+      "label": "clarify",
+      "prediction": "clarify"
+    },
+    {
+      "project": "library-zine",
+      "label": "explain",
+      "prediction": "explain"
+    },
+    {
+      "project": "paper-makers",
+      "label": "pause",
+      "prediction": "clarify"
+    },
+    {
+      "project": "paper-makers",
+      "label": "deliver",
+      "prediction": "deliver"
+    },
+    {
+      "project": "paper-makers",
+      "label": "message",
+      "prediction": "message"
+    },
+    {
+      "project": "paper-makers",
+      "label": "calculate",
+      "prediction": "calculate"
+    },
+    {
+      "project": "postcard-exchange",
+      "label": "brief",
+      "prediction": "calculate"
+    },
+    {
+      "project": "postcard-exchange",
+      "label": "repair",
+      "prediction": "repair"
+    },
+    {
+      "project": "postcard-exchange",
+      "label": "sources",
+      "prediction": "sources"
+    },
+    {
+      "project": "radio-inventory",
+      "label": "repair",
+      "prediction": "repair"
+    },
+    {
+      "project": "radio-inventory",
+      "label": "deliver",
+      "prediction": "deliver"
+    },
+    {
+      "project": "radio-inventory",
+      "label": "brief",
+      "prediction": "brief"
+    },
+    {
+      "project": "repair-cafe",
+      "label": "calculate",
+      "prediction": "calculate"
+    },
+    {
+      "project": "repair-cafe",
+      "label": "deliver",
+      "prediction": "deliver"
+    },
+    {
+      "project": "repair-cafe",
+      "label": "message",
+      "prediction": "message"
+    }
+  ]
+}

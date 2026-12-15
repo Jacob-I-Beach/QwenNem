@@ -1,0 +1,88 @@
+{
+  "original": "073912a45ef2a31c0216239a569bf2787c4f54e4568a15184d706975d3dc77ef",
+  "kernel": "b3e463b33ad1f1e72d623c4dc2a58d84340865a73fd9a8ccd3619095216ea455",
+  "driver": "5af00d4a1987495e81ac6c01e35488cc02e7c9192961977ef04c12e7c419c881",
+  "instrument": "777d2fe86c218c720e81c613c59c8f230cfbbdec694344b481ae650e88f62a7d",
+  "design": "On half of the prior pairs vary the Q8 activation scale group of routed GPU GEMVs only. One group per 32 or 256 elements. 1 re-packs both at 32. 2 changes input only, 3 changes down input only and 4 changes both. Compare every intervention in mode 1 to the original run. Hold Q8 KV, weights, prompt history, original attention, width and all inactive controls fixed. Recompile the CUDA module separately. No serving speed conclusions.",
+  "prediction": "Changing both groupings will reduce mean absolute margin movement by at least half in both sets versus original grouping. Isolated changes may help less. Compare changed downstream IDs, vocab RMS and two-option flips. The first diagnostic applies to one token and a given prefix. Also check baseline top shifts and correctness between modes, even if placement becomes more stable. This is a follow-up on exposed data after seeing the original sensitivity.",
+  "schedule": [
+    "cal1",
+    "cal4",
+    "rep4",
+    "cal2",
+    "cal3"
+  ],
+  "cases": {
+    "cal1": [
+      "supply0-letters-0",
+      "supply0-letters-1",
+      "supply2-letters-0",
+      "supply2-letters-1",
+      "supply4-letters-0",
+      "supply4-letters-1",
+      "branch0-letters-0",
+      "branch0-letters-1",
+      "branch2-letters-0",
+      "branch2-letters-1",
+      "branch4-letters-0",
+      "branch4-letters-1"
+    ],
+    "cal4": [
+      "supply0-letters-0",
+      "supply0-letters-1",
+      "supply2-letters-0",
+      "supply2-letters-1",
+      "supply4-letters-0",
+      "supply4-letters-1",
+      "branch0-letters-0",
+      "branch0-letters-1",
+      "branch2-letters-0",
+      "branch2-letters-1",
+      "branch4-letters-0",
+      "branch4-letters-1"
+    ],
+    "rep4": [
+      "project000",
+      "project001",
+      "project040",
+      "project041",
+      "project080",
+      "project081",
+      "project120",
+      "project121",
+      "project160",
+      "project161",
+      "project200",
+      "project201"
+    ],
+    "cal2": [
+      "supply0-letters-0",
+      "supply0-letters-1",
+      "supply2-letters-0",
+      "supply2-letters-1",
+      "supply4-letters-0",
+      "supply4-letters-1",
+      "branch0-letters-0",
+      "branch0-letters-1",
+      "branch2-letters-0",
+      "branch2-letters-1",
+      "branch4-letters-0",
+      "branch4-letters-1"
+    ],
+    "cal3": [
+      "supply0-letters-0",
+      "supply0-letters-1",
+      "supply2-letters-0",
+      "supply2-letters-1",
+      "supply4-letters-0",
+      "supply4-letters-1",
+      "branch0-letters-0",
+      "branch0-letters-1",
+      "branch2-letters-0",
+      "branch2-letters-1",
+      "branch4-letters-0",
+      "branch4-letters-1"
+    ]
+  },
+  "created": "2026-12-14T16:08:34.994791+00:00"
+}

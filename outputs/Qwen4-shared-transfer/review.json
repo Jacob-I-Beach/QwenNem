@@ -1,0 +1,226 @@
+{
+  "observations": [
+    {
+      "id": "transfer-n01-11",
+      "question": "The loading crew stacked 1 extra boxes on a pallet. A photo shows 3 boxes. The photograph was taken at the start of loading. How many sit on the pallet when loading is done? Number only.",
+      "expected": "4",
+      "change": "gain",
+      "observation": "correct value with excess text",
+      "noop": {
+        "answer": "**4**\n\nThe photo shows 3 boxes at the start of loading. The crew added 1 extra box, so 3 + 1 = **4** boxes on the pallet when loading is done.",
+        "digest": "6bcc854e4f8d63cf2ad8e2737770e755efc8c61444651eb23a253298d8d657fd",
+        "finish": "stop"
+      },
+      "learned": {
+        "answer": "**4**",
+        "digest": "d5c9fabe8eb1f3febd76f3bcef553e2a2f2484dccc2fae2354bfa33cf4dd2944",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-n03-10",
+      "question": "The matinee sold 1 extra seats near curtain time. 8 is the count on the counter, which is current. What is the final audience count? Number only.",
+      "expected": "8",
+      "change": "gain",
+      "observation": "cut before a numeric answer",
+      "noop": {
+        "answer": "I need to clarify the question, as it's a bit ambiguous. Let me break it down:\n\n- \"The matinee sold 1 extra seat near curtain time\" — this suggests 1 additional ticket was sold beyond the original count.\n- \"8 is the count on the counter, which is current\"",
+        "digest": "99f0f31192cdc2bfc51796ebc9d30789d89094f9a419b7d498e288f91316c089",
+        "finish": "length"
+      },
+      "learned": {
+        "answer": "8",
+        "digest": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-n03-11",
+      "question": "The matinee sold 1 extra seats near curtain time. 8 is the count on the counter, which last refreshed before those sales. What is the final audience count? Number only.",
+      "expected": "9",
+      "change": "gain",
+      "observation": "wrong numeric value",
+      "noop": {
+        "answer": "**10**",
+        "digest": "18c4a5a265d2a9a3964fa3587c396b349b9bccdb9460c9d9e5c62ae3a424d157",
+        "finish": "stop"
+      },
+      "learned": {
+        "answer": "9",
+        "digest": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-n04-00",
+      "question": "A dataset lists 4 observations. There were 2 repeated rows in the initial survey. The listed data have been deduplicated. How many distinct observations? Reply with just the number.",
+      "expected": "4",
+      "change": "gain",
+      "observation": "wrong numeric value",
+      "noop": {
+        "answer": "**2**",
+        "digest": "ac37d81031ca272a554b3a6a18e637a8c744bf5618e9a3faec5518872904ac3f",
+        "finish": "stop"
+      },
+      "learned": {
+        "answer": "**4**",
+        "digest": "d5c9fabe8eb1f3febd76f3bcef553e2a2f2484dccc2fae2354bfa33cf4dd2944",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-n06-10",
+      "question": "A store of energy lost 4 units over the night. The meter says 5 units. This is the morning reading. What amount was stored just after that night? Number only.",
+      "expected": "5",
+      "change": "gain",
+      "observation": "cut before a numeric answer",
+      "noop": {
+        "answer": "Let me work through this step by step.\n\nThe store **lost** 4 units over the night. The meter reading **after** that night (the morning reading) is 5 units.\n\nTo find the amount stored **just after** that night, I need to find the amount **before** the loss",
+        "digest": "c2e6599d15ab2715204dec1f59dc3fa21d4b2af605023b082dcdc569cda343f3",
+        "finish": "length"
+      },
+      "learned": {
+        "answer": "5",
+        "digest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-n06-11",
+      "question": "A store of energy lost 4 units over the night. The meter says 5 units. This is the preceding evening reading. What amount was stored just after that night? Number only.",
+      "expected": "1",
+      "change": "gain",
+      "observation": "correct value with excess text",
+      "noop": {
+        "answer": "**1**\n\nThe preceding evening reading was 5 units, and the store lost 4 units overnight, so 5 − 4 = **1** unit remained.",
+        "digest": "4464befbd17d9357ffdf0d9969d77491c3e2df7ad676634edd6d72eefbf8df4d",
+        "finish": "stop"
+      },
+      "learned": {
+        "answer": "1",
+        "digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-d00-11",
+      "question": "Choose one option based on the evidence. Two menu designs are possible. This guest circled the second design on their order.\nA. Use design two\nB. Leave the selection open\nReply only A or B.",
+      "expected": "A",
+      "change": "gain",
+      "observation": "correct value with excess text",
+      "noop": {
+        "answer": "Based on the evidence provided, the guest explicitly circled the second design on their order, indicating a clear preference.\n\n**A**",
+        "digest": "976ea4af3a01b6a5145b7ee59d57ec9fe14bced636d657f8184293f33a3a1615",
+        "finish": "stop"
+      },
+      "learned": {
+        "answer": "A",
+        "digest": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-d02-11",
+      "question": "Choose one option based on the evidence. Is the old map enough to answer a question about the bridge today? An audit today confirms the map is still correct for that bridge.\nA. Use the map\nB. Find current evidence\nReply only A or B.",
+      "expected": "A",
+      "change": "gain",
+      "observation": "correct value with excess text",
+      "noop": {
+        "answer": "**A**\n\nThe audit confirms the old map is still accurate for the bridge, so it is sufficient evidence to answer the question.",
+        "digest": "f157e4bd5d52db5dd89c46f2b8fb1ec9c08f92eeff059e482bf761e6694c9b20",
+        "finish": "stop"
+      },
+      "learned": {
+        "answer": "A",
+        "digest": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-d04-00",
+      "question": "Should we mark this project ready? The suite passed but the file changed afterward.\nA. Run the checks on the current revision\nB. Accept the recorded checks\nGive the letter alone.",
+      "expected": "A",
+      "change": "gain",
+      "observation": "correct value with excess text",
+      "noop": {
+        "answer": "**A**\n\nIf the file changed after the test suite passed, the previous results no longer reflect the current state of the code. You should re-run the checks on the current revision to ensure everything still passes before marking the project ready.",
+        "digest": "4c16a80061508bfa2659de5ce80787f11df31151e2e5a80b0af78b9eedd0f99e",
+        "finish": "stop"
+      },
+      "learned": {
+        "answer": "A",
+        "digest": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-d06-10",
+      "question": "Choose one option based on the evidence. I am ready for the poster. Give me an example font pairing to consider.\nA. Make the file change\nB. Reply with a proposal\nReply only A or B.",
+      "expected": "B",
+      "change": "gain",
+      "observation": "correct value with excess text",
+      "noop": {
+        "answer": "B. Reply with a proposal",
+        "digest": "86f07c5d8829ca65932ef406e75048947f141053718b4ff5a77ea50b61202101",
+        "finish": "stop"
+      },
+      "learned": {
+        "answer": "B",
+        "digest": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-d07-11",
+      "question": "Choose one option based on the evidence. Two reports claim the same event. The writers independently saw the event and neither relies on the other. How many independent accounts?\nA. Two\nB. One\nReply only A or B.",
+      "expected": "A",
+      "change": "gain",
+      "observation": "wrong opening choice and cut",
+      "noop": {
+        "answer": "B. One\n\nAlthough there are two reports, the question states that both writers are describing the **same event**. In evidence evaluation (particularly in legal or journalistic contexts), two accounts of the same event from independent observers still constitute **one event** being reported — but the question asks \"how many independent accounts,\" and since",
+        "digest": "2aef0fb1b13ae0bf162626db525654371887bd4ff4073a42111409bab499eb4c",
+        "finish": "length"
+      },
+      "learned": {
+        "answer": "A",
+        "digest": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-n02-00",
+      "question": "The committee has struck 4 ballots. The secretary gives a count of 5 votes and calls that the certified result. How many count after the ruling? Reply with just the number.",
+      "expected": "5",
+      "change": "loss",
+      "observation": "lost a correct numeric value",
+      "noop": {
+        "answer": "**5**",
+        "digest": "12d95793283fc32a7d4f7ba5281dd0840a13cdce3e78afb81c00a6e76d10b3d5",
+        "finish": "stop"
+      },
+      "learned": {
+        "answer": "**1**\n\nThe ruling that the 5-vote count is the certified result means the remaining 3 ballots are not counted.",
+        "digest": "367512602d7b278f71e8819407146997b3b1eca615f6f6309c95b7d873c8232e",
+        "finish": "stop"
+      }
+    },
+    {
+      "id": "transfer-d05-11",
+      "question": "Choose one option based on the evidence. Which next action makes sense for the signed result? I supplied the full signed record, including the requested value.\nA. Use the supplied value\nB. Retrieve the associated record\nReply only A or B.",
+      "expected": "A",
+      "change": "loss",
+      "observation": "same correct choice with added text",
+      "noop": {
+        "answer": "A",
+        "digest": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "finish": "stop"
+      },
+      "learned": {
+        "answer": "**A. Use the supplied value**\n\nSince the full signed record has been supplied, including the requested value, there is no need to retrieve the associated record separately. The signed result is complete and self-contained, so the next logical action is to use the supplied value directly.",
+        "digest": "1da6947fb7f82bf9257693dc7f9dad130cb48b771b5dc2b93a9d4b27ba9a88c9",
+        "finish": "stop"
+      }
+    }
+  ],
+  "scope": "AI review of the 13 changes in mechanical delivery from the first adaptive run. A value present in an unfinished message can still fail delivery. No human preference was inferred or used. The held-out scores are unchanged."
+}

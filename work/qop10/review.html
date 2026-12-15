@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'">
+<title>Qwen • Which reply would you keep?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202d35;background:#f6f5ef;font:16px/1.5 "Segoe UI",sans-serif}
+main{max-width:1160px;margin:auto;padding:30px 28px}header,.row,.top,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{justify-content:flex-start}.label{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#256359;font-weight:bold}p,h1,h2,h3{margin:0 0 10px}h1{letter-spacing:-1px;font-size:clamp(27px,4vw,39px);line-height:1.14}p,small{max-width:90ch}
+header{margin-bottom:16px}.numbers{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px}.numbers button{padding:5px 14px}
+button,select,textarea{font:inherit;color:inherit;background:#fff;border-radius:7px;border:1px solid #b8c9c6;padding:8px 13px;cursor:pointer}button:hover{border-color:#176659}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #477fd1;outline-offset:2px}button:disabled{opacity:.5;cursor:default}button.active,.primary{color:white;background:#165650;border-color:#165650}button.marked:not(.active){color:#115247;background:#dbebe5}
+.box,.ask{padding:18px;border:1px solid #d8dfdb;border-radius:14px;margin-bottom:15px;background:#fff}.ask{background:#e7eeed;border-color:#d9e5e2}.ask p{font-size:17px;margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid>div{min-width:0}
+h2{font-size:19px}h3{font-size:16px}pre{white-space:pre-wrap;margin:10px 0;overflow-wrap:anywhere;font:15px/1.5 "Segoe UI",sans-serif}summary{cursor:pointer;color:#1d665e}
+.status{font-size:14px;color:#486270}.foot{border-top:1px solid #d3ddda;padding-top:13px;margin-top:18px}.facts{border-left:3px solid #b9cec8;padding:0 14px}.controls{justify-content:flex-start;margin-bottom:10px}.controls button{font-weight:600}textarea{width:100%;resize:vertical;min-height:64px;cursor:text}small{display:block;color:#49616b}.second{background:#e5f0ef;padding:14px;border-radius:10px;margin:14px 0}label{font-size:14px;font-weight:600}select{padding:6px 9px;max-width:100%}
+@media(max-width:700px){main{padding:16px 12px}.grid{grid-template-columns:1fr;gap:0}.box,.ask{padding:14px}.controls{gap:6px}.controls button{font-size:14px;padding:8px 9px}.numbers button{padding:5px 11px}}
+</style></head>
+<body><main>
+<header><span class="label">Local Qwen · Human review · December 13</span><span id="progress" class="status"></span></header>
+<h1>Which reply would you keep?</h1>
+<p>Read the two answers first. Choose on usefulness and accuracy, then decide whether the time and actions change your preference. You can skip any pair. No data leaves this page.</p>
+<div id="numbers" class="numbers" role="navigation" aria-label="Cases"></div>
+<section class="ask"><span class="label" id="topic"></span><p id="prompt"></p><details id="context"><summary>See the shared project files</summary><pre class="facts" id="files"></pre></details></section>
+<div id="choices" class="grid"><div class="box"><h2>Reply A</h2><pre id="a"></pre></div><div class="box"><h2>Reply B</h2><pre id="b"></pre></div></div>
+<section class="box"><h2>1. Which answer would you use?</h2><div class="controls" id="answer"></div>
+<div class="second" id="second" hidden><h2>2. Now include the wait and the work</h2>
+<div class="grid"><div><h3>A</h3><p id="metaA"></p></div><div><h3>B</h3><p id="metaB"></p></div></div>
+<div class="controls" id="overall"></div><small>The initial answer choice is preserved separately once timing is visible.</small></div>
+<div class="row"><label for="comment">What mattered most? An edit is welcome.</label>
+<select id="exposure" aria-label="Prior exposure"><option value="unknown">Prior exposure unspecified</option><option value="fresh">First look at this pair</option><option value="seen">I have seen the answers or scores</option></select></div>
+<textarea id="comment" rows="2" maxlength="2000" placeholder="Optional. One concrete difference is enough."></textarea>
+<div class="row"><button id="prev">Previous</button><button id="next" class="primary">Next pair</button></div></section>
+<div class="row foot"><small>Choices stay in this tab until you export. Export before closing. The JSON contains your votes, optional notes and lookup IDs. No model training happens here.</small><button id="download" class="primary">Export my review</button></div>
+<p id="status" role="status" class="status"></p></main>
+<script>
+const items=__CASES__,key='initiative-2026-12-13-v1',Q=id=>document.getElementById(id),labels=['A','B','Tie','Neither','Unsure'];
+const votes=items.map(x=>({id:x.id,first:null,overall:null,note:'',exposure:'unknown'}));
+let i=0;
+function makeButton(s,cls,fn){let b=document.createElement('button');b.className=cls;b.textContent=s;b.onclick=fn;return b}
+function metric(r){return r.seconds.toFixed(1)+' s · '+r.calls+' model calls · '+r.tools+' tool requests · '+r.effect}
+function render(scroll){
+ const x=items[i],v=votes[i];Q('numbers').replaceChildren();
+ items.forEach((o,j)=>{let b=makeButton(String(j+1)+(votes[j].overall?' ✓':''),(votes[j].overall?'marked ':'')+(i===j?'active':''),()=>{i=j;render(true)});Q('numbers').appendChild(b)});
+ let n=votes.filter(z=>z.overall).length;Q('progress').textContent=n+' of '+items.length+' rated with timing';
+ Q('topic').textContent=x.title;Q('prompt').textContent=x.prompt;Q('files').textContent=x.files;Q('context').hidden=!x.files;Q('context').open=false;
+ Q('a').textContent=x.A.text;Q('b').textContent=x.B.text;Q('second').hidden=!v.first;
+ Q('metaA').textContent=v.first?metric(x.A):'';Q('metaB').textContent=v.first?metric(x.B):'';
+ for(const [id,f] of [['answer','first'],['overall','overall']]){
+   Q(id).replaceChildren();for (const label of labels){
+    let b=makeButton(label,v[f]===label?'active':'',()=>{v[f]=label;render(false)});
+    b.setAttribute('aria-pressed',String(v[f]===label));b.disabled=f==='first'&&!!v.first;Q(id).appendChild(b);
+   }
+ }
+ Q('comment').value=v.note;Q('exposure').value=v.exposure;Q('prev').disabled=!i;
+ Q('next').textContent=i+1===items.length?'Review progress':'Next pair';Q('status').textContent='';
+ if(scroll)window.scrollTo(0,0);
+}
+Q('comment').oninput=()=>votes[i].note=Q('comment').value;
+Q('exposure').onchange=()=>votes[i].exposure=Q('exposure').value;
+Q('prev').onclick=()=>{if(i>0)i--;render(true)};
+Q('next').onclick=()=>{if(i+1<items.length){i++;render(true)}else{Q('status').textContent='You can export now or return to a pair above.'}};
+Q('download').onclick=()=>{
+ let used=votes.filter(v=>v.first||v.note);if(!used.length){Q('status').textContent='No answers to export yet.';return}
+ const b=new Blob([JSON.stringify({batch:key,created:new Date().toISOString(),votes:used},null,2)],{type:'application/json'});
+ const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='Qwen-initiative-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+ Q('status').textContent='Export requested for '+used.length+' pairs. Check Downloads before closing.';
+};
+render(false)
+</script></body></html>

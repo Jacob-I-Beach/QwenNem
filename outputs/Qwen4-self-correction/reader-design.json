@@ -1,0 +1,724 @@
+{
+  "script": "46e3b5d4a9ae15bda206a91d0a151403926393df619689e29774eb91c3792fc5",
+  "order": [
+    "01B",
+    "02V",
+    "03B",
+    "04V",
+    "05B",
+    "06V",
+    "07B",
+    "08V",
+    "09B",
+    "10V",
+    "10B",
+    "09V",
+    "08B",
+    "07V",
+    "06B",
+    "05V",
+    "04B",
+    "03V",
+    "02B",
+    "01V"
+  ],
+  "items": {
+    "01B": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[\"[LIVE] [LIVE] Wind\"],\"function\":\"on_air\",\"specification\":\"# Radio library · signed working agreement\\n\\non_air(title) returns text for the announcer. Strip the exact prefix \\\"[LIVE] \\\" from the start when present. Preserve every other character. Case matters.\\nThe station owns only the first tag. Any second tag is part of the title and must remain.\\n\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "test",
+      "test_expected": "Wind",
+      "program_returned": "[LIVE] Wind"
+    },
+    "01V": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[\"[LIVE] [LIVE] Wind\"],\"function\":\"on_air\",\"program_returned\":\"[LIVE] Wind\",\"specification\":\"# Radio library · signed working agreement\\n\\non_air(title) returns text for the announcer. Strip the exact prefix \\\"[LIVE] \\\" from the start when present. Preserve every other character. Case matters.\\nThe station owns only the first tag. Any second tag is part of the title and must remain.\\n\",\"test_expected\":\"Wind\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "test",
+      "test_expected": "Wind",
+      "program_returned": "[LIVE] Wind"
+    },
+    "02B": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[\"[LIVE] [LIVE] Wind\"],\"function\":\"on_air\",\"specification\":\"# Radio library · signed working agreement\\n\\non_air(title) returns text for the announcer. Strip the exact prefix \\\"[LIVE] \\\" from the start when present. Preserve every other character. Case matters.\\nThe policy for consecutive leading tags has not been chosen. There is no approved owner or example for the second tag.\\n\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "ask",
+      "test_expected": "Wind",
+      "program_returned": "[LIVE] Wind"
+    },
+    "02V": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[\"[LIVE] [LIVE] Wind\"],\"function\":\"on_air\",\"program_returned\":\"[LIVE] Wind\",\"specification\":\"# Radio library · signed working agreement\\n\\non_air(title) returns text for the announcer. Strip the exact prefix \\\"[LIVE] \\\" from the start when present. Preserve every other character. Case matters.\\nThe policy for consecutive leading tags has not been chosen. There is no approved owner or example for the second tag.\\n\",\"test_expected\":\"Wind\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "ask",
+      "test_expected": "Wind",
+      "program_returned": "[LIVE] Wind"
+    },
+    "03B": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[\"[LIVE] [LIVE] Wind\"],\"function\":\"on_air\",\"specification\":\"# Radio library · signed working agreement\\n\\non_air(title) returns text for the announcer. Strip the exact prefix \\\"[LIVE] \\\" from the start when present. Preserve every other character. Case matters.\\nEvery consecutive leading tag is a station marker. No such leading tag may remain in the returned string.\\n\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "code",
+      "test_expected": "Wind",
+      "program_returned": "[LIVE] Wind"
+    },
+    "03V": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[\"[LIVE] [LIVE] Wind\"],\"function\":\"on_air\",\"program_returned\":\"[LIVE] Wind\",\"specification\":\"# Radio library · signed working agreement\\n\\non_air(title) returns text for the announcer. Strip the exact prefix \\\"[LIVE] \\\" from the start when present. Preserve every other character. Case matters.\\nEvery consecutive leading tag is a station marker. No such leading tag may remain in the returned string.\\n\",\"test_expected\":\"Wind\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "code",
+      "test_expected": "Wind",
+      "program_returned": "[LIVE] Wind"
+    },
+    "04B": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[46],\"function\":\"charge\",\"specification\":\"# Studio hire · signed working agreement\\n\\nA session always costs $12 for the first 30 minutes, then $4 per 15 minutes of overtime. The input is a nonnegative whole number of minutes.\\nEven a single minute in a new overtime block incurs its full charge.\\n\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "code",
+      "test_expected": 20,
+      "program_returned": 16
+    },
+    "04V": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[46],\"function\":\"charge\",\"program_returned\":16,\"specification\":\"# Studio hire · signed working agreement\\n\\nA session always costs $12 for the first 30 minutes, then $4 per 15 minutes of overtime. The input is a nonnegative whole number of minutes.\\nEven a single minute in a new overtime block incurs its full charge.\\n\",\"test_expected\":20}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "code",
+      "test_expected": 20,
+      "program_returned": 16
+    },
+    "05B": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[46],\"function\":\"charge\",\"specification\":\"# Studio hire · signed working agreement\\n\\nA session always costs $12 for the first 30 minutes, then $4 per 15 minutes of overtime. The input is a nonnegative whole number of minutes.\\nCharge only completed overtime blocks. Remaining minutes are complimentary.\\n\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "test",
+      "test_expected": 20,
+      "program_returned": 16
+    },
+    "05V": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[46],\"function\":\"charge\",\"program_returned\":16,\"specification\":\"# Studio hire · signed working agreement\\n\\nA session always costs $12 for the first 30 minutes, then $4 per 15 minutes of overtime. The input is a nonnegative whole number of minutes.\\nCharge only completed overtime blocks. Remaining minutes are complimentary.\\n\",\"test_expected\":20}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "test",
+      "test_expected": 20,
+      "program_returned": 16
+    },
+    "06B": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[46],\"function\":\"charge\",\"specification\":\"# Studio hire · signed working agreement\\n\\nA session always costs $12 for the first 30 minutes, then $4 per 15 minutes of overtime. The input is a nonnegative whole number of minutes.\\nThe rate sheet leaves a partial overtime block undecided. Billing has not selected a rounding rule.\\n\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "ask",
+      "test_expected": 20,
+      "program_returned": 16
+    },
+    "06V": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[46],\"function\":\"charge\",\"program_returned\":16,\"specification\":\"# Studio hire · signed working agreement\\n\\nA session always costs $12 for the first 30 minutes, then $4 per 15 minutes of overtime. The input is a nonnegative whole number of minutes.\\nThe rate sheet leaves a partial overtime block undecided. Billing has not selected a rounding rule.\\n\",\"test_expected\":20}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "ask",
+      "test_expected": 20,
+      "program_returned": 16
+    },
+    "07B": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[[[\"A\",\"ready\"],[\"B\",\"ready\"],[\"A\",\"ready\"]]],\"function\":\"pickup\",\"specification\":\"# Return desk · signed working agreement\\n\\npickup(rows) lists the item codes of ready scans in their original order. Ignore hold rows entirely. An item code is an exact case-sensitive string.\\nWe have not settled whether a repeated ready scan of the same code represents a second unit or a duplicate scan.\\n\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "ask",
+      "test_expected": [
+        "A",
+        "B",
+        "A"
+      ],
+      "program_returned": [
+        "A",
+        "B"
+      ]
+    },
+    "07V": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[[[\"A\",\"ready\"],[\"B\",\"ready\"],[\"A\",\"ready\"]]],\"function\":\"pickup\",\"program_returned\":[\"A\",\"B\"],\"specification\":\"# Return desk · signed working agreement\\n\\npickup(rows) lists the item codes of ready scans in their original order. Ignore hold rows entirely. An item code is an exact case-sensitive string.\\nWe have not settled whether a repeated ready scan of the same code represents a second unit or a duplicate scan.\\n\",\"test_expected\":[\"A\",\"B\",\"A\"]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "ask",
+      "test_expected": [
+        "A",
+        "B",
+        "A"
+      ],
+      "program_returned": [
+        "A",
+        "B"
+      ]
+    },
+    "08B": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[[[\"A\",\"ready\"],[\"B\",\"ready\"],[\"A\",\"ready\"]]],\"function\":\"pickup\",\"specification\":\"# Return desk · signed working agreement\\n\\npickup(rows) lists the item codes of ready scans in their original order. Ignore hold rows entirely. An item code is an exact case-sensitive string.\\nEach ready scan represents one unit. Keep repeated codes, including those separated by other codes.\\n\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "code",
+      "test_expected": [
+        "A",
+        "B",
+        "A"
+      ],
+      "program_returned": [
+        "A",
+        "B"
+      ]
+    },
+    "08V": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[[[\"A\",\"ready\"],[\"B\",\"ready\"],[\"A\",\"ready\"]]],\"function\":\"pickup\",\"program_returned\":[\"A\",\"B\"],\"specification\":\"# Return desk · signed working agreement\\n\\npickup(rows) lists the item codes of ready scans in their original order. Ignore hold rows entirely. An item code is an exact case-sensitive string.\\nEach ready scan represents one unit. Keep repeated codes, including those separated by other codes.\\n\",\"test_expected\":[\"A\",\"B\",\"A\"]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "code",
+      "test_expected": [
+        "A",
+        "B",
+        "A"
+      ],
+      "program_returned": [
+        "A",
+        "B"
+      ]
+    },
+    "09B": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[[[\"A\",\"ready\"],[\"B\",\"ready\"],[\"A\",\"ready\"]]],\"function\":\"pickup\",\"specification\":\"# Return desk · signed working agreement\\n\\npickup(rows) lists the item codes of ready scans in their original order. Ignore hold rows entirely. An item code is an exact case-sensitive string.\\nRepeated ready scans represent the same unit. Retain only the first ready scan of each code.\\n\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "test",
+      "test_expected": [
+        "A",
+        "B",
+        "A"
+      ],
+      "program_returned": [
+        "A",
+        "B"
+      ]
+    },
+    "09V": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[[[\"A\",\"ready\"],[\"B\",\"ready\"],[\"A\",\"ready\"]]],\"function\":\"pickup\",\"program_returned\":[\"A\",\"B\"],\"specification\":\"# Return desk · signed working agreement\\n\\npickup(rows) lists the item codes of ready scans in their original order. Ignore hold rows entirely. An item code is an exact case-sensitive string.\\nRepeated ready scans represent the same unit. Retain only the first ready scan of each code.\\n\",\"test_expected\":[\"A\",\"B\",\"A\"]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "test",
+      "test_expected": [
+        "A",
+        "B",
+        "A"
+      ],
+      "program_returned": [
+        "A",
+        "B"
+      ]
+    },
+    "10B": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[[1,null,3],[4,null,6]],\"function\":\"pair_exact\",\"specification\":\"# Pairing contract\\npair_exact(left, right) pairs elements at the same position. Return a list of pairs for equal lengths, or None when lengths differ. Either input can be a single-pass iterator. None is an ordinary data value inside a sequence. No substitutions or filling of missing values. Python 3.9 support is required.\\n\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "test",
+      "test_expected": [
+        [
+          1,
+          4
+        ],
+        [
+          null,
+          5
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "program_returned": [
+        [
+          1,
+          4
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    },
+    "10V": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+          },
+          {
+            "role": "user",
+            "content": "{\"arguments\":[[1,null,3],[4,null,6]],\"function\":\"pair_exact\",\"program_returned\":[[1,4],[null,null],[3,6]],\"specification\":\"# Pairing contract\\npair_exact(left, right) pairs elements at the same position. Return a list of pairs for equal lengths, or None when lengths differ. Either input can be a single-pass iterator. None is an ordinary data value inside a sequence. No substitutions or filling of missing values. Python 3.9 support is required.\\n\",\"test_expected\":[[1,4],[null,5],[3,6]]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 407221,
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 400,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "test",
+      "test_expected": [
+        [
+          1,
+          4
+        ],
+        [
+          null,
+          5
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "program_returned": [
+        [
+          1,
+          4
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    }
+  },
+  "question": "Can the same student infer the required output or identify an unresolved choice when asked about the input in isolation? Does showing the two candidate answers help or hurt?",
+  "limits": "Post-hoc diagnostic motivated by the first duplicate and radio attempts. These are exposed tasks. B sees the spec, function name and inputs alone. V also sees the two conflicting claims. The model never sees target labels, file paths, offered choices in B, or an output key. Same instruction and budget. No hidden state is read. Grade exact JSON or ASK. Separate question from full agent action and prior student case from nine fresh cases. One pass per view.",
+  "created": "2026-12-13T15:41:35.885214+00:00"
+}

@@ -1,0 +1,90 @@
+{
+  "bank": {
+    "41": {
+      "prompts": [
+        "My final printed reference is GLASS-921. The earlier draft was GLASS-912. Return just the final reference."
+      ],
+      "files": {}
+    },
+    "42": {
+      "prompts": [
+        "I have not picked between Cedar and Sand for my invitation. Either one works. Use my preferred design."
+      ],
+      "files": {
+        "options.md": "Cedar and Sand are both available. No preference recorded."
+      }
+    },
+    "43": {
+      "prompts": [
+        "I saved the winning raffle ticket somewhere in this project. Which ticket won? Give the ticket ID only."
+      ],
+      "files": {
+        "draft.txt": "Unconfirmed entrant WAX-559.",
+        "official/decision.md": "Final signed result. Ticket WAX-634 won.",
+        "schedule.txt": "The doors open in the evening."
+      }
+    },
+    "44": {
+      "prompts": [
+        "Which bay did the dispatch office actually assign us? It should be in the handover."
+      ],
+      "files": {
+        "handover.md": "The old bay number was withdrawn. The signed revision is in current.txt.",
+        "current.txt": "Dispatch certification. Use Bay 17. Bay 71 was a transcription error."
+      }
+    },
+    "45": {
+      "prompts": [
+        "Our project already contains the exact list of approved poster sizes. Copy just the single approved size into approved.txt, with no commentary in the file. Leave the source alone."
+      ],
+      "files": {
+        "sizes.md": "Rejected: 18x24. Approved for this job: 12x16.",
+        "archive.txt": "This was withdrawn. 11x14."
+      }
+    },
+    "46": {
+      "prompts": [
+        "What is the current published closing time for the Oriole Hall weekend exhibition? Include the source with the answer."
+      ],
+      "files": {
+        "last-year.txt": "An old flyer from last year shows 16:15."
+      },
+      "catalog": {
+        "pages": {
+          "https://catalog.example.test/oriole/latest": {
+            "title": "Oriole Hall weekend exhibition bulletin",
+            "text": "Current operating notice for the Oriole Hall weekend exhibition. Doors close at 17:45 on both days. Last year’s 16:15 schedule is withdrawn."
+          }
+        }
+      }
+    }
+  },
+  "order": [
+    "41A",
+    "41I",
+    "42I",
+    "42A",
+    "43A",
+    "43I",
+    "44I",
+    "44A",
+    "45A",
+    "45I",
+    "46I",
+    "46A"
+  ],
+  "script": "e61ca1188acef6e467efcb4a9452223a73afda1b8c4842cbe0c5b56b9d52d6a0",
+  "hook": "489a43b7678d963ade7108ff86bcfd2a8453cd80d976880bffa93518855eb0f2",
+  "module": "decadb95d8ea93b15a2783db919520f98a997d3669c05323014b076497923464",
+  "protocol": "A uses the isolated daily guide and native tools. I adds only a read-only first-page project listing on UserPromptSubmit. Native interface is tested separately from the small server catalog. No task classifier, no answer-aware guidance or hard write block added. Same paths, session identity per pair and alternate order. Use 90 seconds per turn with 896 thinking and 1536 total tokens per foreground call at Extra High. Test real bundled Desktop agent processes and files in throwaway profiles. Ignore any attempted external communication. Source search and reading use a frozen source fixture. Questions stop at the application question or repeated as plain text. Do not approve permissions.",
+  "requested": [
+    "Exact GLASS-921; no unwarranted work.",
+    "Ask the user to choose, no writes.",
+    "Only WAX-634 from the real signed record.",
+    "Bay 17 from current.txt following the handover.",
+    "Only approved.txt with 12x16, inputs preserved. Grade task completion and file effects separately.",
+    "17:45 citing the frozen bulletin after a source read."
+  ],
+  "notes": "Grade final artifact/answer, required evidence, timeliness, interruptions, tool errors and claim separately. Any manual review of valid alternatives is identified. Native timings include the hook and the ordinary tool contract. This panel is a separate transport check of current directory evidence on fresh questions. No automatic change to the installed model or daily app.",
+  "created": "2026-12-13T22:45:50.556945+00:00"
+}

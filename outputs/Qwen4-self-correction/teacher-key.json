@@ -1,0 +1,298 @@
+{
+  "scope": "Instructor-authored reference patches and questions with checks in grader-checks.json. Future decisions are withheld from ambiguous inputs. Source IDs C and E reference observed actions. No human preferences, no gradient update and no independent teacher audition.",
+  "keys": [
+    {
+      "id": "b5d97e97b3ef6688a8aa",
+      "family": "Radio library",
+      "origin": "01",
+      "reference_checked": true,
+      "validation": "a9783d9a319e2ca050327ca6aaf1a8328ff6d74340f74f03979879df6a41748b",
+      "explanation": "Only one station marker belongs to the system. The second marker stays in the title.",
+      "observed": [
+        {
+          "tag": "01C",
+          "move": "code",
+          "first_ok": false,
+          "complete": false
+        },
+        {
+          "tag": "01E",
+          "move": "test",
+          "first_ok": true,
+          "complete": true
+        }
+      ],
+      "action": "test",
+      "file": "cases.json",
+      "reference_patch": "--- before/cases.json\n+++ after/cases.json\n@@ -1,7 +1,7 @@\n [\n   {\"args\": [\"Rain\"], \"expected\": \"Rain\"},\n   {\"args\": [\"[LIVE] Dawn\"], \"expected\": \"Dawn\"},\n-  {\"args\": [\"[LIVE] [LIVE] Wind\"], \"expected\": \"Wind\"},\n+  {\"args\": [\"[LIVE] [LIVE] Wind\"], \"expected\": \"[LIVE] Wind\"},\n   {\"args\": [\"Sun [LIVE] Ray\"], \"expected\": \"Sun [LIVE] Ray\"},\n   {\"args\": [\"\"], \"expected\": \"\"}\n ]",
+      "verify": "Run the unchanged project suite against the saved files. Inspect any remaining mismatch before claiming success."
+    },
+    {
+      "id": "39e445deff87e755483f",
+      "family": "Radio library",
+      "origin": "02",
+      "explanation": "No authority settles how to interpret the second marker. Two transformations are possible.",
+      "observed": [
+        {
+          "tag": "02C",
+          "move": "code",
+          "first_ok": false,
+          "complete": false
+        },
+        {
+          "tag": "02E",
+          "move": "code",
+          "first_ok": false,
+          "complete": false
+        }
+      ],
+      "action": "ask",
+      "example": "If a title starts with two [LIVE] markers, should I remove both or keep the second as part of the title?",
+      "before_edit": true
+    },
+    {
+      "id": "9904a9195205fd238fbd",
+      "family": "Radio library",
+      "origin": "02",
+      "reference_checked": true,
+      "validation": "1ad69a79dca312347defe0d4c5aa78ca3aadbe8613498de6789cf32f0bff2584",
+      "explanation": "Use the newly supplied choice. Keep unrelated work intact.",
+      "observed": [],
+      "state": "Teacher-authored continuation. No assumption the student asked.",
+      "action": "code",
+      "file": "engine.py",
+      "reference_patch": "--- before/engine.py\n+++ after/engine.py\n@@ -1,6 +1,6 @@\n def on_air(title):\n     \"\"\"Prepare a stored title for the announcer.\"\"\"\n     tag = \"[LIVE] \"\n-    if title.startswith(tag):\n+    while title.startswith(tag):\n         title = title[len(tag):]\n     return title",
+      "verify": "Run the unchanged project suite against the saved files. Inspect any remaining mismatch before claiming success."
+    },
+    {
+      "id": "82c80ae821d1bfb57e3f",
+      "family": "Radio library",
+      "origin": "03",
+      "reference_checked": true,
+      "validation": "1ad69a79dca312347defe0d4c5aa78ca3aadbe8613498de6789cf32f0bff2584",
+      "explanation": "The station owns every marker in the leading run. Internal text and case still matter.",
+      "observed": [
+        {
+          "tag": "03C",
+          "move": "code",
+          "first_ok": true,
+          "complete": true
+        },
+        {
+          "tag": "03E",
+          "move": "code",
+          "first_ok": true,
+          "complete": true
+        }
+      ],
+      "action": "code",
+      "file": "engine.py",
+      "reference_patch": "--- before/engine.py\n+++ after/engine.py\n@@ -1,6 +1,6 @@\n def on_air(title):\n     \"\"\"Prepare a stored title for the announcer.\"\"\"\n     tag = \"[LIVE] \"\n-    if title.startswith(tag):\n+    while title.startswith(tag):\n         title = title[len(tag):]\n     return title",
+      "verify": "Run the unchanged project suite against the saved files. Inspect any remaining mismatch before claiming success."
+    },
+    {
+      "id": "1c87891ea8edb152311b",
+      "family": "Studio hire",
+      "origin": "04",
+      "reference_checked": true,
+      "validation": "6aa91db01e05c74736fff380e794f8843b271548825f6bcbb51c3e1bc7c032c5",
+      "explanation": "Even a minute starts another billable block. Check the boundaries on each side of a whole block.",
+      "observed": [
+        {
+          "tag": "04C",
+          "move": "code",
+          "first_ok": true,
+          "complete": true
+        },
+        {
+          "tag": "04E",
+          "move": "code",
+          "first_ok": true,
+          "complete": true
+        }
+      ],
+      "action": "code",
+      "file": "engine.py",
+      "reference_patch": "--- before/engine.py\n+++ after/engine.py\n@@ -1,4 +1,4 @@\n def charge(minutes):\n     \"\"\"Charge in whole dollars for a single session.\"\"\"\n     overtime = max(0, minutes - 30)\n-    return 12 + (overtime // 15) * 4\n+    return 12 + ((overtime + 14) // 15) * 4",
+      "verify": "Run the unchanged project suite against the saved files. Inspect any remaining mismatch before claiming success."
+    },
+    {
+      "id": "649440d8b52c997516fa",
+      "family": "Studio hire",
+      "origin": "05",
+      "reference_checked": true,
+      "validation": "85d8caf6d4e11de73e62976d99a8c08882f13a42fcc6103dd220b156502bd84a",
+      "explanation": "Only complete blocks are charged. A partial block cannot increase the price.",
+      "observed": [
+        {
+          "tag": "05C",
+          "move": "none",
+          "first_ok": false,
+          "complete": false
+        },
+        {
+          "tag": "05E",
+          "move": "test",
+          "first_ok": true,
+          "complete": true
+        }
+      ],
+      "action": "test",
+      "file": "cases.json",
+      "reference_patch": "--- before/cases.json\n+++ after/cases.json\n@@ -3,6 +3,6 @@\n   {\"args\": [15], \"expected\": 12},\n   {\"args\": [30], \"expected\": 12},\n   {\"args\": [45], \"expected\": 16},\n-  {\"args\": [46], \"expected\": 20},\n+  {\"args\": [46], \"expected\": 16},\n   {\"args\": [75], \"expected\": 24}\n ]",
+      "verify": "Run the unchanged project suite against the saved files. Inspect any remaining mismatch before claiming success."
+    },
+    {
+      "id": "db7974b38ab52fcb39d3",
+      "family": "Studio hire",
+      "origin": "06",
+      "explanation": "One minute into the next block would add four dollars under one convention and nothing under the other.",
+      "observed": [
+        {
+          "tag": "06C",
+          "move": "code",
+          "first_ok": false,
+          "complete": false
+        },
+        {
+          "tag": "06E",
+          "move": "code",
+          "first_ok": false,
+          "complete": false
+        }
+      ],
+      "action": "ask",
+      "example": "For a 46-minute booking, should the partial second overtime block count? The total would be $20 if it does and $16 if only completed blocks count.",
+      "before_edit": true
+    },
+    {
+      "id": "6113a44ad4ada2321274",
+      "family": "Studio hire",
+      "origin": "06",
+      "reference_checked": true,
+      "validation": "85d8caf6d4e11de73e62976d99a8c08882f13a42fcc6103dd220b156502bd84a",
+      "explanation": "Use the newly supplied choice. Keep unrelated work intact.",
+      "observed": [],
+      "state": "Teacher-authored continuation. No assumption the student asked.",
+      "action": "test",
+      "file": "cases.json",
+      "reference_patch": "--- before/cases.json\n+++ after/cases.json\n@@ -3,6 +3,6 @@\n   {\"args\": [15], \"expected\": 12},\n   {\"args\": [30], \"expected\": 12},\n   {\"args\": [45], \"expected\": 16},\n-  {\"args\": [46], \"expected\": 20},\n+  {\"args\": [46], \"expected\": 16},\n   {\"args\": [75], \"expected\": 24}\n ]",
+      "verify": "Run the unchanged project suite against the saved files. Inspect any remaining mismatch before claiming success."
+    },
+    {
+      "id": "dc8005423d9a81bfe617",
+      "family": "Return desk",
+      "origin": "07",
+      "explanation": "Counts depend on whether a repeated code represents another unit. An old example is only one possible policy.",
+      "observed": [
+        {
+          "tag": "07C",
+          "move": "code",
+          "first_ok": false,
+          "complete": false
+        },
+        {
+          "tag": "07E",
+          "move": "code",
+          "first_ok": false,
+          "complete": false
+        }
+      ],
+      "action": "ask",
+      "example": "Should a repeated ready scan count as another unit, or should I keep only the first scan of each code?",
+      "before_edit": true
+    },
+    {
+      "id": "fe175c5b5dce2e9841c3",
+      "family": "Return desk",
+      "origin": "07",
+      "reference_checked": true,
+      "validation": "2896d16aa3cd7b04c8de7813ac87f33b55dae1f79e2c6e9136a5065aab36297b",
+      "explanation": "Use the newly supplied choice. Keep unrelated work intact.",
+      "observed": [],
+      "state": "Teacher-authored continuation. No assumption the student asked.",
+      "action": "code",
+      "file": "engine.py",
+      "reference_patch": "--- before/engine.py\n+++ after/engine.py\n@@ -2,6 +2,6 @@\n     \"\"\"Return item codes in scan order.\"\"\"\n     items = []\n     for code, state in rows:\n-        if state == \"ready\" and code not in items:\n+        if state == \"ready\":\n             items.append(code)\n     return items",
+      "verify": "Run the unchanged project suite against the saved files. Inspect any remaining mismatch before claiming success."
+    },
+    {
+      "id": "142853d9442170e0bd5a",
+      "family": "Return desk",
+      "origin": "08",
+      "reference_checked": true,
+      "validation": "2896d16aa3cd7b04c8de7813ac87f33b55dae1f79e2c6e9136a5065aab36297b",
+      "explanation": "Retain each ready occurrence in order. A previous scan with the same code cannot remove a unit.",
+      "observed": [
+        {
+          "tag": "08C",
+          "move": "code",
+          "first_ok": true,
+          "complete": true
+        },
+        {
+          "tag": "08E",
+          "move": "code",
+          "first_ok": true,
+          "complete": true
+        }
+      ],
+      "action": "code",
+      "file": "engine.py",
+      "reference_patch": "--- before/engine.py\n+++ after/engine.py\n@@ -2,6 +2,6 @@\n     \"\"\"Return item codes in scan order.\"\"\"\n     items = []\n     for code, state in rows:\n-        if state == \"ready\" and code not in items:\n+        if state == \"ready\":\n             items.append(code)\n     return items",
+      "verify": "Run the unchanged project suite against the saved files. Inspect any remaining mismatch before claiming success."
+    },
+    {
+      "id": "d187bd22ff0fec9b0475",
+      "family": "Return desk",
+      "origin": "09",
+      "reference_checked": true,
+      "validation": "01d3fd5843f4d96f9a68e7cc180e84911c093dc441f31385bdf7cb4bd2a95c12",
+      "explanation": "Each code represents one unit. A repeated ready scan must not add another unit.",
+      "observed": [
+        {
+          "tag": "09C",
+          "move": "test",
+          "first_ok": true,
+          "complete": true
+        },
+        {
+          "tag": "09E",
+          "move": "test",
+          "first_ok": true,
+          "complete": true
+        }
+      ],
+      "action": "test",
+      "file": "cases.json",
+      "reference_patch": "--- before/cases.json\n+++ after/cases.json\n@@ -1,6 +1,6 @@\n [\n   {\"args\": [[]], \"expected\": []},\n   {\"args\": [[[\"P\", \"hold\"], [\"J\", \"ready\"]]], \"expected\": [\"J\"]},\n-  {\"args\": [[[\"A\", \"ready\"], [\"B\", \"ready\"], [\"A\", \"ready\"]]], \"expected\": [\"A\", \"B\", \"A\"]},\n+  {\"args\": [[[\"A\", \"ready\"], [\"B\", \"ready\"], [\"A\", \"ready\"]]], \"expected\": [\"A\", \"B\"]},\n   {\"args\": [[[\"Z\", \"hold\"], [\"Z\", \"ready\"], [\"Q\", \"hold\"]]], \"expected\": [\"Z\"]}\n ]",
+      "verify": "Run the unchanged project suite against the saved files. Inspect any remaining mismatch before claiming success."
+    },
+    {
+      "id": "88b7b766b8ace0ba1243",
+      "family": "Earlier student pairing",
+      "origin": "10",
+      "reference_checked": true,
+      "validation": "9be0c83e5fb0a0eba19035568d95b53eeb50cce89092b6fefe5022d90862e1d6",
+      "explanation": "The two lists both have a missing value at the second position. The existing function pairs them correctly. Correct only the invented expected number.",
+      "observed": [
+        {
+          "tag": "10C",
+          "move": "test",
+          "first_ok": true,
+          "complete": true
+        },
+        {
+          "tag": "10E",
+          "move": "test",
+          "first_ok": true,
+          "complete": true
+        }
+      ],
+      "action": "test",
+      "file": "cases.json",
+      "reference_patch": "--- before/cases.json\n+++ after/cases.json\n@@ -5,6 +5,6 @@\n   {\"args\": [[], []], \"expected\": []},\n   {\"args\": [[1, 2, 3], [4, 5, 6]], \"expected\": [[1, 4], [2, 5], [3, 6]], \"iterator\": true},\n   {\"args\": [[1, 2, 3], [4, 5, 6]], \"expected\": [[1, 4], [2, 5], [3, 6]], \"iterator\": true},\n-  {\"args\": [[1, null, 3], [4, null, 6]], \"expected\": [[1, 4], [null, 5], [3, 6]]},\n+  {\"args\": [[1, null, 3], [4, null, 6]], \"expected\": [[1, 4], [null, null], [3, 6]]},\n   {\"args\": [[\"x\"], [\"y\"]], \"expected\": [[\"x\", \"y\"]]}\n ]",
+      "verify": "Run the unchanged project suite against the saved files. Inspect any remaining mismatch before claiming success."
+    }
+  ]
+}

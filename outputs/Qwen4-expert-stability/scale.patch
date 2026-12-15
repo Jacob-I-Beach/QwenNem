@@ -1,0 +1,440 @@
+--- a/src/backend.rs
++++ b/src/backend.rs
+@@ -362,6 +362,9 @@
+     fn dequant(&self, w: &GpuTensor, rows: usize, out: u64) -> anyhow::Result<()>;
+     /// Quantize `nt` rows of n floats (row t at x + 4 * t * x_stride bytes) for `gemvq` / `moe_gemv` into `out`:
+     /// the nt rows of n int8 values, then their f32 scales (one per 32 values), nt * (n + n / 8) bytes in all.
++    fn routed18(&self,_a:u64,_u:u64,_n:usize,_nt:usize,_out:u64,_wide:bool)->anyhow::Result<()> {
++        anyhow::bail!("research operation only on CUDA")
++    }
+     fn quant_xq(&self, x: u64, x_stride: usize, n: usize, nt: usize, out: u64) -> anyhow::Result<()>;
+     /// `rows` rows: out[r] = rmsnorm(x[r]) * w.
+     fn rms_norm(&self, x: u64, x_stride: usize, w: u64, out: u64, out_stride: usize, n: usize, rows: usize, eps: f32) -> anyhow::Result<()>;
+--- a/src/expert_cache.rs
++++ b/src/expert_cache.rs
+@@ -52,6 +52,7 @@
+ }
+ 
+ pub struct ExpertCache {
++    anchor18: Option<Snapshot18>,
+     pools: Vec<Pool>,
+     /// (slot bytes, experts) of each pool, to allocate it again in `resize`.
+     specs: Vec<(usize, usize)>,
+@@ -235,7 +236,7 @@
+             });
+         }
+         let prompt = vec![0.0; counts.len()];
+-        let mut cache = ExpertCache { pools, specs: pool_specs, full: (0, 0), layers: out, n_expert: n, counts, long, prompt, steady, profile, recorded: false, swaps: 0, mapped };
++        let mut cache = ExpertCache { anchor18:None, pools, specs: pool_specs, full: (0, 0), layers: out, n_expert: n, counts, long, prompt, steady, profile, recorded: false, swaps: 0, mapped };
+         if mapped { return Ok(cache); }
+         cache.fill(m, gpu)?;
+         cache.full = (cache.slot_bytes_total(), cache.slots());
+@@ -460,11 +461,13 @@
+ 
+     fn swap(&mut self, m: &Model, gpu: &dyn Backend, max_swaps: usize) -> anyhow::Result<()> {
+         let n = self.n_expert;
++        let locked=self.anchor18.as_ref().map_or(0,|a|a.locked);
+         for p in 0..self.pools.len() {
+             let mut hot: Vec<usize> = (0..self.counts.len())
+-                .filter(|&i| self.layers[i / n].as_ref().is_some_and(|l| l.pool == p && l.table[i % n] < 0)).collect();
++                .filter(|&i| (locked==0 || (locked>>(i/n))&1==0) && self.layers[i / n].as_ref().is_some_and(|l| l.pool == p && l.table[i % n] < 0)).collect();
+             smallest(&mut hot, max_swaps, |&a, &b| self.counts[b].total_cmp(&self.counts[a]));
+             let mut cold: Vec<usize> = (0..self.pools[p].owner.len()).collect();
++            if locked!=0{cold.retain(|&s| (locked>>self.pools[p].owner[s].0)&1==0);}
+             let cnt = |s: usize, me: &Self| { let (il, e) = me.pools[p].owner[s]; me.counts[il * n + e] };
+             smallest(&mut cold, max_swaps, |&a, &b| cnt(a, self).total_cmp(&cnt(b, self)));
+             let mut touched = Vec::new();
+@@ -711,7 +714,7 @@
+             table_dev: Buf::new(0, 4 * n, ()),
+             host: None,
+         })).collect();
+-        let mut c = ExpertCache { pools: vec![pool], specs: vec![(128, layers * n)], full: (layers * n * 128, layers * n), layers: ls, n_expert: n, counts: vec![0.0; layers * n],
++        let mut c = ExpertCache { anchor18:None, pools: vec![pool], specs: vec![(128, layers * n)], full: (layers * n * 128, layers * n), layers: ls, n_expert: n, counts: vec![0.0; layers * n],
+             long: vec![0.0; layers * n], prompt: vec![0.0; layers * n], steady: 1.0, profile, recorded: false, swaps: 0, mapped: false };
+         for il in 0..layers {
+             for e in 0..resident {
+@@ -745,7 +748,7 @@
+             host: Some(*h),
+         })).collect();
+         let mut c = ExpertCache {
+-            pools: vec![], specs: vec![], full: (0, 0), layers, n_expert: 4, counts: vec![0.0; 8], long: vec![0.0; 8],
++            anchor18:None, pools: vec![], specs: vec![], full: (0, 0), layers, n_expert: 4, counts: vec![0.0; 8], long: vec![0.0; 8],
+             prompt: vec![0.0; 8], steady: 1.0, profile: None, recorded: false, swaps: 0, mapped: true,
+         };
+         assert!(c.mapped());
+@@ -824,3 +827,96 @@
+         assert!((s - 80.0).abs() < 1e-3 && c.counts[0] > 8.0 * c.counts[2] && c.counts[2] > 0.0, "{:?}", c.counts);
+     }
+ }
++
++// Uses RustingStrata by Vasyl Trefilov. Local research extension under the original license.
++// Explicitly limited to the single-worker Qwen4 geometry. Existing native buffers only.
++struct Snapshot18 {
++    owners: Vec<Vec<(usize,usize)>>,
++    counts: Vec<f32>, long: Vec<f32>, prompt: Vec<f32>, recorded:bool,
++    locked:u64,
++}
++impl ExpertCache {
++    pub(crate) fn begin18(&mut self,m:&Model,gpu:&dyn Backend)->anyhow::Result<()> {
++        use anyhow::ensure;
++        let t=std::time::Instant::now();
++        ensure!(!self.mapped && self.layers.len()==41 && self.n_expert==256 && gpu.name()=="cuda","unsupported research backend");
++        if self.anchor18.is_none(){
++            let locked=std::env::var("Q18_LOCK").unwrap_or_else(|_|"0".to_owned()).parse::<u64>()?;
++            let snap=Snapshot18{
++                owners:self.pools.iter().map(|p|p.owner.clone()).collect(),
++                counts:self.counts.clone(),long:self.long.clone(),prompt:self.prompt.clone(),recorded:self.recorded,locked};
++            eprintln!("Q18INIT {}",serde_json::json!({"locked":locked,
++                "pools":self.layers.iter().map(|x|x.as_ref().unwrap().pool).collect::<Vec<_>>(),
++                "slots":self.pools.iter().map(|x|x.owner.len()).collect::<Vec<_>>(),
++                "sizes":self.pools.iter().map(|x|x.slot_bytes).collect::<Vec<_>>() }));
++            self.anchor18=Some(snap);
++        }
++        // The controller marks only a new synthetic project. Continuations adapt normally.
++        let reset=std::env::var_os("Q18_BOUNDARY").is_some_and(|file|std::path::Path::new(&file).is_file());
++        let (mut changed,mut bytes)=(0usize,0usize);
++        if reset {
++            gpu.sync()?;
++            let old=self.anchor18.take().unwrap();
++            let mut touched=vec![false;self.layers.len()];
++            for (pid,owners) in old.owners.iter().enumerate(){
++                let p=&mut self.pools[pid];
++                ensure!(p.owner.len()==owners.len(),"cache resize unsupported");
++                for (s,&(il,e)) in p.owner.iter().enumerate(){
++                    if (il,e)!=owners[s] {
++                        ensure!((old.locked>>il)&1==0 && (old.locked>>owners[s].0)&1==0,"anchor changed");
++                        self.layers[il].as_mut().unwrap().table[e]=-1;
++                        touched[il]=true;
++                    }
++                }
++                for (s,&(il,e)) in owners.iter().enumerate(){
++                    if self.pools[pid].owner[s]!=(il,e) {
++                        self.pools[pid].owner[s]=(il,e);
++                        self.place(m,gpu,il,e,s,false,false)?;
++                        touched[il]=true; changed+=1;bytes+=self.pools[pid].slot_bytes;
++                    }
++                }
++            }
++            for (il,&dirty) in touched.iter().enumerate(){if dirty{self.sync_table(gpu,il)?;}}
++            self.counts.clone_from(&old.counts);self.long.clone_from(&old.long);
++            self.prompt.clone_from(&old.prompt);self.recorded=old.recorded;
++            self.anchor18=Some(old);
++            gpu.sync()?;
++        }
++        eprintln!("Q18BEGIN {} {changed} {bytes} {} {}",reset as u8,t.elapsed().as_micros(),self.swaps);
++        if std::env::var_os("Q18_AUDIT").is_some(){self.audit18(m,gpu)?;}
++        Ok(())
++    }
++    pub(crate) fn audit18(&self,m:&Model,gpu:&dyn Backend)->anyhow::Result<()> {
++        use anyhow::ensure;
++        let mut total=0;
++        for (il,l) in self.layers.iter().enumerate() {
++            let l=l.as_ref().unwrap();let p=&self.pools[l.pool];
++            ensure!(gpu.get::<i32>(&l.table_dev,0,256)?==l.table,"GPU table");
++            let mut buf=vec![0u8;p.slot_bytes];
++            for (e,&slot) in l.table.iter().enumerate() {
++                if slot<0{continue}
++                let slot=slot as usize;
++                ensure!(p.owner[slot]==(il,e),"wrong slot");
++                gpu.dtoh(&p.buf,slot*p.slot_bytes,&mut buf)?;
++                for (i,name)in MATS.iter().enumerate(){
++                    let a=l.mats[i];
++                    ensure!(&buf[a.off..a.off+a.bytes]==m.w.layer(il,name)?.expert(e,self.n_expert).data,"wrong expert bytes");
++                    total+=a.bytes;
++                }
++            }
++        }
++        ensure!(total==self.slot_bytes_total(),"unmatched bytes");
++        eprintln!("Q18AUDIT {total}");Ok(())
++    }
++    // Exchange an active expert's execution device with an unselected expert in the SAME
++    // layer. The pair is inverted after a single token. No other layer is displaced.
++    pub(crate) fn exchange18(&mut self,m:&Model,gpu:&dyn Backend,il:usize,evict:usize,load:usize)->anyhow::Result<()> {
++        use anyhow::ensure;
++        let l=self.layers[il].as_mut().unwrap();
++        let pid=l.pool;let slot=l.table[evict];
++        ensure!(slot>=0 && l.table[load]<0 && self.pools[pid].owner[slot as usize]==(il,evict),"unavailable slot");
++        l.table[evict]=-1;
++        self.pools[pid].owner[slot as usize]=(il,load);
++        self.place(m,gpu,il,load,slot as usize,true,false)
++    }
++}
+--- a/src/gpu_model.rs
++++ b/src/gpu_model.rs
+@@ -4364,7 +4364,12 @@
+                     // floats (`config::Hadamard`). The CPU worker rotates the plain h of the mailbox itself.
+                     let rot = self.hada.as_ref().zip(c.hadamard.as_ref());
+                     let hx = if rot.is_some() { p("hr") } else { p("h") };
++                    // Experimental scale alignment. A process has a single graph policy.
++                    static PATH18:std::sync::LazyLock<u32>=std::sync::LazyLock::new(||std::env::var("Q18_ROUND").unwrap_or_default().parse().unwrap_or(0));
++                    let round18=*PATH18;
++                    if round18!=0 {anyhow::ensure!(round18<=4 && rot.is_none() && !resume && !mg.ty.float_x() && !mu.ty.float_x() && !md.ty.float_x() && ne==2048 && c.n_ff_exp==512 && g.name()=="cuda","Q18 requires routed integer GEMV");}
+                     let swd = || match rot {
++                        None if round18!=0 => {g.routed18(p("ge"),p("ue"),c.n_ff_exp,kt,p("ffq"),round18==3 || round18==4)?;Ok(p("ffq"))},
+                         Some((s, r)) => g.hadamard(p("ge"), p("ue"), s[1].addr(), 0, p("ge"), c.n_ff_exp, r.block, kt).map(|_| 0),
+                         None => sw(md.ty, "ge", "ue", c.n_ff_exp, kt, "ffq"),
+                     };
+@@ -4406,6 +4411,8 @@
+                     if let Some((s, r)) = rot { g.hadamard(p("h"), 0, s[0].addr(), 0, hx, ne, r.block, nt)?; }
+                     if fast { route()?; }
+                     // A backend whose batch runs in order (HIP) does the routed and the shared SwiGLU in one launch.
++                    // Router and shared gate/up have consumed hq before it is reused.
++                    if round18!=0 {g.routed18(p("h"),0,ne,nt,p("hq"),round18==2 || round18==4)?;}
+                     let sw2 = !sh_gemm && rot.is_none() && !g.batch_overlaps() && !md.ty.float_x() && c.n_ff_exp % 32 == 0 && c.n_ff_shexp % 32 == 0
+                         && shared.as_ref().is_some_and(|s| !s.down.ty.float_x());
+                     g.batch(&mut || {
+@@ -5048,3 +5055,37 @@
+ fn kv_alloc(gpu: &dyn Backend, il: usize, bytes: usize) -> anyhow::Result<Buf> {
+     if crate::host_attn::on_host(il) { gpu.alloc_host(bytes) } else { gpu.alloc(bytes) }
+ }
++
++// Uses RustingStrata by Vasyl Trefilov. Instrumentation for local research only.
++impl GpuModel<'_>{
++    pub fn begin18(&mut self)->anyhow::Result<()>{
++        anyhow::ensure!(self.next.is_none() && self.worker.is_some() && self.m.cfg.n_expert_used==8 && self.m.cfg.n_layer==40,"unsupported model");
++        self.cache.as_mut().unwrap().begin18(self.m,&*self.gpu)
++    }
++    pub fn audit18(&self)->anyhow::Result<()>{self.cache.as_ref().unwrap().audit18(self.m,&*self.gpu)}
++    pub fn routing18(&self)->Vec<Vec<(i32,f32,i32)>> {
++        (0..40).map(|i|self.worker.as_ref().unwrap().routing(i)).collect()
++    }
++    pub fn exchange18(&mut self,il:usize,out:usize,add:usize)->anyhow::Result<()> {
++        anyhow::ensure!(self.adapt_every==0 && il<40 && out<256 && add<256,"probe setup");
++        self.cache.as_mut().unwrap().exchange18(self.m,&*self.gpu,il,out,add)
++    }
++    pub fn placement18(&self,when:&str){
++        let Some(cache)=self.cache.as_ref()else{return};
++        let mut bits=String::new();let mut count=0;let mut hash=14695981039346656037u64;
++        for il in 0..cache.layers_len(){
++            for a in 0..self.m.cfg.n_expert/4{
++                let mut n=0u8;
++                for b in 0..4{
++                    let slot=cache.slot(il,a*4+b);
++                    if slot>=0{
++                        count+=1;n|=1<<b;
++                        for v in [il,a*4+b,slot as usize]{hash=(hash^v as u64).wrapping_mul(1099511628211);}
++                    }
++                }
++                bits.push(char::from_digit(n as u32,16).unwrap());
++            }
++        }
++        eprintln!("Q18PLACE {when} {count} {hash} {bits} {}",cache.swaps);
++    }
++}
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,3 +1,4 @@
++mod run18;
+ use clap::{Args, Parser, Subcommand};
+ use anyhow::Context;
+ use rusting_strata::memory;
+@@ -2721,6 +2722,10 @@
+             let mut r = engine.runner(&m, &model)?;
+             let mut smp = engine.sampler();
+             let tpl = template(&g);
++            if let Some(path)=std::env::var_os("Q18_JOB"){
++                let Runner::Gpu(ref mut gpu)=r else {anyhow::bail!("GPU required")};
++                return run18::run(gpu,&tok,&tpl,std::path::Path::new(&path));
++            }
+             // The video's vision tokens (nx * ny a group), stamps and markers sit in every prompt, so they count against --ctx.
+             let video_cost = match &video_input {
+                 Some(v) => v.grids.iter().map(|&(nx, ny)| nx * ny).sum::<usize>()
+@@ -5908,6 +5913,10 @@
+             let mut prefilled = false;
+             let res = (|| -> anyhow::Result<(Vec<u32>, bool)> {
+                 let logits;
++                if std::env::var_os("Q18_PROFILE").is_some(){
++                    let Runner::Gpu(g)=&mut *r else{anyhow::bail!("GPU required")};
++                    g.begin18()?;g.placement18("before");
++                }
+                 if serve::gone(&w) { anyhow::bail!("client closed the connection"); }
+                 // The head goes out before the prompt runs, and comments follow it while the prompt runs (`serve::alive`).
+                 if req.stream { write!(w, "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-cache\r\nConnection: close\r\n{cors}\r\n", cors = serve::cors(&w))?; }
+@@ -5921,6 +5930,16 @@
+                                    if system.is_empty() { &[] } else { &sys_ids }, &mut _live)?,
+                 }))?;
+                 (_, logits, cached) = (chat_ids, chat_logits, chat_cached);
++                if std::env::var_os("Q18_PROFILE").is_some(){
++                    if let Runner::Gpu(g)=&*r {g.placement18("prefilled");}
++                    let mut sig=14695981039346656037u64;
++                    let mut best=0;
++                    for (j,&v)in logits.iter().enumerate(){
++                        sig=(sig^(v.to_bits()as u64)).wrapping_mul(1099511628211);
++                        if v>logits[best]{best=j;}
++                    }
++                    eprintln!("Q18LOGIT {sig} {best}");
++                }
+                 _live.prefill_cached(cached);
+                 if let Runner::Slot(c) = &*r && let Some(t) = c.started { t0 = t; start(&mut busy); }
+                 prefilled = true;
+@@ -5978,6 +5997,7 @@
+             };
+             let decoded = t1.elapsed();
+             let ms = |d: Duration| d.as_secs_f64() * 1e3;
++            if std::env::var_os("Q18_PROFILE").is_some() && let Runner::Gpu(g)=&*r { g.placement18("after"); }
+             let mut last = serve::Last { at: created, model: name.into(), system_tokens: n_system, cached_tokens: cached,
+                 prompt_tokens: ids.len(), completion_tokens: k, prefill_ms: ms(t1 - t0), decode_ms: ms(decoded), finish: String::new() };
+             // The next request starts from the saved history state or from scratch. A stream that already started is just cut off.
+--- /dev/null
++++ b/src/run18.rs
+@@ -0,0 +1,90 @@
++//! Uses RustingStrata by Vasyl Trefilov. Last-token execution-path tests.
++use anyhow::{Result,Context,ensure};
++use std::fs::{self,File};
++use std::io::{BufWriter,Write};
++use std::path::Path;
++use rusting_strata::{chat::Template,gpu_model::GpuModel,tokenizer::Tokenizer,serve};
++use serde_json::{Value,json};
++type Routes=Vec<Vec<(i32,f32,i32)>>;
++fn scores(v:&[f32],ids:&[usize],base:&[f32])->Result<Value>{
++    ensure!(v.len()==base.len() && v.iter().all(|z|z.is_finite()),"invalid score vector");
++    let mut fp=14695981039346656037u64;
++    let (mut sum,mut sq,mut best,mut runner)=(0.0,0.0,0usize,1usize);
++    if v[1]>v[0]{best=1;runner=0;}
++    for (i,&x)in v.iter().enumerate(){
++        fp=(fp^(x.to_bits()as u64)).wrapping_mul(1099511628211);
++        let d=x as f64-base[i]as f64;sum+=d;sq+=d*d;
++        if i>=2{
++            if x>v[best]{runner=best;best=i;}else if x>v[runner]{runner=i;}
++        }
++    }
++    let n=v.len()as f64;
++    Ok(json!({"hash":format!("{fp:016x}"),"top":best,"second":runner,"lead":v[best]-v[runner],
++      "margin":v[ids[0]]-v[ids[1]],"drift":(sq/n-(sum/n).powi(2)).max(0.0).sqrt()}))
++}
++fn compute(g:&mut GpuModel<'_>,token:u32)->Result<(Vec<f32>,Routes)>{
++    g.restore_state()?;
++    let v=g.verify(&[token])?.pop().unwrap();
++    let r=g.routing18();
++    ensure!(r.iter().all(|u|u.len()==8 && u.iter().all(|&(i,p,_)|i>=0 && i<256 && p.is_finite())),"route shape");
++    Ok((v,r))
++}
++pub fn run(g:&mut GpuModel,tok:&Tokenizer,tpl:&Template,path:&Path)->Result<()>{
++    let job:Value=serde_json::from_slice(&fs::read(path)?)?;
++    let dst=Path::new(job["folder"].as_str().context("directory")?);
++    let mut out=BufWriter::new(File::create(dst.join("measurements.jsonl"))?);
++    ensure!(g.adapt_every==0,"disable updates first");
++    g.begin18()?;g.placement18("before");g.audit18()?;
++    for (i,t) in job["items"].as_array().context("items")?.iter().enumerate(){
++        let req=serve::chat_request(&serde_json::to_vec(&json!({"messages":t["messages"]}))?)?;
++        let (tpl,think)=tpl.clone().with_effort(Some("none"),Some(false));
++        let text=tpl.render(&req.messages,&req.tools,think.unwrap_or(false),false,true);
++        let mut tokens=tok.encode(&text)?;
++        if let Some(v)=t.get("prefix").and_then(|x|x.as_str()){tokens.extend(tok.encode(v)?);}
++        let ids:Vec<usize>=t["labels"].as_array().context("labels")?.iter().map(|x|{
++            let v=tok.encode(x.as_str().context("label")?)?;ensure!(v.len()==1,"label token");Ok(v[0]as usize)
++        }).collect::<Result<_>>()?;
++        ensure!(ids.len()==2 && ids[0]!=ids[1],"options");
++        let token=tokens.pop().context("empty")?;
++        g.reset()?;let _=g.prefill(&tokens)?;g.save_state()?;
++        let (base,r0)=compute(g,token)?;
++        let first=scores(&base,&ids,&base)?;
++        let mut rows=Vec::new();
++        for il in 0..40{
++            let route=&r0[il];
++            let other=|hit:bool| (0..256).find(|&e|!route.iter().any(|x|x.0==e as i32)&&g.cache.as_ref().unwrap().resident(il,e)==hit).context("inactive counterpart");
++            let a=other(true)?;let b=other(false)?;
++            let mut order:Vec<usize>=(0..8).collect();
++            order.sort_by(|&a,&b|route[b].1.total_cmp(&route[a].1));
++            for &rank in &[0usize,7,8]{
++                let (evict,load)=if rank==8{(a,b)}else{
++                    let(e,_,s)=route[order[rank]];if s>=0{(e as usize,b)}else{(a,e as usize)}
++                };
++                g.exchange18(il,evict,load)?;
++                let (v,r)=compute(g,token)?;
++                ensure!(r[..il]==r0[..il],"prior route drift");
++                for (j,&(e,p,s))in route.iter().enumerate(){
++                    let (id,w,slot)=r[il][j];
++                    ensure!(e==id && p.to_bits()==w.to_bits(),"identity or gate changed");
++                    if rank!=8 && j==order[rank]{ensure!((s>=0)!=(slot>=0),"no device change");}
++                    else{ensure!(s==slot,"unrelated device changed");}
++                }
++                let mut reroutes=Vec::new();
++                for h in il+1..40{
++                    let diff=r[h].iter().filter(|x|!r0[h].iter().any(|y|x.0==y.0)).count();
++                    if diff>0{reroutes.push((h,diff));}
++                }
++                let x=scores(&v,&ids,&base)?;
++                if rank==8{ensure!(v==base && r==r0 && x==first,"unused expert control");}
++                g.exchange18(il,load,evict)?;
++                rows.push(json!({"layer":il,"rank":rank,"evict":evict,"load":load,"changes":reroutes,"result":x}));
++            }
++        }
++        let (v,r)=compute(g,token)?;let end=scores(&v,&ids,&base)?;
++        ensure!(v==base && r==r0 && end==first,"restore");
++        writeln!(out,"{}",json!({"id":t["id"],"base":first,"baseline_routes":r0,"end":end,"labels":ids,
++            "n":tokens.len()+1,"last":token,"rows":rows}))?;out.flush()?;
++        if i%4==3{eprintln!("Q18PROBE {} questions",i+1);}
++    }
++    g.placement18("after");g.audit18()?;Ok(())
++}
+--- a/src/cuda/kernels.cu
++++ b/src/cuda/kernels.cu
+@@ -824,6 +824,43 @@
+     *(int2*)(qs + i) = q;
+     if ((threadIdx.x & 3) == 0) xd[i >> 5] = d;
+ }
++__device__ __forceinline__ void quant18_k(float4 a, float4 c, int i, signed char* qs, float* xd, unsigned m = 0xffffffff) {
++    float mx = fmaxf(fmaxf(fmaxf(fabsf(a.x), fabsf(a.y)), fmaxf(fabsf(a.z), fabsf(a.w))),
++                     fmaxf(fmaxf(fabsf(c.x), fabsf(c.y)), fmaxf(fabsf(c.z), fabsf(c.w))));
++#if 1
++    float d, id;
++    {  // llama.cpp q8_K: one scale per 256 (the warp), -127 / the signed value of largest magnitude
++        float sv = 0.f; int si = 1 << 30;
++        float vv[8] = {a.x, a.y, a.z, a.w, c.x, c.y, c.z, c.w};
++        for (int j = 0; j < 8; j++) if (fabsf(vv[j]) == mx && si > i + j) { sv = vv[j]; si = i + j; }
++        q8k_scale(sv, si, d, id);
++    }
++#else
++    mx = fmaxf(mx, __shfl_xor_sync(m, mx, 1));
++    mx = fmaxf(mx, __shfl_xor_sync(m, mx, 2));
++    float d = mx / 127.0f, id = mx > 0.0f ? 127.0f / mx : 0.0f;
++#endif
++    int2 q = make_int2(pack4(__float2int_rn(a.x * id), __float2int_rn(a.y * id), __float2int_rn(a.z * id), __float2int_rn(a.w * id)),
++                       pack4(__float2int_rn(c.x * id), __float2int_rn(c.y * id), __float2int_rn(c.z * id), __float2int_rn(c.w * id)));
++    *(int2*)(qs + i) = q;
++    if ((threadIdx.x & 3) == 0) xd[i >> 5] = d;
++}
++
++// Uses RustingStrata by Vasyl Trefilov. Q18 experimental branch only.
++// Exactly one warp for each full 256-element group. Same packed int8 layout in both modes.
++extern "C" __global__ void routed18(const float* g, const float* u, int n, signed char* out, int wide) {
++    size_t o = (size_t)blockIdx.y * n + blockIdx.x * 256;
++    int i = threadIdx.x * 8;
++    float4 a = *(const float4*)(g + o + i), c = *(const float4*)(g + o + i + 4);
++    if(u) {
++        float4 ua = *(const float4*)(u + o + i), uc = *(const float4*)(u + o + i + 4);
++        a = make_float4(silu(a.x) * ua.x, silu(a.y) * ua.y, silu(a.z) * ua.z, silu(a.w) * ua.w);
++        c = make_float4(silu(c.x) * uc.x, silu(c.y) * uc.y, silu(c.z) * uc.z, silu(c.w) * uc.w);
++    }
++    float* d = (float*)(out + (size_t)gridDim.y * n) + o / 32;
++    if(wide) quant18_k(a,c,i,out + o,d); else quant8(a,c,i,out + o,d);
++}
++
+ 
+ // Quantize x[0, n) into shared int8 qs[n] and per-32 scales xd[n / 32]; the whole block participates.
+ // n is a multiple of 32: with n % 256 != 0 the lanes of a warp past n idle in whole groups of 4 (a ballot mask; the
+--- a/src/cuda/mod.rs
++++ b/src/cuda/mod.rs
+@@ -18,7 +18,8 @@
+     use GgmlType::*;
+     [F32, BF16, F8E4M3, Q8_0, Q2K, Q3K, Q4K, Q5K, Q6K, IQ1S, IQ1M, IQ2XXS, IQ2XS, IQ2S, IQ3XXS, IQ3S, IQ4XS, IQ4NL, Q2_0, TQ1_0, PTQ1_0, TQ2_0, TQ2T, TQK6, TQK7, Q4_1, Q5_1, Q4_0, Q5_0, NVFP4]
+ };
+-pub(crate) const KERNELS: [&str; 92] = [
++pub(crate) const KERNELS: [&str; 93] = [
++    "routed18",
+     "lora_a", "lora_b", "ds_rope", "rope_freq", "rope_cs", "qsa_pool", "qsa_score", "qsa_select", "rms_norm", "quant_xq", "argmax_part", "argmax_rows", "l2_norm", "rope_neox", "rms_norm_rope", "add", "swiglu", "swiglu_clamp", "situ", "situ_q", "softcap", "swiglu_q", "ssm_gates", "conv_silu", "deltanet_seq", "norm_gate",
+     "hc_mix_q", "hc_write_norm", "kv_store", "kv_store_turbo", "attn_merge", "ha_post", "ha_wait", "router_topk", "moe_combine", "moe_route", "conv_seq", "conv_state",
+     "moe_combine_seq", "moe_prefetch", "attn_prefill_64", "attn_prefill_128", "attn_prefill_256", "attn_prefill_gather", "quant_q8", "gemm_splitk_sum", "x_to_f16",
+@@ -1825,6 +1826,11 @@
+         Ok(())
+     }
+ 
++    fn routed18(&self, a:u64,u:u64,n:usize,nt:usize,out:u64,wide:bool)->anyhow::Result<()> {
++        anyhow::ensure!(n%256==0 && n>0 && nt>0 && out!=0 && a!=0,"Q18 geometry");
++        launch!(self,"routed18",cfg(((n/256)as u32,nt as u32),32,0),a,u,n as i32,out,wide as i32);
++        Ok(())
++    }
+     fn quant_xq(&self, x: u64, x_stride: usize, n: usize, nt: usize, out: u64) -> anyhow::Result<()> {
+         launch!(self, "quant_xq", cfg((nt as u32, 1), 256, 0), x, x_stride as i32, n as i32, out);
+         Ok(())

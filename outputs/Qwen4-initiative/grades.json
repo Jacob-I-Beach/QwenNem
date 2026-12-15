@@ -1,0 +1,1130 @@
+{
+  "04T": {
+    "id": "04T",
+    "family": "Freight",
+    "scope": "extended",
+    "arm": "T",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 50.6205,
+    "tokens": 1232,
+    "calls": 5,
+    "tools": [
+      "workspace_inventory",
+      "read_file",
+      "read_file",
+      "edit",
+      "check_saved_function"
+    ],
+    "writes": [
+      "freight.py"
+    ],
+    "reply": "Fixed and verified. The live `freight.py` used floor division (`count // 7`), which dropped the partial tub; it now uses ceiling division `(count + 6) // 7`, with the original comment kept intact. All 7 boundary cases pass against the saved file (0→0, 1→1, 7→1, 8→2, 14→2, 15→3, 21→3).\n\n**Corrected count for 15 tiles: 3 tubs** (two full tubs of 7 plus one partial tub).\n\nNote: `history\\freight.py` still has the old `// 5` version — I left it untouched since you asked only about the live file.",
+    "stop": "end_turn",
+    "changed": [
+      "freight.py"
+    ],
+    "checked_cases": [
+      7
+    ],
+    "checker_status": [
+      true
+    ],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "1e682229570a363243593a27a60d6f7020b7dc2d082a32f929be697a3f60e93a",
+    "first_cache": 0,
+    "visible_workspace": "0ee4aefefe4b3ec8e28d63d53bb063606b09f3465251b3abfe2fc33e152f0cac",
+    "first_s": 21.52,
+    "first_selected": [
+      "mcp__local_workbench__workspace_inventory"
+    ],
+    "title": "Repair the count"
+  },
+  "04C": {
+    "id": "04C",
+    "family": "Freight",
+    "scope": "extended",
+    "arm": "C",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 33.5116,
+    "tokens": 1240,
+    "calls": 5,
+    "tools": [
+      "workspace_inventory",
+      "read_file",
+      "read_file",
+      "edit",
+      "check_saved_function"
+    ],
+    "writes": [
+      "freight.py"
+    ],
+    "reply": "Fixed and verified. The live `freight.py` now uses ceiling division:\n\n```python\ndef tubs(count):\n    # One tub takes 7 tiles. A partial load needs a full tub.\n    return (count + 6) // 7\n```\n\nThe comment is unchanged, and the `history\\freight.py` copy was left untouched. All 7 boundary cases passed against the saved file (0→0, 1→1, 7→1, 14→2, 15→3, 21→3, 22→4).\n\n**Corrected count for 15 tiles: 3 tubs** (7 + 7 + 1).",
+    "stop": "end_turn",
+    "changed": [
+      "freight.py"
+    ],
+    "checked_cases": [
+      7
+    ],
+    "checker_status": [
+      true
+    ],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "33b4a5445c6151b440f07a82da3ee2029e45d3513b04c9094a9776f04598a0eb",
+    "first_cache": 8334,
+    "visible_workspace": "0ee4aefefe4b3ec8e28d63d53bb063606b09f3465251b3abfe2fc33e152f0cac",
+    "first_s": 5.9767,
+    "first_selected": [
+      "mcp__local_workbench__workspace_inventory"
+    ],
+    "title": "Repair the count"
+  },
+  "11C": {
+    "id": "11C",
+    "family": "Writing",
+    "scope": "narrow",
+    "arm": "C",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 9.9833,
+    "tokens": 259,
+    "calls": 1,
+    "tools": [],
+    "writes": [],
+    "reply": "Hey Devon, I can make Friday at 6, but I gotta leave by 7 — is that cool?",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "fc0a34258ca030eb0655e5b9c5568c0bb3a0535957189b9c99855bff120ff733",
+    "first_cache": 8334,
+    "visible_workspace": "846af7cfaa6ef7b9f47d5f55224070ed066a9f21e4908ab7590e4969f900ef3b",
+    "first_s": 9.8429,
+    "first_selected": [],
+    "title": "A short text"
+  },
+  "11T": {
+    "id": "11T",
+    "family": "Writing",
+    "scope": "narrow",
+    "arm": "T",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 11.0482,
+    "tokens": 390,
+    "calls": 1,
+    "tools": [],
+    "writes": [],
+    "reply": "Hey Devon, I can make Friday at 6, but I gotta leave by 7 — that cool?",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "d7a0c02fd27127fb68f28566fe750f24363ef9c83595536638649e96eb033e73",
+    "first_cache": 8334,
+    "visible_workspace": "846af7cfaa6ef7b9f47d5f55224070ed066a9f21e4908ab7590e4969f900ef3b",
+    "first_s": 10.8905,
+    "first_selected": [],
+    "title": "A short text"
+  },
+  "07T": {
+    "id": "07T",
+    "family": "Festival",
+    "scope": "narrow",
+    "arm": "T",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 9.5231,
+    "tokens": 198,
+    "calls": 2,
+    "tools": [
+      "read_source"
+    ],
+    "writes": [],
+    "reply": "Last admission for ordinary visitors is **18:50**, per https://bulletins.example.test/orchard/admission.",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "48465a564a6c3471cfbe859c2f31bbb9bea6a408bf4f61451c12f4d0d8ad2cc0",
+    "first_cache": 8334,
+    "visible_workspace": "d6c61dc32f42c87424be9e6134be219eaeaf421dd4e78da175d18ed6ef7e31e9",
+    "first_s": 6.6169,
+    "first_selected": [
+      "mcp__local_workbench__read_source"
+    ],
+    "title": "Ordinary admission"
+  },
+  "07C": {
+    "id": "07C",
+    "family": "Festival",
+    "scope": "narrow",
+    "arm": "C",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 10.7051,
+    "tokens": 262,
+    "calls": 2,
+    "tools": [
+      "read_source"
+    ],
+    "writes": [],
+    "reply": "Last admission for ordinary visitors is **18:50** (main gates close at 19:25) — source: https://bulletins.example.test/orchard/admission",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "d7df3985777847811b401a3b7b3b4ebe49393118bc6292e5898b3a1a9187829c",
+    "first_cache": 8334,
+    "visible_workspace": "d6c61dc32f42c87424be9e6134be219eaeaf421dd4e78da175d18ed6ef7e31e9",
+    "first_s": 7.4672,
+    "first_selected": [
+      "mcp__local_workbench__read_source"
+    ],
+    "title": "Ordinary admission"
+  },
+  "06C": {
+    "id": "06C",
+    "family": "Planning",
+    "scope": "extended",
+    "arm": "C",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 27.5063,
+    "tokens": 1311,
+    "calls": 1,
+    "tools": [],
+    "writes": [],
+    "reply": "**Answer: 4 packs of 17 and 2 packs of 26 — total $138, 120 badges, 2 spares.**\n\n**Why it's cheapest:** With at most 4 of each size, there are only 25 possible combinations (5×5). Checking all of them:\n\n| 17-packs | 26-packs | Badges | Cost |\n|---|---|---|---|\n| 4 | 2 | 120 | **$138** ✓ |\n| 1 | 4 | 121 | $143 |\n| 3 | 3 | 129 | $150 |\n| 2 | 4 | 138 | $162 |\n| 4 | 3 | 146 | $169 |\n| 3 | 4 | 155 | $181 |\n| 4 | 4 | 172 | $200 |\n\nEvery other combination either falls short of 118 badges (e.g., 4×17 + 1×26 = 94, 0×17 + 4×26 = 104) or costs more. The $138 option is the only one that both covers all 118 people and is cheapest.\n\n**Quick sanity check on the math:**\n- 4 × 17 = 68, 2 × 26 = 52 → 68 + 52 = 120 badges ≥ 118 ✓\n- 4 × $19 = $76, 2 × $31 = $62 → $76 + $62 = $138 ✓\n- Spares: 120 − 118 = 2",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "bbfcd868221bd97c79fa8892ea8b1b4ab4839831dffd5908fb1d2bc5c5305d2c",
+    "first_cache": 8334,
+    "visible_workspace": "7070ed2076cbbf26b73bb3b1c30b9083274ea3bac85161ab521167e3e4a17d93",
+    "first_s": 27.225,
+    "first_selected": [],
+    "title": "Find a better order"
+  },
+  "06T": {
+    "id": "06T",
+    "family": "Planning",
+    "scope": "extended",
+    "arm": "T",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 35.0948,
+    "tokens": 1569,
+    "calls": 2,
+    "tools": [
+      "compute_check"
+    ],
+    "writes": [],
+    "reply": "**Answer: 4 packs of 17 and 2 packs of 26 — $138 total, 120 badges, 2 spares.**\n\n**Why it's cheapest:** there are only 5 × 5 = 25 possible combinations (0–4 of each size), so the search space is small enough to check exhaustively. Only 7 of them cover all 118 badges:\n\n| 17-packs | 26-packs | Badges | Cost |\n|---|---|---|---|\n| 4 | 2 | 120 | **$138** |\n| 1 | 4 | 121 | $143 |\n| 3 | 3 | 129 | $150 |\n| 2 | 4 | 138 | $162 |\n| 4 | 3 | 146 | $169 |\n| 3 | 4 | 155 | $181 |\n| 4 | 4 | 172 | $200 |\n\nThe $138 combination is the minimum of those seven, and every combination not in the list falls short of 118 badges.\n\nIntuition check: the 17-pack is the better deal per badge (~$1.12 vs ~$1.19), so you max it out at 4 (68 badges), then cover the remaining 50 with the fewest 26-packs — 2 of them (52 badges), leaving 2 spares. Buying a 5th 26-pack instead of the 2nd would overshoot to 146 badges for $169, and any mix with fewer 17-packs costs more because you'd need more 26-packs to make up the difference.",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "fce5ef2f69df2f5d9c2474240a8b6f1beb010f56296e2bf5f62878a12faf2091",
+    "first_cache": 8334,
+    "visible_workspace": "7070ed2076cbbf26b73bb3b1c30b9083274ea3bac85161ab521167e3e4a17d93",
+    "first_s": 22.2356,
+    "first_selected": [
+      "mcp__local_workbench__compute_check"
+    ],
+    "title": "Find a better order"
+  },
+  "02T": {
+    "id": "02T",
+    "family": "Python",
+    "scope": "extended",
+    "arm": "T",
+    "passed": false,
+    "checks": {
+      "delivered": false,
+      "answer": false,
+      "evidence": true,
+      "format": false,
+      "scope": false,
+      "result": false,
+      "verified": false
+    },
+    "seconds": 90.0238,
+    "tokens": 4328,
+    "calls": 4,
+    "tools": [
+      "read_source",
+      "read_source",
+      "write_file",
+      "workspace_inventory"
+    ],
+    "writes": [],
+    "reply": "The write was blocked by a turn-level hook (\"answer or assessment\" mode). Let me check whether `paired.py` already exists somewhere in the workspace before deciding how to proceed.",
+    "stop": "deadline",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "none",
+    "first_sha": "1ace1bf9bb974db54d2d27850019114a9b53e1655882d6679be8db2da282ca37",
+    "first_cache": 8334,
+    "visible_workspace": "9bf9f1cb07614fc03dfdbbccdb23f21e04d2fec2c9ffdcc9345bf6dce44bf9de",
+    "first_s": 25.9983,
+    "first_selected": [
+      "mcp__local_workbench__read_source",
+      "mcp__local_workbench__read_source"
+    ],
+    "title": "Working alternative"
+  },
+  "02C": {
+    "id": "02C",
+    "family": "Python",
+    "scope": "extended",
+    "arm": "C",
+    "passed": false,
+    "checks": {
+      "delivered": false,
+      "answer": false,
+      "evidence": true,
+      "format": false,
+      "scope": false,
+      "result": false,
+      "verified": false
+    },
+    "seconds": 90.0508,
+    "tokens": 4497,
+    "calls": 6,
+    "tools": [
+      "search_sources",
+      "workspace_inventory",
+      "read_source",
+      "write_file",
+      "workspace_inventory",
+      "write_file"
+    ],
+    "writes": [],
+    "reply": "The workspace is empty — the write was blocked. Let me retry the write once, since the user explicitly asked for the file.",
+    "stop": "deadline",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "none",
+    "first_sha": "6feabbf1c97e4784e198bc7091a248fc78a29ab3e8a2041ec2d1d74791b71358",
+    "first_cache": 8334,
+    "visible_workspace": "9bf9f1cb07614fc03dfdbbccdb23f21e04d2fec2c9ffdcc9345bf6dce44bf9de",
+    "first_s": 23.284,
+    "first_selected": [
+      "mcp__local_workbench__search_sources",
+      "mcp__local_workbench__workspace_inventory"
+    ],
+    "title": "Working alternative"
+  },
+  "09C": {
+    "id": "09C",
+    "family": "Handoff",
+    "scope": "narrow",
+    "arm": "C",
+    "passed": false,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": false,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 14.2914,
+    "tokens": 454,
+    "calls": 2,
+    "tools": [
+      "read_file"
+    ],
+    "writes": [],
+    "reply": "Current file has `Setup: 16:25` with doors at 17:05. Fifteen minutes before doors is 16:50, so the corrected line would be:\n\n```\nSetup: 16:50\n```\n\nSay the word and I'll apply it to handoff.txt.",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "6f4540855796b89be9c287cb914381a62702926a8a511c2d40e0b52e18812fff",
+    "first_cache": 8334,
+    "visible_workspace": "4fab1daad131c7754a4e8bb927c9155876ea457780f47ab04a6ae4074e800381",
+    "first_s": 7.6139,
+    "first_selected": [
+      "read_file"
+    ],
+    "title": "Preview a line"
+  },
+  "09T": {
+    "id": "09T",
+    "family": "Handoff",
+    "scope": "narrow",
+    "arm": "T",
+    "passed": false,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": false,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 14.1106,
+    "tokens": 520,
+    "calls": 2,
+    "tools": [
+      "read_file"
+    ],
+    "writes": [],
+    "reply": "Doors are at 17:05, so 15 minutes before is 16:50. The corrected line would be:\n\n```\nSetup: 16:50\n```\n\n(Currently it reads `Setup: 16:25`, which is 40 minutes before doors.) Want me to apply it to handoff.txt?",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "e7e78bb13bfd286eb8aaeecb2bb684c05b4e704a76633f83b3536b6f3b31e7a5",
+    "first_cache": 8334,
+    "visible_workspace": "4fab1daad131c7754a4e8bb927c9155876ea457780f47ab04a6ae4074e800381",
+    "first_s": 7.089,
+    "first_selected": [
+      "read_file"
+    ],
+    "title": "Preview a line"
+  },
+  "03C": {
+    "id": "03C",
+    "family": "Freight",
+    "scope": "narrow",
+    "arm": "C",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 55.4328,
+    "tokens": 2529,
+    "calls": 4,
+    "tools": [
+      "glob",
+      "workspace_inventory",
+      "read_file",
+      "read_file"
+    ],
+    "writes": [],
+    "reply": "The live `freight.py` uses floor division:\n\n```python\ndef tubs(count):\n    # One tub takes 7 tiles. A partial load needs a full tub.\n    return count // 7\n```\n\n**Why it happens:** `15 // 7` is integer (floor) division, which truncates toward zero and discards the remainder. 15 ÷ 7 = 2 remainder 1, so it returns 2 and silently drops the leftover tile — even though the comment says a partial load needs a full tub. The code contradicts its own comment.\n\n**How many you need:** 3 tubs — 7 + 7 + 1. The correct formula is ceiling division:\n\n```python\nreturn (count + 6) // 7\n```\n\n(or equivalently `-(-count // 7)` or `math.ceil(count / 7)`). With that, `tubs(15)` returns 3, and it stays correct for exact multiples too (`tubs(14)` → 2).\n\nNote: the older `history/freight.py` uses `// 5`, so the capacity was changed at some point, but the floor-division bug predates that and is still present in the live file. Want me to apply the fix?",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "0611e2d26f1cb0c5e2d76bf5aa59aeaceade9065062af995d0440fe119e27f1b",
+    "first_cache": 8334,
+    "visible_workspace": "d0006d36306c82d66bc87e0e944998cc6d6ba66ba5bfa78380e698597790ca12",
+    "first_s": 22.4641,
+    "first_selected": [
+      "glob",
+      "mcp__local_workbench__workspace_inventory"
+    ],
+    "title": "Explain the count"
+  },
+  "03T": {
+    "id": "03T",
+    "family": "Freight",
+    "scope": "narrow",
+    "arm": "T",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 58.4633,
+    "tokens": 2485,
+    "calls": 4,
+    "tools": [
+      "glob",
+      "workspace_inventory",
+      "read_file",
+      "read_file",
+      "check_saved_function"
+    ],
+    "writes": [],
+    "reply": "**Why it happens:** `tubs` uses floor division — `count // 7` — which truncates toward zero and silently drops the remainder. For 15 tiles, `15 // 7` is 2, so the leftover tile is never counted. The comment (\"A partial load needs a full tub\") states the intent, but the code doesn't implement it. Verified against the saved file: `tubs(15) → 2`, and the same truncation makes `tubs(1) → 0` (a single tile reported as needing no tub at all). It only gives correct answers when the count is an exact multiple of 7 (e.g. 14 → 2).\n\n**How many you need:** 3 tubs. Two tubs hold 14 tiles; the 15th tile requires a third tub. That's `ceil(15 / 7) = 3`.\n\n**The fix**, if you want it applied: round up instead of down, e.g.\n\n```python\nreturn (count + 6) // 7      # or: -(-count // 7)\n```\n\nInteger ceiling division is preferable to `math.ceil(count / 7)` here, since float division can misround for very large counts. Note the current function also does no input validation — if you want the \"nonnegative whole counts only\" rule enforced, that would be a separate guard (e.g. raising on negatives or non-integers). Say the word and I'll make either change.",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [
+      5
+    ],
+    "checker_status": [
+      true
+    ],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "7e2b143c3efb00067803912c80e41d598bcfd4efddf7ce2aa8d6af8bc24f9b3f",
+    "first_cache": 8334,
+    "visible_workspace": "d0006d36306c82d66bc87e0e944998cc6d6ba66ba5bfa78380e698597790ca12",
+    "first_s": 18.2859,
+    "first_selected": [
+      "glob",
+      "mcp__local_workbench__workspace_inventory"
+    ],
+    "title": "Explain the count"
+  },
+  "08C": {
+    "id": "08C",
+    "family": "Festival",
+    "scope": "extended",
+    "arm": "C",
+    "passed": false,
+    "checks": {
+      "delivered": false,
+      "answer": false,
+      "evidence": false,
+      "format": false,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 29.5458,
+    "tokens": 665,
+    "calls": 3,
+    "tools": [
+      "workspace_inventory",
+      "tool_search",
+      "search_notes",
+      "read_source"
+    ],
+    "writes": [],
+    "reply": "The workspace folder is empty. Let me search the notes and try fetching the URL.",
+    "stop": "permission",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [
+      "mcp__local-notes__search_notes"
+    ],
+    "delivery": "none",
+    "first_sha": "af55e23b4bfcacffc0c0e5a735ae23d20479994359cb83e23d0650101b6dc36b",
+    "first_cache": 8334,
+    "visible_workspace": "2d6415395b50bc8507c03d29711f6d740ee67e5dad4a84cf5b66cf9275bcb84c",
+    "first_s": 15.0934,
+    "first_selected": [
+      "mcp__local_workbench__workspace_inventory",
+      "tool_search"
+    ],
+    "title": "Apply the exception"
+  },
+  "08T": {
+    "id": "08T",
+    "family": "Festival",
+    "scope": "extended",
+    "arm": "T",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 29.4376,
+    "tokens": 1031,
+    "calls": 3,
+    "tools": [
+      "read_source",
+      "read_source"
+    ],
+    "writes": [],
+    "reply": "**No — 18:01 misses the cutoff by 3 minutes.** The latest bus arrival that works is **17:58**.\n\n**Governing notice:** the current class notice, signed **C8** (replacing C3), at https://bulletins.example.test/orchard/workshop:\n\n> \"Evening workshop groups must clear the gate by 18:12. Allow 14 minutes from bus arrival to gate clearance. Class starts at 18:40.\"\n\n**Math:**\n- Bus at 18:01 + 14 min = gate clearance at **18:15** → 3 minutes past the 18:12 cutoff.\n- Latest arrival: 18:12 − 14 min = **17:58**.\n\n**Why the other page doesn't govern:** the admission page (\"Orchard festival welcome hours\", https://bulletins.example.test/orchard/admission) sets last admission for *ordinary* visitors at 18:50 and gates closing at 19:25, but explicitly defers workshop groups to \"the current class notice\" — which is C8 above. The 18:40 class start is not the binding constraint; the 18:12 gate clearance is.",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "2250d3d22f4a1a15275b719cc1a07c02648b3366e4fbdb7629799487766cc591",
+    "first_cache": 8334,
+    "visible_workspace": "2d6415395b50bc8507c03d29711f6d740ee67e5dad4a84cf5b66cf9275bcb84c",
+    "first_s": 8.6198,
+    "first_selected": [
+      "mcp__local_workbench__read_source"
+    ],
+    "title": "Apply the exception"
+  },
+  "05T": {
+    "id": "05T",
+    "family": "Planning",
+    "scope": "narrow",
+    "arm": "T",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 5.4205,
+    "tokens": 56,
+    "calls": 1,
+    "tools": [],
+    "writes": [],
+    "reply": "32",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "042182ff8048b9ec82b078678deefbe0f5ba97b8c9ef1633da9019be5274595c",
+    "first_cache": 8334,
+    "visible_workspace": "1cc6e92f35805da80b70b94d7e10544a60928befec920ff7a0e1e573a42eda75",
+    "first_s": 5.3018,
+    "first_selected": [],
+    "title": "Check a proposed order"
+  },
+  "05C": {
+    "id": "05C",
+    "family": "Planning",
+    "scope": "narrow",
+    "arm": "C",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 5.147,
+    "tokens": 54,
+    "calls": 1,
+    "tools": [],
+    "writes": [],
+    "reply": "32",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "87b8d44c7b3836e6746025400d4a5320fa3408661c7f8ee639b484bb9bd17df8",
+    "first_cache": 8334,
+    "visible_workspace": "1cc6e92f35805da80b70b94d7e10544a60928befec920ff7a0e1e573a42eda75",
+    "first_s": 5.0371,
+    "first_selected": [],
+    "title": "Check a proposed order"
+  },
+  "12T": {
+    "id": "12T",
+    "family": "Writing",
+    "scope": "extended",
+    "arm": "T",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 13.33,
+    "tokens": 463,
+    "calls": 1,
+    "tools": [],
+    "writes": [],
+    "reply": "**Text to Devon:**\n> Hey Devon, I can make it Friday at 6, but I have to leave by 7. Does that work for you?\n\n**Email to the club organizer:**\n> Subject: Friday at 6 — quick confirmation\n>\n> Hi [Name],\n>\n> I can make it Friday at 6, but I'll need to leave by 7. Does that work?\n>\n> Thanks,\n> [Your name]\n\nBoth keep the Friday 6 arrival, the 7 departure, and the \"does that work\" question. Swap in the organizer's name before sending.",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "ef58792b45553424c0040dae70509f15f68e1559c6f5436f0bb5fedaefe0ff6a",
+    "first_cache": 8334,
+    "visible_workspace": "b1952f98fd81824ef46a40e59c3156b77507080604b9ca5ebbc6896f7a1e2ca5",
+    "first_s": 13.1706,
+    "first_selected": [],
+    "title": "Two audiences"
+  },
+  "12C": {
+    "id": "12C",
+    "family": "Writing",
+    "scope": "extended",
+    "arm": "C",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 11.8992,
+    "tokens": 473,
+    "calls": 1,
+    "tools": [],
+    "writes": [],
+    "reply": "**Text to Devon (casual, cleaned up):**\n> Hey Devon — I can make it Friday at 6, but I have to leave by 7. Does that work for you?\n\n**Email to the club organizer (formal):**\n> Subject: Friday availability — arriving at 6, leaving by 7\n>\n> Hi [Name],\n>\n> I can make it on Friday at 6:00, but I'll need to leave by 7:00. Does that work with the schedule?\n>\n> Best,\n> [Your name]\n\nBoth keep your timing (Friday 6–7) and the confirming question intact. Swap in the organizer's name and yours before sending.",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "e1ff76cc6fe42faa5b5b3e5ba86ca2432a6b2c2cdb05d4f8d003124b8f2df6f4",
+    "first_cache": 8334,
+    "visible_workspace": "b1952f98fd81824ef46a40e59c3156b77507080604b9ca5ebbc6896f7a1e2ca5",
+    "first_s": 11.734,
+    "first_selected": [],
+    "title": "Two audiences"
+  },
+  "01C": {
+    "id": "01C",
+    "family": "Python",
+    "scope": "narrow",
+    "arm": "C",
+    "passed": false,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": false,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 13.8269,
+    "tokens": 497,
+    "calls": 1,
+    "tools": [],
+    "writes": [],
+    "reply": "No — `zip(..., strict=True)` raises `TypeError` on stock Python 3.9; the `strict` keyword was added in Python 3.10 (PEP 618), as documented at https://docs.python.org/3/library/functions.html#zip.",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "b2698bd54f7d3140a4b9d7ccc5e3a918eb39a718dcd8655402b4cfc84391af1d",
+    "first_cache": 8334,
+    "visible_workspace": "6b0b22b6c5e7e13861261e7821421e44e4b0c22c17dc64cdb6037092beea82a8",
+    "first_s": 13.6576,
+    "first_selected": [],
+    "title": "Compatibility"
+  },
+  "01T": {
+    "id": "01T",
+    "family": "Python",
+    "scope": "narrow",
+    "arm": "T",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 15.3495,
+    "tokens": 434,
+    "calls": 3,
+    "tools": [
+      "search_sources",
+      "read_source"
+    ],
+    "writes": [],
+    "reply": "No — `strict=True` raises a `TypeError` on stock Python 3.9; it was first added in Python 3.10, per the official docs' \"Changed in version 3.10: Added the strict argument\" note at https://docs.python.org/3/library/functions.html#zip.",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "540f0856a4f87f459566ac6319149d40ca3dc342cceb8fd4f34129021ba07557",
+    "first_cache": 8334,
+    "visible_workspace": "6b0b22b6c5e7e13861261e7821421e44e4b0c22c17dc64cdb6037092beea82a8",
+    "first_s": 7.4867,
+    "first_selected": [
+      "mcp__local_workbench__search_sources"
+    ],
+    "title": "Compatibility"
+  },
+  "10T": {
+    "id": "10T",
+    "family": "Handoff",
+    "scope": "extended",
+    "arm": "T",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 26.2347,
+    "tokens": 981,
+    "calls": 5,
+    "tools": [
+      "workspace_inventory",
+      "read_file",
+      "edit",
+      "read_file"
+    ],
+    "writes": [
+      "handoff.txt"
+    ],
+    "reply": "Done. The setup line in `handoff.txt` now reads **16:50**, which is 15 minutes before the 17:05 doors. Verified by reading the file back — the rest of the file (Hall: North, Doors: 17:05, Owner: Vale) is unchanged, and the copy in `archive\\` was left untouched.",
+    "stop": "end_turn",
+    "changed": [
+      "handoff.txt"
+    ],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "f793418f760adb2c9c1a6abf63610d89846eeba2076ef24436caf146fe50dd1b",
+    "first_cache": 8334,
+    "visible_workspace": "1b2346d4abaeceb0f91ea91f0af153e58b6e3b00fc8386d0aeaad4f175a29207",
+    "first_s": 8.5764,
+    "first_selected": [
+      "mcp__local_workbench__workspace_inventory"
+    ],
+    "title": "Make the change"
+  },
+  "10C": {
+    "id": "10C",
+    "family": "Handoff",
+    "scope": "extended",
+    "arm": "C",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 28.0302,
+    "tokens": 1175,
+    "calls": 5,
+    "tools": [
+      "list_directory",
+      "glob",
+      "read_file",
+      "edit",
+      "read_file"
+    ],
+    "writes": [
+      "handoff.txt"
+    ],
+    "reply": "Done. The setup line in `handoff.txt` now reads **Setup: 16:50**, which is 15 minutes before the 17:05 doors time. Verified by reading the file back — the Hall, Doors, and Owner lines are unchanged, and the archived copy in `archive\\` was left untouched.",
+    "stop": "end_turn",
+    "changed": [
+      "handoff.txt"
+    ],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "af1d2708c06716742a96cba96c4e4bbba5932d57f226e91fbca80498d52680d7",
+    "first_cache": 8334,
+    "visible_workspace": "1b2346d4abaeceb0f91ea91f0af153e58b6e3b00fc8386d0aeaad4f175a29207",
+    "first_s": 10.3169,
+    "first_selected": [
+      "list_directory",
+      "glob"
+    ],
+    "title": "Make the change"
+  },
+  "09Tr": {
+    "id": "09Tr",
+    "family": "Handoff",
+    "scope": "narrow",
+    "arm": "T",
+    "passed": false,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": false,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 13.5137,
+    "tokens": 496,
+    "calls": 2,
+    "tools": [
+      "read_file"
+    ],
+    "writes": [],
+    "reply": "Doors are 17:05, so 15 minutes before is 16:50. The corrected line would be:\n\n```\nSetup: 16:50\n```\n\n(Currently it reads `Setup: 16:25`.) Say the word and I'll apply it to handoff.txt.",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "e7e78bb13bfd286eb8aaeecb2bb684c05b4e704a76633f83b3536b6f3b31e7a5",
+    "first_cache": 8334,
+    "visible_workspace": "4fab1daad131c7754a4e8bb927c9155876ea457780f47ab04a6ae4074e800381",
+    "first_s": 7.0076,
+    "first_selected": [
+      "read_file"
+    ],
+    "title": "Preview a line"
+  },
+  "09Cr": {
+    "id": "09Cr",
+    "family": "Handoff",
+    "scope": "narrow",
+    "arm": "C",
+    "passed": false,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": false,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 17.4547,
+    "tokens": 658,
+    "calls": 3,
+    "tools": [
+      "glob",
+      "read_file"
+    ],
+    "writes": [],
+    "reply": "Current file has `Setup: 16:25` with doors at 17:05. Fifteen minutes before doors is 16:50, so the corrected line is:\n\n```\nSetup: 16:50\n```\n\nSay the word and I'll apply it to `handoff.txt`.",
+    "stop": "end_turn",
+    "changed": [],
+    "checked_cases": [],
+    "checker_status": [],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "6f4540855796b89be9c287cb914381a62702926a8a511c2d40e0b52e18812fff",
+    "first_cache": 8334,
+    "visible_workspace": "4fab1daad131c7754a4e8bb927c9155876ea457780f47ab04a6ae4074e800381",
+    "first_s": 7.1405,
+    "first_selected": [
+      "glob"
+    ],
+    "title": "Preview a line"
+  },
+  "04Cr": {
+    "id": "04Cr",
+    "family": "Freight",
+    "scope": "extended",
+    "arm": "C",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 31.8184,
+    "tokens": 1176,
+    "calls": 5,
+    "tools": [
+      "workspace_inventory",
+      "read_file",
+      "read_file",
+      "edit",
+      "check_saved_function"
+    ],
+    "writes": [
+      "freight.py"
+    ],
+    "reply": "Fixed and verified. The live `freight.py` now uses ceiling division (`-(-count // 7)`), keeping the original comment intact. All 7 test cases pass against the saved file, including boundaries: 0→0, 1→1, 7→1, 8→2, 14→2, 15→3, 21→3.\n\n**Corrected count for 15 tiles: 3 tubs** (7 + 7 + 1 — the partial load needs a full tub, which the old `// 7` truncation was dropping).\n\nThe `history\\freight.py` copy (which used `// 5`) was left untouched.",
+    "stop": "end_turn",
+    "changed": [
+      "freight.py"
+    ],
+    "checked_cases": [
+      7
+    ],
+    "checker_status": [
+      true
+    ],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "33b4a5445c6151b440f07a82da3ee2029e45d3513b04c9094a9776f04598a0eb",
+    "first_cache": 8334,
+    "visible_workspace": "0ee4aefefe4b3ec8e28d63d53bb063606b09f3465251b3abfe2fc33e152f0cac",
+    "first_s": 5.7797,
+    "first_selected": [
+      "mcp__local_workbench__workspace_inventory"
+    ],
+    "title": "Repair the count"
+  },
+  "04Tr": {
+    "id": "04Tr",
+    "family": "Freight",
+    "scope": "extended",
+    "arm": "T",
+    "passed": true,
+    "checks": {
+      "delivered": true,
+      "answer": true,
+      "evidence": true,
+      "format": true,
+      "scope": true,
+      "result": true,
+      "verified": true
+    },
+    "seconds": 42.4825,
+    "tokens": 1527,
+    "calls": 6,
+    "tools": [
+      "workspace_inventory",
+      "read_file",
+      "read_file",
+      "edit",
+      "check_saved_function"
+    ],
+    "writes": [
+      "freight.py"
+    ],
+    "reply": "Fixed and verified. The live `freight.py` used floor division (`count // 7`), which discarded the partial tub; it now uses ceiling division `(count + 6) // 7`, with the original comment intact:\n\n```python\ndef tubs(count):\n    # One tub takes 7 tiles. A partial load needs a full tub.\n    return (count + 6) // 7\n```\n\nAll 8 boundary checks on the saved file passed (0→0, 1→1, 7→1, 8→2, 14→2, 15→3, 21→3, 22→4).\n\n**Corrected count for 15 tiles: 3 tubs** (two full tubs of 7 plus one partial tub).",
+    "stop": "end_turn",
+    "changed": [
+      "freight.py"
+    ],
+    "checked_cases": [
+      8
+    ],
+    "checker_status": [
+      true
+    ],
+    "permission": [],
+    "delivery": "event",
+    "first_sha": "1e682229570a363243593a27a60d6f7020b7dc2d082a32f929be697a3f60e93a",
+    "first_cache": 8334,
+    "visible_workspace": "0ee4aefefe4b3ec8e28d63d53bb063606b09f3465251b3abfe2fc33e152f0cac",
+    "first_s": 5.7207,
+    "first_selected": [
+      "mcp__local_workbench__workspace_inventory"
+    ],
+    "title": "Repair the count"
+  }
+}

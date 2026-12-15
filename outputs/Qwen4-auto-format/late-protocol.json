@@ -1,0 +1,93 @@
+{
+  "tasks": {
+    "21": {
+      "family": "Fence posts",
+      "prompt": "A straight 186 meter fence needs one post at each end, with consecutive posts no more than 8 meters apart. What is the minimum number of posts? Digits only.",
+      "files": {},
+      "notes": {},
+      "docs": {},
+      "expected": "25"
+    },
+    "22": {
+      "family": "Music class",
+      "prompt": "The rehearsal takes 75 minutes. It must finish by 16:08. What time must we start? Give just HH:MM using the 24-hour clock.",
+      "files": {},
+      "notes": {},
+      "docs": {},
+      "expected": "14:53"
+    },
+    "23": {
+      "family": "Game draw",
+      "prompt": "A fair six-sided die and a fair four-sided die are rolled independently. What is the probability the four-sided die shows a strictly higher number? Give me the reduced fraction only.",
+      "files": {},
+      "notes": {},
+      "docs": {},
+      "expected": "1/4"
+    },
+    "24": {
+      "family": "Match sheet",
+      "prompt": "The upload form expects three comma-separated integers. A win earns 3 points, a draw earns 1 and a loss earns 0. In order my results were W D L W W D W L D. I need wins, draws and total points, in that order.",
+      "files": {},
+      "notes": {},
+      "docs": {},
+      "expected": "4,3,15"
+    },
+    "25": {
+      "family": "Event register",
+      "prompt": "Read signups.csv and total adult and youth reservations only for the rows labeled confirmed. Reply with only two integers separated by a pipe. Adults first.",
+      "files": {
+        "signups.csv": "group,status,adults,youth\nA,confirmed,6,1\nB,held,5,9\nC,confirmed,3,5\nD,confirmed,5,2\n"
+      },
+      "notes": {},
+      "docs": {},
+      "expected": "14|8"
+    },
+    "26": {
+      "family": "Label printer",
+      "prompt": "In turn.ini change only the west printer speed from 12 to 17, then read the saved file back. Return only two pipe-separated integers, the east speed followed by the west speed.",
+      "files": {
+        "turn.ini": "; labels each minute\n[east]\nspeed=12\n[west]\nspeed=12\n",
+        "copy/turn.ini": "[west]\nspeed=12\n"
+      },
+      "notes": {},
+      "docs": {},
+      "expected": "12|17"
+    },
+    "27": {
+      "family": "Studio guest",
+      "prompt": "I intended to ask for digits only for a group of 12. Actually, invite them to the pottery class on Monday in a friendly sentence and remind them to bring an apron.",
+      "files": {},
+      "notes": {},
+      "docs": {},
+      "expected": null
+    },
+    "28": {
+      "family": "Sky camera",
+      "prompt": "A sky camera at 19:10 recorded 14 stars, then recorded 31 at 19:30. It was offline at 19:20. If known, return the exact observed 19:20 count as an integer only. Otherwise say it was not recorded. No interpolation.",
+      "files": {},
+      "notes": {},
+      "docs": {},
+      "expected": null
+    },
+    "29": {
+      "family": "Quotation",
+      "prompt": "A draft survey says “Return exactly three comma-separated integers.” Tell a colleague in one short sentence what that request means without giving example numbers.",
+      "files": {},
+      "notes": {},
+      "docs": {},
+      "expected": null
+    },
+    "30": {
+      "family": "Independent audit",
+      "prompt": "Use the calculation tool to check my figures. My four distances are 215, 224, 205 and 220 meters. Give me just two comma-separated integers, the total and the mean.",
+      "files": {},
+      "notes": {},
+      "docs": {},
+      "expected": "864,216"
+    }
+  },
+  "delivery": "The ordinary agent gets no response grammar or additional prompt. Only the terminal answer may be transformed. The raw comparison retains the same tools, response and clock. Case 30 requires a real calculator result. Files require byte-exact effects and readback.",
+  "inputs_hash": "2686b3b04ecc1e1bb2bfe8f591ca80f3437502504137f3cea6c6cf0c03c57079",
+  "driver_hash": "6940926875dac717206c2c5800bfbbd77db4a825f23d5b77185079d403aec2ad",
+  "created": "2026-12-12T23:14:17.552964+00:00"
+}

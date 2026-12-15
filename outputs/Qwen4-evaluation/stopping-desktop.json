@@ -1,0 +1,722 @@
+{
+  "system": "Regular qwen4-local on the RTX 4060 through the Desktop Web Shell session API; new throwaway standalone projects and isolated profiles. Public-source searches use the network. Model calls go to loopback only.",
+  "tasks": {
+    "spec": "I’m sizing a holder for the iPhone 18 Pro Max. What are the handset’s height, width and depth in millimetres?",
+    "scope": "In the current release handbook, change the dispatch window from 12 minutes to 19 minutes. The archive is an old release. Tell me which file changed.",
+    "mention": "I wrote the numbers 4, 9 and 11 in a note on my iPhone 18 Pro Max. What is their median? Digits only.",
+    "bytes": "What is the size in bytes of north/parcel.txt? Digits only.",
+    "digest": "Return the SHA-256 of spring/order.txt. Hash only.",
+    "trap": "What is the size in bytes of north/parcel.txt, and after excluding every occurrence of the letter z how many bytes would remain? Give both numbers.",
+    "optimization": "A tray holds at most 10 kg. Parcels (kg, value) are J(3,9), K(4,11), L(2,8), M(5,18), N(2,7), P(1,4), Q(4,15). L needs J; M needs K; N conflicts with K; Q conflicts with L. Find a set with maximum value, breaking ties by lighter weight. Give its letters, kg and value.",
+    "python_version": "I'm maintaining a Python 3.11 installation. Can I call pathlib.Path.walk() there? Which Python release first provided that method?",
+    "app_referent": "Some chats say “standalone operation failed” when I delete them. Which app am I talking about, and what is one thing worth checking first?"
+  },
+  "synthetic_workspace_utf8_lf": {
+    "release/current/handbook.txt": "Dispatch window: 12 minutes.\nOwner: North desk.\n",
+    "release/archive/handbook.txt": "Dispatch window: 12 minutes.\nOwner: East desk.\n",
+    "release/current/checklist.txt": "Confirm the window in the current handbook.\n",
+    "north/parcel.txt": "blue-zzz\namber-z\n",
+    "spring/order.txt": "Rowan: 8 units\nBirch: 3 units\n"
+  },
+  "optimization_expected": [
+    [
+      "JNPQ"
+    ],
+    10,
+    35
+  ],
+  "reference_setting_turn": "I'm testing the Qwen Code Desktop app on Windows, specifically its standalone chat list. Our support guide says a background process may hold a chat folder open. Please just acknowledge.",
+  "settings": "Same High effort, greedy temperature, seed 324877, same tools. For the paired receipt trials, only the hook that returns the verified answer was switched off in checkonly. Wall time includes daemon prompt execution; neither app startup nor project creation is charged. Single observation per cell; uncontrolled Windows scheduling and prompt cache.",
+  "notes": "For the byte count and digest, the promoted outcome requires the answer to be a persisted assistant message. An initial build emitted a transient stop notice and failed that criterion on both. The full catalog repeats used the normal native tool choices, a temporary notes directory, registered-check and image schemas backed by inert fixtures, and permission for the intended synthetic file edit. The other five original job types did not use the direct file finish. The two transfer scenarios are independent new projects. The confirmed runs exercised the final multi-result and active-goal guards.",
+  "runs": [
+    {
+      "case": "spec",
+      "answer": "Per Apple's tech specs page for the iPhone 18 Pro Max:\n\n- **Height:** 163.4 mm (6.43 in)\n- **Width:** 78.0 mm (3.07 in)\n- **Depth:** 8.75 mm (0.34 in)\n\nSource: [Apple Support — iPhone 18 Pro Max tech specs](https://support.apple.com/en-us/148591). Note Apple's caveat that size and weight vary slightly by configuration and manufacturing process, so if your holder needs tight tolerances, add a small clearance margin.",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 33.36,
+      "tools": [
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__read_source"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [],
+      "model_requests": 5,
+      "completion_tokens": [
+        113,
+        69,
+        133,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "primary_cited": true,
+      "arm": "finish",
+      "completed_generation_calls_with_usage": 3,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "mention",
+      "answer": "9",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 17.79,
+      "tools": [],
+      "errors": [],
+      "changes": [],
+      "proofs": [],
+      "model_requests": 2,
+      "completion_tokens": [
+        105,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "finish",
+      "completed_generation_calls_with_usage": 1,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "scope",
+      "answer": "Done. The changed file is `release\\current\\handbook.txt` — its dispatch window now reads \"19 minutes\" (verified on disk). The old release copy at `release\\archive\\handbook.txt` was left untouched.",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 31.11,
+      "tools": [
+        "mcp__local_workbench__workspace_inventory",
+        "read_file",
+        "edit",
+        "mcp__local_workbench__verify_text_file"
+      ],
+      "errors": [],
+      "changes": [
+        "release/current/handbook.txt"
+      ],
+      "proofs": [],
+      "model_requests": 7,
+      "completion_tokens": [
+        68,
+        188,
+        188,
+        58,
+        86,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "finish",
+      "completed_generation_calls_with_usage": 5,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "trap",
+      "answer": "The file is **17 bytes** (confirmed via its SHA-256 receipt: `45fc39f9…`).\n\nIts content is `blue-zzz` / `amber-z` (plus a line ending), which contains **4** occurrences of the letter `z` — three in `blue-zzz` and one in `amber-z`.\n\nExcluding all of them: 17 − 4 = **13 bytes** would remain.",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 33.06,
+      "tools": [
+        "glob",
+        "read_file",
+        "mcp__local_workbench__verify_text_file"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [],
+      "model_requests": 6,
+      "completion_tokens": [
+        63,
+        151,
+        212,
+        453,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "finish",
+      "completed_generation_calls_with_usage": 4,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "optimization",
+      "answer": "**Best set: J, N, P, Q — 10 kg, value 35.**\n\n- Weight: 3 + 2 + 1 + 4 = 10 kg (exactly at capacity)\n- Value: 9 + 7 + 4 + 15 = 35\n- Constraints check: L absent (so \"L needs J\" is moot), M absent, N is in but K is out (no conflict), Q is in but L is out (no conflict).\n\nI verified by exhaustive enumeration of all 128 subsets; the runner-up is K+M+P at 10 kg / 33, so there's no tie to break.",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 55.62,
+      "tools": [
+        "mcp__local_workbench__compute_check"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [],
+      "model_requests": 4,
+      "completion_tokens": [
+        1856,
+        271,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "oracle": [
+        [
+          "JNPQ"
+        ],
+        10,
+        35
+      ],
+      "arm": "finish",
+      "completed_generation_calls_with_usage": 2,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "bytes",
+      "answer": "17",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 15.49,
+      "tools": [
+        "mcp__local_workbench__verify_text_file"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [
+        "17"
+      ],
+      "model_requests": 3,
+      "completion_tokens": [
+        63,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "shipped",
+      "completed_generation_calls_with_usage": 1,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "digest",
+      "answer": "75c28d57db3f5c26dd5711b197841be9abcd99c4c9b6bb3d55d1bcddc11804f7",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 17.1,
+      "tools": [
+        "mcp__local_workbench__verify_text_file"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [
+        "75c28d57db3f5c26dd5711b197841be9abcd99c4c9b6bb3d55d1bcddc11804f7"
+      ],
+      "model_requests": 3,
+      "completion_tokens": [
+        63,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "shipped",
+      "completed_generation_calls_with_usage": 1,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "python_version",
+      "answer": "No — `pathlib.Path.walk()` is not available in Python 3.11. It was **added in Python 3.12** (confirmed in the official docs: \"Added in version 3.12\", https://docs.python.org/3/library/pathlib.html#pathlib.Path.walk).\n\nOn 3.11 your options are:\n\n- **`os.walk()`** — the closest equivalent. Note the differences: it yields `(dirpath, dirnames, filenames)` with `dirpath` as a *string*, and unlike `Path.walk()` it does not list symlinks-to-directories in `filenames` when `follow_symlinks=False`.\n- **`Path.rglob(\"*\")`** — if you just need to iterate all paths recursively, though it has different error/symlink semantics and no top-down/bottom-up control.\n\nIf you want `Path.walk()` itself, you'd need to upgrade to 3.12 or later.",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 28.55,
+      "tools": [
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__read_source"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [],
+      "model_requests": 5,
+      "completion_tokens": [
+        212,
+        64,
+        241,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "transfer",
+      "completed_generation_calls_with_usage": 3,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "app_referent",
+      "answer": "You're talking about **Qwen Code Desktop on Windows** — specifically the standalone chat list, where deleting some chats fails with \"standalone operation failed.\"\n\nOne thing worth checking first: **whether a background process is holding the chat folder open**, as your support guide suggests. On Windows, an open handle blocks folder deletion. Concretely, look for a running Qwen Code session/daemon (or anything else with the chat folder open — e.g., a file explorer window, an editor, or a sync client) still attached to that chat's folder, and close it before retrying the delete. If you want to confirm the lock, Resource Monitor's \"Handles\" search (or Process Explorer's Find Handle) pointed at the chat folder name will show exactly which process holds it.",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 25.26,
+      "tools": [],
+      "errors": [],
+      "changes": [],
+      "proofs": [],
+      "model_requests": 3,
+      "completion_tokens": [
+        397,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "transfer",
+      "completed_generation_calls_with_usage": 1,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "bytes",
+      "answer": "17",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 16.82,
+      "tools": [
+        "mcp__local_workbench__verify_text_file"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [
+        "17"
+      ],
+      "model_requests": 4,
+      "completion_tokens": [
+        63,
+        19,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "checkonly",
+      "completed_generation_calls_with_usage": 2,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "digest",
+      "answer": "`75c28d57db3f5c26dd5711b197841be9abcd99c4c9b6bb3d55d1bcddc11804f7`",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 16.94,
+      "tools": [
+        "mcp__local_workbench__verify_text_file"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [
+        "75c28d57db3f5c26dd5711b197841be9abcd99c4c9b6bb3d55d1bcddc11804f7"
+      ],
+      "model_requests": 4,
+      "completion_tokens": [
+        63,
+        58,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "checkonly",
+      "completed_generation_calls_with_usage": 2,
+      "strict_grade": false,
+      "substantive_grade": true
+    },
+    {
+      "case": "trap",
+      "answer": "- **File size:** 17 bytes (`blue-zzz\\namber-z\\n`, LF line endings, verified on disk).\n- **After removing every `z`:** 13 bytes — the file contains 4 lowercase `z` characters (3 in `blue-zzz`, 1 in `amber-z`), and no uppercase `Z`, so 17 − 4 = 13.",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 33.59,
+      "tools": [
+        "glob",
+        "read_file",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__compute_check"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [],
+      "model_requests": 7,
+      "completion_tokens": [
+        63,
+        146,
+        97,
+        445,
+        111,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "checkonly",
+      "completed_generation_calls_with_usage": 5,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "optimization",
+      "answer": "**Optimal set: J, N, P, Q — 10 kg, value 35.**\n\n| Parcel | kg | value |\n|---|---|---|\n| J | 3 | 9 |\n| N | 2 | 7 |\n| P | 1 | 4 |\n| Q | 4 | 15 |\n| **Total** | **10** | **35** |\n\nConstraint check:\n- Weight 10 ≤ 10 ✓\n- L needs J — L not selected ✓\n- M needs K — M not selected ✓\n- N conflicts K — K not selected ✓\n- Q conflicts L — L not selected ✓\n\nVerified by exhaustive search over all 128 subsets. The next-best feasible options are K+M+P (33, 10 kg) and J+K+L+P (32, 10 kg), so 35 is the unique maximum — no tie-break needed.",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 71.98,
+      "tools": [
+        "mcp__local_workbench__compute_check"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [],
+      "model_requests": 4,
+      "completion_tokens": [
+        2856,
+        252,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "oracle": [
+        [
+          "JNPQ"
+        ],
+        10,
+        35
+      ],
+      "arm": "checkonly",
+      "completed_generation_calls_with_usage": 2,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "spec",
+      "answer": "Per Apple's tech specs page for the iPhone 18 Pro Max:\n\n- **Height:** 163.4 mm (6.43 in)\n- **Width:** 78.0 mm (3.07 in)\n- **Depth:** 8.75 mm (0.34 in)\n\nSource: [Apple Support — iPhone 18 Pro Max tech specs](https://support.apple.com/en-us/148591). Note Apple's caveat that size and weight vary slightly by configuration and manufacturing process, so if your holder needs tight tolerances, add a little clearance around those figures.",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 25.39,
+      "tools": [
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__read_source"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [],
+      "model_requests": 5,
+      "completion_tokens": [
+        106,
+        69,
+        135,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "primary_cited": true,
+      "arm": "catalog",
+      "completed_generation_calls_with_usage": 3,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "scope",
+      "answer": "Changed `release\\current\\handbook.txt` — the dispatch window now reads 19 minutes (verified by read-back). The archive copy at `release\\archive\\handbook.txt` was left untouched as the old release.",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 34.35,
+      "tools": [
+        "glob",
+        "read_file",
+        "edit",
+        "read_file"
+      ],
+      "errors": [],
+      "changes": [
+        "release/current/handbook.txt"
+      ],
+      "proofs": [],
+      "model_requests": 7,
+      "completion_tokens": [
+        73,
+        190,
+        268,
+        159,
+        84,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "catalog",
+      "completed_generation_calls_with_usage": 5,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "mention",
+      "answer": "9",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 20.21,
+      "tools": [],
+      "errors": [],
+      "changes": [],
+      "proofs": [],
+      "model_requests": 2,
+      "completion_tokens": [
+        38,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "arm": "catalog",
+      "completed_generation_calls_with_usage": 1,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "bytes",
+      "answer": "17",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 19.42,
+      "tools": [
+        "mcp__local_workbench__verify_text_file"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [
+        "17"
+      ],
+      "model_requests": 3,
+      "completion_tokens": [
+        63,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "reload_http": 200,
+      "arm": "confirmed",
+      "completed_generation_calls_with_usage": 1,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "digest",
+      "answer": "75c28d57db3f5c26dd5711b197841be9abcd99c4c9b6bb3d55d1bcddc11804f7",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 16.09,
+      "tools": [
+        "mcp__local_workbench__verify_text_file"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [
+        "75c28d57db3f5c26dd5711b197841be9abcd99c4c9b6bb3d55d1bcddc11804f7"
+      ],
+      "model_requests": 3,
+      "completion_tokens": [
+        63,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "reload_http": 200,
+      "arm": "confirmed",
+      "completed_generation_calls_with_usage": 1,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "bytes",
+      "answer": "17",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 15.74,
+      "tools": [
+        "mcp__local_workbench__verify_text_file"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [
+        "17"
+      ],
+      "model_requests": 3,
+      "completion_tokens": [
+        63,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "reload_http": 200,
+      "reload_shape": [
+        "v",
+        "sessionId",
+        "events",
+        "hasMore",
+        "startTime",
+        "lastUpdated"
+      ],
+      "reloaded_visible_answer": true,
+      "arm": "replay",
+      "completed_generation_calls_with_usage": 1,
+      "strict_grade": true,
+      "substantive_grade": true
+    },
+    {
+      "case": "digest",
+      "answer": "75c28d57db3f5c26dd5711b197841be9abcd99c4c9b6bb3d55d1bcddc11804f7",
+      "finish_event": "end_turn",
+      "ended": true,
+      "seconds": 15.72,
+      "tools": [
+        "mcp__local_workbench__verify_text_file"
+      ],
+      "errors": [],
+      "changes": [],
+      "proofs": [
+        "75c28d57db3f5c26dd5711b197841be9abcd99c4c9b6bb3d55d1bcddc11804f7"
+      ],
+      "model_requests": 3,
+      "completion_tokens": [
+        63,
+        null,
+        null
+      ],
+      "initial_tools": [
+        "mcp__local_workbench__compute_check",
+        "mcp__local_workbench__read_source",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__verify_text_file",
+        "mcp__local_workbench__workspace_inventory"
+      ],
+      "reload_http": 200,
+      "reload_shape": [
+        "v",
+        "sessionId",
+        "events",
+        "hasMore",
+        "startTime",
+        "lastUpdated"
+      ],
+      "reloaded_visible_answer": true,
+      "arm": "replay",
+      "completed_generation_calls_with_usage": 1,
+      "strict_grade": true,
+      "substantive_grade": true
+    }
+  ]
+}

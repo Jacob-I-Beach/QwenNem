@@ -1,0 +1,162 @@
+{
+  "hardware": {
+    "desktop": "ASUS ROG Strix G13CH",
+    "processor": "Intel Core i7-13700F",
+    "system_RAM": "32 GB DDR4",
+    "gpu": "NVIDIA GeForce RTX 4060 desktop, 8 GB",
+    "nvidia_driver": "610.88",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "weights": {
+    "revision": "adc42b50ad912f36717a5c8836bd1922a18caac7",
+    "source": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+    "quant": "UD-IQ4_XS",
+    "file_sha256": {
+      "Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00001-of-00002.gguf": "7cfc30e5159a67346061c2084cf4e65f068b2b0ad17c12f255903767acdf317f",
+      "Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00002-of-00002.gguf": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+  },
+  "serving": {
+    "engine": "RustingStrata 1.8.0",
+    "backend": "CUDA",
+    "nvrtc": "13.3.33",
+    "context_limit": 135168,
+    "kv_cache": "q8",
+    "threads": 8,
+    "prefill_chunk": 2048,
+    "mtp_draft_tokens": 1,
+    "requests_at_once": 1,
+    "default_thinking": false
+  },
+  "benchmark": {
+    "utc_start": "2026-12-08T21:47:26.719671+00:00",
+    "model": "qwen4-local",
+    "target_input_tokens": 131072,
+    "seed": 84751,
+    "temperature": 0,
+    "reasoning": "off",
+    "max_output_tokens": 160,
+    "runs": [
+      {
+        "label": "fresh_long",
+        "time_to_first_visible_seconds": 202.9819,
+        "time_to_first_generated_seconds": 202.9819,
+        "total_wall_seconds": 208.8463,
+        "wall_decode_tokens_per_second": 27.119,
+        "usage": {
+          "completion_tokens": 160,
+          "prompt_tokens": 131072,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 131232
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 6025.7797,
+          "predicted_n": 160,
+          "predicted_per_second": 26.552580407146316,
+          "predicted_per_token_ms": 37.661123125,
+          "prompt_ms": 202632.50009999998,
+          "prompt_n": 131072,
+          "prompt_per_second": 646.8458906410148,
+          "prompt_per_token_ms": 1.545963288116455
+        },
+        "finish_reason": "length",
+        "answer": "# Signed Clearance Codes\n\n1. **Copper Quay**: EMBER-714\n2. **Linden Ridge**: TULIP-528\n3. **Hawthorn Pier**: KITE-963\n\n# Handover Note\n\nThis note records three signed clearances that were embedded within the municipal enquiry log and must be preserved for audit purposes.\n\n**Copper Quay** received a signed clearance for its drainage inspection under code EMBER-714. This means the drainage assessment at that site was formally reviewed and approved, closing out any outstanding maintenance concerns for that service category.\n\n**Linden Ridge** received a signed clearance for its bridge survey under code TULIP-528. The bridge survey was completed and authorised, confirming the",
+        "expected_codes": [
+          "EMBER-714",
+          "TULIP-528",
+          "KITE-963"
+        ],
+        "codes_recalled": [
+          "EMBER-714",
+          "TULIP-528",
+          "KITE-963"
+        ]
+      },
+      {
+        "label": "follow_up",
+        "time_to_first_visible_seconds": 1.0877,
+        "time_to_first_generated_seconds": 1.0877,
+        "total_wall_seconds": 1.5978,
+        "wall_decode_tokens_per_second": 37.335,
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 131264,
+          "prompt_tokens_details": {
+            "cached_tokens": 131232
+          },
+          "total_tokens": 131284
+        },
+        "timings": {
+          "cache_n": 131232,
+          "predicted_ms": 570.8485,
+          "predicted_n": 20,
+          "predicted_per_second": 35.03556547840627,
+          "predicted_per_token_ms": 28.542424999999998,
+          "prompt_ms": 781.6823,
+          "prompt_n": 32,
+          "prompt_per_second": 40.93734756434935,
+          "prompt_per_token_ms": 24.427571875
+        },
+        "finish_reason": "stop",
+        "answer": "The bridge survey was cleared under code TULIP-528, signed for Linden Ridge."
+      }
+    ],
+    "prompt_sha256": "004ecda2572f413f9f7e780126d25085b7590de9226354606b8edeaf2e3366f8",
+    "erase_response": {
+      "status": 200,
+      "body": "{\"id_slot\":0,\"n_erased\":0}"
+    }
+  },
+  "comparison_at_4096_tokens": {
+    "label": "fresh_long",
+    "time_to_first_visible_seconds": 6.5386,
+    "time_to_first_generated_seconds": 6.5386,
+    "total_wall_seconds": 10.3444,
+    "wall_decode_tokens_per_second": 41.788,
+    "usage": {
+      "completion_tokens": 160,
+      "prompt_tokens": 4096,
+      "prompt_tokens_details": {
+        "cached_tokens": 45
+      },
+      "total_tokens": 4256
+    },
+    "timings": {
+      "cache_n": 45,
+      "predicted_ms": 3906.5886,
+      "predicted_n": 160,
+      "predicted_per_second": 40.956449829398466,
+      "predicted_per_token_ms": 24.41617875,
+      "prompt_ms": 6401.6366,
+      "prompt_n": 4051,
+      "prompt_per_second": 632.8069294030217,
+      "prompt_per_token_ms": 1.5802608244877807
+    },
+    "finish_reason": "length",
+    "answer": "## Signed Clearance Codes\n\n1. **Copper Quay** — EMBER-714\n2. **Linden Ridge** — TULIP-528\n3. **Hawthorn Pier** — KITE-963\n\n## Handover Note\n\nThis note records three signed clearances entered in the municipal log and explains why they matter for ongoing operations.\n\nCopper Quay cleared a drainage inspection under code EMBER-714. Linden Ridge cleared a bridge survey under code TULIP-528. Hawthorn Pier cleared an emergency lighting test under code KITE-963.\n\nEach signed clearance confirms that a specific inspection or test at that site was formally completed and approved. These entries matter because they close out the work cycle for",
+    "expected_codes": [
+      "EMBER-714",
+      "TULIP-528",
+      "KITE-963"
+    ],
+    "codes_recalled": [
+      "EMBER-714",
+      "TULIP-528",
+      "KITE-963"
+    ]
+  },
+  "load_seconds": {
+    "first_run_including_cuda_compile": 127.598,
+    "restart": 12.722
+  },
+  "resource_samples": {
+    "interval_seconds": 5,
+    "number_of_samples": 44,
+    "peak_total_gpu_memory_MiB_including_Windows": 7389,
+    "peak_gpu_busy_pct": 100,
+    "lowest_available_system_RAM_GiB": 2.402
+  }
+}

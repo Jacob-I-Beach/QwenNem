@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Qwen · What survived a weight edit?</title>
+<style>
+:root{--ink:#182e3a;--muted:#4d646f;--deep:#0a6d59;--edge:#ccd8d8;--light:#e1f2eb;--brick:#a94822;--bg:#f4f6f3;--blue:#47779f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{color:#e5f5f0;background:var(--ink);font-size:14px}main,.banner,footer{padding:0 30px;max-width:1200px;margin:auto}.banner,.line,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}.banner{padding-block:16px}.banner b{letter-spacing:.07em}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.15;margin:0 0 12px}h1{font-size:clamp(33px,4.5vw,55px);font-weight:680;margin-top:10px}h2{font-size:23px}h3{font-size:17px}.intro{padding:32px 0 12px}p{max-width:92ch;margin:0 0 13px}.intro p{font-size:18px;color:#354d57;max-width:85ch}
+.eyebrow{color:var(--deep);text-transform:uppercase;letter-spacing:.11em;font-size:12px;font-weight:700}
+nav{justify-content:flex-start;padding-bottom:15px;border-bottom:1px solid var(--edge);margin-bottom:20px}
+button,select{border:1px solid #b3c5c8;border-radius:7px;padding:10px 13px;cursor:pointer;color:var(--ink);background:white;font:600 15px "Segoe UI",sans-serif;max-width:100%;min-height:41px}button:hover{background:var(--light)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d9811f;outline-offset:3px}
+section{background:white;border:1px solid var(--edge);padding:23px;margin:16px 0;border-radius:12px;min-width:0}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.grid section{margin:0}
+.muted,small,footer{color:var(--muted);font-size:14px}label{font-weight:650}.line{justify-content:flex-start;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;white-space:nowrap;padding:9px 10px;border-bottom:1px solid #e4ebea}th{font-size:13px;color:var(--muted)}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto;margin:7px 0 13px}tr.focus{background:var(--light);font-weight:650}
+.note{border-left:3px solid var(--deep);padding:7px 14px;margin:15px 0;white-space:pre-line}
+.bars{margin:14px 0}.bar{display:grid;grid-template-columns:114px 1fr 68px;align-items:center;gap:8px;font-size:14px;margin:13px 0}.bar b{text-align:right}.bar .bg{height:17px;background:#e9efef;border-radius:3px;overflow:hidden}.bar .fg{height:100%;background:var(--blue)}.bar.w .fg{background:var(--deep)}.bar.w{font-weight:700;color:var(--deep)}
+.yes{color:var(--deep);font-weight:700}.no{color:var(--brick);font-weight:700}
+.reply{border:1px solid var(--edge);border-radius:8px;padding:15px;overflow-wrap:anywhere;min-width:0}.response{white-space:pre-wrap;margin:9px 0;overflow-wrap:anywhere}.reply small{font-size:13px}.mark{float:right}
+#caseText{font-size:17px;white-space:pre-line;overflow-wrap:anywhere}.cell{display:inline-block;min-width:49px;border-radius:4px;padding:3px;text-align:center;font-weight:600}
+a{color:var(--deep)}footer{padding-block:14px 32px}footer a{margin-right:12px}
+@media(max-width:810px){main,footer,.banner{padding-inline:15px}section{padding:15px}.grid{grid-template-columns:1fr}.bar{grid-template-columns:100px 1fr 56px;gap:6px;font-size:13px}button,select{font-size:14px;min-height:40px;padding:9px}td,th{padding:8px 6px}.intro{padding-top:22px}.intro p{font-size:16px}h2{font-size:20px}.mark{float:none;display:block}}
+</style></head><body>
+<header><div class="banner"><b>QWEN / WEIGHT LAB</b><span>13 December 2026 · Desktop RTX 4060 · 8 GB</span></div></header>
+<main><div class="intro"><div class="eyebrow">Shared experts · frozen checkpoint · local inference</div><h1>What survived a weight edit?</h1><p id="intro"></p></div>
+<nav><button data-view="transfer">Transfer</button><button data-view="answers">Inspect replies</button><button data-view="training">Four edits</button><button data-view="probe">Inside eight blocks</button><button data-view="causal">Block 24 test</button></nav>
+<div id="panel"></div></main>
+<footer><p><a href="report.md">Research report</a> <a href="plan.json">First protocol</a> <a href="validation.json">Development scores</a> <a href="review.json">Review of changes</a></p>
+Uses RustingStrata by Vasyl Trefilov. Same SC117 abliterated UD-IQ4_XS starting point throughout. All assignments are synthetic.</footer>
+<script type="application/json" id="data">@@DATA@@</script><script>
+'use strict';
+const $=i=>document.getElementById(i),d=JSON.parse($('data').textContent),panel=$('panel'),n=(x,k=1)=>Number(x).toFixed(k),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const labels={stock:'Release',noop:'No-op',learned:'Learned',direction:'Randomized',late:'Last only',contrast:'Last, paired',inside:'Earlier three',together:'All four'};
+const views={answers:'Adaptive · original order',fixed:'Fixed · original order',repeat:'Adaptive · new order'},modes=['stock','noop','learned','direction'];
+const box=(h,b,t='')=>'<section><h2>'+esc(h)+'</h2>'+b+(t?'<div class="muted">'+esc(t)+'</div>':'')+'</section>';
+const table=(h,r)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+r.map(x=>'<tr class="'+(x[0]?'focus':'')+'">'+x.slice(1).map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+let run='answers',letter='quantity',test='first',which='transfer';
+const select=(id,title,opts,selected)=>'<div class="line"><label for="'+id+'">'+title+'</label><select id="'+id+'">'+Object.entries(opts).map(([a,b])=>'<option value="'+esc(a)+'" '+(a===selected?'selected':'')+'>'+esc(b)+'</option>').join('')+'</select></div>';
+function arms(){return modes.filter(x=>d.runs[run].table[x]);}
+function buttons(){return select('run','Cache condition',views,run)}
+function bind(trigger){$('run').onchange=()=>{run=$('run').value;if(run==='repeat')which='transfer';trigger()}}
+function bars(field,cap){return '<div class="bars">'+arms().map(x=>{let v=d.runs[run].table[x].transfer[field];return '<div class="bar '+(x==='learned'?'w':'')+'"><span>'+labels[x]+'</span><div class="bg"><div class="fg" style="width:'+v*100/cap+'%"></div></div><b>'+v+' / '+cap+'</b></div>'}).join('')+'</div>'}
+function transfer(){
+const q=d.runs[run];panel.innerHTML=buttons()+'<div class="grid">'+box('Delivered answers',bars('correct',64),'Every question asked for an exact response with no extra explanation.')+box('Both versions right',bars('both',32),'One fact changes between versions. Both must be delivered correctly.')+'</div>'+
+box('Accuracy and cost',table(['Model','Quantities / 32','Decisions / 32','Capped','Time','Correct/min','Gained','Lost'],arms().map(x=>{let z=q.table[x].transfer,a=q.change[x];return [x==='learned',labels[x],z.by_task.quantity,z.by_task.decision,z.caps,n(z.seconds)+' s',n(z.rate),a?a.transfer.gained.length:'—',a?a.transfer.lost.length:'—']}))+'<p class="note">'+esc(d.notes[run])+'</p>','Gains and losses compare with the reconstructed no-op in the same condition. A random row reflection is the direction control. Release is the original executable.')+
+box('How to read the evidence','<p>'+esc(d.notes.interpret)+'</p><button id="go">Inspect individual answers</button>','The same questions recur across conditions. A repeat does not add new task families.');
+bind(transfer);$('go').onclick=()=>openPage('answers');
+}
+function answers(){
+let choice=run==='repeat'?{transfer:'Transfer'}:{transfer:'Transfer',format:'Answer format',retention:'Unrelated skills'};
+panel.innerHTML=buttons()+box('One request, multiple versions',select('cohort','Set',choice,which)+'<div class="line"><label for="item">Case</label><select id="item"></select><button id="next">Next →</button></div><div id="qa"></div>');
+bind(answers);$('cohort').onchange=()=>{which=$('cohort').value;answers()};
+let items=d.tasks.filter(r=>r.split===which);$('item').replaceChildren(...items.map((r,j)=>new Option((j+1)+' · '+r.family+' · '+r.id,j)));
+function inspect(){
+let r=items[Number($('item').value)],a=d.runs[run];
+$('qa').innerHTML='<div class="eyebrow">User request</div><p id="caseText">'+esc(r.messages[0].content)+'</p><p class="note">Expected <strong>'+esc(r.target)+'</strong></p><div class="grid">'+arms().map(m=>{let z=a.matrix[m][r.id],q=d.replies[run][m][r.id];return '<div class="reply"><span class="mark '+(z.ok?'yes':'no')+'">'+(z.ok?'Delivered':'Missed')+'</span><h3>'+labels[m]+'</h3><small>'+n(z.seconds,2)+' s · '+z.tokens+' tokens · '+q.stop+'</small><div class="response">'+esc(q.text||'No text')+'</div></div>'}).join('')+'</div>';
+}
+$('item').onchange=inspect;$('next').onclick=()=>{$('item').selectedIndex=($('item').selectedIndex+1)%items.length;inspect()};inspect();
+}
+function training(){
+const t=d.dev;
+panel.innerHTML=box('32 development prompts',table(['Candidate','Blocks','Rank per block','Fitted values','Right over foil','Both / 16','Top token','Pair loss'],Object.entries(t).map(([k,v])=>{let a=v.dev,z=d.fits[k];return [k==='contrast',labels[k],z?z.dimensions.layers.join(', '):'—',z?z.dimensions.rank:'—',z?z.coefficients.toLocaleString('en-US'):'—',a.ranked,a.pairs,a.top,n(a.loss,3)]}))+'<p class="note">'+esc(d.notes.training)+'</p>','Paired loss compares just the preferred first token and one explicit alternative. A smaller loss is better. Top token checks the whole vocabulary.')+
+box('How well the approximation predicted actual changes',table(['Edit','Direction correct / 32','Correlation','RMS error'],Object.entries(t).filter(([k,v])=>k!=='noop').map(([k,v])=>{let a=v.development_agreement;return [k==='contrast',labels[k],a.signs,n(a.pearson,3),n(a.rmse,3)]})),'The approximation predicts changes to a particular token margin. An accurate prediction can describe a harmful edit.');
+}
+function probe(){
+let data=test==='first'?d.probes[letter]:d.fresh[letter].probes;
+function value(k){return test==='first'?data[k].transfer:data[k]}
+function cell(v){return '<span class="cell" style="background:rgba(12,118,96,'+(.025+.22*v/16)+')">'+v+'/16</span>'}
+panel.innerHTML=select('type','Task type',{quantity:'Quantities',decision:'Decisions'},letter)+select('pair','Evidence',{first:'Original transfer',fresh:'Same words and token counts'},test)+
+box('Which pairs can the readout distinguish?',table(['Block','Input','Routing scores','Shared features','Both alone*'],[8,16,24,32,35,37,38,39].map(i=>[i===24,i,...['input','routing','shared'].map(k=>cell(value(i+'-'+k).positive)),cell(value(i+'-'+(letter==='quantity'?'shared':'input')).both)]))+'<p class="note">'+esc(d.notes.probe)+'</p>','*The last column requires a fixed threshold to work on both prompts independently. It uses shared features for quantity and input for decisions. Ties do not count as correctly ordered.')+
+box('Simple controls',table(['Control','Right order','Reverse order','Ties'],['tokens-reference','lexical-reference'].map((k,i)=>{let q=value(k);return [false,i?'Words and adjacent pairs':'Prompt length',q.positive,q.negative,q.tied]})),'Each linear readout was fitted on training contrasts only. A hidden variable being readable does not prove the model uses it.');
+$('type').onchange=()=>{letter=$('type').value;probe()};$('pair').onchange=()=>{test=$('pair').value;probe()};
+}
+function causal(){
+let outputs=Object.keys(d.cause).map(key=>{let a=d.cause[key][key];return box(key==='quantity'?'Quantity readout · shared down':'Decision readout · shared up',table(['Intervention','Right over foil / 32','Both / 16','Top token / 32','Mean shift'],Object.entries(a.table).map(([tag,q])=>[tag.includes('trained'),tag==='untouched'?'Unchanged':tag.split('-').slice(1).join(' '),q.stats.ranked,q.stats.pairs,q.stats.top,n(q.mean_delta,3)]))+'<p class="note">Direction contrast '+n(a.mean,3)+' logit units. Positive on '+a.positive+' of 16 pairs.</p>','The contrast compares amplification minus attenuation against that same difference for a perpendicular direction. A gain in margin need not flip the answer.')}).join('');
+panel.innerHTML=box('Does this branch use the signal?', '<p>'+esc(d.notes.causal)+'</p>')+outputs;
+}
+function openPage(k){document.querySelectorAll('[data-view]').forEach(v=>v.setAttribute('aria-pressed',String(k===v.dataset.view)));({transfer,answers,probe,training,causal})[k]();}
+$('intro').textContent=d.notes.intro;document.querySelectorAll('[data-view]').forEach(v=>v.onclick=()=>openPage(v.dataset.view));openPage('transfer');
+</script></body></html>

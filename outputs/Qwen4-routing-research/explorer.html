@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Qwen on 8 GB • Expert budget</title>
+<style>
+*{box-sizing:border-box}body{background:#eef1ee;color:#142d32;margin:0;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+main{max-width:1090px;margin:auto;padding:30px 20px 45px}header{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:0 0 15px;border-bottom:1px solid #b5c4c1;margin-bottom:22px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(30px,4.6vw,51px);font-weight:650;line-height:1.08;letter-spacing:-.044em}h2{font-size:24px;line-height:1.25;letter-spacing:-.028em}h3{font-size:16px}
+.eyebrow{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.115em;color:#316064}
+.intro{max-width:800px;font-size:17px;color:#40575b}section,.box{padding:clamp(16px,2.4vw,27px);background:white;border-radius:15px;border:1px solid #d7dfdc}
+section{margin-top:18px}.two,.three{display:grid;gap:17px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.note,small{color:#43595d;font-size:14px}button,select{font:inherit;color:#154348;background:white;border:1px solid #a5b7b6;border-radius:8px;padding:8px 12px;cursor:pointer;max-width:100%}
+button:hover{background:#e1efeb}a{color:#075f59;text-underline-offset:3px}input,button,select{accent-color:#08776b}input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #de9536;outline-offset:4px}
+input[type=range]{width:100%;margin:10px 0 20px;height:18px;cursor:pointer}label{font-weight:600}output{color:#007661;margin-left:8px;font-weight:650;font-variant-numeric:tabular-nums}.between{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.metric{background:#eff5f2;border-radius:10px;padding:13px 17px}.metric b{display:block;font-size:clamp(21px,3vw,33px);font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.2;margin-bottom:5px}
+.dark{background:#11323b;color:white;border-color:#11323b}.dark small{color:#c3d6d6}.dark .eyebrow{color:#a0dfd3}.large{font-size:clamp(25px,3vw,34px);letter-spacing:-.03em;line-height:1.2;margin:8px 0 20px;font-weight:600}
+.bar{height:13px;background:#e2e9e6;border-radius:4px;overflow:hidden;margin:7px 0 18px}.dark .bar{background:#34515b}.fill{background:#0d8271;height:100%;min-width:1px}.dark .fill{background:#64d2b8}#b0{background:#9ebac6}.entry{padding:16px 0 6px;border-bottom:1px solid #e0e8e5}.entry:last-child{border:none}
+.mono{font-variant-numeric:tabular-nums;font-weight:650}.tag{display:inline-block;font-size:12px;padding:4px 8px;border-radius:5px;background:#eaf2ef;font-weight:700;color:#126454}.warn{background:#fff2db;color:#7c4900}
+footer{margin:20px 0;font-size:14px}summary{cursor:pointer;font-weight:650}details{margin-top:14px}
+@media(max-width:660px){.two,.three{grid-template-columns:1fr;gap:12px}main{padding:18px 12px}.metric{display:flex;justify-content:space-between;align-items:center;gap:8px}.metric b{margin:0}.metric small{text-align:right}section{margin-top:12px}.entry .between{display:block}.entry .mono{display:block}}
+</style></head><body>
+<main><header><span class="eyebrow">Local intelligence research &nbsp; / &nbsp; Qwen4</span><span class="note">RTX 4060 target · 8 GB · December 2026</span></header>
+<h1>When does a wider model finish sooner?</h1>
+<p class="intro">Extra experts add work to each token. If the model solves the task in fewer tokens, it may still finish faster. Try different assumptions, then compare them with our cache replay below.</p>
+<section>
+<div class="between"><h2>1. Choose the expert budget</h2><span class="tag">Measured checkpoint dimensions</span></div>
+<div class="between"><label for="width">Routed experts per layer</label><select id="width"><option value="4">4</option><option value="6">6</option><option value="8">8 · native</option><option value="10">10</option><option value="12">12</option><option value="16" selected>16</option><option value="24">24</option><option value="32">32</option><option value="mix">Mixed · 6 / 8 / 16</option></select></div>
+<div class="three" aria-live="polite"><div class="metric"><b id="count"></b><small>Selections per token</small></div><div class="metric"><b id="param"></b><small>Routed parameters vs. stock</small></div><div class="metric"><b id="payload"></b><small>Encoded weights selected</small></div></div>
+<p class="note" id="explain" style="margin:14px 0 0"></p>
+</section>
+<div class="two"><div class="box">
+<div class="between"><h2>2. Test the time trade-off</h2><button id="reset">Reset</button></div>
+<p class="note">The default token counts come from a different GPU. The speed assumption is illustrative. These controls are independent of width because we have no local speed curve for it.</p>
+<div id="sliders"></div>
+</div><div class="box dark" aria-live="polite">
+<div class="eyebrow">Generation-time scenario</div><div class="large" id="delta"></div>
+<div class="between"><span>Original</span><span id="t0" class="mono"></span></div><div class="bar"><div class="fill" id="b0"></div></div>
+<div class="between"><span>Candidate</span><span id="t1" class="mono"></span></div><div class="bar"><div class="fill" id="b1"></div></div>
+<p id="minimum"></p>
+<small>Assumes equal quality. Includes only the extra input or review seconds specified at left. Common fixed costs cancel. A fast wrong answer is still a failed task.</small>
+</div></div>
+<section>
+<div class="between"><h2>3. How much movement buys more coverage?</h2><span class="tag warn">Offline simulation</span></div>
+<p class="note">Each bar shows selected experts already resident on the GPU under a proposed placement. Movement includes initial changes. Both traces use the same synthetic ledger family. No model ran for this chart.</p>
+<div class="between"><label for="trace">Cache placement</label><select id="trace"><option value="B">B · 990 main slots</option><option value="C">C · 1,390 main slots</option></select></div>
+<div id="bars" aria-live="polite"></div>
+<p class="note" id="mismatch"></p>
+<details><summary>What these numbers can establish</summary><p>The bounded policies started with the same historical map, and both had the same cap on swaps. The blend can improve coverage at that allowance. Against the serving approximation it sacrifices coverage or adds traffic. Only a live comparison to the installed runtime can measure speed. The 6 / 8 / 16 layer mix is a design for future tests.</p></details>
+</section>
+<footer><a href="report.md">Research decisions</a> · <a href="replay.md">Offline methods</a> · <a href="experiments.md">Live trial plan</a> · <a href="https://github.com/sgl-project/sglang/issues/57122">External token-count report</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), data={"B": {"rows": [["Previous 64 positions", 0.4707546339746598, 23.1689453125], ["History and recent demand", 0.4855965509150634, 11.060791015625], ["Bounded recent demand", 0.44663010323791646, 2.5009765625], ["Bounded blend", 0.4587444274988268, 2.5009765625], ["Approximate existing decay policy", 0.4683276630689817, 3.9593505859375]], "bad": 0.2975783449671516}, "C": {"rows": [["Previous 64 positions", 0.5603342326139089, 29.20556640625], ["History and recent demand", 0.5896462829736211, 13.701416015625], ["Bounded recent demand", 0.5598860911270983, 2.9595947265625], ["Bounded blend", 0.5730425659472422, 2.9595947265625], ["Approximate existing decay policy", 0.5792670863309353, 4.490966796875]], "bad": 0.38094461930455636}};
+const spec=[['base','Original output',100,4000,1,1029,' tokens'],['candidate','Candidate output',100,4000,1,847,' tokens'],['rate','Original decode speed',5,100,1,40,' t/s'],['keep','Candidate speed retained',20,150,1,85,'%'],['cost','Extra overhead',0,60,1,0,' s']];
+for(const [id,title,min,max,step,v] of spec){
+ const line=document.createElement('div');line.className='between';const l=document.createElement('label');l.htmlFor=id;l.textContent=title;
+ const o=document.createElement('output');o.id='o'+id;o.setAttribute('for',id);line.append(l,o);
+ const s=document.createElement('input');Object.assign(s,{id,type:'range',min,max,step,value:v});$('sliders').append(line,s);s.oninput=calc
+}
+function calc(){
+ const [m,n,r,p,c]=spec.map(item=>{const id=item[0],value=Number($(id).value);$('o'+id).textContent=value+item[6];return value});
+ const a=m/r,b=n/(r*p/100)+c,h=Math.max(a,b),diff=a-b;
+ $('delta').textContent=Math.abs(diff)<.005?'Same time':Math.abs(diff).toFixed(2)+' seconds '+(diff>0?'saved':'longer');
+ $('t0').textContent=a.toFixed(2)+' s';$('t1').textContent=b.toFixed(2)+' s';$('b0').style.width=100*a/h+'%';$('b1').style.width=100*b/h+'%';
+ $('minimum').textContent=c>=a?'The extra overhead alone consumes the original time budget.':'To break even, the candidate needs '+(n/(a-c)).toFixed(1)+' tokens/s, or '+(100*n/(r*(a-c))).toFixed(1)+'% of the original rate.';
+}
+function width(){
+ const mixed=$('width').value==='mix',k=mixed?8:Number($('width').value),par=(k-8)*125829120;
+ $('count').textContent=40*k;$('param').textContent=par===0?'No change':(par>0?'+':'−')+(Math.abs(par)/1e9).toFixed(3)+'B';$('payload').textContent=(65*k).toLocaleString('en-US')+' MiB';
+ $('explain').textContent=(mixed?'16 layers use six, 20 use eight, and four use sixteen. ':'All 40 layers use the selected count. ')+'The shared branch stays fixed. Selected weights describe logical work. Actual memory transfers depend on reuse and placement.';
+}
+function charts(){
+ const s=data[$('trace').value];$('bars').replaceChildren();
+ for(const [name,hits,gib] of s.rows){
+  const row=document.createElement('div'),line=document.createElement('div'),nameNode=document.createElement('span'),value=document.createElement('span'),bar=document.createElement('div'),fill=document.createElement('div');
+  row.className='entry';line.className='between';value.className='mono';bar.className='bar';fill.className='fill';nameNode.textContent=name;
+  value.textContent=(100*hits).toFixed(2)+'% resident · '+gib.toFixed(2)+' GiB moved';fill.style.width=100*hits+'%';
+  line.append(nameNode,value);bar.append(fill);row.append(line,bar);$('bars').append(row);
+ }
+ $('mismatch').textContent='When historical expert identities were deliberately mismatched, mean blend coverage fell to '+(s.bad*100).toFixed(2)+'%. The negative controls test sensitivity to bad history. They cannot predict how often it occurs.';
+}
+$('reset').onclick=()=>{for(const item of spec)$(item[0]).value=item[5];calc()};
+$('width').onchange=width;$('trace').onchange=charts;calc();width();charts();
+</script></body></html>

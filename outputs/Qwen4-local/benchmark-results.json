@@ -1,0 +1,82 @@
+{
+  "utc_start": "2026-12-08T21:47:26.719671+00:00",
+  "model": "qwen4-local",
+  "target_input_tokens": 131072,
+  "seed": 84751,
+  "temperature": 0,
+  "reasoning": "off",
+  "max_output_tokens": 160,
+  "runs": [
+    {
+      "label": "fresh_long",
+      "time_to_first_visible_seconds": 202.9819,
+      "time_to_first_generated_seconds": 202.9819,
+      "total_wall_seconds": 208.8463,
+      "wall_decode_tokens_per_second": 27.119,
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 131072,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 131232
+      },
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 6025.7797,
+        "predicted_n": 160,
+        "predicted_per_second": 26.552580407146316,
+        "predicted_per_token_ms": 37.661123125,
+        "prompt_ms": 202632.50009999998,
+        "prompt_n": 131072,
+        "prompt_per_second": 646.8458906410148,
+        "prompt_per_token_ms": 1.545963288116455
+      },
+      "finish_reason": "length",
+      "answer": "# Signed Clearance Codes\n\n1. **Copper Quay**: EMBER-714\n2. **Linden Ridge**: TULIP-528\n3. **Hawthorn Pier**: KITE-963\n\n# Handover Note\n\nThis note records three signed clearances that were embedded within the municipal enquiry log and must be preserved for audit purposes.\n\n**Copper Quay** received a signed clearance for its drainage inspection under code EMBER-714. This means the drainage assessment at that site was formally reviewed and approved, closing out any outstanding maintenance concerns for that service category.\n\n**Linden Ridge** received a signed clearance for its bridge survey under code TULIP-528. The bridge survey was completed and authorised, confirming the",
+      "expected_codes": [
+        "EMBER-714",
+        "TULIP-528",
+        "KITE-963"
+      ],
+      "codes_recalled": [
+        "EMBER-714",
+        "TULIP-528",
+        "KITE-963"
+      ]
+    },
+    {
+      "label": "follow_up",
+      "time_to_first_visible_seconds": 1.0877,
+      "time_to_first_generated_seconds": 1.0877,
+      "total_wall_seconds": 1.5978,
+      "wall_decode_tokens_per_second": 37.335,
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 131264,
+        "prompt_tokens_details": {
+          "cached_tokens": 131232
+        },
+        "total_tokens": 131284
+      },
+      "timings": {
+        "cache_n": 131232,
+        "predicted_ms": 570.8485,
+        "predicted_n": 20,
+        "predicted_per_second": 35.03556547840627,
+        "predicted_per_token_ms": 28.542424999999998,
+        "prompt_ms": 781.6823,
+        "prompt_n": 32,
+        "prompt_per_second": 40.93734756434935,
+        "prompt_per_token_ms": 24.427571875
+      },
+      "finish_reason": "stop",
+      "answer": "The bridge survey was cleared under code TULIP-528, signed for Linden Ridge."
+    }
+  ],
+  "prompt_sha256": "004ecda2572f413f9f7e780126d25085b7590de9226354606b8edeaf2e3366f8",
+  "erase_response": {
+    "status": 200,
+    "body": "{\"id_slot\":0,\"n_erased\":0}"
+  }
+}

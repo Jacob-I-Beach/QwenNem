@@ -1,0 +1,59 @@
+{
+  "source": {
+    "curriculum16.py": "7e0d79eef81979c6283f997c6bf93bc87fb5c842b879b4085e30ccbd74fe57dc",
+    "design16.py": "fa3168c009c16a4d6dbc87a1165152b45d63df7d5f8d5db73482611ed57ffbe4",
+    "lab16.py": "cf83825e62e359fd025706723409667e674a259f59fea5ef6c3e92fcefbd30a4",
+    "read16.rs": "e166c28fff3999d1a23e7e5ebd330229cdfa1319b925223768223ef54d4be0bf",
+    "taps.rs": "347b5f41ac2dc1ffe86e527bdd162ae072fcc8a060184e043d02e0edd2f20351"
+  },
+  "base": "b6d62ea10080f05ae5c7673d0884615f8fa249f2ea042044c3c23dc3c57d2dfc",
+  "runtime": "9f2c3ddb8dd51be8165a3fac7cb9f33980e529445d6648a6fcc8a87dd8032fc3",
+  "patch": "5b096185d59303c3d1f17addc4d0b82382dfeee9facb2d2c8a9a3007781c77d9",
+  "pairs": {
+    "train": {
+      "prompts": 80,
+      "families": 16,
+      "pairs": 40,
+      "sha": "5688b862e7aab9e965b1c8104a4ba6c27dde61f19f102069cd98e9755db07d29"
+    },
+    "dev": {
+      "prompts": 32,
+      "families": 8,
+      "pairs": 16,
+      "sha": "3b72714a4af126fba14b8e22f88a17d65c8d5cc2795a3e4baa2a1a0a42dd2ad0"
+    },
+    "transfer": {
+      "prompts": 64,
+      "families": 16,
+      "pairs": 32,
+      "sha": "124de89d16f7c444b0e2da8392c150e57b0c521270943de65d447e3302f212f4"
+    }
+  },
+  "splits": {
+    "train": {
+      "n": 80,
+      "sha": "5688b862e7aab9e965b1c8104a4ba6c27dde61f19f102069cd98e9755db07d29"
+    },
+    "dev": {
+      "n": 32,
+      "sha": "3b72714a4af126fba14b8e22f88a17d65c8d5cc2795a3e4baa2a1a0a42dd2ad0"
+    },
+    "transfer": {
+      "n": 64,
+      "sha": "124de89d16f7c444b0e2da8392c150e57b0c521270943de65d447e3302f212f4"
+    },
+    "format": {
+      "n": 12,
+      "sha": "8b1111ebe928bf9a25eddd772f636eff7f102e2468366cead2c3b49f4a6e99ae"
+    },
+    "retention": {
+      "n": 16,
+      "sha": "3db4e8d56edb7175714ec0c0546f52dcee63bfd0bd6dd75d6ce6db182bf23375"
+    }
+  },
+  "question": "Do learned changes to internal shared-expert down projections carry evidence-sensitive decisions across fresh formats and domains, without reducing unrelated capability? All proposals over the deployed base start from unmodified weights. Keep the full model and production service unchanged. No rental, public data transfer or sealed project families.",
+  "method": "Train on the 80 designated paired prompts only. Use a differentiable local approximation for the effect on the true vs alternative first-token margin. Screen late shared blocks 35, 37, 38 and 39, with a small rank constraint and limited update norms. Earlier blocks use an identity residual approximation on the path to the final readout. Compare at least two placements in native inference on 32 dev examples before choosing. Pair labels differ only in observed task state or reversed choice order. Evaluate the role of per-layer representations separately. The training estimator is not a full network gradient.",
+  "test": "Choose on native dev evidence only. Prefer the candidate maximizing both partners correctly ranked then top-1 token accuracy, then mean paired log loss. A negative result still warrants one diagnostic transfer. Require the original tensor as a no-op and one equal-magnitude direction control. Lock winner and control before seeing any transfer labels from inference. Compare actual native generation on the 64 unseen transfer prompts plus 12 prompts with novel answer forms and 16 unrelated controls. Record full normalized final answer, elapsed time, interventions and regressions. No credit for explaining a wrong decision. Keep first-token probes separate from delivered work.",
+  "minimum": "An engineering gain requires at least four extra fully delivered transfer answers of 64 and two extra pairs solved, no more than one net loss in each supplemental set, beating the direction control and broad benefit across both quantity and decision types. Report both gains and losses, speed and instability. No promotion on this sample. These are synthetic development families, not evidence of frontier parity.",
+  "created": "2026-12-13T23:41:07.774773+00:00"
+}

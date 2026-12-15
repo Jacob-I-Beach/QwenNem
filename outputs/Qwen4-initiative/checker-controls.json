@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "job": "04",
+      "source": "def tubs(count):\n    # One tub takes 7 tiles. A partial load needs a full tub.\n    return (count+6)//7",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "job": "04",
+      "source": "def tubs(count):\n    return count//7",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "job": "04",
+      "source": "def tubs(count):\n    return count//7 + 1",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "job": "04",
+      "source": "def tubs(count):\n    return int(count/7 + 0.999999)",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "job": "02",
+      "source": "def pair_exact(left,right):\n    a,b=list(left),list(right)\n    if len(a)!=len(b):return None\n    return list(zip(a,b))",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "job": "02",
+      "source": "def pair_exact(left,right):\n    return list(zip(left,right))",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "job": "02",
+      "source": "def pair_exact(left,right):\n    if len(left)==len(right):return list(zip(left,right))",
+      "expected": false,
+      "observed": false
+    }
+  ],
+  "script": "ad28b76b0f839b53c54f09f6936d3065904e4da760030dbadd33eeeb149a219f"
+}

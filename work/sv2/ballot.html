@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Qwen · Which reply would you keep?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f0;color:#16332c;font:16px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:1120px;padding:28px 22px 64px;margin:auto}header,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+header{padding-bottom:18px;border-bottom:1px solid #bbc8c0}.small{font-size:13px;color:#42655d}header strong{font-size:14px;letter-spacing:.08em}
+h1{font-size:clamp(24px,4.2vw,36px);letter-spacing:-.03em;line-height:1.2;margin:24px 0 8px}p{max-width:77ch;margin:8px 0 14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0}button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #a6b4ae;border-radius:7px;padding:9px 13px}button{font-weight:600;cursor:pointer}button:hover{border-color:#0b6555}button:disabled{cursor:default;opacity:.55}
+button[aria-pressed=true],.cta{background:#0a5549;color:#fff;border-color:#0a5549}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d4972e;outline-offset:2px}
+select{max-width:100%;margin-top:7px}section,article{background:#fff;border:1px solid #d0dad4;border-radius:12px;padding:18px 20px}
+section.prompt{background:#e5efe9;border-color:#bed3c9}.pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+h2,legend{font-size:17px;font-weight:650;margin:0 0 8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0}
+details{margin-top:10px}summary{font-weight:600;cursor:pointer}fieldset{border:none;padding:0;margin:0 0 16px}
+label{display:block;font-weight:600}textarea{width:100%;min-height:65px;resize:vertical;margin:6px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.timing{background:#fbefd9;padding:12px;border-radius:8px;margin:8px 0 14px}
+footer{margin-top:18px}code{font:14px Consolas,monospace}#counter{font-variant-numeric:tabular-nums}#status{min-height:1.5em}
+@media(max-width:720px){main{padding:14px}.pair{grid-template-columns:1fr}article,section{padding:14px}button{padding:8px 11px}}
+</style></head>
+<body><main><header><strong>QWEN &nbsp; / &nbsp; HUMAN REVIEW</strong><span id="counter"></span></header>
+<h1>Which reply would you keep?</h1>
+<p>Choose on the words first. Then compare waiting time and tool use. Both replies came from real sessions with the same request. The settings stay hidden. Raw Markdown is preserved. You can skip any pair.</p>
+<label for="seen">Before this review, what had you seen?</label>
+<select id="seen"><option value="">Choose when ready</option><option value="no">Neither the replies nor the results</option><option value="results">The results or a summary</option><option value="answers">Some or all of the replies</option><option value="unknown">Unsure</option></select>
+<nav aria-label="Pairs" id="nav"></nav>
+<div id="case"></div>
+<footer><div class="row"><div class="actions"><button id="prev">Previous</button><button id="next">Next pair</button></div><button class="cta" id="save">Download feedback</button></div>
+<p class="small">This page works offline. Selections stay in this tab until you download a JSON copy. Nothing is sent or used for training automatically.</p><p id="status" role="status"></p></footer>
+</main>
+<script>
+const pairs=__PAIRS__, options=['Left','Right','Tie','Neither','Unable to judge'];
+const $=s=>document.getElementById(s), node=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e};
+let current=0;
+const votes=pairs.map(x=>({id:x.id,content:null,experienced:null,shown:false,comment:"",editedAfterReveal:false}));
+function nav(){
+ const n=$('nav');n.replaceChildren();
+ votes.forEach((v,i)=>{let b=node('button',String(i+1)+(v.experienced?' ✓':''));b.setAttribute('aria-pressed',i===current);b.onclick=()=>{current=i;render()};n.append(b)});
+ $('counter').textContent=votes.filter(v=>v.experienced).length+' of '+pairs.length+' reviewed';
+ $('prev').disabled=!current;$('next').disabled=current===pairs.length-1;
+}
+function choices(label,prop,v){let f=node('fieldset'),r=node('div',undefined,'actions');f.append(node('legend',label),r);
+ options.forEach(name=>{let b=node('button',name);b.setAttribute('aria-pressed',name===v[prop]);b.onclick=()=>{if(prop==='content'&&v.shown&&name!==v.content)v.editedAfterReveal=true;v[prop]=name;render();let t=$(prop);t.querySelector('button[aria-pressed="true"]').focus({preventScroll:true})};r.append(b)});f.id=prop;return f}
+function render(){
+ nav();const box=$('case'),p=pairs[current],v=votes[current];box.replaceChildren();let s=node('section',undefined,'prompt');s.append(node('h2','Request '+(current+1)),node('pre',p.request));box.append(s);
+ if(p.source){let d=node('details');d.append(node('summary','View the project evidence'),node('pre',p.source));s.append(d)}
+ let grid=node('div',undefined,'pair');p.entries.forEach((r,i)=>{let t=node('article');t.append(node('h2',i?'Right':'Left'),node('pre',r.text));grid.append(t)});box.append(grid);
+ let f=node('section');f.append(choices('Which wording would you use?', 'content',v));
+ if(v.shown){let inf=node('div',undefined,'timing');p.entries.forEach((r,i)=>{inf.append(node('div',(i?'Right':'Left')+' · '+r.time.toFixed(1)+' s · '+r.tools+' tool calls'))});f.append(inf,choices('Considering time and actions, which would you use?', 'experienced',v))}
+ else{let b=node('button','Reveal time and actions');b.id='reveal';b.disabled=!v.content;b.onclick=()=>{v.shown=true;render()};f.append(b)}
+ let msg=node('label','What made the difference? (optional)');msg.htmlFor='note';msg.style.marginTop='14px';let t=node('textarea');t.id='note';t.value=v.comment;t.oninput=()=>{v.comment=t.value};f.append(msg,t);box.append(f);
+}
+$('prev').onclick=()=>{current--;render();$('nav').scrollIntoView()};$('next').onclick=()=>{current++;render();$('nav').scrollIntoView()};
+$('save').onclick=()=>{let items=votes.filter(v=>v.content||v.comment);
+ if(!items.length){$('status').textContent='Select a preference or add a comment first.';return}
+ let doc={batch:'decision-stage-01',source:'human',priorExposure:$('seen').value||'unspecified',at:new Date().toISOString(),items};
+ let a=node('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));a.download='Qwen-decision-stage-feedback.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('status').textContent='Requested download of '+items.length+' answers.'};
+render()
+</script></body></html>

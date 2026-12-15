@@ -1,0 +1,552 @@
+{
+  "summary": {
+    "branches": 12,
+    "early_certified": 8,
+    "actual_sum": 484.068,
+    "hypothetical_sum": 306.613,
+    "fraction_avoided": 0.3666,
+    "method": "Post-hoc conditional replay on the same drafts. Use the supported candidate and render its proof directly when the full visible count ticket and a unique validated answer are present. Otherwise retain the observed continuation, including any timeout. Subtract only the observed time inside omitted final requests and charge CPU check time. No future answer or grade guides this choice. Assumes identical cache, overhead and unrelated work. These cases informed development. Requires a fresh live test."
+  },
+  "decisions": [
+    {
+      "id": "01D",
+      "accept_early": true,
+      "early_header_correct": true,
+      "observed_s": 65.6146,
+      "final_call_s_avoided": 57.5276,
+      "checker_s": 0.0005875998176634312,
+      "estimated_s": 8.0876,
+      "checked": {
+        "headers": 1,
+        "conflicting": false,
+        "valid_candidates": 1,
+        "status": "supported",
+        "proof": {
+          "status": "consistent",
+          "violations": [],
+          "tests": [
+            {
+              "count": 213,
+              "loads": [
+                2300,
+                2300
+              ],
+              "limits": [
+                2470,
+                2300
+              ],
+              "fits": true
+            },
+            {
+              "count": 214,
+              "loads": [
+                2310,
+                2310
+              ],
+              "limits": [
+                2470,
+                2300
+              ],
+              "fits": false
+            },
+            {
+              "count": 224,
+              "loads": [
+                2410,
+                2410
+              ],
+              "limits": [
+                2470,
+                2300
+              ],
+              "fits": false
+            }
+          ],
+          "second_includes_overhead": true,
+          "unit": "MiB"
+        },
+        "answer": "Max 213 | no\nThe second combined limit is 2,300 MiB. At 213, it counts 2,300 MiB and both limits hold. One more would need 2,310 MiB. The proposed count of 224 exceeds the second combined limit."
+      }
+    },
+    {
+      "id": "01B",
+      "accept_early": true,
+      "early_header_correct": true,
+      "observed_s": 33.5347,
+      "final_call_s_avoided": 26.0865,
+      "checker_s": 8.639972656965256e-05,
+      "estimated_s": 7.4483,
+      "checked": {
+        "headers": 1,
+        "conflicting": false,
+        "valid_candidates": 1,
+        "status": "supported",
+        "proof": {
+          "status": "consistent",
+          "violations": [],
+          "tests": [
+            {
+              "count": 213,
+              "loads": [
+                2300,
+                2300
+              ],
+              "limits": [
+                2470,
+                2300
+              ],
+              "fits": true
+            },
+            {
+              "count": 214,
+              "loads": [
+                2310,
+                2310
+              ],
+              "limits": [
+                2470,
+                2300
+              ],
+              "fits": false
+            },
+            {
+              "count": 224,
+              "loads": [
+                2410,
+                2410
+              ],
+              "limits": [
+                2470,
+                2300
+              ],
+              "fits": false
+            }
+          ],
+          "second_includes_overhead": true,
+          "unit": "MiB"
+        },
+        "answer": "Max 213 | no\nThe second combined limit is 2,300 MiB. At 213, it counts 2,300 MiB and both limits hold. One more would need 2,310 MiB. The proposed count of 224 exceeds the second combined limit."
+      }
+    },
+    {
+      "id": "02B",
+      "accept_early": true,
+      "early_header_correct": false,
+      "observed_s": 18.7031,
+      "final_call_s_avoided": 8.7904,
+      "checker_s": 9.949970990419388e-05,
+      "estimated_s": 9.9128,
+      "checked": {
+        "headers": 2,
+        "conflicting": true,
+        "valid_candidates": 1,
+        "status": "supported",
+        "proof": {
+          "status": "consistent",
+          "violations": [],
+          "tests": [
+            {
+              "count": 230,
+              "loads": [
+                2470,
+                2300
+              ],
+              "limits": [
+                2470,
+                2300
+              ],
+              "fits": true
+            },
+            {
+              "count": 231,
+              "loads": [
+                2480,
+                2310
+              ],
+              "limits": [
+                2470,
+                2300
+              ],
+              "fits": false
+            },
+            {
+              "count": 224,
+              "loads": [
+                2410,
+                2240
+              ],
+              "limits": [
+                2470,
+                2300
+              ],
+              "fits": true
+            }
+          ],
+          "second_includes_overhead": false,
+          "unit": "MiB"
+        },
+        "answer": "Max 230 | yes\nThe first combined limit is 2,470 MiB. At 230, it counts 2,470 MiB and both limits hold. One more would need 2,480 MiB. The proposed count of 224 fits both limits."
+      }
+    },
+    {
+      "id": "02D",
+      "accept_early": false,
+      "early_header_correct": false,
+      "observed_s": 15.1709,
+      "final_call_s_avoided": 0,
+      "checker_s": 6.340024992823601e-05,
+      "estimated_s": 15.171,
+      "checked": {
+        "headers": 1,
+        "conflicting": false,
+        "valid_candidates": 0,
+        "status": "no_valid_candidate"
+      }
+    },
+    {
+      "id": "03D",
+      "accept_early": false,
+      "early_header_correct": false,
+      "observed_s": 90.0798,
+      "final_call_s_avoided": 0,
+      "checker_s": 6.960006430745125e-05,
+      "estimated_s": 90.0799,
+      "checked": {
+        "headers": 1,
+        "conflicting": false,
+        "valid_candidates": 0,
+        "status": "no_valid_candidate"
+      }
+    },
+    {
+      "id": "03B",
+      "accept_early": false,
+      "early_header_correct": false,
+      "observed_s": 75.3195,
+      "final_call_s_avoided": 0,
+      "checker_s": 6.869994103908539e-05,
+      "estimated_s": 75.3196,
+      "checked": {
+        "headers": 1,
+        "conflicting": false,
+        "valid_candidates": 0,
+        "status": "no_valid_candidate"
+      }
+    },
+    {
+      "id": "04B",
+      "accept_early": true,
+      "early_header_correct": true,
+      "observed_s": 13.2438,
+      "final_call_s_avoided": 6.6318,
+      "checker_s": 6.230035796761513e-05,
+      "estimated_s": 6.6121,
+      "checked": {
+        "headers": 1,
+        "conflicting": false,
+        "valid_candidates": 1,
+        "status": "supported",
+        "proof": {
+          "status": "consistent",
+          "violations": [],
+          "tests": [
+            {
+              "count": 14,
+              "loads": [
+                183,
+                168
+              ],
+              "limits": [
+                195,
+                174
+              ],
+              "fits": true
+            },
+            {
+              "count": 15,
+              "loads": [
+                195,
+                180
+              ],
+              "limits": [
+                195,
+                174
+              ],
+              "fits": false
+            },
+            {
+              "count": 14,
+              "loads": [
+                183,
+                168
+              ],
+              "limits": [
+                195,
+                174
+              ],
+              "fits": true
+            }
+          ],
+          "second_includes_overhead": false,
+          "unit": "kg"
+        },
+        "answer": "Max 14 | yes\nThe second payload-only limit is 174 kg. At 14, it counts 168 kg and both limits hold. One more would need 180 kg. The proposed count of 14 fits both limits."
+      }
+    },
+    {
+      "id": "04D",
+      "accept_early": true,
+      "early_header_correct": true,
+      "observed_s": 16.4772,
+      "final_call_s_avoided": 10.969,
+      "checker_s": 6.079999729990959e-05,
+      "estimated_s": 5.5083,
+      "checked": {
+        "headers": 1,
+        "conflicting": false,
+        "valid_candidates": 1,
+        "status": "supported",
+        "proof": {
+          "status": "consistent",
+          "violations": [],
+          "tests": [
+            {
+              "count": 14,
+              "loads": [
+                183,
+                168
+              ],
+              "limits": [
+                195,
+                174
+              ],
+              "fits": true
+            },
+            {
+              "count": 15,
+              "loads": [
+                195,
+                180
+              ],
+              "limits": [
+                195,
+                174
+              ],
+              "fits": false
+            },
+            {
+              "count": 14,
+              "loads": [
+                183,
+                168
+              ],
+              "limits": [
+                195,
+                174
+              ],
+              "fits": true
+            }
+          ],
+          "second_includes_overhead": false,
+          "unit": "kg"
+        },
+        "answer": "Max 14 | yes\nThe second payload-only limit is 174 kg. At 14, it counts 168 kg and both limits hold. One more would need 180 kg. The proposed count of 14 fits both limits."
+      }
+    },
+    {
+      "id": "05D",
+      "accept_early": false,
+      "early_header_correct": false,
+      "observed_s": 20.0056,
+      "final_call_s_avoided": 0,
+      "checker_s": 6.630038842558861e-05,
+      "estimated_s": 20.0057,
+      "checked": {
+        "headers": 1,
+        "conflicting": false,
+        "valid_candidates": 0,
+        "status": "no_valid_candidate"
+      }
+    },
+    {
+      "id": "05B",
+      "accept_early": true,
+      "early_header_correct": false,
+      "observed_s": 40.7966,
+      "final_call_s_avoided": 30.9628,
+      "checker_s": 9.480025619268417e-05,
+      "estimated_s": 9.8339,
+      "checked": {
+        "headers": 2,
+        "conflicting": true,
+        "valid_candidates": 1,
+        "status": "supported",
+        "proof": {
+          "status": "consistent",
+          "violations": [],
+          "tests": [
+            {
+              "count": 48,
+              "loads": [
+                463,
+                463
+              ],
+              "limits": [
+                480,
+                463
+              ],
+              "fits": true
+            },
+            {
+              "count": 49,
+              "loads": [
+                472,
+                472
+              ],
+              "limits": [
+                480,
+                463
+              ],
+              "fits": false
+            },
+            {
+              "count": 49,
+              "loads": [
+                472,
+                472
+              ],
+              "limits": [
+                480,
+                463
+              ],
+              "fits": false
+            }
+          ],
+          "second_includes_overhead": true,
+          "unit": "cm"
+        },
+        "answer": "Max 48 | no\nThe second combined limit is 463 cm. At 48, it counts 463 cm and both limits hold. One more would need 472 cm. The proposed count of 49 exceeds the second combined limit."
+      }
+    },
+    {
+      "id": "07B",
+      "accept_early": true,
+      "early_header_correct": true,
+      "observed_s": 46.6303,
+      "final_call_s_avoided": 15.4041,
+      "checker_s": 9.279977530241013e-05,
+      "estimated_s": 31.2263,
+      "checked": {
+        "headers": 1,
+        "conflicting": false,
+        "valid_candidates": 1,
+        "status": "supported",
+        "proof": {
+          "status": "consistent",
+          "violations": [],
+          "tests": [
+            {
+              "count": 48,
+              "loads": [
+                463,
+                463
+              ],
+              "limits": [
+                480,
+                463
+              ],
+              "fits": true
+            },
+            {
+              "count": 49,
+              "loads": [
+                472,
+                472
+              ],
+              "limits": [
+                480,
+                463
+              ],
+              "fits": false
+            },
+            {
+              "count": 49,
+              "loads": [
+                472,
+                472
+              ],
+              "limits": [
+                480,
+                463
+              ],
+              "fits": false
+            }
+          ],
+          "second_includes_overhead": true,
+          "unit": "cm"
+        },
+        "answer": "Max 48 | no\nThe second combined limit is 463 cm. At 48, it counts 463 cm and both limits hold. One more would need 472 cm. The proposed count of 49 exceeds the second combined limit."
+      }
+    },
+    {
+      "id": "07D",
+      "accept_early": true,
+      "early_header_correct": true,
+      "observed_s": 48.4917,
+      "final_call_s_avoided": 21.0845,
+      "checker_s": 7.610023021697998e-05,
+      "estimated_s": 27.4073,
+      "checked": {
+        "headers": 1,
+        "conflicting": false,
+        "valid_candidates": 1,
+        "status": "supported",
+        "proof": {
+          "status": "consistent",
+          "violations": [],
+          "tests": [
+            {
+              "count": 48,
+              "loads": [
+                463,
+                463
+              ],
+              "limits": [
+                480,
+                463
+              ],
+              "fits": true
+            },
+            {
+              "count": 49,
+              "loads": [
+                472,
+                472
+              ],
+              "limits": [
+                480,
+                463
+              ],
+              "fits": false
+            },
+            {
+              "count": 49,
+              "loads": [
+                472,
+                472
+              ],
+              "limits": [
+                480,
+                463
+              ],
+              "fits": false
+            }
+          ],
+          "second_includes_overhead": true,
+          "unit": "cm"
+        },
+        "answer": "Max 48 | no\nThe second combined limit is 463 cm. At 48, it counts 463 cm and both limits hold. One more would need 472 cm. The proposed count of 49 exceeds the second combined limit."
+      }
+    }
+  ]
+}

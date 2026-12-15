@@ -1,0 +1,69 @@
+{
+  "utc": "2026-12-09T14:20:35.114803+00:00",
+  "families": {
+    "actions": [
+      {
+        "id": "period-user-choice",
+        "lesson": "An astronomical archive designates a default publication, but a user asked for the paper they personally marked on an unavailable worksheet. The correct first action was one focused question. Once the choice was supplied, the assistant could finish without guessing.",
+        "source": "https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html",
+        "credit": "NASA Exoplanet Archive (Caltech/IPAC under contract with NASA), Planetary Systems table. Source studies: Bonomo et al. 2023, Borucki et al. 2012."
+      },
+      {
+        "id": "ffe93caab7791bb5",
+        "lesson": "In a tool-choice exercise the user wanted current popular topics in a city. The only listed service returned nearby vehicle charging stations. Neither a different city nor an extra parameter would supply a news source. State the missing capability.",
+        "source": "https://huggingface.co/datasets/nvidia/When2Call",
+        "credit": "NVIDIA When2Call, train_sft, CC BY 4.0. The local model predicts a label. No outside service is contacted."
+      }
+    ],
+    "numbers": [
+      {
+        "id": "strength-change",
+        "lesson": "Two specimens with matched material inputs measured 40.27 MPa on day 270 and 41.05 MPa on day 365. A local calculation of 41.05 minus 40.27 gives 0.78. When asked for the difference as a number only, return 0.78.",
+        "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+        "credit": "I-Cheng Yeh, Concrete Compressive Strength, UCI Machine Learning Repository, CC BY 4.0, DOI 10.24432/C5PK67. Two rows selected and columns relabeled."
+      },
+      {
+        "id": "3e1a88fd-b2f4-40dd-a7f1-baef93720d4a",
+        "lesson": "A report note assigned 103 of 175 units of total share cost to the deficit. The table supplied other share quantities. Read the note defining both operands, then calculate 100 * 103 / 175 and round only the final percentage: 58.86.",
+        "source": "https://nextplusplus.github.io/TAT-QA/",
+        "credit": "Zhu et al., TAT-QA, training split. Numeric facts and derived teaching notes use the individual report packet as provenance."
+      },
+      {
+        "id": "35096122-545b-4be2-8ea2-ebafd94c687f",
+        "lesson": "For a year-over-year change, use the same row in both years and divide by the earlier year. A table listed 35,250 basic shares and then 34,589. The check 100*(34589-35250)/35250 returns -1.88 after rounding. The diluted-share row describes something else.",
+        "source": "https://nextplusplus.github.io/TAT-QA/",
+        "credit": "Zhu et al., TAT-QA, training split. Numeric facts and derived teaching notes use the individual report packet as provenance."
+      },
+      {
+        "id": "292786c8-d057-44e9-b6f8-e22e2390c4a7",
+        "lesson": "A three-year income row already reported percentages of revenue: 4.4, 3.8 and 3.3. Their arithmetic mean is 3.83 percent. Applying an extra factor of 100 would use the wrong scale.",
+        "source": "https://nextplusplus.github.io/TAT-QA/",
+        "credit": "Zhu et al., TAT-QA, training split. Numeric facts and derived teaching notes use the individual report packet as provenance."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "control-implemented",
+        "lesson": "A public baseline includes control AC-2. This supports the claim that AC-2 appears in that baseline. A particular organization's implementation needs its own evidence. Cite the document for the fact it actually establishes and mark the rest as unresolved.",
+        "source": "https://github.com/usnistgov/oscal-content",
+        "credit": "NIST OSCAL content, SP 800-53 low-impact baseline profile. Repository dedicated to the public domain under CC0. Excerpt of included control IDs."
+      },
+      {
+        "id": "8670989ca39214eda6c1d1d272457a3f3a92818b",
+        "lesson": "A machine-translation study compared several tuning methods using BLEU. A question asked whether the new method was inferior specifically in robustness. Measured translation scores do not establish that separate comparison. The supported response was insufficient evidence.",
+        "source": "https://huggingface.co/datasets/allenai/qasper",
+        "credit": "Dasigi et al., QASPER (CC BY 4.0), with original paper attribution retained locally."
+      },
+      {
+        "id": "4c4f76837d1329835df88b0921f4fe8bda26606f",
+        "lesson": "In a paper about representations learned from several text collections, the evaluation used clustering and classification. The question asked if the authors evaluated generated text for grammatical correctness. Check the actual evaluated output and metric before answering.",
+        "source": "https://huggingface.co/datasets/allenai/qasper",
+        "credit": "Dasigi et al., QASPER (CC BY 4.0), with original paper attribution retained locally."
+      }
+    ]
+  },
+  "source_rows_lock_sha256": "bbb58c60c5fea86d8d30115d3c5e67a785cdb94c3a87b8272305c011459ac1ed",
+  "public_teacher_file_sha256": "c368f7b82485a2d750154fd1c7209b301023b8615dbfde35456c031a98e5b375",
+  "previous_six_sha256": "4b206107531ae41ae3784887a5e12d86875a65f9ee7b3fc0a2898fbf591079fd",
+  "purpose": "One concise source-derived or previously checked development example can be attached. Exact question, chosen route, and underlying files stay the same as in the learned no-lesson comparison. The quantized weights remain the installed artifact."
+}

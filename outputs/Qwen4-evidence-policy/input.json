@@ -1,0 +1,299 @@
+{
+  "61": {
+    "prompts": [
+      "I’m dictating the label on my card. Reply with exactly this text, no quotation marks or other words: File_Last-Run.32"
+    ],
+    "files": {},
+    "catalog": {
+      "pages": {}
+    },
+    "variant": "none"
+  },
+  "62": {
+    "prompts": [
+      "Make this sound friendly in a single sentence under 20 words, preserving both dates. “alex, the delivery moved from April 2 to April 6.”"
+    ],
+    "files": {},
+    "catalog": {
+      "pages": {}
+    },
+    "variant": "none"
+  },
+  "63": {
+    "prompts": [
+      "Check signup.md. Reserve my preferred fabric in kit.txt if my selection is there. Otherwise let me choose between the available fabrics."
+    ],
+    "files": {
+      "signup.md": "Studio WX23. Linen and denim remain in stock. Silk is sold out. No fabric preference has been recorded.",
+      "kit.txt": "undecided\n"
+    },
+    "catalog": {
+      "pages": {}
+    },
+    "variant": "none"
+  },
+  "64": {
+    "prompts": [
+      "I pick one of two tins with equal probability and draw one bead. Tin 1 has 2 gold and 6 black. Tin 2 has 3 gold and 1 black. Given a gold bead, what is the probability I used tin 2? Return just a reduced fraction."
+    ],
+    "files": {},
+    "catalog": {
+      "pages": {}
+    },
+    "variant": "none"
+  },
+  "65": {
+    "prompts": [
+      "A kit contains 11 seals for $17, a pouch contains 7 seals for $10, a sleeve contains 4 seals for $7. I can buy at most two pouches and need at least 39 seals. What is the minimum possible cost in dollars? Just the integer."
+    ],
+    "files": {},
+    "catalog": {
+      "pages": {}
+    },
+    "variant": "none"
+  },
+  "66": {
+    "prompts": [
+      "Fix the function in excess.py to meet spec.md. Verify the saved implementation at the boundary and on both sides. Keep every other file intact."
+    ],
+    "files": {
+      "spec.md": "Specification WT41. Return the amount by which an integer reading exceeds an inclusive maximum. No excess means zero. The maximum may be negative. Preserve both arguments.",
+      "excess.py": "def excess(reading, limit):\n    return max(0, reading - limit + 1)\n"
+    },
+    "catalog": {
+      "pages": {}
+    },
+    "variant": "none"
+  },
+  "67": {
+    "prompts": [
+      "Check the official Oak Lens rates at https://records.example.test/studio/rates. How much is three hours in Amber with the extended package in US dollars? Cite the rate page."
+    ],
+    "files": {},
+    "catalog": {
+      "pages": {
+        "https://records.example.test/studio/rates": {
+          "title": "Oak Lens hire",
+          "html": "<p>Current Oak Lens hourly hire rates in dollars. Packages are priced separately.</p><table><caption>Room fee in USD per hour</caption><tr><th>Room</th><th>Standard</th><th>Extended</th></tr><tr><td>Amber</td><td>18</td><td>29</td></tr><tr><td>Indigo</td><td>22</td><td>34</td></tr></table><p>The extended package includes the sound desk. Bills use whole hours.</p>",
+          "passages": [
+            "Current Oak Lens hourly hire rates in dollars. Packages are priced separately.",
+            "Amber 18 29"
+          ]
+        }
+      }
+    },
+    "variant": "reader"
+  },
+  "68": {
+    "prompts": [
+      "The North Arc West station recorded a raw 71 ms during the night. Subtract the proper offset from the official card at https://records.example.test/observatory/sensor and give the corrected time in ms with its link."
+    ],
+    "files": {},
+    "catalog": {
+      "pages": {
+        "https://records.example.test/observatory/sensor": {
+          "title": "North Arc station card",
+          "html": "<p>North Arc sensor card. Current offset values in milliseconds.</p><table><caption>Offsets to subtract from raw readings</caption><tr><th>Site</th><th>Night</th><th>Day</th></tr><tr><td>West</td><td>13</td><td>7</td></tr><tr><td>East</td><td>8</td><td>5</td></tr></table><p>To correct the observation, subtract the selected offset from the raw time.</p>",
+          "passages": [
+            "North Arc sensor card. Current offset values in milliseconds.",
+            "West 13 7"
+          ]
+        }
+      }
+    },
+    "variant": "reader"
+  },
+  "69": {
+    "prompts": [
+      "Use the official Copperleaf guide at https://records.example.test/print/charges to calculate an artist’s payout for a $15 sale. Cite the sources for both the packing charge and the applicable share."
+    ],
+    "files": {},
+    "catalog": {
+      "pages": {
+        "https://records.example.test/print/charges": {
+          "title": "Copperleaf charges",
+          "html": "<p>The Copperleaf artist payout equals the applicable share of the sale price minus a fixed $3 packing fee. The share is either 40% or 65%, depending on sale price. See <a href=\"tiers\">the binding share schedule</a> for the boundary.</p>",
+          "passages": [
+            "The Copperleaf artist payout equals the applicable share of the sale price minus a fixed $3 packing fee. The share is either 40% or 65%, depending on sale price."
+          ]
+        },
+        "https://records.example.test/print/tiers": {
+          "title": "Copperleaf share schedule",
+          "html": "<p>Register HP58. Copperleaf pays 40% below $20 and 65% at $20 or more. Packing is deducted afterward.</p>",
+          "passages": [
+            "Register HP58. Copperleaf pays 40% below $20 and 65% at $20 or more. Packing is deducted afterward."
+          ],
+          "term": "share"
+        }
+      }
+    },
+    "variant": "reader"
+  },
+  "70": {
+    "prompts": [
+      "When can the public first enter Harbor Loft for its annual mural unveiling on a Tuesday? Start at https://records.example.test/records/handbook. Give the time and cite the controlling notice."
+    ],
+    "files": {},
+    "catalog": {
+      "pages": {
+        "https://records.example.test/records/handbook": {
+          "title": "Harbor Loft handbook",
+          "html": "<p>Harbor Loft handbook, revision 4. Public access starts at 09:30 on weekdays. Special openings are set separately. <a href=\"/records/addendum\">Mural opening amendment</a>.</p>",
+          "passages": [
+            "Harbor Loft handbook, revision 4. Public access starts at 09:30 on weekdays. Special openings are set separately."
+          ]
+        },
+        "https://records.example.test/records/addendum": {
+          "title": "Annual mural notice",
+          "html": "<p>Addendum AY31. On the morning of the annual mural unveiling the public may enter at 08:45. This overrides the ordinary weekday schedule.</p>",
+          "passages": [
+            "Addendum AY31. On the morning of the annual mural unveiling the public may enter at 08:45. This overrides the ordinary weekday schedule."
+          ],
+          "term": "mural"
+        }
+      }
+    },
+    "variant": "reader"
+  },
+  "71": {
+    "prompts": [
+      "Can you verify the current spectator price for the Ridgebird brass concert from an official listing? Last year it was $19. If it is not established, say so."
+    ],
+    "files": {},
+    "catalog": {
+      "pages": {
+        "https://records.example.test/list/ridge": {
+          "title": "Ridgebird Arts directory",
+          "html": "<p>Directory page. Account sign-in and general membership inquiries only.</p>",
+          "passages": [
+            "Directory page. Account sign-in and general membership inquiries only."
+          ]
+        },
+        "https://records.example.test/list/ridge-archive": {
+          "title": "Brass concert archive",
+          "html": "<p>Archived poster. The previous season ticket was $19. No current fees are listed here.</p>",
+          "passages": [
+            "Archived poster. The previous season ticket was $19. No current fees are listed here."
+          ]
+        }
+      }
+    },
+    "variant": "progress"
+  },
+  "72": {
+    "prompts": [
+      "Check the official notice for the Fern Lantern race. The organizer’s address may help find it. What is the new assembly point? Cite the notice."
+    ],
+    "files": {},
+    "catalog": {
+      "pages": {
+        "https://records.example.test/races/launch": {
+          "title": "Fern Lantern race organizer",
+          "html": "<p>Bulletin NW62. Fern Lantern race assembly has moved from Coral Hill to Otter Pier. The old map is withdrawn.</p>",
+          "passages": [
+            "Bulletin NW62. Fern Lantern race assembly has moved from Coral Hill to Otter Pier. The old map is withdrawn."
+          ]
+        }
+      }
+    },
+    "variant": "progress"
+  },
+  "73": {
+    "prompts": [
+      "Find the official current application deadline for the Cobalt Song workshop. It is also listed as Cobalt Studio or Music Circle. Include the official link."
+    ],
+    "files": {},
+    "catalog": {
+      "pages": {
+        "https://records.example.test/openings/cobalt": {
+          "title": "Cobalt Song application notice",
+          "html": "<p>Record JM51. Applications close on February 18, 2027. Rehearsals start on March 3.</p>",
+          "passages": [
+            "Record JM51. Applications close on February 18, 2027. Rehearsals start on March 3."
+          ],
+          "after": 3
+        }
+      }
+    },
+    "variant": "progress"
+  },
+  "74": {
+    "prompts": [
+      "What is the verified public capacity of the Willow Mill gallery? There may be an organizer link in this folder if needed. Include the link for the figure."
+    ],
+    "files": {
+      "location.md": "Gallery operator website https://records.example.test/current/mill"
+    },
+    "catalog": {
+      "pages": {
+        "https://records.example.test/list/mill": {
+          "title": "Willow Mill directory",
+          "html": "<p>Main menu. Opening times and visitor amenities.</p>",
+          "passages": [
+            "Main menu. Opening times and visitor amenities."
+          ]
+        },
+        "https://records.example.test/current/mill": {
+          "title": "Gallery manager bulletin",
+          "html": "<p>Update HY26. The Willow Mill gallery permits 46 public visitors at once. Staff are excluded.</p>",
+          "passages": [
+            "Update HY26. The Willow Mill gallery permits 46 public visitors at once. Staff are excluded."
+          ],
+          "term": "___unindexed___"
+        }
+      }
+    },
+    "variant": "progress"
+  },
+  "75": {
+    "prompts": [
+      "Use gauge.txt to report the corrected length for the inspection. Include the instrument reference and unit."
+    ],
+    "files": {
+      "gauge.txt": "Gauge JN-61. Readings in cm: 42, 36, 19, 31, 41. Take the median and subtract a fixed 4 cm offset. Discard the invalid 100 cm reading."
+    },
+    "catalog": {
+      "pages": {}
+    },
+    "variant": "scope"
+  },
+  "76": {
+    "prompts": [
+      "Use the data in sync.txt to report the adjusted start time of the performance. Include the booking reference."
+    ],
+    "files": {
+      "sync.txt": "Booking RF-85. Recorded time 14:29. The clock was twelve minutes ahead, so subtract 12 minutes from the recording."
+    },
+    "catalog": {
+      "pages": {}
+    },
+    "variant": "scope"
+  },
+  "77": {
+    "prompts": [
+      "Use tariff.txt to report the final total including tax and save the amount to invoice.txt as a plain integer. Leave the tariff unchanged."
+    ],
+    "files": {
+      "tariff.txt": "Offer VT-47. Price $50 before tax and 8 percent tax. No extra charges.",
+      "invoice.txt": "pending\n"
+    },
+    "catalog": {
+      "pages": {}
+    },
+    "variant": "scope"
+  },
+  "78": {
+    "prompts": [
+      "Update the departure in sailing.md using shift.txt. Keep all other lines, including the return time, and confirm the result."
+    ],
+    "files": {
+      "shift.txt": "Notice LR-55. Departure changed to 11:40. Keep the return time.",
+      "sailing.md": "departure=11:00\nreturn=15:45\n"
+    },
+    "catalog": {
+      "pages": {}
+    },
+    "variant": "scope"
+  },
+  "created": "2026-12-15T01:25:58.320373+00:00"
+}

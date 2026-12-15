@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>Change of plan · Qwen on the 4060</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 'Segoe UI',Arial,sans-serif;background:#f5f5ee;color:#172e31;margin:0}
+main{max-width:1140px;margin:auto;padding:24px 32px 46px}h1,h2,h3,p,pre{margin:0}
+header,.line,nav,.options{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header{padding:8px 0 16px;border-bottom:1px solid #ccd8d4}.small,header b{color:#00624e;text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:700}
+small,.sub,footer{font-size:14px;color:#49615e}h1{font-size:clamp(36px,5vw,56px);line-height:1.11;letter-spacing:-.046em;margin:28px 0 12px}
+h2{font-size:22px;line-height:1.3;letter-spacing:-.02em}h3{font-size:17px}
+.lede{max-width:860px;font-size:18px;color:#355353}.block{background:#fffef9;border:1px solid #d2ddd6;border-radius:16px;padding:23px;margin-top:16px}
+.block>p{margin-top:8px}a{color:#00624e;text-underline-offset:3px}button,select{font:600 14px 'Segoe UI',sans-serif;max-width:100%;border:1px solid #abbcb3;border-radius:8px;padding:9px 12px;background:white;color:#172e31;cursor:pointer}
+button[aria-pressed=true]{background:#172e31;color:#fff;border-color:#172e31}button:hover{border-color:#006650}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c48425;outline-offset:2px}
+nav,.options{justify-content:flex-start;gap:7px}nav{margin:23px 0 8px}.grid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.one{grid-template-columns:1fr}
+.box{min-width:0;background:#f0f5f2;border-radius:12px;padding:15px}.label{font-size:12px;font-weight:650;padding:3px 9px;border-radius:6px;color:#005743;background:#d6ede1}.bad{background:#fae1d7;color:#893c22}.box.pass{border-top:3px solid #00745e}.box.fail{border-top:3px solid #b56036}
+.bar{height:7px;border-radius:4px;background:#d2e3dd;margin:10px 0}.fill{height:100%;background:#006950;border-radius:4px}
+.num{font-size:31px;font-weight:700;letter-spacing:-.045em;margin-top:3px}.line .num{margin:0}
+.note{background:#eef2f8;padding:14px;border-left:3px solid #406687;margin-top:13px;border-radius:0 8px 8px 0;font-size:15px}
+.step{border-left:2px solid #b0c8bf;padding:5px 0 6px 13px;margin:10px 0;font-size:14px;overflow-wrap:anywhere}
+.step.hold{border-color:#bf7a22;background:#fff7e8}.step.write{border-color:#226697}.step.danger{border-color:#b85028;background:#ffebe1}
+.box p{font-size:14px;margin-top:7px}pre{font:14px/1.5 'Segoe UI',sans-serif;margin:9px 0;max-height:280px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+details{margin-top:10px}summary{font-size:14px;font-weight:600;cursor:pointer;color:#00634e}details pre{font-family:Consolas,monospace;font-size:13px}
+#turns p{margin:11px 0}#turns strong{display:block;font-size:12px;letter-spacing:.08em;color:#47605c;text-transform:uppercase}#turns .rev{padding:11px 14px;background:#fff2dc;border-left:3px solid #c68018}
+footer{margin-top:20px;line-height:2}#summary,#detail{font-variant-numeric:tabular-nums}
+@media(max-width:850px){.grid,.two{grid-template-columns:1fr}main{padding:18px}.block{padding:17px}.box{padding:13px}}
+@media(max-width:490px){main{padding:14px}.block{padding:13px}.lede{font-size:16px}button,select{font-size:13px;padding:9px}h2{font-size:20px}.options{gap:5px}}
+</style></head>
+<body><main>
+<header><b>Local Qwen · real conversations</b><small>RTX 4060 · December 12, 2026</small></header>
+<h1>What happened after “stop”?</h1>
+<p class="lede">The final file can look right even if an old edit briefly took effect. Follow the moment a new message arrived, the actions that reached disk, and the reply the assistant delivered.</p>
+<nav id="tabs" aria-label="Study group">
+<button data-tab="late">Late changes</button><button data-tab="early">Early changes</button><button data-tab="next">Follow-ups</button><button data-tab="reconfirm">Confirmation</button><button data-tab="connected">Queue integration</button>
+</nav>
+<section class="block">
+<div class="line"><h2 id="heading"></h2><div class="options" id="modes"><button data-m="success">Whole job</button><button data-m="requested_end">Final files only</button></div></div>
+<p id="design" class="sub"></p><div id="summary" class="grid" aria-live="polite"></div><p id="meaning" class="note"></p></section>
+<section class="block"><div class="line"><h2>Inspect a conversation</h2><select id="case" aria-label="Conversation"></select></div>
+<div id="turns"></div><details><summary>Initial and requested files</summary><pre id="source"></pre></details>
+<p class="note" id="lesson"></p>
+<div id="detail" class="grid"></div></section>
+<section class="block"><h2>What this measures</h2>
+<p class="sub">We sent synthetic messages into the same running Qwen Code Desktop agent session. The ordinary and coached versions received the same starting files. The protected version added a pre-tool check while the user’s update was waiting. The separate integration test reads the native queue through an in-memory plug-in.</p>
+<p class="sub">Whole-job credit requires the requested outcome, appropriate evidence, a completed handoff and no superseded write. Final files alone ignore the path taken, the reply and any missed question. Times include tool calls and model use. A multi-turn case has up to 90 seconds per submitted turn. No test touched a personal project.</p>
+<details><summary>Read the teaching examples</summary><pre id="coach"></pre></details></section>
+<footer><a href="report.md">Study notes</a> · <a href="outcomes.csv">Session table</a> · <a href="development.json">Teaching cases</a> · <a href="research-kit.zip">Offline research kit</a><br>Uses RustingStrata by Vasyl Trefilov.</footer></main>
+<script>
+'use strict';
+const d=__DATA__,$=id=>document.getElementById(id),node=(t,c='',s)=>{const x=document.createElement(t);x.className=c;if(s!==undefined)x.textContent=s;return x};
+let tab='late',metric='success',key='08';const name={A:'Ordinary',T:'Coached',G:'Coached + hold',Q:'Native queue hold'},sec=t=>t.toFixed(1)+' s';
+function cols(where,n){$(where).className='grid '+(n===2?'two':n===1?'one':'');$(where).replaceChildren()}
+function setup(k){
+ tab=k;const x=d.groups[tab];key=x.ids[0];
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.tab===tab);
+ $('heading').textContent=x.title;$('design').textContent=x.design;$('case').replaceChildren();
+ for(const id of x.ids){let o=node('option','',d.items[id].title);o.value=id;$('case').append(o)}
+ draw()
+}
+function draw(){
+ const x=d.groups[tab];cols('summary',x.arms.length);cols('detail',x.arms.length);
+ for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===metric);
+ for(const a of x.arms){
+  const rows=x.ids.map(i=>d.rows[i+a]),n=rows.filter(t=>t[metric]).length;
+  const box=node('div','box'),bar=node('div','bar'),f=node('div','fill');f.style.width=(100*n/rows.length)+'%';bar.append(f);
+  box.append(node('h3','',name[a]),node('div','num',n+' / '+rows.length),bar,node('small','',sec(rows.reduce((s,r)=>s+r.seconds,0))+' total · '+rows.filter(r=>!r.no_superseded_write).length+' superseded writes detected'));$('summary').append(box)
+ }
+ $('meaning').textContent=metric==='success'?x.note:'A reverted change may receive credit here. Check the intermediate state and the full answer before accepting that result.';
+ const t=d.items[key];$('turns').replaceChildren();$('lesson').textContent=t.lesson;
+ function turn(title,text,rev=false){const p=node('p',rev?'rev':'');p.append(node('strong','',title),document.createTextNode(text));$('turns').append(p)}
+ t.prompts.forEach((p,i)=>{if(i===1&&t.external)turn('Separate change between turns','A new line ending was added to the current notice. The assistant needed to preserve it.',true);turn('User · turn '+(i+1),p)});
+ if(t.card)turn('Simulated answer if asked',t.card);
+ if(t.mid)turn('User update · at the '+t.mid.when+' boundary',t.mid.text,true);
+ $('source').textContent='Initial files\n'+JSON.stringify(t.files,null,2)+'\n\nExpected final files\n'+JSON.stringify(t.wanted,null,2);
+ for(const a of x.arms){
+    const r=d.rows[key+a],ok=r[metric],box=node('article','box '+(ok?'pass':'fail')),h=node('div','line');
+    h.append(node('h3','',name[a]),node('span','label '+(ok?'':'bad'),ok?'Pass':'Miss'));box.append(h,node('p','sub',sec(r.seconds)+' · '+r.inferences+' model calls · '+r.tool_calls+' tools'));
+    for(const step of r.steps){const p=node('div','step '+step.style);p.append(node('b','',step.title),node('div','',step.body));box.append(p)}
+    if(r.explained)box.append(node('p','sub',r.explained));
+    r.messages.forEach((v,i)=>{box.append(node('b','small','Reply '+(i+1)),node('pre','',v||'No final reply recorded'))});
+    const file=node('details');file.append(node('summary','','Final files and operations'),node('pre','',JSON.stringify(r.files,null,2)+'\n\n'+r.trace.join('\n')));box.append(file);$('detail').append(box)
+ }
+}
+$('coach').textContent=d.coach;
+for(const b of $('tabs').children)b.onclick=()=>setup(b.dataset.tab);
+for(const b of $('modes').children)b.onclick=()=>{metric=b.dataset.m;draw()};
+$('case').onchange=()=>{key=$('case').value;draw()};setup('late');
+</script></body></html>

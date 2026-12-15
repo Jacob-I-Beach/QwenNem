@@ -1,0 +1,55 @@
+{
+  "probes": 162,
+  "original": "04H",
+  "result": {
+    "state": "derived",
+    "text": "Max 28 | yes\nThe second combined limit is 2,741 cents. At 28, it counts 2,670 cents and both limits hold. One more would need 2,753 cents. The proposed count of 28 fits both limits.",
+    "audit": {
+      "status": "consistent",
+      "violations": [],
+      "tests": [
+        {
+          "count": 28,
+          "loads": [
+            2670,
+            2670
+          ],
+          "limits": [
+            2819,
+            2741
+          ],
+          "fits": true
+        },
+        {
+          "count": 29,
+          "loads": [
+            2753,
+            2753
+          ],
+          "limits": [
+            2819,
+            2741
+          ],
+          "fits": false
+        },
+        {
+          "count": 28,
+          "loads": [
+            2670,
+            2670
+          ],
+          "limits": [
+            2819,
+            2741
+          ],
+          "fits": true
+        }
+      ],
+      "second_includes_overhead": true,
+      "unit": "cents"
+    }
+  },
+  "source": "Only the observed CSV was used for the independent calculation. No primary score was changed.",
+  "native_fixture": "Two invalid scripted candidate answers intercepted in an isolated Desktop session. Observed original CSV, delivered the independently checked maximum, no live model calls.",
+  "output": "Max 28 | yes\nThe second combined limit is 2,741 cents. At 28, it counts 2,670 cents and both limits hold. One more would need 2,753 cents. The proposed count of 28 fits both limits."
+}

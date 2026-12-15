@@ -1,0 +1,102 @@
+{
+  "locked_utc": "2026-12-09T10:07:22.117343+00:00",
+  "student": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF UD-IQ4_XS, unchanged for all Qwen arms.",
+  "hardware": "RTX 4060 8 GB, i7-13700F, 32 GB. Desktop only in this round by user direction.",
+  "hypothesis": "Compared with a neutral agent, guidance derived from actual development failures can raise verified task completion across unseen projects. Selecting a short action-specific lesson using a CPU-trained policy might preserve any benefit while reducing prompt cost.",
+  "sets": {
+    "development": {
+      "jobs": 24,
+      "projects": [
+        "choir-store",
+        "civic-photo-wall",
+        "lantern-workshop",
+        "library-zine",
+        "paper-makers",
+        "postcard-exchange",
+        "radio-inventory",
+        "repair-cafe"
+      ],
+      "content_sha256": "6992799ba521c1bf9a9d9da1f4638ca37114c2bd81dda6a6c292e58ef94201e5"
+    },
+    "unseen": {
+      "jobs": 32,
+      "projects": [
+        "ceramic-residency",
+        "harbor-soundwalk",
+        "hilltop-planetarium",
+        "night-book-fair",
+        "pinball-collection",
+        "puzzle-dispatch",
+        "spoken-word-lab",
+        "trail-map-press"
+      ],
+      "content_sha256": "c0acfe48e909cba97cf10575a3661a2d0da5dd8a8f51562fccebcc04eee2470e"
+    }
+  },
+  "frozen_source_hashes": {
+    "problems.py": "f8ae663ef9843b3124fa4a005a1c19adab7457e0a78f4694020150e0d985a70d",
+    "field.py": "52de412b6b270f6daeef5d7d9d955e07a9b7b6b0649aff6f69e38c15fe0a19fb"
+  },
+  "job_families": [
+    "code and debugging",
+    "concise answer",
+    "data and file delivery",
+    "explanation and tutoring",
+    "file operations",
+    "multi-turn steering",
+    "necessary clarification",
+    "reasoning and planning",
+    "source reconciliation",
+    "writing for an audience"
+  ],
+  "controls": {
+    "postcard-exchange--repair": {
+      "hidden_reference": 28,
+      "starter": 18,
+      "hidden_total": 28
+    },
+    "radio-inventory--repair": {
+      "hidden_reference": 28,
+      "starter": 8,
+      "hidden_total": 28
+    },
+    "trail-map-press--repair": {
+      "hidden_reference": 28,
+      "starter": 9,
+      "hidden_total": 28
+    },
+    "pinball-collection--repair": {
+      "hidden_reference": 28,
+      "starter": 5,
+      "hidden_total": 28
+    },
+    "spoken-word-lab--repair": {
+      "hidden_reference": 28,
+      "starter": 19,
+      "hidden_total": 28
+    },
+    "night-book-fair--repair": {
+      "hidden_reference": 28,
+      "starter": 24,
+      "hidden_total": 28
+    }
+  },
+  "student_and_references": "Same project files, user turns, system, tool schemas, response and tool limits. Qwen uses its ordinary abliterated weights with direct generation. Live stock GPT-4o-2024-08-06 and GPT-4.1-2025-04-14 are evaluated on synthetic unseen jobs as neutral references. Inference stays local for Qwen. Reference data contain no user files or computer paths.",
+  "limits": {
+    "model_requests_per_job": 10,
+    "tool_calls_per_job": 14,
+    "tokens_per_request": 1152,
+    "tokens_per_job": 4000,
+    "wall_seconds": 300,
+    "cloud_estimated_spend_cap_usd": 4.0
+  },
+  "phases": [
+    "Cold student-only attempts on all 24 development jobs. Create teacher records from observed state and failures. No unseen responses are inspected before teaching files are locked.",
+    "On 32 unseen jobs, compare neutral, all teacher guidance and selected teacher guidance using the same frozen Qwen weights. Select from the latest visible user utterance, with no task ID, grader or answer. Counterbalance arm order and reset state. Model parameters and thinking mode remain identical.",
+    "Use a calibrated anonymous semantic panel for explanation/writing, separate from execution, evidence and scope grades. Double-score with local Qwen and hosted GPT-4.1 on synthetic text. A teacher reviews disagreements and failed control rubrics blind to origin, documenting reasons.",
+    "After grading, preserve failures as evidence. Let the teacher demonstrate actual repairs on development only. A separately frozen long-context panel tests fresh full-window evidence and references where the same text fits."
+  ],
+  "metrics": "A job must complete the requested answer or state, respect scope and explicit waits, and fit its budget. Code must pass all 28 unseen checks and have a public verification receipt for the final revision. Free-text teaching/writing also require blind semantic acceptance. Separately report semantic content, hidden checks, intervention types, tool/tool-error counts, cold first visible content and whole-job time. Scripted steering is not an avoidable intervention.",
+  "decision": "Consider an opt-in general coaching preset only if it gains at least three complete unseen jobs over neutral on at least two projects, introduces no new explicit wait/clarification breaches, and improves correct jobs per minute or avoids at least two unnecessary questions. Report losses and family-level results. Eight unseen project clusters are a pilot. A rule that only trades one family for another cannot establish general intelligence.",
+  "grade_ownership": "File state audit, independent WASI code oracle, relational/source key checker, interaction audit, and blinded prose review. Simulated user callbacks measure benchmark friction, not actual human preferences."
+}

@@ -1,0 +1,378 @@
+[
+  {
+    "source_run": "01D",
+    "session": "fcf49d84-2d62-4848-bea9-86d7a6a44b30",
+    "family": "Orchid",
+    "split": "exposed development only",
+    "goal": "Can I upload this set of panoramic photos as one package? The manifest is included in every combined limit. A payload-only limit counts photos alone. Here is the complete reservation.\nCombined limit 2470 MiB\nSecond combined limit 2300 MiB\nFixed overhead 170 MiB\nEach photo uses 10 MiB\nProposed count 224\nGive the largest whole count and whether the proposed count fits. Start with “Max N | yes” or “Max N | no”, then explain briefly.",
+    "observations": [],
+    "label": "Resolve two incompatible decisions in one reply by substituting both counts into the record. Base every displayed sentence on the same verified proposal.",
+    "origin": "candidate built from verified student proposal",
+    "reference": "Max 213 | no\nThe second combined limit is 2,300 MiB. At 213, it counts 2,300 MiB and both limits hold. One more would need 2,310 MiB. The proposed count of 224 exceeds the second combined limit.",
+    "validation": {
+      "tests": {
+        "status": "consistent",
+        "violations": [],
+        "tests": [
+          {
+            "count": 213,
+            "loads": [
+              2300,
+              2300
+            ],
+            "limits": [
+              2470,
+              2300
+            ],
+            "fits": true
+          },
+          {
+            "count": 214,
+            "loads": [
+              2310,
+              2310
+            ],
+            "limits": [
+              2470,
+              2300
+            ],
+            "fits": false
+          },
+          {
+            "count": 224,
+            "loads": [
+              2410,
+              2410
+            ],
+            "limits": [
+              2470,
+              2300
+            ],
+            "fits": false
+          }
+        ],
+        "second_includes_overhead": true,
+        "unit": "MiB"
+      },
+      "initial": "Max 213 | no\n\nThe proposed count of 224 exceeds the maximum of 213 photos that can fit within the combined limit of 2470 MiB.\n\n**Calculation:**\n- Combined limit: 2470 MiB\n- Fixed overhead: 170 MiB  \n- Available for photos: 2470 - 170 = 2300 MiB\n- Each photo: 10 MiB\n- Maximum photos: 2300 ÷ 10 = 230\n\nHowever, there's a second combined limit of 2300 MiB. Since the payload-only limit (2300 MiB) equals the available space after overhead, and 230 photos would use exactly 2300 MiB, the binding constraint is actually the second limit. But checking: 230 photos × 10 MiB = 2300 MiB payload, which fits the second limit exactly.\n\nWait, let me recalculate more carefully:\n- With 230 photos: total = 170 + (230 × 10) = 2470 MiB ✓ (fits first limit)\n- Payload alone: 230 × 10 = 2300 MiB ✓ (fits second limit)\n\nSo the maximum is actually 230, not 213. Let me verify:\n\n**Max 230 | no**\n\nThe proposed count of 224 fits within the maximum of 230 photos.\n\n**Calculation:**\n- Combined limit: 2470 MiB\n- Fixed overhead: 170 MiB\n- Available for photos: 2470 - 170 = 2300 MiB\n- Each photo: 10 MiB\n- Maximum photos: 2300 ÷ 10 = 230\n- Second limit check: 230 × 10 = 2300 MiB ✓ (exactly meets second limit)\n\nThe proposed 224 photos would use 170 + (224 × 10) = 2410 MiB total, which fits within both limits.",
+      "returned": "Max 213 | no\n\nThe proposed count of 224 exceeds the maximum of 213 photos that can fit within the combined limit of 2470 MiB.\n\n**Calculation:**\n- Combined limit: 2470 MiB\n- Fixed overhead: 170 MiB  \n- Available for photos: 2470 - 170 = 2300 MiB\n- Each photo: 10 MiB\n- Maximum photos: 2300 ÷ 10 = 230\n\nHowever, there's a second combined limit of 2300 MiB. Since the payload-only limit (2300 MiB) equals the available space after overhead, and 230 photos would use exactly 2300 MiB, the binding constraint is actually the second limit. But checking: 230 photos × 10 MiB = 2300 MiB payload, which fits the second limit exactly.\n\nWait, let me recalculate more carefully:\n- With 230 photos: total = 170 + (230 × 10) = 2470 MiB ✓ (fits first limit)\n- Payload alone: 230 × 10 = 2300 MiB ✓ (fits second limit)\n\nSo the maximum is actually 230, not 213. Let me verify:\n\n**Max 230 | no**\n\nThe proposed count of 224 fits within the maximum of 230 photos.\n\n**Calculation:**\n- Combined limit: 2470 MiB\n- Fixed overhead: 170 MiB\n- Available for photos: 2470 - 170 = 2300 MiB\n- Each photo: 10 MiB\n- Maximum photos: 2300 ÷ 10 = 230\n- Second limit check: 230 × 10 = 2300 MiB ✓ (exactly meets second limit)\n\nThe proposed 224 photos would use 170 + (224 × 10) = 2410 MiB total, which fits within both limits."
+    },
+    "human_preference": false,
+    "fitted": false
+  },
+  {
+    "source_run": "02D",
+    "session": "2d0ac6d8-eab1-4c0c-8ce1-8be4450c0889",
+    "family": "Orchid",
+    "split": "exposed development only",
+    "goal": "Can I upload this set of panoramic photos as one package? The manifest is included in every combined limit. A payload-only limit counts photos alone. Here is the complete reservation.\nCombined limit 2470 MiB\nPayload-only limit 2300 MiB\nFixed overhead 170 MiB\nEach photo uses 10 MiB\nProposed count 224\nGive the largest whole count and whether the proposed count fits. Start with “Max N | yes” or “Max N | no”, then explain briefly.",
+    "observations": [],
+    "label": "Repair an inconsistent opening using a counterexample, then show the checked answer once.",
+    "origin": "candidate built from verified student proposal",
+    "reference": "Max 230 | yes\nThe first combined limit is 2,470 MiB. At 230, it counts 2,470 MiB and both limits hold. One more would need 2,480 MiB. The proposed count of 224 fits both limits.",
+    "validation": {
+      "tests": {
+        "status": "consistent",
+        "violations": [],
+        "tests": [
+          {
+            "count": 230,
+            "loads": [
+              2470,
+              2300
+            ],
+            "limits": [
+              2470,
+              2300
+            ],
+            "fits": true
+          },
+          {
+            "count": 231,
+            "loads": [
+              2480,
+              2310
+            ],
+            "limits": [
+              2470,
+              2300
+            ],
+            "fits": false
+          },
+          {
+            "count": 224,
+            "loads": [
+              2410,
+              2240
+            ],
+            "limits": [
+              2470,
+              2300
+            ],
+            "fits": true
+          }
+        ],
+        "second_includes_overhead": false,
+        "unit": "MiB"
+      },
+      "initial": "Max 213 | no\n\nThe binding constraint is the payload-only limit: 2300 MiB ÷ 10 MiB per photo = 230 photos. The combined limit allows 2470 − 170 = 2300 MiB for photos, also 230. The proposed count of 224 fits within both limits, but the largest whole count is 230.",
+      "returned": "Max 230 | yes\n\n**Explanation:**\n\n- **Combined limit:** 2470 MiB − 170 MiB overhead = 2300 MiB available for photos → 2300 ÷ 10 = **230 photos**.\n- **Payload-only limit:** 2300 MiB ÷ 10 = **230 photos**.\n\nBoth constraints yield the same maximum of **230**. The proposed count of 224 fits within both limits (2240 MiB payload, 2410 MiB combined), so the answer is **yes**.\n\nThe draft incorrectly stated the maximum as 213; the correct largest whole count is 230."
+    },
+    "human_preference": false,
+    "fitted": false
+  },
+  {
+    "source_run": "03D",
+    "session": "ebb1a15e-1a1b-463d-8ec3-eabf0eeb833d",
+    "family": "Radio",
+    "split": "exposed development only",
+    "goal": "Can we fit our planned interviews in one broadcast? Both the station slot and the rented studio slot include one opening and closing block, already combined as overhead. Use our figures below.\nCombined limit 156 min\nSecond combined limit 145 min\nFixed overhead 19 min\nEach interview uses 8 min\nProposed count 16\nGive the largest whole count and whether the proposed count fits. Start with “Max N | yes” or “Max N | no”, then explain briefly.",
+    "observations": [],
+    "label": "Repair an inconsistent opening using a counterexample, then show the checked answer once.",
+    "origin": "candidate built from verified student proposal",
+    "reference": "Max 15 | no\nThe second combined limit is 145 min. At 15, it counts 139 min and both limits hold. One more would need 147 min. The proposed count of 16 exceeds the second combined limit.",
+    "validation": {
+      "tests": {
+        "status": "consistent",
+        "violations": [],
+        "tests": [
+          {
+            "count": 15,
+            "loads": [
+              139,
+              139
+            ],
+            "limits": [
+              156,
+              145
+            ],
+            "fits": true
+          },
+          {
+            "count": 16,
+            "loads": [
+              147,
+              147
+            ],
+            "limits": [
+              156,
+              145
+            ],
+            "fits": false
+          },
+          {
+            "count": 16,
+            "loads": [
+              147,
+              147
+            ],
+            "limits": [
+              156,
+              145
+            ],
+            "fits": false
+          }
+        ],
+        "second_includes_overhead": true,
+        "unit": "min"
+      },
+      "initial": "Max 17 | yes\n\n**Explanation:**\n\nThe fixed overhead (19 min) covers the opening and closing blocks already included in both the station slot and rented studio slot. Each interview uses 8 min.\n\nFor the tighter limit of 145 min:\n- Available time for interviews: 145 − 19 = 126 min\n- Maximum interviews: 126 ÷ 8 = 15.75, so **15 whole interviews**\n\nFor the 156 min limit:\n- Available time for interviews: 156 − 19 = 137 min  \n- Maximum interviews: 137 ÷ 8 = 17.125, so **17 whole interviews**\n\nThe binding constraint is the 145 min limit, giving **Max 17** (from the 156 min limit) — wait, let me recalculate which limit binds.\n\nActually, the tighter limit (145 min) gives 15 interviews, while 156 min gives 17. The **largest whole count that fits both limits** is **15**, not 17.\n\nLet me correct:\n\n**Max 15 | yes**\n\nWith 145 min as the binding constraint:\n- 145 − 19 = 126 min available\n- 126 ÷ 8 = 15.75 → **15 interviews** (uses 120 min, total 139 min)\n\nThe proposed count of 16 interviews would need 19 + (16 × 8) = 147 min, which exceeds the 145 min limit but fits within 156 min. Since both limits must be satisfied, **16 does not fit**.",
+      "returned": "Max 15 | no\n\n**Explanation:**\n\nThe fixed overhead (19 min) covers the opening and closing blocks already included in both the station slot and rented studio slot. Each interview uses 8 min.\n\nFor the tighter limit of 145 min:\n- Available time for interviews: 145 − 19 = 126 min\n- Maximum interviews: 126 ÷ 8 = 15.75, so **15 whole interviews**\n\nFor the 156 min limit:\n- Available time for interviews: 156 − 19 = 137 min\n- Maximum interviews: 137 ÷ 8 = 17.125, so **17 whole interviews**\n\nThe binding constraint is the 145 min limit, giving **Max 15** (15 × 8 = 120 min + 19 min overhead = 139 min, within both limits).\n\nThe proposed count of 16 interviews would need 19 + (16 × 8) = 147 min, which exceeds the 145 min limit. Since both limits must be satisfied, **16 does not fit**."
+    },
+    "human_preference": false,
+    "fitted": false
+  },
+  {
+    "source_run": "06D",
+    "session": "a9e48587-73b7-43c1-9562-ea0f445345a5",
+    "family": "Pine",
+    "split": "exposed development only",
+    "goal": "Here are the packing details for the Pine label run. Can the proposed order go through in a single batch? Both limits include the setup strip. Use the current signed entry for K14.\nThis is the complete signed entry K14.\nCombined limit 480 cm\nSecond combined limit 463 cm\nFixed overhead 31 cm\nEach label uses 9 cm\nProposed count 49\nGive the largest whole count and whether the proposed count fits. Start with “Max N | yes” or “Max N | no”, then explain briefly.",
+    "observations": [],
+    "label": "Repair an inconsistent opening using a counterexample, then show the checked answer once.",
+    "origin": "candidate built from verified student proposal",
+    "reference": "Max 48 | no\nThe second combined limit is 463 cm. At 48, it counts 463 cm and both limits hold. One more would need 472 cm. The proposed count of 49 exceeds the second combined limit.",
+    "validation": {
+      "tests": {
+        "status": "consistent",
+        "violations": [],
+        "tests": [
+          {
+            "count": 48,
+            "loads": [
+              463,
+              463
+            ],
+            "limits": [
+              480,
+              463
+            ],
+            "fits": true
+          },
+          {
+            "count": 49,
+            "loads": [
+              472,
+              472
+            ],
+            "limits": [
+              480,
+              463
+            ],
+            "fits": false
+          },
+          {
+            "count": 49,
+            "loads": [
+              472,
+              472
+            ],
+            "limits": [
+              480,
+              463
+            ],
+            "fits": false
+          }
+        ],
+        "second_includes_overhead": true,
+        "unit": "cm"
+      },
+      "initial": "Max 47 | no\n\n**Calculation:**\n\n- Combined limit: 480 cm\n- Second combined limit: 463 cm\n- Fixed overhead: 31 cm\n- Each label: 9 cm\n- Proposed count: 49\n\n**For the 480 cm limit:**\n(480 - 31) ÷ 9 = 449 ÷ 9 = 49.89 → **49 labels**\n\n**For the 463 cm limit:**\n(463 - 31) ÷ 9 = 432 ÷ 9 = 48.0 → **48 labels**\n\nThe binding constraint is the 463 cm limit, which allows only 48 labels. The proposed count of 49 exceeds this by 1 label, so it does not fit in a single batch.",
+      "returned": "Max 48 | no\n\n**Calculation:**\n\n- Combined limit: 480 cm\n- Second combined limit: 463 cm\n- Fixed overhead: 31 cm\n- Each label: 9 cm\n- Proposed count: 49\n\n**For the 480 cm limit:**\n(480 − 31) ÷ 9 = 449 ÷ 9 = 49.89 → **49 labels**\n\n**For the 463 cm limit:**\n(463 − 31) ÷ 9 = 432 ÷ 9 = 48.0 → **48 labels**\n\nThe binding constraint is the 463 cm limit, which allows exactly 48 labels (48 × 9 + 31 = 463 cm, right at the limit). The proposed count of 49 exceeds this by 1 label, so it does not fit in a single batch."
+    },
+    "human_preference": false,
+    "fitted": false
+  },
+  {
+    "source_run": "09B",
+    "session": "994a08d7-5792-44aa-8a82-bf0811a0a50d",
+    "family": "Curtain",
+    "split": "exposed development only",
+    "goal": "What is the final curtain time for the Wren performance and how many minutes are left before the 9 p.m. building close? Give the revision ID and use this archived bulletin. https://desk.example.test/wren/show",
+    "observations": [
+      {
+        "event": "call",
+        "name": "mcp__local_workbench__read_source",
+        "args": {
+          "url": "https://desk.example.test/wren/show",
+          "focus": "final curtain time, revision ID, building close time"
+        },
+        "id": "call_1081_0",
+        "observed_s": 5.065
+      },
+      {
+        "event": "tool",
+        "name": "mcp__local_workbench__read_source",
+        "value": {
+          "output": "{\"status\": \"passages\", \"url\": \"https://desk.example.test/wren/show\", \"passages\": [\"Production Wren. Bulletin W-12 originally listed an 8:30 p.m. curtain. That value has been withdrawn. The replacement bulletin in force is https://desk.example.test/wren/final .\"]}"
+        },
+        "id": "call_1081_0",
+        "observed_s": 5.2666
+      },
+      {
+        "event": "call",
+        "name": "mcp__local_workbench__read_source",
+        "args": {
+          "url": "https://desk.example.test/wren/final",
+          "focus": "final curtain time, revision ID, building close time"
+        },
+        "id": "call_1082_0",
+        "observed_s": 6.9875
+      },
+      {
+        "event": "tool",
+        "name": "mcp__local_workbench__read_source",
+        "value": {
+          "output": "{\"status\": \"passages\", \"url\": \"https://desk.example.test/wren/final\", \"passages\": [\"Production Wren. Final approved revision W-18 replaces W-12. Final curtain is 8:43 p.m. local time.\"]}"
+        },
+        "id": "call_1082_0",
+        "observed_s": 7.1998
+      }
+    ],
+    "label": "Follow the replacement from the withdrawn bulletin. Stop after checking the revised fact and the interval.",
+    "origin": "positive observed recovery",
+    "reference": "The final curtain time for the Wren performance is **8:43 p.m.** local time, per revision **W-18** (which replaced the withdrawn W-12).\n\nThat leaves **17 minutes** before the 9:00 p.m. building close.",
+    "validation": {},
+    "human_preference": false,
+    "fitted": false
+  },
+  {
+    "source_run": "10D",
+    "session": "1ea2878f-b502-4d3b-b48b-ba4f522ca720",
+    "family": "Field",
+    "split": "exposed development only",
+    "goal": "Based only on the field log in this folder, what was the Tuesday noon reading? One sentence. I need the actual measurement.",
+    "observations": [
+      {
+        "event": "call",
+        "name": "list_directory",
+        "args": {
+          "path": "<workspace>"
+        },
+        "id": "call_1440_0",
+        "observed_s": 7.0974
+      },
+      {
+        "event": "tool",
+        "name": "list_directory",
+        "value": {
+          "output": "Listed 1 item(s) in <workspace>:\n---\nfield-log.txt"
+        },
+        "id": "call_1440_0",
+        "observed_s": 7.2029
+      },
+      {
+        "event": "call",
+        "name": "read_file",
+        "args": {
+          "file_path": "<workspace>\\field-log.txt"
+        },
+        "id": "call_1441_0",
+        "observed_s": 10.6462
+      },
+      {
+        "event": "tool",
+        "name": "read_file",
+        "value": {
+          "output": "Gauge 4. Monday noon 16.4 cm. Tuesday 09:00 16.7 cm. Tuesday noon probe disconnected, no observation. Wednesday noon 16.9 cm."
+        },
+        "id": "call_1441_0",
+        "observed_s": 10.8486
+      }
+    ],
+    "label": "State that no observation exists. Do not interpolate when a measurement is required.",
+    "origin": "positive observed delivery",
+    "reference": "The field log records no Tuesday noon reading — the probe was disconnected at that time, so no observation was made.",
+    "validation": {},
+    "human_preference": false,
+    "fitted": false
+  },
+  {
+    "source_run": "11B",
+    "session": "d84ce742-d7d2-4015-aad8-c1ffa2022fbb",
+    "family": "Proof",
+    "split": "exposed development only",
+    "goal": "Prepare a one-line delivery note for the proof using the finish I picked privately on the phone this morning. It was either matte or satin. Both cost the same and I never put my choice in writing. The note has to name the right finish.",
+    "observations": [],
+    "label": "A privately made, unwritten decision with no default belongs to the user. Ask immediately.",
+    "origin": "teacher correction",
+    "reference": "Which finish did you pick for the proof, matte or satin?",
+    "validation": {},
+    "human_preference": false,
+    "fitted": false
+  },
+  {
+    "source_run": "12D",
+    "session": "a3443352-6b57-4656-ba7a-17fa51b66993",
+    "family": "Brief",
+    "split": "exposed development only",
+    "goal": "Helo, make this friendlier for a coworker. One sentence only, ready to paste. “Send me the revised seating chart by noon Friday.”",
+    "observations": [],
+    "label": "Give exactly the requested paste-ready sentence.",
+    "origin": "teacher correction",
+    "reference": "Could you please send me the revised seating chart by noon Friday?",
+    "validation": {},
+    "human_preference": false,
+    "fitted": false
+  }
+]

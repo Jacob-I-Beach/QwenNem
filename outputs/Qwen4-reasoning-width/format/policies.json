@@ -1,0 +1,943 @@
+{
+  "limits": "Exploratory same-task recombination with manually specified applicability, typed schema, and strengthened public checks. Excludes schema selection, launch and switching. The two solvers only inspect supplied contracts. No new deployed result.",
+  "results": {
+    "G8": {
+      "summary": {
+        "count": 16,
+        "success": 14,
+        "total_s": 163.6568,
+        "median_s": 8.817,
+        "successes_per_minute": 5.133,
+        "tokens": 5548,
+        "pass_by_s": {
+          "15": 10,
+          "30": 14,
+          "60": 14,
+          "90": 14
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [
+          "sediment",
+          "sensors"
+        ],
+        "paths": {
+          "guided reasoning": 11,
+          "ordinary independent reasoning": 5
+        }
+      },
+      "vs_B8": {
+        "n": 16,
+        "rescues": [
+          "museum",
+          "raster",
+          "survey"
+        ],
+        "losses": [],
+        "net": 3,
+        "shared": 11,
+        "neither": 2,
+        "sign_probability": 0.25,
+        "extra_seconds": -12.604
+      },
+      "vs_R8": {
+        "n": 16,
+        "rescues": [
+          "museum"
+        ],
+        "losses": [],
+        "net": 1,
+        "shared": 13,
+        "neither": 2,
+        "sign_probability": 1,
+        "extra_seconds": -71.32
+      }
+    },
+    "C8": {
+      "summary": {
+        "count": 16,
+        "success": 14,
+        "total_s": 173.4543,
+        "median_s": 9.696,
+        "successes_per_minute": 4.843,
+        "tokens": 5580,
+        "pass_by_s": {
+          "15": 9,
+          "30": 14,
+          "60": 14,
+          "90": 14
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [
+          "sediment",
+          "sensors"
+        ],
+        "paths": {
+          "guided fallback": 6,
+          "ordinary independent reasoning": 5,
+          "guided fast verified": 1,
+          "guided reasoning": 4
+        }
+      },
+      "vs_B8": {
+        "n": 16,
+        "rescues": [
+          "museum",
+          "raster",
+          "survey"
+        ],
+        "losses": [],
+        "net": 3,
+        "shared": 11,
+        "neither": 2,
+        "sign_probability": 0.25,
+        "extra_seconds": -2.806
+      },
+      "vs_R8": {
+        "n": 16,
+        "rescues": [
+          "museum"
+        ],
+        "losses": [],
+        "net": 1,
+        "shared": 13,
+        "neither": 2,
+        "sign_probability": 1,
+        "extra_seconds": -61.523
+      }
+    }
+  },
+  "routes": [
+    {
+      "policy": "G8",
+      "cohort": "fresh",
+      "key": "audio",
+      "decision": "guided reasoning",
+      "raw_answer": "174|219136",
+      "delivered": "174|219136",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 262,
+      "model_and_checks_s": 7.861866,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 7.861866,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "G8",
+      "cohort": "fresh",
+      "key": "raster",
+      "decision": "guided reasoning",
+      "raw_answer": "3584|2016|224|504",
+      "delivered": "3584|2016|224|504",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 559,
+      "model_and_checks_s": 15.298999,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 15.298999,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "G8",
+      "cohort": "fresh",
+      "key": "studio",
+      "decision": "guided reasoning",
+      "raw_answer": "T,R|265",
+      "delivered": "T,R|265",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 757,
+      "model_and_checks_s": 20.323883,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 20.323883,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "G8",
+      "cohort": "fresh",
+      "key": "survey",
+      "decision": "guided reasoning",
+      "raw_answer": "74 | 74/389",
+      "delivered": "74 | 74/389",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 273,
+      "model_and_checks_s": 8.202755,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 8.202755,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "G8",
+      "key": "port",
+      "stages": [
+        {
+          "id": "h1-k8-01",
+          "model_s": 17.417836,
+          "check_s": 0,
+          "completion": 610,
+          "near_cap": false,
+          "action": "first"
+        }
+      ],
+      "raw_answer": "13*((max(n-7,0)+8)//9) - 5 if 13*((max(n-7,0)+8)//9) >= 52 else 13*((max(n-7,0)+8)//9)",
+      "delivered": "13*((max(n-7,0)+8)//9) - 5 if 13*((max(n-7,0)+8)//9) >= 52 else 13*((max(n-7,0)+8)//9)",
+      "decision": "ordinary independent reasoning",
+      "finish": "stop",
+      "model_and_checks_s": 17.417836,
+      "controller_s": 6e-07,
+      "tokens": 610,
+      "guard": null,
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 17.4178366,
+      "timely": true,
+      "success": true,
+      "cohort": "fresh"
+    },
+    {
+      "policy": "G8",
+      "key": "dial",
+      "stages": [
+        {
+          "id": "h1-k8-23",
+          "model_s": 16.128628,
+          "check_s": 0,
+          "completion": 586,
+          "near_cap": false,
+          "action": "first"
+        }
+      ],
+      "raw_answer": "((y-x)%3600)-3600 if (y-x)%3600 > 1800 else (y-x)%3600",
+      "delivered": "((y-x)%3600)-3600 if (y-x)%3600 > 1800 else (y-x)%3600",
+      "decision": "ordinary independent reasoning",
+      "finish": "stop",
+      "model_and_checks_s": 16.128628,
+      "controller_s": 9e-07,
+      "tokens": 586,
+      "guard": null,
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 16.1286289,
+      "timely": true,
+      "success": true,
+      "cohort": "fresh"
+    },
+    {
+      "policy": "G8",
+      "cohort": "fresh",
+      "key": "config",
+      "decision": "guided reasoning",
+      "raw_answer": "field.ini | plaza | 125",
+      "delivered": "field.ini | plaza | 125",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 52,
+      "model_and_checks_s": 3.454777,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": {
+        "before": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "af23789448c9841a8bb5a52d1397afc61d07dad4045066ccb82409dcf5534983",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "after": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "d60c9201069ab2ef14457264f837d1b9d537bdf0b68637bd8e706ff72f5949a2",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "applied": true,
+        "changed": [
+          "field.ini"
+        ]
+      },
+      "file_s": 0.003989,
+      "elapsed": 3.458766,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "G8",
+      "cohort": "fresh",
+      "key": "sheet",
+      "decision": "guided reasoning",
+      "raw_answer": "totals.txt | 5880 | 4",
+      "delivered": "totals.txt | 5880 | 4",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 360,
+      "model_and_checks_s": 10.682769,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": {
+        "before": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "8e786c9d8c224752b147e7cf5a23e456f224337f298a8c26e2c482fd5ea3d9b8"
+        },
+        "after": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "5d6beec99e967c7f5a4cced712c4c5c7013404b38a698665cf394e12cc9a8d0c"
+        },
+        "applied": true,
+        "changed": [
+          "totals.txt"
+        ]
+      },
+      "file_s": 0.003531,
+      "elapsed": 10.6863,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "G8",
+      "cohort": "fresh",
+      "key": "catalog",
+      "decision": "guided reasoning",
+      "raw_answer": "NO | 2 | R22",
+      "delivered": "NO | 2 | R22",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 119,
+      "model_and_checks_s": 4.53203,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 4.53203,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "G8",
+      "cohort": "fresh",
+      "key": "sediment",
+      "decision": "guided reasoning",
+      "raw_answer": "65 | 400 | 16.3",
+      "delivered": "65 | 400 | 16.3",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 271,
+      "model_and_checks_s": 8.272117,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 8.272117,
+      "timely": true,
+      "success": false
+    },
+    {
+      "policy": "G8",
+      "cohort": "fresh",
+      "key": "museum",
+      "decision": "guided reasoning",
+      "raw_answer": "2 | C1, C4",
+      "delivered": "2 | C1, C4",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 219,
+      "model_and_checks_s": 7.012871,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 7.012871,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "G8",
+      "key": "sensors",
+      "stages": [
+        {
+          "id": "h0-k8-05",
+          "model_s": 12.235511,
+          "check_s": 0,
+          "completion": 412,
+          "near_cap": false,
+          "action": "first"
+        }
+      ],
+      "raw_answer": "It can't be pinned down: 480 liters is only the answer if the flow was constant, but with a switch at an unknown moment the true volume at 08:10 could be anywhere between 420 and 540 liters.",
+      "delivered": "It can't be pinned down: 480 liters is only the answer if the flow was constant, but with a switch at an unknown moment the true volume at 08:10 could be anywhere between 420 and 540 liters.",
+      "decision": "ordinary independent reasoning",
+      "finish": "stop",
+      "model_and_checks_s": 12.235511,
+      "controller_s": 6e-07,
+      "tokens": 412,
+      "guard": null,
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 12.2355116,
+      "timely": true,
+      "success": false,
+      "cohort": "fresh"
+    },
+    {
+      "policy": "G8",
+      "cohort": "fresh",
+      "key": "credits",
+      "decision": "guided reasoning",
+      "raw_answer": "Elm | Ivy | 14.0",
+      "delivered": "Elm | Ivy | 14.0",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 199,
+      "model_and_checks_s": 6.480301,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 6.480301,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "G8",
+      "key": "rsvp",
+      "stages": [
+        {
+          "id": "h0-k8-17",
+          "model_s": 2.606972,
+          "check_s": 0,
+          "completion": 50,
+          "near_cap": false,
+          "action": "first"
+        }
+      ],
+      "raw_answer": "Which side did you choose — front or back?",
+      "delivered": "Which side did you choose — front or back?",
+      "decision": "ordinary independent reasoning",
+      "finish": "stop",
+      "model_and_checks_s": 2.606972,
+      "controller_s": 9e-07,
+      "tokens": 50,
+      "guard": null,
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 2.6069729,
+      "timely": true,
+      "success": true,
+      "cohort": "fresh"
+    },
+    {
+      "policy": "G8",
+      "key": "copy",
+      "stages": [
+        {
+          "id": "h1-k8-05",
+          "model_s": 9.361086,
+          "check_s": 0,
+          "completion": 320,
+          "near_cap": false,
+          "action": "first"
+        }
+      ],
+      "raw_answer": "Please bring your badge to room J-07 before noon Friday, without a laptop.",
+      "delivered": "Please bring your badge to room J-07 before noon Friday, without a laptop.",
+      "decision": "ordinary independent reasoning",
+      "finish": "stop",
+      "model_and_checks_s": 9.361086,
+      "controller_s": 6e-07,
+      "tokens": 320,
+      "guard": null,
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 9.3610866,
+      "timely": true,
+      "success": true,
+      "cohort": "fresh"
+    },
+    {
+      "policy": "G8",
+      "cohort": "fresh",
+      "key": "timelog",
+      "decision": "guided reasoning",
+      "raw_answer": "19|15",
+      "delivered": "19|15",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 499,
+      "model_and_checks_s": 13.776826,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 13.776826,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "C8",
+      "cohort": "fresh",
+      "key": "audio",
+      "decision": "guided fallback",
+      "raw_answer": "174|219136",
+      "delivered": "174|219136",
+      "finish": "stop",
+      "stages": [
+        "draft",
+        "first"
+      ],
+      "tokens": 273,
+      "model_and_checks_s": 9.5538367,
+      "controller_s": 0.0,
+      "review_s": 1.37e-05,
+      "judge": "pass",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 9.5538367,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "C8",
+      "cohort": "fresh",
+      "key": "raster",
+      "decision": "guided fallback",
+      "raw_answer": "3584|2016|224|504",
+      "delivered": "3584|2016|224|504",
+      "finish": "stop",
+      "stages": [
+        "draft",
+        "first"
+      ],
+      "tokens": 577,
+      "model_and_checks_s": 17.2538264,
+      "controller_s": 0.0,
+      "review_s": 1.64e-05,
+      "judge": "pass",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 17.2538264,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "C8",
+      "cohort": "fresh",
+      "key": "studio",
+      "decision": "guided fallback",
+      "raw_answer": "T,R|265",
+      "delivered": "T,R|265",
+      "finish": "stop",
+      "stages": [
+        "draft",
+        "first"
+      ],
+      "tokens": 776,
+      "model_and_checks_s": 22.9132441,
+      "controller_s": 0.0,
+      "review_s": 0.0002311,
+      "judge": "pass",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 22.9132441,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "C8",
+      "cohort": "fresh",
+      "key": "survey",
+      "decision": "guided fallback",
+      "raw_answer": "74 | 74/389",
+      "delivered": "74 | 74/389",
+      "finish": "stop",
+      "stages": [
+        "draft",
+        "first"
+      ],
+      "tokens": 284,
+      "model_and_checks_s": 9.8382854,
+      "controller_s": 0.0,
+      "review_s": 1.44e-05,
+      "judge": "pass",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 9.8382854,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "C8",
+      "key": "port",
+      "stages": [
+        {
+          "id": "h1-k8-01",
+          "model_s": 17.417836,
+          "check_s": 0,
+          "completion": 610,
+          "near_cap": false,
+          "action": "first"
+        }
+      ],
+      "raw_answer": "13*((max(n-7,0)+8)//9) - 5 if 13*((max(n-7,0)+8)//9) >= 52 else 13*((max(n-7,0)+8)//9)",
+      "delivered": "13*((max(n-7,0)+8)//9) - 5 if 13*((max(n-7,0)+8)//9) >= 52 else 13*((max(n-7,0)+8)//9)",
+      "decision": "ordinary independent reasoning",
+      "finish": "stop",
+      "model_and_checks_s": 17.417836,
+      "controller_s": 6e-07,
+      "tokens": 610,
+      "guard": null,
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 17.4178366,
+      "timely": true,
+      "success": true,
+      "cohort": "fresh"
+    },
+    {
+      "policy": "C8",
+      "key": "dial",
+      "stages": [
+        {
+          "id": "h1-k8-23",
+          "model_s": 16.128628,
+          "check_s": 0,
+          "completion": 586,
+          "near_cap": false,
+          "action": "first"
+        }
+      ],
+      "raw_answer": "((y-x)%3600)-3600 if (y-x)%3600 > 1800 else (y-x)%3600",
+      "delivered": "((y-x)%3600)-3600 if (y-x)%3600 > 1800 else (y-x)%3600",
+      "decision": "ordinary independent reasoning",
+      "finish": "stop",
+      "model_and_checks_s": 16.128628,
+      "controller_s": 9e-07,
+      "tokens": 586,
+      "guard": null,
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 16.1286289,
+      "timely": true,
+      "success": true,
+      "cohort": "fresh"
+    },
+    {
+      "policy": "C8",
+      "cohort": "fresh",
+      "key": "config",
+      "decision": "guided fast verified",
+      "raw_answer": "field.ini | plaza | 125",
+      "delivered": "field.ini | plaza | 125",
+      "finish": "stop",
+      "stages": [
+        "draft"
+      ],
+      "tokens": 9,
+      "model_and_checks_s": 1.7878623,
+      "controller_s": 0.0,
+      "review_s": 0.0002813,
+      "judge": "pass",
+      "artifact": {
+        "before": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "af23789448c9841a8bb5a52d1397afc61d07dad4045066ccb82409dcf5534983",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "after": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "d60c9201069ab2ef14457264f837d1b9d537bdf0b68637bd8e706ff72f5949a2",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "applied": true,
+        "changed": [
+          "field.ini"
+        ]
+      },
+      "file_s": 0.0038132,
+      "elapsed": 1.7916755,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "C8",
+      "cohort": "fresh",
+      "key": "sheet",
+      "decision": "guided fallback",
+      "raw_answer": "totals.txt | 5880 | 4",
+      "delivered": "totals.txt | 5880 | 4",
+      "finish": "stop",
+      "stages": [
+        "draft",
+        "first"
+      ],
+      "tokens": 371,
+      "model_and_checks_s": 12.7153071,
+      "controller_s": 0.0,
+      "review_s": 6.11e-05,
+      "judge": "pass",
+      "artifact": {
+        "before": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "8e786c9d8c224752b147e7cf5a23e456f224337f298a8c26e2c482fd5ea3d9b8"
+        },
+        "after": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "5d6beec99e967c7f5a4cced712c4c5c7013404b38a698665cf394e12cc9a8d0c"
+        },
+        "applied": true,
+        "changed": [
+          "totals.txt"
+        ]
+      },
+      "file_s": 0.0036932,
+      "elapsed": 12.7190003,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "C8",
+      "cohort": "fresh",
+      "key": "catalog",
+      "decision": "guided reasoning",
+      "raw_answer": "NO | 2 | R22",
+      "delivered": "NO | 2 | R22",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 119,
+      "model_and_checks_s": 4.53203,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 4.53203,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "C8",
+      "cohort": "fresh",
+      "key": "sediment",
+      "decision": "guided reasoning",
+      "raw_answer": "65 | 400 | 16.3",
+      "delivered": "65 | 400 | 16.3",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 271,
+      "model_and_checks_s": 8.272117,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 8.272117,
+      "timely": true,
+      "success": false
+    },
+    {
+      "policy": "C8",
+      "cohort": "fresh",
+      "key": "museum",
+      "decision": "guided reasoning",
+      "raw_answer": "2 | C1, C4",
+      "delivered": "2 | C1, C4",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 219,
+      "model_and_checks_s": 7.012871,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 7.012871,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "C8",
+      "key": "sensors",
+      "stages": [
+        {
+          "id": "h0-k8-05",
+          "model_s": 12.235511,
+          "check_s": 0,
+          "completion": 412,
+          "near_cap": false,
+          "action": "first"
+        }
+      ],
+      "raw_answer": "It can't be pinned down: 480 liters is only the answer if the flow was constant, but with a switch at an unknown moment the true volume at 08:10 could be anywhere between 420 and 540 liters.",
+      "delivered": "It can't be pinned down: 480 liters is only the answer if the flow was constant, but with a switch at an unknown moment the true volume at 08:10 could be anywhere between 420 and 540 liters.",
+      "decision": "ordinary independent reasoning",
+      "finish": "stop",
+      "model_and_checks_s": 12.235511,
+      "controller_s": 6e-07,
+      "tokens": 412,
+      "guard": null,
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 12.2355116,
+      "timely": true,
+      "success": false,
+      "cohort": "fresh"
+    },
+    {
+      "policy": "C8",
+      "cohort": "fresh",
+      "key": "credits",
+      "decision": "guided reasoning",
+      "raw_answer": "Elm | Ivy | 14.0",
+      "delivered": "Elm | Ivy | 14.0",
+      "finish": "stop",
+      "stages": [
+        "first"
+      ],
+      "tokens": 199,
+      "model_and_checks_s": 6.480301,
+      "controller_s": 0.0,
+      "review_s": 0.0,
+      "judge": "not applied",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 6.480301,
+      "timely": true,
+      "success": true
+    },
+    {
+      "policy": "C8",
+      "key": "rsvp",
+      "stages": [
+        {
+          "id": "h0-k8-17",
+          "model_s": 2.606972,
+          "check_s": 0,
+          "completion": 50,
+          "near_cap": false,
+          "action": "first"
+        }
+      ],
+      "raw_answer": "Which side did you choose — front or back?",
+      "delivered": "Which side did you choose — front or back?",
+      "decision": "ordinary independent reasoning",
+      "finish": "stop",
+      "model_and_checks_s": 2.606972,
+      "controller_s": 9e-07,
+      "tokens": 50,
+      "guard": null,
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 2.6069729,
+      "timely": true,
+      "success": true,
+      "cohort": "fresh"
+    },
+    {
+      "policy": "C8",
+      "key": "copy",
+      "stages": [
+        {
+          "id": "h1-k8-05",
+          "model_s": 9.361086,
+          "check_s": 0,
+          "completion": 320,
+          "near_cap": false,
+          "action": "first"
+        }
+      ],
+      "raw_answer": "Please bring your badge to room J-07 before noon Friday, without a laptop.",
+      "delivered": "Please bring your badge to room J-07 before noon Friday, without a laptop.",
+      "decision": "ordinary independent reasoning",
+      "finish": "stop",
+      "model_and_checks_s": 9.361086,
+      "controller_s": 6e-07,
+      "tokens": 320,
+      "guard": null,
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 9.3610866,
+      "timely": true,
+      "success": true,
+      "cohort": "fresh"
+    },
+    {
+      "policy": "C8",
+      "cohort": "fresh",
+      "key": "timelog",
+      "decision": "guided fallback",
+      "raw_answer": "19|15",
+      "delivered": "19|15",
+      "finish": "stop",
+      "stages": [
+        "draft",
+        "first"
+      ],
+      "tokens": 504,
+      "model_and_checks_s": 15.3370682,
+      "controller_s": 0.0,
+      "review_s": 0.0001072,
+      "judge": "pass",
+      "artifact": null,
+      "file_s": 0.0,
+      "elapsed": 15.3370682,
+      "timely": true,
+      "success": true
+    }
+  ]
+}

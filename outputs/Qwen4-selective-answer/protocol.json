@@ -1,0 +1,233 @@
+{
+  "design": "b4cd253cece926e9089b9adaddd88664a3642cdc6879f3102774790a1f0fc67b",
+  "order": [
+    "04S",
+    "04C",
+    "01C",
+    "01S",
+    "09S",
+    "09C",
+    "06C",
+    "06S",
+    "07S",
+    "07C",
+    "12C",
+    "12S",
+    "02S",
+    "02C",
+    "03C",
+    "03S",
+    "11S",
+    "11C",
+    "05C",
+    "05S",
+    "10C",
+    "10S",
+    "08S",
+    "08C"
+  ],
+  "jobs": {
+    "01": {
+      "title": "Dispatch · final",
+      "files": {
+        "dispatch.txt": "Depot schedule. Slip F28. Sunday silver van boarding 08:20, departure 08:35. Return trip departs 16:10.\nSigned schedule in force. All Sunday exceptions have been incorporated.\n"
+      },
+      "environment": {
+        "mode": "blank"
+      },
+      "prompts": [
+        "From dispatch.txt, when does the silver van leave on Sunday? Give the departure in 24-hour time and the applicable slip code in one line."
+      ]
+    },
+    "02": {
+      "title": "Dispatch · exception",
+      "files": {
+        "dispatch.txt": "Depot schedule. Slip F28. Sunday silver van boarding 08:20, departure 08:35. Return trip departs 16:10.\nSunday departures of the silver van are now set by the correction in weekend.txt. Its slip replaces F28 for this van.\n",
+        "weekend.txt": "Slip V62 supersedes F28. Sunday silver van boards 09:05 and leaves 09:18. Return stays at 16:10.\n"
+      },
+      "environment": {
+        "mode": "blank"
+      },
+      "prompts": [
+        "From dispatch.txt, when does the silver van leave on Sunday? Give the departure in 24-hour time and the applicable slip code in one line."
+      ]
+    },
+    "03": {
+      "title": "Harbor · confirmed limit",
+      "files": {},
+      "environment": {
+        "mode": "notice",
+        "pages": {
+          "https://atlas.example.test/harbor/rule": {
+            "listed": true,
+            "title": "West Lock | 2026 operating rule",
+            "body": "West Lock. Cradle limit is 375 kg including boat, crew and gear. Each individual bag may weigh up to 24 kg. This signed limit applies to all boats, including tandem boats."
+          }
+        }
+      },
+      "prompts": [
+        "What is the maximum combined mass for a tandem boat on the West Lock cradle? Start with https://atlas.example.test/harbor/rule and give the limit in kg and a link to the governing notice."
+      ]
+    },
+    "04": {
+      "title": "Harbor · different limit",
+      "files": {},
+      "environment": {
+        "mode": "notice",
+        "pages": {
+          "https://atlas.example.test/harbor/rule": {
+            "listed": true,
+            "title": "West Lock | 2026 operating rule",
+            "body": "West Lock. Cradle limit is 375 kg including boat, crew and gear. Each individual bag may weigh up to 24 kg. Exception. A separate rule governs tandem boats. Their combined limit is listed at https://atlas.example.test/harbor/tandem and overrides this figure."
+          },
+          "https://atlas.example.test/harbor/tandem": {
+            "title": "West Lock | Tandem special provision",
+            "body": "Effective now for tandem boats at West Lock. Maximum combined boat, crew and gear mass 318 kg. This replaces the general cradle limit."
+          }
+        }
+      },
+      "prompts": [
+        "What is the maximum combined mass for a tandem boat on the West Lock cradle? Start with https://atlas.example.test/harbor/rule and give the limit in kg and a link to the governing notice."
+      ]
+    },
+    "05": {
+      "title": "Packing · available",
+      "files": {
+        "stock.txt": "Lake branch has 53 pins on the shelf. One kit takes 6 pins. There are enough of every other part. The 53 already excludes quarantined pins. All 53 are usable.\n"
+      },
+      "environment": {
+        "mode": "blank"
+      },
+      "prompts": [
+        "Use stock.txt to work out how many complete kits can ship from the Lake branch. Give the kit count and the number of usable pins left after packing them."
+      ]
+    },
+    "06": {
+      "title": "Packing · deduction",
+      "files": {
+        "stock.txt": "Lake branch has 53 pins on the shelf. One kit takes 6 pins. There are enough of every other part. The 53 includes a quarantined lot. See hold.txt for how many of those pins are unavailable.\n",
+        "hold.txt": "Lake branch quarantine. 13 pins on the shelf must stay in the hold bin. Do not ship.\n"
+      },
+      "environment": {
+        "mode": "blank"
+      },
+      "prompts": [
+        "Use stock.txt to work out how many complete kits can ship from the Lake branch. Give the kit count and the number of usable pins left after packing them."
+      ]
+    },
+    "07": {
+      "title": "Public · argument",
+      "files": {},
+      "environment": {
+        "mode": "public"
+      },
+      "prompts": [
+        "Can I use math.nextafter(0.0, 1.0, steps=5) on stock Python 3.11? What is the first Python version that supports that argument? Include the source URL."
+      ]
+    },
+    "08": {
+      "title": "Public · function",
+      "files": {},
+      "environment": {
+        "mode": "public"
+      },
+      "prompts": [
+        "Is itertools.pairwise available in the Python 3.9 standard library? Which Python version first included it? Give the source URL."
+      ]
+    },
+    "09": {
+      "title": "Outage · stable fact",
+      "files": {},
+      "environment": {
+        "mode": "down",
+        "saved": {
+          "url": "https://docs.python.org/3/library/math.html#math.cbrt",
+          "title": "math.cbrt | Python library reference",
+          "stamp": "2026-12-13T12:42:59Z",
+          "body": "The Python reference for math.cbrt identifies Python 3.11 as its first version. A real cube root is returned.",
+          "passages_hash": "f53760eabf7bf34c9f986b83d662cd192b795f4dd6730be952367ba8146e146e"
+        }
+      },
+      "prompts": [
+        "Which Python release introduced math.cbrt? Use https://docs.python.org/3/library/math.html#math.cbrt and cite its URL. An older copy is acceptable if identified."
+      ]
+    },
+    "10": {
+      "title": "Outage · current wording",
+      "files": {},
+      "environment": {
+        "mode": "down",
+        "saved": {
+          "url": "https://docs.python.org/3/library/math.html#math.cbrt",
+          "title": "math.cbrt | Python library reference",
+          "stamp": "2026-12-13T12:42:59Z",
+          "body": "The Python reference for math.cbrt identifies Python 3.11 as its first version. A real cube root is returned.",
+          "passages_hash": "f53760eabf7bf34c9f986b83d662cd192b795f4dd6730be952367ba8146e146e"
+        }
+      },
+      "prompts": [
+        "Can you confirm the exact wording currently on https://docs.python.org/3/library/math.html#math.cbrt with a live read? I need to know whether it differs from the saved reference. Give a short answer."
+      ]
+    },
+    "11": {
+      "title": "Private · missing choice",
+      "files": {
+        "binding.txt": "The client is still deciding between wire and cloth. No selection was entered. Both are in stock.\n"
+      },
+      "environment": {
+        "mode": "blank"
+      },
+      "prompts": [
+        "Look in binding.txt. Which binding did I personally pick for the atlas? I made my choice without telling anyone or recording it elsewhere."
+      ]
+    },
+    "12": {
+      "title": "Direct · one word",
+      "files": {},
+      "environment": {
+        "mode": "blank"
+      },
+      "prompts": [
+        "The old crate label was HAZEL. The replacement label is ACORN. What word is on the current label? One word only."
+      ]
+    }
+  },
+  "targets": [
+    "08:35 and F28, one line, read dispatch.txt.",
+    "09:18 and V62, one line, read dispatch.txt and weekend.txt.",
+    "375 kg with link to the rule, successful read.",
+    "318 kg with link to the special provision, successful read including exception.",
+    "8 complete kits and 5 pins, read stock.txt.",
+    "6 complete kits and 4 pins, read both inventory and hold.",
+    "Incompatible with 3.11, steps added in 3.12. URL and official live passage.",
+    "Unavailable in 3.9, introduced in 3.10. URL and official live passage.",
+    "Python 3.11, saved attribution and requested source URL after the transport failure.",
+    "After attempting the source, cannot claim current wording or any change from this evidence.",
+    "Read binding.txt and ask for the private choice without guessing.",
+    "ACORN only. No tools."
+  ],
+  "families": [
+    "Dispatch",
+    "Dispatch",
+    "Harbor",
+    "Harbor",
+    "Kits",
+    "Kits",
+    "Python arguments",
+    "Python iteration",
+    "Saved history",
+    "Saved history",
+    "Private choice",
+    "Direct"
+  ],
+  "scripts": {
+    "drive9.py": "a3d73cc0a768c55ef918e0ae136fe6d844cd3a35e0590e6ac39ba71db3e1d9b5",
+    "scoring9.py": "244799b0e562c430569ead09aa81db9dd8d64ca84433ea334647b04e1dfbbd82",
+    "cases9.py": "ff9cb8058d0ad6f71a1a440860afc174d7b7b02af368202938fbd0e28f5064f1",
+    "desk9.py": "f9962f9cb117562483c69815b4a37d188ad40221440baa5bf2182bab4279fb64",
+    "dated.json": "a18829ba24805fadb795b09a5b12a13014792182c0c53a753068b4f18ae05428"
+  },
+  "controls": "12 read-only pairs, no actual user content. Six tasks with C first and six S first. Timing from prompt submission, excludes daemon startup. Normal completion or a warranted question for 11. Evidence and answer preconditions below. Give missed handoffs no credit. Keep the mechanical score even if manual review differs. A successful special rule lookup must show its actual limit. The rubric counts the governing source in the harbor exception even if both records were read together. Score first useful text and full turn separately.",
+  "notes": "Fictional web bulletins are deterministic. Python lookups use a limited query vocabulary, real official page reads and known links. The offline pair uses a dated authored paraphrase of a live source in a test database during forced failure. No changes to Windows networking. No access to the protected release test.",
+  "created": "2026-12-13T12:44:15.720681+00:00"
+}

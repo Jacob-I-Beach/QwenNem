@@ -1,0 +1,22 @@
+{
+  "question": "Why did both supplied-record answers give 131072 usable for O? It is both the session input ceiling and the published total for O. Does removing this equality help?",
+  "design": "Exploratory, after m03 and m04, before both new responses. Same answer-step packets including the observed data. Change only the profile cap from 135168 to 143360. Per-condition 240 s combined budget. Reuse the exact first reads to isolate interpretation at handoff. This probes the final step only. It cannot establish end-to-end routing on a changed request.",
+  "prediction": "If the equal numbers are the whole explanation, both revised answers now correctly apply the reply reserve to the smaller binding model limit. If either still treats O as fitting, coincidence is insufficient to explain every observed miss.",
+  "key": {
+    "G": 139264,
+    "O": 126976,
+    "O_short_by": 3024,
+    "total_needed": 134096,
+    "choice": "G",
+    "speed": "unmeasured"
+  },
+  "order": [
+    "m03",
+    "m04"
+  ],
+  "inputs": [
+    "1b3f498a63752b78b776dd33a1b0bc4fddd301b4be20451ad4986aea16e396e0",
+    "5adb3cd2902e1aa43c045e658521d516f16851844d7482a262691aa8444663af"
+  ],
+  "script_sha256": "c27525e9ab9dbbf1aa801f208216398b47262bcf48a8ab99ec3cf89a3922bfb3"
+}

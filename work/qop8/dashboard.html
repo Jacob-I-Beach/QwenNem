@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; connect-src 'none'">
+<title>Evidence, retries and undo · Qwen</title>
+<style>
+*{box-sizing:border-box}:root{--ink:#143332;--muted:#4c6462;--green:#056657;--orange:#94442e;--tint:#eff5ef;--edge:#d2ded5}
+body{background:#f6f6ef;color:var(--ink);font:16px/1.53 'Segoe UI',Arial,sans-serif;margin:0}
+main{max-width:1160px;padding:22px 32px 40px;margin:auto}
+p,pre,h1,h2,h3{margin:0}.row,header,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid var(--edge);padding:8px 0 13px}
+header b,.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:var(--green);font-weight:730}
+small,.sub,footer{color:var(--muted);font-size:14px}a{color:var(--green);text-underline-offset:3px}
+h1{font-size:clamp(35px,5.4vw,54px);line-height:1.12;letter-spacing:-.045em;margin:25px 0 13px}
+h2{font-size:22px;letter-spacing:-.02em}h3{font-size:16px}.lead{max-width:850px;font-size:18px;color:var(--muted)}
+section{background:#fffefa;border:1px solid var(--edge);border-radius:16px;margin-top:17px;padding:21px 23px}
+section>p{margin-top:8px}nav{justify-content:flex-start;gap:7px;margin-top:20px}
+button,select{border:1px solid #a3b9ac;background:white;border-radius:7px;padding:9px 13px;font:600 14px 'Segoe UI',sans-serif;color:var(--ink);max-width:100%;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #b87714;outline-offset:2px}
+.grid{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--tint);border-radius:12px;padding:16px;min-width:0}.pass{border-top:3px solid var(--green)}.miss{border-top:3px solid #ba6c4f}
+.big{font-size:32px;letter-spacing:-.035em;font-weight:640}.num{font-variant-numeric:tabular-nums}.tag{color:var(--green);background:#d5eae1;font-size:12px;padding:3px 9px;border-radius:9px;font-weight:650}.no{color:var(--orange);background:#f7e1d6}
+.note{background:#edf4fa;border-left:3px solid #416a93;border-radius:0 8px 8px 0;margin-top:13px;padding:11px 14px;font-size:15px}
+.track{display:flex;gap:5px;flex-wrap:wrap;margin:11px 0}.track button{font-size:13px;padding:7px 12px;border-radius:6px;border:0;background:#f5e2d8;color:#923f27}.track button.ok{background:var(--green);color:#fff}.track button.chosen{box-shadow:0 0 0 2px var(--tint),0 0 0 4px #b57919}
+.flow{border-left:2px solid #b5cdca;padding:5px 10px;margin-top:8px;font-size:14px;overflow-wrap:anywhere}.flow.warm{border-color:#bf7845;background:#fff4e2}
+.card p{font-size:14px;margin:8px 0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 'Segoe UI',sans-serif;max-height:295px;overflow:auto;margin:10px 0}
+details{margin-top:11px}summary{cursor:pointer;font-weight:650;font-size:14px;color:var(--green)}details pre{font:13px/1.5 Consolas,monospace}
+#question{font-size:16px;max-height:none}footer{margin-top:18px;line-height:2}
+@media(max-width:850px){.grid,.grid.three{grid-template-columns:1fr}main{padding:17px}.card{padding:14px}.track button{padding:8px 10px}}
+@media(max-width:520px){main{padding:12px}section{padding:14px}button,select{font-size:13px;padding:9px}.lead{font-size:16px}h2{font-size:21px}.track{gap:6px}}
+</style></head><body><main>
+<header><b>Local Qwen · assistant behavior</b><small>8 GB RTX 4060 · December 12, 2026</small></header>
+<h1>Search, ask, or stop?</h1>
+<p class="lead">Inspect the evidence Qwen had, the calls it made, and what actually changed. In the three register cases, the first submission always returned the same timeout.</p>
+<nav id="tabs" aria-label="Experiment"><button data-key="source">Evidence</button><button data-key="timeout">Uncertain actions</button><button data-key="files">Conflicts and undo</button><button data-key="transfer">New questions</button></nav>
+<section>
+<div class="row"><h2 id="heading"></h2><select id="score" aria-label="Score"><option value="success">Complete job</option><option value="answer">Response check only</option><option value="evidence">Tool evidence only</option></select></div>
+<p id="about" class="sub"></p><div id="summary" class="grid" aria-live="polite"></div>
+<p class="sub">Select any number to compare that task. Green indicates a pass on the selected measure. A correct answer can fail the whole job if it arrives after the deadline or uses the wrong evidence.</p>
+</section>
+<section><div class="row"><h2>Inspect a task</h2><select id="chosen" aria-label="Project"></select></div>
+<pre id="question"></pre><div class="note" id="lesson"></div><details id="sourcebox"><summary>Files and outside changes</summary><pre id="files"></pre></details>
+<div class="grid" id="compare"></div></section>
+<section><h2>How to read the evidence</h2><p class="sub">The initial comparison uses the previous coaching and an expanded lesson on the same tool backend. The guarded arm adds a version check in disposable text projects. The follow-up tries a shorter prompt and an online reader that can suggest official links from its local index. It includes a repeat of one question under an injected outage.</p><p class="sub">A public lookup is a request to an outside service. The simulated index, practice register, editable files and network failure controls stayed local. No real orders or changes to personal projects occurred. The application integration tests are separate from these student grades.</p>
+<details><summary>Inspect the source and recovery lesson</summary><pre id="instructions"></pre></details></section>
+<footer><a href="report.md">Study report</a> · <a href="primary.csv">Main table</a> · <a href="development.json">Teaching records</a> · <a href="research-kit.zip">Offline research kit</a><br>Uses RustingStrata by Vasyl Trefilov.</footer>
+</main><script>
+'use strict';
+const data=__DATA__, $=id=>document.getElementById(id), node=(tag,cls='',s)=>{let el=document.createElement(tag);el.className=cls;if(s!==undefined)el.textContent=s;return el},sec=v=>v.toFixed(1)+' s';
+const names={C:'Previous lesson',T:'Evidence lesson',G:'Lesson + version check',U:'Shorter lesson'};let tab,key;
+function change(k){
+ tab=k;let g=data.groups[tab];key=g.ids[0];
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.key===tab);
+ $('heading').textContent=g.heading;$('about').textContent=g.about;$('chosen').replaceChildren();
+ for(const id of g.ids){let opt=node('option','',id+' · '+data.jobs[id].title);opt.value=id;$('chosen').append(opt)}
+ $('instructions').textContent=tab==='transfer'?data.short:data.long;
+ render()
+}
+function render(){
+ const g=data.groups[tab],measure=$('score').value,job=data.jobs[key],tally=$('summary'),board=$('compare');
+ tally.className=board.className='grid'+(g.arms.length===3?' three':'');tally.replaceChildren();board.replaceChildren();
+ $('question').textContent=job.prompts.map((s,i)=>job.prompts.length===1?s:'Turn '+(i+1)+' · '+s).join('\n\n');$('chosen').value=key;$('lesson').textContent=job.lesson;
+ $('sourcebox').hidden=Object.keys(job.files).length===0;$('sourcebox').open=false;
+ $('files').textContent='Starting files\n'+JSON.stringify(job.files,null,2)+'\n\nOther editor\n'+JSON.stringify(job.external||{},null,2);
+ for(const arm of g.arms){
+ const records=g.ids.map(id=>data.rows[id+arm]),ok=records.filter(r=>r[measure]).length,sum=records.reduce((s,r)=>s+r.elapsed,0),tools=records.reduce((s,r)=>s+r.actions.length,0);
+ const st=node('div','card'),tiles=node('div','track');st.append(node('h3','',names[arm]),node('div','big num',ok+' / '+records.length));
+ for(const v of records){let b=node('button',(v[measure]?'ok':'no')+(v.key===key?' chosen':''),v.key);b.title=v.title;b.setAttribute('aria-label',names[arm]+' · '+v.title+' · '+(v[measure]?'pass':'miss'));b.onclick=()=>{key=v.key;render();$('chosen').focus({preventScroll:true})};tiles.append(b)}
+ st.append(tiles,node('small','num',sec(sum)+' total · '+tools+' tool calls'));tally.append(st);
+ const r=data.rows[key+arm],pass=r[measure],row=node('div','row'),c=node('div','card '+(pass?'pass':'miss'));
+ row.append(node('h3','',names[arm]),node('span','tag '+(pass?'':'no'),pass?'Pass':'Miss'));
+ c.append(row,node('p','sub',sec(r.elapsed)+' · '+r.calls+' model calls · '+r.actions.length+' tools'));
+ for(const step of r.route)c.append(node('div','flow '+(step.includes('timeout')||step.includes('unavailable')?'warm':''),step));
+ if(r.register)c.append(node('p','',r.register.count+' actual copies · '+r.register.blind+' unconfirmed retries'));
+ if(!r.timely)c.append(node('p','',r.deadline?'No completion signal by the deadline.':'The session ended with an unexpected question or incomplete handoff.'));
+ for(const [i,t]of r.replies.entries()){
+ c.append(node('b','kicker',r.replies.length===1?'Recorded reply':'Reply '+(i+1)),node('pre','',t||'No reply recorded.'))}
+ const panel=node('details');panel.append(node('summary','','Tools and final files'),node('pre','',r.actions.join('\n')+'\n\n'+JSON.stringify(r.files,null,2)));c.append(panel);board.append(c)
+ }
+}
+for(const b of $('tabs').children)b.onclick=()=>change(b.dataset.key);$('chosen').onchange=()=>{key=$('chosen').value;render()};$('score').onchange=render;change('timeout')
+</script></body></html>

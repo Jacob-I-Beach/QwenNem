@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Qwen | Memory and verification on the 4060</title>
+<style>
+:root{--ink:#1d2e3a;--quiet:#51636e;--teal:#006953;--clay:#924118;--l:#cfd9d8;--warm:#faf8f3;--blue:#2a5884;--pale:#e3f3ed}
+*{box-sizing:border-box}body{margin:0;background:var(--warm);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white;font-size:14px}main,footer,.header{width:min(1160px,100%);padding:0 28px;margin:auto}.header{padding-block:15px;display:flex;gap:10px 20px;justify-content:space-between;flex-wrap:wrap}
+h1,h2,h3{line-height:1.14;letter-spacing:-.025em;margin:0 0 12px}h1{font-weight:670;font-size:clamp(32px,5.3vw,54px);max-width:890px;margin-top:14px}h2{font-size:23px}h3{font-size:18px}p{margin:0 0 12px}header span{color:#cfe1df}small,.quiet,footer{color:var(--quiet);font-size:14px}a{color:var(--teal)}strong{font-weight:650}
+.top{padding:33px 0 10px}#intro{max-width:82ch;font-size:18px;color:#3f535c}.eyebrow{font-weight:700;color:var(--teal);letter-spacing:.09em;font-size:12px;text-transform:uppercase}.controls,nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}nav{padding-bottom:18px;border-bottom:1px solid var(--l);margin-bottom:20px}
+button,select{border:1px solid #becbc9;background:white;border-radius:7px;font:inherit;font-weight:600;font-size:15px;padding:10px 16px;cursor:pointer;color:var(--ink);max-width:100%}button:hover{background:var(--pale)}button[aria-pressed=true]{background:var(--ink);color:white}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #c15a22;outline-offset:3px}
+section{border:1px solid var(--l);border-radius:11px;background:white;margin:17px 0;padding:24px}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}.row section{margin:0}.bars{margin:12px 0}.bar{display:grid;grid-template-columns:142px 1fr 77px;align-items:center;font-size:14px;gap:8px;padding:7px 0}.bar b{text-align:right}.track{border-radius:4px;background:#edf1ef;overflow:hidden}.fill{height:15px;background:#7393ac}.shade{background:var(--pale);font-weight:650}.hi .fill{background:var(--teal)}.hi{color:var(--teal);font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;white-space:nowrap;border-bottom:1px solid #e0e7e6;padding:10px 9px}th{font-size:13px;color:var(--quiet)}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto;padding-bottom:5px;margin-bottom:9px}.callout{border-left:3px solid var(--teal);padding:4px 0 4px 13px;margin:12px 0;max-width:90ch}
+strong.ok{color:var(--teal)}strong.fail{color:var(--clay)}#trace details{padding:14px 0;border-bottom:1px solid var(--l)}summary{cursor:pointer;font-weight:600;line-height:1.6}details p{margin-top:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3f1;border-radius:6px;padding:13px;font:14px/1.55 "Cascadia Mono",monospace;margin:8px 0}
+.reply{background:#f4f7f9;border-radius:7px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}.badge{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--quiet)}footer{padding-block:10px 45px}footer a{margin-right:12px}label{font-weight:600}#task{margin-bottom:12px}#task p{max-width:82ch}.explain{max-width:92ch}
+@media(max-width:810px){main,footer,.header{padding-inline:15px}.row{grid-template-columns:1fr}section{padding:14px}button,select{font-size:14px;padding:10px 12px}.bar{grid-template-columns:123px 1fr 61px;font-size:13px;gap:6px}#intro{font-size:16px}h2{font-size:20px}.top{padding-top:23px}.controls{align-items:flex-start;flex-direction:column}td,th{padding:9px 6px}}
+</style></head>
+<body><header><div class="header"><b>QWEN &nbsp; / &nbsp; LOCAL RESEARCH</b><span>13 December 2026 &nbsp; · &nbsp; RTX 4060, 8 GB</span></div></header>
+<main><div class="top"><div class="eyebrow">Adaptive memory and operational judgment</div><h1>What saved time? What changed the answer?</h1><p id="intro"></p></div>
+<nav aria-label="Study sections"><button data-id="memory">Memory settings</button><button data-id="archive">128K project</button><button data-id="scores">Verification</button><button data-id="cases">Inspect 16 tasks</button><button data-id="extra">Follow-up tests</button></nav>
+<div id="pane"></div></main>
+<footer><p><a href="report.md">Research notes</a> <a href="screen-results.json">Memory data</a> <a href="archive-results.json">128K data</a> <a href="verification.json">Visible replies and tools</a></p>
+<p>Local, synthetic inputs. One desktop. No training, hardware changes or cloud calls. Uses RustingStrata by Vasyl Trefilov.</p></footer>
+<script id="data" type="application/json">%%DATA%%</script><script>
+'use strict';
+const d=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),pane=$('pane'),fmt=(v,k=2)=>Number(v).toFixed(k),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),int=n=>n.toLocaleString('en-US');
+const name={static2:'Static 2,048',static4:'Static 4,096',low:'512 · full',lowpart:'512 · partial',mid:'2,048 · full',midpart:'2,048 · partial',direct:'Direct',extra:'Extra High',optional:'Direct + tools',extra_tools:'Extra High + tools',review:'Review draft',checked:'Guided check'};
+const order=['static2','static4','low','lowpart','mid','midpart'],labels=Object.keys(d.grades.table),card=(h,b,n='')=>'<section><h2>'+h+'</h2>'+b+(n?'<div class="quiet">'+n+'</div>':'')+'</section>';
+const table=(heads,rows)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(x=>'<tr class="'+(x[0]?'shade':'')+'">'+x.slice(1).map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function bars(obj,keys,k,suffix,hi,max=0,precision=1){const scale=max||Math.max(...keys.map(j=>obj[j][k]));return '<div class="bars">'+keys.map(j=>'<div class="bar '+(hi===j?'hi':'')+'"><span>'+name[j]+'</span><div class="track"><div class="fill" style="width:'+100*obj[j][k]/scale+'%"></div></div><b>'+fmt(obj[j][k],precision)+suffix+'</b></div>').join('')+'</div>';}
+const flag=ok=>ok?'<strong class="ok">Pass</strong>':'<strong class="fail">Miss</strong>';
+function memory(){
+const t=d.screen.table,selected=d.screen.chosen,arms=order.slice(2);
+pane.innerHTML='<div class="row">'+card('Total time for the same work',bars(t,order,'wall',' s',selected),'19 timed requests per setting. Lower is faster. All settings passed 18 content checks.')+card('Uploads during resizing',bars(t,arms,'host_gib',' GiB',selected),'Only the bytes of expert slots copied from system RAM for a resize are counted here. The static policies never resize.')+'</div>'+
+card('How much did the switches cost?',table(['Standby · refill','Switch pairs','Median','Total','Medium start','32K start','Prose tok/s'],order.map(k=>{const x=t[k];return [k===selected,name[k],x.switches,x.switches?fmt(x.med_ms,0)+' ms':'—',fmt(x.switch_cost)+' s',fmt(x.mid_first)+' s',fmt(x.cold_s)+' s',fmt(x.decode,1)]})), 'Both dynamic policies read at 4,096 when triggered. The 512 standby switches at 1,024 new tokens. The 2,048 standby switches above 2,048 new tokens. The highlighted partial candidate advanced to the 128K test.')+
+card('Why timing the whole job matters','<p class="explain">'+esc(d.notes.memory)+'</p><div class="callout">'+esc(d.notes.caution)+'</div>');
+}
+function archive(){
+let t=d.archive.table,keys=['static2','static4',d.archive.mode];
+pane.innerHTML='<div class="row">'+card('First text from 131,072 tokens',bars(t,keys,'first',' s',d.archive.mode),'Cold conversation on an already loaded model.')+card('Final handover speed',bars(t,keys,'speed',' t/s',d.archive.mode),'One capped text sample. Each session includes an additional signed revision.')+'</div>'+
+card('Current, superseded and amended records',table(['Configuration','Cold first text','First follow-up','Revision begins','Tokens reused','Right checks','All turns'],keys.map(k=>{let v=t[k];return [k===d.archive.mode,name[k],fmt(v.first)+' s',fmt(v.warm,3)+' s',fmt(v.append)+' s',int(v.cached),v.passed+' / 4',fmt(v.total)+' s']}))+'<p>'+esc(d.notes.archive)+'</p>','The four mechanical checks cover active orders, total and largest venue, revised codes and sum, then the old quantity and replacing code.')+
+card('See what Qwen returned','<div class="controls"><label for="setting">Setting</label><select id="setting">'+keys.map(k=>'<option value="'+k+'" '+(k===d.archive.mode?'selected':'')+'>'+name[k]+'</option>').join('')+'</select></div><div id="trace"></div>');
+$('setting').onchange=()=>{let k=$('setting').value;$('trace').innerHTML=d.replies[k].map((x,i)=>'<details><summary>'+['Initial orders','Sum and largest venue','Signed revision','History','Handover sample'][i]+' &nbsp; '+(i===4?'Timing only':flag(t[k].facts[i]))+'</summary><p class="quiet">'+fmt(x.seconds)+' s · '+int(x.cache)+' reused · '+x.out+' generated'+(x.cap?' · capped':'')+'</p><div class="reply">'+esc(x.text)+'</div></details>').join('')};$('setting').onchange();
+}
+function scores(){
+let t=d.grades.table;
+pane.innerHTML='<div class="row">'+card('Correct handoffs',bars(t,labels,'correct',' / 16','',16,0),'Mechanical grade before reading disputed cases. Each file question requires a real source read.')+card('Time across 16 tasks',bars(t,labels,'seconds',' s',''),'Each review includes its shared direct draft. Totals compare strategies and cannot be added to recover lab time.')+'</div>'+
+card('Where verification helped',table(['Setting','Numbers / 8','Files / 2','Code / 2','Ask / 2','Literal / 2','Tools','Right ≤32 s'],labels.map(k=>{let v=t[k],b=v.by_goal;return [false,name[k],b.compute,b.read,b.test,b.ask,b.answer,v.calls,v.within]}))+'<p class="explain">'+esc(d.notes.agent)+'</p>','The two no-tool settings and unaided review could not access the two project files. Guided checks use researcher-selected evidence. The voluntary conditions choose their own tools.')+
+card('When correct content missed the requested form',table(['Method','Core / 16','Delivered / 16','Core / 14 without file tasks'],labels.map(k=>{let z=d.notes.reviewed[k];return [false,name[k],z.core,z.delivered,z.self_contained]})),'The separate AI review forgives extra text when the substantive answer is correct and consistent. It does not credit contradictions or unsupported file answers.')+
+card('One more look versus a real check','<p>'+esc(d.notes.review)+'</p><button id="inspect">Open the task inspector</button>','One attempt per setting. Extra High has a measured token ceiling. A result on one family does not establish a general ability change.');
+$('inspect').onclick=()=>pick('cases');
+}
+function cases(){
+pane.innerHTML=card('Inspect the comparison','<div class="controls"><label for="job">Synthetic project</label><select id="job">'+d.tasks.map((v,i)=>'<option value="'+i+'">'+(i+1)+' · '+v.id+'</option>').join('')+'</select></div><div id="task"></div><div id="trace"></div>','Only visible responses, tool observations and aggregate counts are included. A shared draft is charged once to each strategy. No answer key was sent to the student.');
+$('job').onchange=()=>{
+let v=d.tasks[Number($('job').value)],id=v.id;
+$('task').innerHTML='<p class="badge">USER REQUEST</p><p>'+esc(v.prompt)+'</p><div class="callout"><strong>Expected</strong> &nbsp; '+esc(v.target)+'</div>'+(v.note?'<p>'+esc(v.note)+'</p>':'');
+$('trace').innerHTML=labels.map(k=>{let p=d.raw[id][k],v=d.grades.matrix[k][id];
+return '<details><summary>'+name[k]+' &nbsp; '+flag(v.correct)+' &nbsp; <small>'+fmt(v.seconds)+' s · '+v.calls+' operations</small></summary><p class="quiet">'+v.tokens+' tokens · '+p.status+(p.inherited?' · same direct reply':'')+'</p><div class="reply">'+esc(p.answer||'No delivered answer')+'</div>'+p.events.map(ev=>'<p class="badge">'+esc(ev.tool)+' · '+esc(ev.by)+'</p><pre>'+esc(JSON.stringify({arguments:ev.args,result:ev.result},null,2))+'</pre>').join('')+'</details>'}).join('');
+};$('job').onchange();
+}
+function extra(){
+const key={whole_tools:'Full ledger with tools',short_direct:'Evidence only',short_tools:'Evidence with tools',short_extra_tools:'Evidence with tools, Extra High'};
+const show=v=>'<pre>'+esc(v.answer||'No delivered answer')+'</pre>'+v.events.map(e=>'<p class="badge">'+esc(e.tool)+'</p><pre>'+esc(JSON.stringify(e.result,null,2))+'</pre>').join('');
+const head=Object.entries(d.replay).map(([k,v])=>'<details><summary>'+key[k]+' · '+fmt(v.wall,1)+' s</summary>'+v.turns.map(t=>'<h3>'+esc(t.tag)+'</h3>'+show(t)).join('')+'</details>').join('');
+const desc={ordinary:'Ordinary tools',reminder:'Reminder',linked:'Linked values'};
+const tb=table(['Extra High','Numeric / 6','All / 8','Linked tool used','Time'],Object.entries(d.jscores).map(([k,v])=>[false,desc[k],v.numbers,v.ok,v.linked,fmt(v.wall,1)+' s']));
+const rows=d.jcases.map(([id,p])=>'<details><summary>'+esc(id)+'</summary><p>'+esc(p)+'</p>'+Object.entries(desc).map(([k,label])=>'<h3>Extra High · '+label+' · '+flag(d.jscores[k].passed.includes(id))+'</h3>'+show(d.joint[id][k])).join('')+Object.entries(d.transfer[id]).map(([k,v])=>'<h3>'+name[k]+' · '+flag(d.transfer_scores[id][k].delivered)+'</h3>'+show(v)).join('')+'</details>').join('');
+pane.innerHTML='<div id="trace">'+card('Revisiting the ledger','<p>'+esc(d.notes.follow)+'</p>'+head,'The initial sum is 1,781. After the amendment the three identifiers are NE-91, XR-68 and FD-24 and the new total is 2,056.')+card('Keeping names and values together',tb+'<p>'+esc(d.notes.joint)+'</p><p>'+esc(d.notes.withdrawal)+'</p>'+rows,'This secondary screen probes a known family of errors. The scores here use the original mechanical rules.')+'</div>';
+}
+function pick(k){document.querySelectorAll('button[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===k)));({memory,archive,scores,cases,extra})[k]();}
+$('intro').textContent=d.notes.intro;document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>pick(b.dataset.id));pick('memory');
+</script></body></html>

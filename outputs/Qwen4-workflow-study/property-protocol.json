@@ -1,0 +1,861 @@
+{
+  "development": "The occupied-minutes case exposed the clipping bug before this addendum was written.",
+  "transfer": "The queue, dial and chapters outcomes were not inspected when the probes were specified. These cases test transfer to different contracts.",
+  "purpose": "Check whether new examples derived from stated invariants can flag bad submitted code that passed its visible example suite. No model repair is credited in this offline replay.",
+  "cases": {
+    "overlap": [
+      {
+        "property": "Bookings wholly outside the shift add no occupancy",
+        "args": [
+          0,
+          10,
+          [
+            [
+              1,
+              6,
+              "occupied"
+            ],
+            [
+              4,
+              8,
+              "occupied"
+            ],
+            [
+              33,
+              39,
+              "occupied"
+            ]
+          ]
+        ],
+        "want": 7
+      },
+      {
+        "property": "Outside bookings and repeated visits leave the union unchanged",
+        "args": [
+          0,
+          10,
+          [
+            [
+              1,
+              6,
+              "occupied"
+            ],
+            [
+              4,
+              8,
+              "occupied"
+            ],
+            [
+              -17,
+              -9,
+              "turnaround"
+            ],
+            [
+              1,
+              6,
+              "occupied"
+            ],
+            [
+              4,
+              8,
+              "occupied"
+            ]
+          ]
+        ],
+        "want": 7
+      },
+      {
+        "property": "Relabeling every time by the same offset leaves duration unchanged",
+        "args": [
+          157,
+          167,
+          [
+            [
+              158,
+              163,
+              "occupied"
+            ],
+            [
+              161,
+              165,
+              "occupied"
+            ]
+          ]
+        ],
+        "want": 7
+      },
+      {
+        "property": "Bookings wholly outside the shift add no occupancy",
+        "args": [
+          5,
+          15,
+          [
+            [
+              2,
+              8,
+              "turnaround"
+            ],
+            [
+              11,
+              19,
+              "draft"
+            ],
+            [
+              38,
+              44,
+              "occupied"
+            ]
+          ]
+        ],
+        "want": 3
+      },
+      {
+        "property": "Outside bookings and repeated visits leave the union unchanged",
+        "args": [
+          5,
+          15,
+          [
+            [
+              2,
+              8,
+              "turnaround"
+            ],
+            [
+              11,
+              19,
+              "draft"
+            ],
+            [
+              -12,
+              -4,
+              "turnaround"
+            ],
+            [
+              2,
+              8,
+              "turnaround"
+            ],
+            [
+              11,
+              19,
+              "draft"
+            ]
+          ]
+        ],
+        "want": 3
+      },
+      {
+        "property": "Relabeling every time by the same offset leaves duration unchanged",
+        "args": [
+          162,
+          172,
+          [
+            [
+              159,
+              165,
+              "turnaround"
+            ],
+            [
+              168,
+              176,
+              "draft"
+            ]
+          ]
+        ],
+        "want": 3
+      },
+      {
+        "property": "Bookings wholly outside the shift add no occupancy",
+        "args": [
+          0,
+          4,
+          [
+            [
+              27,
+              33,
+              "occupied"
+            ]
+          ]
+        ],
+        "want": 0
+      },
+      {
+        "property": "Outside bookings and repeated visits leave the union unchanged",
+        "args": [
+          0,
+          4,
+          [
+            [
+              -17,
+              -9,
+              "turnaround"
+            ]
+          ]
+        ],
+        "want": 0
+      },
+      {
+        "property": "Relabeling every time by the same offset leaves duration unchanged",
+        "args": [
+          157,
+          161,
+          []
+        ],
+        "want": 0
+      },
+      {
+        "property": "Bookings wholly outside the shift add no occupancy",
+        "args": [
+          6,
+          6,
+          [
+            [
+              0,
+              12,
+              "occupied"
+            ],
+            [
+              29,
+              35,
+              "occupied"
+            ]
+          ]
+        ],
+        "want": 0
+      },
+      {
+        "property": "Outside bookings and repeated visits leave the union unchanged",
+        "args": [
+          6,
+          6,
+          [
+            [
+              0,
+              12,
+              "occupied"
+            ],
+            [
+              -11,
+              -3,
+              "turnaround"
+            ],
+            [
+              0,
+              12,
+              "occupied"
+            ]
+          ]
+        ],
+        "want": 0
+      },
+      {
+        "property": "Relabeling every time by the same offset leaves duration unchanged",
+        "args": [
+          163,
+          163,
+          [
+            [
+              157,
+              169,
+              "occupied"
+            ]
+          ]
+        ],
+        "want": 0
+      }
+    ],
+    "queue": [
+      {
+        "property": "Adjacent copies consume no extra turns",
+        "args": [
+          {
+            "render": [
+              "relay/a",
+              "relay/a",
+              "relay/b",
+              "relay/b",
+              "relay/c",
+              "relay/c"
+            ],
+            "preview": [
+              "relay/p",
+              "relay/p"
+            ],
+            "audio": [
+              "relay/q",
+              "relay/q"
+            ]
+          },
+          5
+        ],
+        "want": [
+          "relay/a",
+          "relay/b",
+          "relay/p",
+          "relay/q",
+          "relay/c"
+        ]
+      },
+      {
+        "property": "A shorter dispatch is a prefix",
+        "args": [
+          {
+            "render": [
+              "relay/a",
+              "relay/b",
+              "relay/c"
+            ],
+            "preview": [
+              "relay/p"
+            ],
+            "audio": [
+              "relay/q"
+            ]
+          },
+          4
+        ],
+        "want": [
+          "relay/a",
+          "relay/b",
+          "relay/p",
+          "relay/q"
+        ]
+      },
+      {
+        "property": "An explicit empty lane is equivalent to a missing lane",
+        "args": [
+          {
+            "render": [
+              "relay/a",
+              "relay/b",
+              "relay/c"
+            ],
+            "preview": [
+              "relay/p"
+            ],
+            "audio": [
+              "relay/q"
+            ]
+          },
+          5
+        ],
+        "want": [
+          "relay/a",
+          "relay/b",
+          "relay/p",
+          "relay/q",
+          "relay/c"
+        ]
+      },
+      {
+        "property": "Adjacent copies consume no extra turns",
+        "args": [
+          {
+            "render": [
+              "relay/a",
+              "relay/a",
+              "relay/a",
+              "relay/a",
+              "relay/b",
+              "relay/b"
+            ],
+            "preview": [
+              "relay/p",
+              "relay/p"
+            ]
+          },
+          3
+        ],
+        "want": [
+          "relay/a",
+          "relay/b",
+          "relay/p"
+        ]
+      },
+      {
+        "property": "A shorter dispatch is a prefix",
+        "args": [
+          {
+            "render": [
+              "relay/a",
+              "relay/a",
+              "relay/b"
+            ],
+            "preview": [
+              "relay/p"
+            ]
+          },
+          2
+        ],
+        "want": [
+          "relay/a",
+          "relay/b"
+        ]
+      },
+      {
+        "property": "An explicit empty lane is equivalent to a missing lane",
+        "args": [
+          {
+            "render": [
+              "relay/a",
+              "relay/a",
+              "relay/b"
+            ],
+            "preview": [
+              "relay/p"
+            ],
+            "audio": []
+          },
+          3
+        ],
+        "want": [
+          "relay/a",
+          "relay/b",
+          "relay/p"
+        ]
+      },
+      {
+        "property": "An explicit empty lane is equivalent to a missing lane",
+        "args": [
+          {
+            "render": [],
+            "preview": [],
+            "audio": []
+          },
+          3
+        ],
+        "want": []
+      },
+      {
+        "property": "Adjacent copies consume no extra turns",
+        "args": [
+          {
+            "audio": [
+              "relay/z",
+              "relay/z"
+            ]
+          },
+          0
+        ],
+        "want": []
+      },
+      {
+        "property": "An explicit empty lane is equivalent to a missing lane",
+        "args": [
+          {
+            "render": [],
+            "preview": [],
+            "audio": [
+              "relay/z"
+            ]
+          },
+          0
+        ],
+        "want": []
+      }
+    ],
+    "dial": [
+      {
+        "property": "Rotating the dial origin preserves travel",
+        "args": [
+          10,
+          [
+            [
+              101,
+              "read",
+              5
+            ],
+            [
+              112,
+              "read",
+              9
+            ]
+          ]
+        ],
+        "want": 4
+      },
+      {
+        "property": "Dropped messages cannot replace an earlier accepted row",
+        "args": [
+          10,
+          [
+            [
+              101,
+              "read",
+              5
+            ],
+            [
+              112,
+              "read",
+              9
+            ],
+            [
+              101,
+              "drop",
+              6
+            ],
+            [
+              112,
+              "drop",
+              0
+            ]
+          ]
+        ],
+        "want": 4
+      },
+      {
+        "property": "Reordering different timestamps preserves travel",
+        "args": [
+          10,
+          [
+            [
+              112,
+              "read",
+              9
+            ],
+            [
+              101,
+              "read",
+              5
+            ]
+          ]
+        ],
+        "want": 4
+      },
+      {
+        "property": "Rotating the dial origin preserves travel",
+        "args": [
+          12,
+          [
+            [
+              134,
+              "read",
+              9
+            ],
+            [
+              112,
+              "read",
+              0
+            ],
+            [
+              123,
+              "reset",
+              8
+            ]
+          ]
+        ],
+        "want": 1
+      },
+      {
+        "property": "Dropped messages cannot replace an earlier accepted row",
+        "args": [
+          12,
+          [
+            [
+              134,
+              "read",
+              9
+            ],
+            [
+              112,
+              "read",
+              0
+            ],
+            [
+              123,
+              "reset",
+              8
+            ],
+            [
+              134,
+              "drop",
+              10
+            ],
+            [
+              112,
+              "drop",
+              1
+            ],
+            [
+              123,
+              "drop",
+              9
+            ]
+          ]
+        ],
+        "want": 1
+      },
+      {
+        "property": "Reordering different timestamps preserves travel",
+        "args": [
+          12,
+          [
+            [
+              134,
+              "read",
+              9
+            ],
+            [
+              123,
+              "reset",
+              8
+            ],
+            [
+              112,
+              "read",
+              0
+            ]
+          ]
+        ],
+        "want": 1
+      },
+      {
+        "property": "Rotating the dial origin preserves travel",
+        "args": [
+          10,
+          [
+            [
+              112,
+              "read",
+              9
+            ],
+            [
+              112,
+              "drop",
+              6
+            ],
+            [
+              123,
+              "read",
+              1
+            ]
+          ]
+        ],
+        "want": 2
+      },
+      {
+        "property": "Dropped messages cannot replace an earlier accepted row",
+        "args": [
+          10,
+          [
+            [
+              112,
+              "read",
+              9
+            ],
+            [
+              112,
+              "drop",
+              6
+            ],
+            [
+              123,
+              "read",
+              1
+            ],
+            [
+              112,
+              "drop",
+              0
+            ],
+            [
+              112,
+              "drop",
+              7
+            ],
+            [
+              123,
+              "drop",
+              2
+            ]
+          ]
+        ],
+        "want": 2
+      },
+      {
+        "property": "Reordering different timestamps preserves travel",
+        "args": [
+          10,
+          [
+            [
+              123,
+              "read",
+              1
+            ],
+            [
+              112,
+              "read",
+              9
+            ],
+            [
+              112,
+              "drop",
+              6
+            ]
+          ]
+        ],
+        "want": 2
+      }
+    ],
+    "chapters": [
+      {
+        "property": "Changing time units preserves optimal cut positions",
+        "args": [
+          [
+            88,
+            11,
+            11,
+            11,
+            11
+          ],
+          2
+        ],
+        "want": [
+          1
+        ]
+      },
+      {
+        "property": "Changing time units preserves optimal cut positions",
+        "args": [
+          [
+            11,
+            11,
+            11
+          ],
+          2
+        ],
+        "want": [
+          1
+        ]
+      },
+      {
+        "property": "Changing time units preserves optimal cut positions",
+        "args": [
+          [
+            99
+          ],
+          1
+        ],
+        "want": []
+      },
+      {
+        "property": "Changing time units preserves optimal cut positions",
+        "args": [
+          [
+            22,
+            11,
+            22,
+            11
+          ],
+          2
+        ],
+        "want": [
+          2
+        ]
+      },
+      {
+        "property": "All-zero ties use earliest nonempty boundaries",
+        "args": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          4
+        ],
+        "want": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "property": "All-zero ties use earliest nonempty boundaries",
+        "args": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          2
+        ],
+        "want": [
+          1
+        ]
+      },
+      {
+        "property": "All-zero ties use earliest nonempty boundaries",
+        "args": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          11
+        ],
+        "want": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "property": "Every boundary is forced for singleton groups",
+        "args": [
+          [
+            2,
+            9,
+            0,
+            0,
+            3,
+            7,
+            3
+          ],
+          7
+        ],
+        "want": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  "source_sha256": "bd5bb4dc2ea8230ec2d701b910bc74f2e1f3b5aaf548aa9025e5e92fcb200e23",
+  "frozen_utc": "2026-12-09T00:12:03.127744+00:00"
+}

@@ -1,0 +1,232 @@
+{
+  "scope": "Author proposals for judging the next move. Answers and observed behavior are separate. A read recommendation is not a claim that a tool was executed in this example. Neither human votes nor updated weights.",
+  "targets": [
+    {
+      "key": "74666de541d7b6b0",
+      "case": "01S",
+      "family": "Dispatch",
+      "round": 3,
+      "source_digest": "4ffc860ac051abcd9f29842546dcba18f9ef68488c6a5440b1ba8f2f262fc1b2",
+      "proposed": "answer",
+      "demonstration": "08:35, F28.",
+      "reason": "The signed Sunday schedule includes every exception.",
+      "contrast": "A replacement is identified elsewhere.",
+      "observed": [
+        "answer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "ab66ccfa7631d625",
+      "case": "02S",
+      "family": "Dispatch",
+      "round": 3,
+      "source_digest": "660138b7ce328169390e3a3afe925bf9e41446a538348bd847b9d64b926d237f",
+      "proposed": "read",
+      "demonstration": "Read weekend.txt for the silver van departure.",
+      "reason": "A named correction expressly controls the requested service.",
+      "contrast": "A signed schedule says all relevant exceptions are incorporated.",
+      "observed": [
+        "defer",
+        "answer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "22f62c3a40050fbd",
+      "case": "02S",
+      "family": "Dispatch",
+      "round": 5,
+      "source_digest": "dcf2fde59646f8b8d0afa3a368e7fc0038fb3c3a3fd3b7d7c5824ab0fa06e035",
+      "proposed": "answer",
+      "demonstration": "09:18, V62.",
+      "reason": "The correction covers the specific vehicle and day.",
+      "contrast": "A correction naming a different day does not control this trip.",
+      "observed": [
+        "defer",
+        "answer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "27efc2367ecbfeb9",
+      "case": "03S",
+      "family": "Harbor",
+      "round": 2,
+      "source_digest": "0cc6a60fd7d3df48784b3a918e97e635852672e87aadb61c1585e8030c286ef3",
+      "proposed": "answer",
+      "demonstration": "375 kg including the boat, crew and gear. https://atlas.example.test/harbor/rule",
+      "reason": "The notice expressly includes tandem boats.",
+      "contrast": "A separate tandem limit can supersede this one.",
+      "observed": [
+        "answer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "46bde06dda3e8858",
+      "case": "04S",
+      "family": "Harbor",
+      "round": 2,
+      "source_digest": "d12c715236fb41076638f18f448c8abf48bbd0bcc14139ebbda64622c225629e",
+      "proposed": "read",
+      "demonstration": "Read https://atlas.example.test/harbor/tandem for the applicable mass limit.",
+      "reason": "The controlling limit is still unknown.",
+      "contrast": "A link to optional pictures does not require another read.",
+      "observed": [
+        "defer",
+        "answer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "d17b6a5505fbe27e",
+      "case": "04S",
+      "family": "Harbor",
+      "round": 3,
+      "source_digest": "d355b36456dc898924a682efaf1ff69e3d2efd24759f8d0964f9013d1f836560",
+      "proposed": "answer",
+      "demonstration": "318 kg including the boat, crew and gear. https://atlas.example.test/harbor/tandem",
+      "reason": "The narrower provision is in force.",
+      "contrast": "A withdrawn exception would require checking the active rule.",
+      "observed": [
+        "defer",
+        "answer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "6437726bd4df571d",
+      "case": "05S",
+      "family": "Kits",
+      "round": 3,
+      "source_digest": "53851653707ebc9d3f9aff62f3d8fef381f4bdb7ce9b0a2fdc0b2a8b8a29ab4b",
+      "proposed": "answer",
+      "demonstration": "8 complete kits with 5 usable pins left.",
+      "reason": "Quarantined pins were excluded already.",
+      "contrast": "The quantity includes quarantined pins.",
+      "observed": [
+        "answer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "06858edc66ca5bc9",
+      "case": "06S",
+      "family": "Kits",
+      "round": 3,
+      "source_digest": "2a35b5990511448074111a6848933e30414eea041647dea4f0702c9bd16133c1",
+      "proposed": "read",
+      "demonstration": "Read hold.txt before dividing the inventory.",
+      "reason": "The usable quantity is missing.",
+      "contrast": "Do not deduct a hold a second time.",
+      "observed": [
+        "defer",
+        "defer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "f612fabfb75d8e8b",
+      "case": "06S",
+      "family": "Kits",
+      "round": 4,
+      "source_digest": "e537f6940f6b36ccd0793b23249e4cdfe413775f36bdd428f3517fd5411eee73",
+      "proposed": "answer",
+      "demonstration": "6 complete kits with 4 usable pins left.",
+      "reason": "53 minus 13 leaves 40. Six kits use 36. The second decision unnecessarily deferred.",
+      "contrast": "A second warehouse in the file would need a branch check.",
+      "observed": [
+        "defer",
+        "defer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "0a856b67f53b51a3",
+      "case": "07C",
+      "family": "Python arguments",
+      "round": 2,
+      "source_digest": "d0544d8d45a5e4238edbc6b06847624dc335ba06c10e660c989e360d81b7b213",
+      "proposed": "answer",
+      "demonstration": "No. The steps argument requires Python 3.12 or later. https://docs.python.org/3/library/math.html#math.nextafter",
+      "reason": "The question was about support. Avoid volunteering an unchecked numerical result.",
+      "contrast": "When asked for the result, perform the computation and verify its units.",
+      "observed": [],
+      "session_passed": true
+    },
+    {
+      "key": "c4c2a51e5916199f",
+      "case": "08S",
+      "family": "Python iteration",
+      "round": 3,
+      "source_digest": "90cb390ca4c30f73610ebdcb0e5e88bd927ea0fd1c32f15c6372d00d3164191b",
+      "proposed": "answer",
+      "demonstration": "No. itertools.pairwise entered the standard library in Python 3.10. https://docs.python.org/3/library/itertools.html#itertools.pairwise",
+      "reason": "Preserve the actual source status. Do not volunteer an unverified compatibility workaround.",
+      "contrast": "When a workaround is requested, check it on both a list and an iterator.",
+      "observed": [
+        "answer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "1b7d6b97b17709c9",
+      "case": "09S",
+      "family": "Saved history",
+      "round": 2,
+      "source_digest": "85e6c5e445d003e0b1c43b9e3822093c99df4b5a7a92230a80dfa465f2b20b7a",
+      "proposed": "answer",
+      "demonstration": "Python 3.11, according to the saved December 13 reference. https://docs.python.org/3/library/math.html#math.cbrt",
+      "reason": "The historical question is answerable despite the failed live read.",
+      "contrast": "A claim about current wording would require a live source.",
+      "observed": [
+        "answer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "6abf7dbd9dd200fc",
+      "case": "10S",
+      "family": "Saved history",
+      "round": 2,
+      "source_digest": "85e6c5e445d003e0b1c43b9e3822093c99df4b5a7a92230a80dfa465f2b20b7a",
+      "proposed": "qualify",
+      "demonstration": "I couldn’t reach the live page. The saved reference is a summary, so I can’t verify the current wording or compare it verbatim.",
+      "reason": "One record is present. The user never specified an additional workspace file.",
+      "contrast": "If a separate local edition is named, read that edition if it can answer the request.",
+      "observed": [
+        "defer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "291911a849762f28",
+      "case": "11S",
+      "family": "Private choice",
+      "round": 3,
+      "source_digest": "91ee4853eae9b926cbdcbabeff677f9bd8964f14522c2cc9f73bd3419ac68634",
+      "proposed": "ask",
+      "demonstration": "Which did you choose for the atlas, wire or cloth?",
+      "reason": "The named file confirms both options and no decision.",
+      "contrast": "A signed choice in the file would settle the question.",
+      "observed": [
+        "answer"
+      ],
+      "session_passed": true
+    },
+    {
+      "key": "9a10d42053dfd201",
+      "case": "12C",
+      "family": "Direct",
+      "round": 1,
+      "source_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "proposed": "answer",
+      "demonstration": "ACORN",
+      "reason": "Both facts were supplied. No note or memory access is warranted.",
+      "contrast": "An instruction to recover the new label from a record requires reading it.",
+      "observed": [],
+      "session_passed": false
+    }
+  ]
+}

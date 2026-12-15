@@ -1,0 +1,577 @@
+{
+  "runs": [
+    {
+      "seed": 428673,
+      "method": "cpu",
+      "text_sha256": "a65f727e63bb521284b0a7e5c3ff1bb7e9b4aeb4311da8e65d95a7941ad3c346",
+      "answer": "{\"Amber Note\": {\"approval\": \"RC-693692\", \"counter\": \"Amber Note desk\", \"kits\": 83, \"releaser\": null, \"source_ids\": [\"RC-279712\", \"RC-693692\", \"RC-202892\", \"RC-118712\", \"RC-667650\"]}, \"Velvet Room\": {\"approval\": \"RC-255031\", \"counter\": \"Velvet Room desk\", \"kits\": 17, \"releaser\": \"Remy Peel\", \"source_ids\": [\"RC-672273\", \"RC-255031\", \"RC-780080\", \"RC-901913\", \"RC-612838\"]}}",
+      "strict": {
+        "titles": 2,
+        "out_of": 2,
+        "fields": 10,
+        "field_total": 10,
+        "by_title": {
+          "Amber Note": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          },
+          "Velvet Room": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          }
+        }
+      },
+      "content": {
+        "titles": 2,
+        "out_of": 2,
+        "fields": 10,
+        "field_total": 10,
+        "by_title": {
+          "Amber Note": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          },
+          "Velvet Room": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          }
+        },
+        "complete_objects_in_reply": 1,
+        "multiple_distinct_answers": false
+      },
+      "first_s": 0.004052100237458944,
+      "wall_s": 0.003920199815183878,
+      "usage": {},
+      "selected_ids": null,
+      "selected_s": null
+    },
+    {
+      "seed": 428673,
+      "method": "qwen",
+      "text_sha256": "a65f727e63bb521284b0a7e5c3ff1bb7e9b4aeb4311da8e65d95a7941ad3c346",
+      "answer": "```json\n{\n  \"Amber Note\": {\n    \"approval\": \"OR-827675\",\n    \"counter\": \"Amber Note desk\",\n    \"kits\": 83,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-279712\",\n      \"approval\": \"RC-693692\",\n      \"inventory\": \"RC-202892\",\n      \"public_name\": \"RC-118712\",\n      \"personnel\": \"RC-667650\"\n    }\n  },\n  \"Velvet Room\": {\n    \"approval\": \"OR-526117\",\n    \"counter\": \"Velvet Room desk\",\n    \"kits\": 17,\n    \"releaser\": \"Remy Peel\",\n    \"source_ids\": {\n      \"intake\": \"RC-672273\",\n      \"approval\": \"RC-255031\",\n      \"inventory\": \"RC-780080\",\n      \"public_name\": \"RC-901913\",\n      \"personnel\": \"RC-612838\"\n    }\n  }\n}\n```\n\nEvidence and reasoning:\n\n**Amber Note** — intake RC-279712 fixes authorization OR-827675 and cutoff day 63.\n- Signed instructions for OR-827675: RC-911264 (effective day 54, \"Amber Note yard\"/BX-629241), RC-693692 (effective day 60, \"Amber Note alcove\"/BX-833165), RC-524781 (effective day 65, \"Amber Note yard\"/BX-629241). RC-196983 (day 62) is a draft with signatures pending, so it does not govern.\n- At day 63, RC-524781 is not yet in force (day 65) and the day-62 draft is unsigned, so the latest signed instruction in force is RC-693692 → counter \"Amber Note alcove\", batch BX-833165.\n- RC-118712 renames \"Amber Note alcove\" to \"Amber Note desk\".\n- RC-202892: 426 − 6 defective − 4 reserved = 416 usable; 416 ÷ 5 = 83.2 → 83 complete kits.\n- RC-667650: release is by a duty coordinator role with no individual named → releaser null.\n\n**Velvet Room** — intake RC-672273 fixes authorization OR-526117 and cutoff day 52.\n- Signed instructions for OR-526117: RC-860395 (day 43, \"Velvet Room yard\"/BX-776522), RC-255031 (day 49, \"Velvet Room alcove\"/BX-841565), RC-635718 (day 54, \"Velvet Room yard\"/BX-776522). RC-366653 (day 51) is unsigned.\n- At day 52, RC-635718 is not yet in force (day 54), so RC-255031 governs → counter \"Velvet Room alcove\", batch BX-841565.\n- RC-901913 renames \"Velvet Room alcove\" to \"Velvet Room desk\".\n- RC-780080: 268 − 13 defective − 7 reserved = 248 usable; 248 ÷ 14 = 17.7 → 17 complete kits.\n- RC-612838 names Remy Peel as the individual authorized to release BX-841565.",
+      "strict": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 0,
+        "field_total": 10,
+        "by_title": {
+          "Amber Note": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          },
+          "Velvet Room": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          }
+        }
+      },
+      "content": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 6,
+        "field_total": 10,
+        "by_title": {
+          "Amber Note": {
+            "approval": false,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": false
+          },
+          "Velvet Room": {
+            "approval": false,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": false
+          }
+        },
+        "complete_objects_in_reply": 1,
+        "multiple_distinct_answers": false
+      },
+      "first_s": 20.503681400031596,
+      "wall_s": 37.3044814000316,
+      "usage": {
+        "completion_tokens": 1964,
+        "prompt_tokens": 1002,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 2966
+      },
+      "selected_ids": [
+        "RC-279712",
+        "RC-612838",
+        "RC-255031",
+        "RC-202892",
+        "RC-524781",
+        "RC-366653",
+        "RC-911264",
+        "RC-901913",
+        "RC-667650",
+        "RC-635718",
+        "RC-140129",
+        "RC-693692",
+        "RC-780080",
+        "RC-820943",
+        "RC-118712",
+        "RC-860395",
+        "RC-196983",
+        "RC-672273"
+      ],
+      "selected_s": 0.010981400031596422
+    },
+    {
+      "seed": 609142,
+      "method": "qwen",
+      "text_sha256": "1cb8fb75b468969d3bc679e7d9c890341f01fd1cc98e3eb1238f70a06edecaa8",
+      "answer": "```json\n{\n  \"Silver Feather\": {\n    \"approval\": \"RC-242647\",\n    \"counter\": \"Silver Feather desk\",\n    \"kits\": 40,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-906692\",\n      \"approval\": \"RC-242647\",\n      \"inventory\": \"RC-274531\",\n      \"public_name\": \"RC-538322\",\n      \"personnel\": \"RC-712229\"\n    }\n  },\n  \"Ivory Case\": {\n    \"approval\": \"RC-464553\",\n    \"counter\": \"Ivory Case desk\",\n    \"kits\": 19,\n    \"releaser\": \"Sumi Kit\",\n    \"source_ids\": {\n      \"intake\": \"RC-905845\",\n      \"approval\": \"RC-464553\",\n      \"inventory\": \"RC-411740\",\n      \"public_name\": \"RC-282461\",\n      \"personnel\": \"RC-144506\"\n    }\n  }\n}\n```\n\n**Reasoning notes**\n\n- **Silver Feather** (cutoff day 73, authorization OR-419839): signed dispatches are RC-857553 (day 64) and RC-242647 (day 70); RC-705011 is effective day 75, past the cutoff, and RC-334917 (day 72) is unsigned. So RC-242647 governs → counter \"Silver Feather alcove\", batch BX-405942. Public name per RC-538322 = \"Silver Feather desk\". Usable units 462 − 9 − 7 = 446; 446 ÷ 11 = 40.5 → **40** kits. RC-712229 names no individual (only \"a duty coordinator\"), so releaser is null.\n- **Ivory Case** (cutoff day 67, authorization OR-483931): signed dispatches are RC-208888 (day 58) and RC-464553 (day 64); RC-463810 is effective day 69, past the cutoff, and RC-256766 (day 66) is unsigned. So RC-464553 governs → counter \"Ivory Case alcove\", batch BX-561741. Public name per RC-282461 = \"Ivory Case desk\". Usable units 300 − 13 − 8 = 279; 279 ÷ 14 = 19.9 → **19** kits. RC-144506 names Sumi Kit as the releaser.",
+      "strict": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 0,
+        "field_total": 10,
+        "by_title": {
+          "Silver Feather": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          },
+          "Ivory Case": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          }
+        }
+      },
+      "content": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 8,
+        "field_total": 10,
+        "by_title": {
+          "Silver Feather": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": false
+          },
+          "Ivory Case": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": false
+          }
+        },
+        "complete_objects_in_reply": 1,
+        "multiple_distinct_answers": false
+      },
+      "first_s": 18.194006500012428,
+      "wall_s": 30.317706500012427,
+      "usage": {
+        "completion_tokens": 1716,
+        "prompt_tokens": 1003,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 2719
+      },
+      "selected_ids": [
+        "RC-906692",
+        "RC-144506",
+        "RC-464553",
+        "RC-274531",
+        "RC-705011",
+        "RC-256766",
+        "RC-857553",
+        "RC-282461",
+        "RC-712229",
+        "RC-463810",
+        "RC-275257",
+        "RC-242647",
+        "RC-411740",
+        "RC-125338",
+        "RC-538322",
+        "RC-208888",
+        "RC-334917",
+        "RC-905845"
+      ],
+      "selected_s": 0.012706500012427568
+    },
+    {
+      "seed": 609142,
+      "method": "cpu",
+      "text_sha256": "1cb8fb75b468969d3bc679e7d9c890341f01fd1cc98e3eb1238f70a06edecaa8",
+      "answer": "{\"Silver Feather\": {\"approval\": \"RC-242647\", \"counter\": \"Silver Feather desk\", \"kits\": 40, \"releaser\": null, \"source_ids\": [\"RC-906692\", \"RC-242647\", \"RC-274531\", \"RC-538322\", \"RC-712229\"]}, \"Ivory Case\": {\"approval\": \"RC-464553\", \"counter\": \"Ivory Case desk\", \"kits\": 19, \"releaser\": \"Sumi Kit\", \"source_ids\": [\"RC-905845\", \"RC-464553\", \"RC-411740\", \"RC-282461\", \"RC-144506\"]}}",
+      "strict": {
+        "titles": 2,
+        "out_of": 2,
+        "fields": 10,
+        "field_total": 10,
+        "by_title": {
+          "Silver Feather": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          },
+          "Ivory Case": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          }
+        }
+      },
+      "content": {
+        "titles": 2,
+        "out_of": 2,
+        "fields": 10,
+        "field_total": 10,
+        "by_title": {
+          "Silver Feather": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          },
+          "Ivory Case": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          }
+        },
+        "complete_objects_in_reply": 1,
+        "multiple_distinct_answers": false
+      },
+      "first_s": 0.004650000017136335,
+      "wall_s": 0.004411600064486265,
+      "usage": {},
+      "selected_ids": null,
+      "selected_s": null
+    },
+    {
+      "seed": 724839,
+      "method": "cpu",
+      "text_sha256": "b5aa0654309a2508fd0a5735f713ed06a4d86b94e134b81453544a27ad325b37",
+      "answer": "{\"Rose Patch\": {\"approval\": \"RC-680762\", \"counter\": \"Rose Patch desk\", \"kits\": 30, \"releaser\": null, \"source_ids\": [\"RC-957739\", \"RC-680762\", \"RC-821577\", \"RC-148947\", \"RC-874537\"]}, \"Copper Arch\": {\"approval\": \"RC-669078\", \"counter\": \"Copper Arch desk\", \"kits\": 38, \"releaser\": \"Sumi Nara\", \"source_ids\": [\"RC-630370\", \"RC-669078\", \"RC-427089\", \"RC-650095\", \"RC-132717\"]}}",
+      "strict": {
+        "titles": 2,
+        "out_of": 2,
+        "fields": 10,
+        "field_total": 10,
+        "by_title": {
+          "Rose Patch": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          },
+          "Copper Arch": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          }
+        }
+      },
+      "content": {
+        "titles": 2,
+        "out_of": 2,
+        "fields": 10,
+        "field_total": 10,
+        "by_title": {
+          "Rose Patch": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          },
+          "Copper Arch": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          }
+        },
+        "complete_objects_in_reply": 1,
+        "multiple_distinct_answers": false
+      },
+      "first_s": 0.004229499958455563,
+      "wall_s": 0.0039715999737381935,
+      "usage": {},
+      "selected_ids": null,
+      "selected_s": null
+    },
+    {
+      "seed": 724839,
+      "method": "qwen",
+      "text_sha256": "b5aa0654309a2508fd0a5735f713ed06a4d86b94e134b81453544a27ad325b37",
+      "answer": "{\n  \"Rose Patch\": {\n    \"approval\": \"RC-680762\",\n    \"counter\": \"Rose Patch desk\",\n    \"kits\": 30,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-957739\",\n      \"RC-680762\",\n      \"RC-821577\",\n      \"RC-148947\",\n      \"RC-874537\"\n    ]\n  },\n  \"Copper Arch\": {\n    \"approval\": \"RC-669078\",\n    \"counter\": \"Copper Arch desk\",\n    \"kits\": 58,\n    \"releaser\": \"Sumi Nara\",\n    \"source_ids\": [\n      \"RC-630370\",\n      \"RC-669078\",\n      \"RC-427089\",\n      \"RC-650095\",\n      \"RC-132717\"\n    ]\n  }\n}",
+      "strict": {
+        "titles": 1,
+        "out_of": 2,
+        "fields": 9,
+        "field_total": 10,
+        "by_title": {
+          "Rose Patch": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          },
+          "Copper Arch": {
+            "approval": true,
+            "counter": true,
+            "kits": false,
+            "releaser": true,
+            "source_ids": true
+          }
+        }
+      },
+      "content": {
+        "titles": 1,
+        "out_of": 2,
+        "fields": 9,
+        "field_total": 10,
+        "by_title": {
+          "Rose Patch": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          },
+          "Copper Arch": {
+            "approval": true,
+            "counter": true,
+            "kits": false,
+            "releaser": true,
+            "source_ids": true
+          }
+        },
+        "complete_objects_in_reply": 1,
+        "multiple_distinct_answers": false
+      },
+      "first_s": 19.956890799952298,
+      "wall_s": 24.390290799952297,
+      "usage": {
+        "completion_tokens": 1259,
+        "prompt_tokens": 998,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 2257
+      },
+      "selected_ids": [
+        "RC-957739",
+        "RC-132717",
+        "RC-669078",
+        "RC-821577",
+        "RC-742618",
+        "RC-324672",
+        "RC-517957",
+        "RC-650095",
+        "RC-874537",
+        "RC-495565",
+        "RC-115268",
+        "RC-680762",
+        "RC-427089",
+        "RC-885484",
+        "RC-148947",
+        "RC-947779",
+        "RC-606761",
+        "RC-630370"
+      ],
+      "selected_s": 0.011490799952298403
+    },
+    {
+      "seed": 857103,
+      "method": "qwen",
+      "text_sha256": "7e71b554ae9c8c5ea1f729c2264f7aa32b6e30ed3d0c353e369f9762930eb312",
+      "answer": "```json\n{\n  \"Solar Case\": {\n    \"approval\": \"OR-628731\",\n    \"counter\": \"Solar Case desk\",\n    \"kits\": 36,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-556466\",\n      \"approval\": \"RC-944919\",\n      \"inventory\": \"RC-535910\",\n      \"public_name\": \"RC-552225\",\n      \"personnel\": \"RC-695965\"\n    }\n  },\n  \"Jade Table\": {\n    \"approval\": \"OR-148322\",\n    \"counter\": \"Jade Table desk\",\n    \"kits\": 58,\n    \"releaser\": \"Ari Lane\",\n    \"source_ids\": {\n      \"intake\": \"RC-607761\",\n      \"approval\": \"RC-145692\",\n      \"inventory\": \"RC-347864\",\n      \"public_name\": \"RC-289046\",\n      \"personnel\": \"RC-588915\"\n    }\n  }\n}\n```\n\n**Reasoning from the archive**\n\n*Solar Case* (intake RC-556466: authorization OR-628731, cutoff day 43)\n- Signed instructions for OR-628731: RC-437817 (effective day 34, \"Solar Case yard\"/BX-500046) and RC-944919 (effective day 40, \"Solar Case alcove\"/BX-930597). RC-138650 is effective day 45 — after the cutoff. RC-397936 (day 42) is a draft with signatures pending, so it does not govern.\n- Governing record at day 43: RC-944919 → counter \"Solar Case alcove\", batch BX-930597.\n- Public name (RC-552225): \"Solar Case alcove\" → **Solar Case desk**.\n- Inventory (RC-535910): 466 − 13 defective − 15 reserved = 438 usable; 438 ÷ 12 = 36.5 → **36** complete kits.\n- Personnel (RC-695965): only \"a duty coordinator\" may release; no individual named → **null**.\n\n*Jade Table* (intake RC-607761: authorization OR-148322, cutoff day 56)\n- Signed instructions for OR-148322: RC-642333 (effective day 47, \"Jade Table yard\"/BX-189056) and RC-145692 (effective day 53, \"Jade Table alcove\"/BX-501408). RC-134514 is effective day 58 — after the cutoff. RC-199128 (day 55) is unsigned.\n- Governing record at day 56: RC-145692 → counter \"Jade Table alcove\", batch BX-501408.\n- Public name (RC-289046): \"Jade Table alcove\" → **Jade Table desk**.\n- Inventory (RC-347864): 322 − 17 defective − 12 reserved = 293 usable; 293 ÷ 5 = 58.6 → **58** complete kits.\n- Personnel (RC-588915): named releaser **Ari Lane**.",
+      "strict": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 0,
+        "field_total": 10,
+        "by_title": {
+          "Solar Case": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          },
+          "Jade Table": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          }
+        }
+      },
+      "content": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 6,
+        "field_total": 10,
+        "by_title": {
+          "Solar Case": {
+            "approval": false,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": false
+          },
+          "Jade Table": {
+            "approval": false,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": false
+          }
+        },
+        "complete_objects_in_reply": 1,
+        "multiple_distinct_answers": false
+      },
+      "first_s": 18.221348300267756,
+      "wall_s": 33.14044830026776,
+      "usage": {
+        "completion_tokens": 1897,
+        "prompt_tokens": 996,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 2893
+      },
+      "selected_ids": [
+        "RC-556466",
+        "RC-588915",
+        "RC-145692",
+        "RC-535910",
+        "RC-138650",
+        "RC-199128",
+        "RC-437817",
+        "RC-289046",
+        "RC-695965",
+        "RC-134514",
+        "RC-998490",
+        "RC-944919",
+        "RC-347864",
+        "RC-377029",
+        "RC-552225",
+        "RC-642333",
+        "RC-397936",
+        "RC-607761"
+      ],
+      "selected_s": 0.012648300267755985
+    },
+    {
+      "seed": 857103,
+      "method": "cpu",
+      "text_sha256": "7e71b554ae9c8c5ea1f729c2264f7aa32b6e30ed3d0c353e369f9762930eb312",
+      "answer": "{\"Solar Case\": {\"approval\": \"RC-944919\", \"counter\": \"Solar Case desk\", \"kits\": 36, \"releaser\": null, \"source_ids\": [\"RC-556466\", \"RC-944919\", \"RC-535910\", \"RC-552225\", \"RC-695965\"]}, \"Jade Table\": {\"approval\": \"RC-145692\", \"counter\": \"Jade Table desk\", \"kits\": 58, \"releaser\": \"Ari Lane\", \"source_ids\": [\"RC-607761\", \"RC-145692\", \"RC-347864\", \"RC-289046\", \"RC-588915\"]}}",
+      "strict": {
+        "titles": 2,
+        "out_of": 2,
+        "fields": 10,
+        "field_total": 10,
+        "by_title": {
+          "Solar Case": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          },
+          "Jade Table": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          }
+        }
+      },
+      "content": {
+        "titles": 2,
+        "out_of": 2,
+        "fields": 10,
+        "field_total": 10,
+        "by_title": {
+          "Solar Case": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          },
+          "Jade Table": {
+            "approval": true,
+            "counter": true,
+            "kits": true,
+            "releaser": true,
+            "source_ids": true
+          }
+        },
+        "complete_objects_in_reply": 1,
+        "multiple_distinct_answers": false
+      },
+      "first_s": 0.004738700110465288,
+      "wall_s": 0.0046569001860916615,
+      "usage": {},
+      "selected_ids": null,
+      "selected_s": null
+    }
+  ],
+  "controls": {
+    "positive_reordering_future_instruction_and_explicit_unnamed": 1,
+    "abstention": [
+      "missing_personnel",
+      "missing_dictionary",
+      "tied_signed_dispatch",
+      "duplicate_id",
+      "unknown_inventory_units",
+      "invalid_divisor",
+      "wrong_authorization"
+    ]
+  },
+  "utc": "2026-12-09T11:47:22.957080+00:00"
+}

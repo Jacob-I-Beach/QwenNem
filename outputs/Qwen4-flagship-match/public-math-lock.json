@@ -1,0 +1,81 @@
+{
+  "frozen_epoch": 1796947811.427062,
+  "outputs": {
+    "repo": "MathArena/aime_2025_outputs",
+    "revision": "16e93d3bb9b0a25ea9422893464d46b3c5ff0ae9",
+    "file": "data/train-00000-of-00001.parquet",
+    "url": "https://huggingface.co/datasets/MathArena/aime_2025_outputs/resolve/16e93d3bb9b0a25ea9422893464d46b3c5ff0ae9/data/train-00000-of-00001.parquet",
+    "license": "cc-by-nc-sa-4.0"
+  },
+  "questions": {
+    "repo": "MathArena/aime_2025",
+    "revision": "c94da77eb22bbd6439e62a323bec18493a421302",
+    "file": "data/train-00000-of-00001.parquet",
+    "url": "https://huggingface.co/datasets/MathArena/aime_2025/resolve/c94da77eb22bbd6439e62a323bec18493a421302/data/train-00000-of-00001.parquet",
+    "license": "cc-by-nc-sa-4.0"
+  },
+  "model_config": "anthropic/claude-opus-4",
+  "source_order_ids": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "2",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "3",
+    "30",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "six_preselected_ids": [
+    "13",
+    "17",
+    "21",
+    "27",
+    "28",
+    "8"
+  ],
+  "selection": "Smallest fixed SHA-256 in each consecutive block of five published problem IDs. Selection was made blind to the archived answers and outcomes.",
+  "model_source": "https://github.com/eth-sri/matharena/blob/main/configs/models/anthropic/claude-opus-4.yaml",
+  "competition_source": "https://github.com/eth-sri/matharena/blob/main/configs/competitions/aime/aime_2025.yaml",
+  "original_config": {
+    "served_alias": "claude-opus-4-0",
+    "display": "Claude-Opus-4.0 (Think)",
+    "max_output_tokens": 32000,
+    "thinking_budget": 31000,
+    "temperature": 1,
+    "identity_qualification": "Archive identifies the original Opus 4.0 family through the benchmark's provider alias. A per-response dated API model ID is not available in the score columns."
+  },
+  "primary": "One new Qwen draw per problem, the archived first-index Opus draw on the same text and integer target. Report all available Opus draws alongside the first-index metric.",
+  "local_mode": {
+    "tools": [],
+    "temperature": 1,
+    "seed": 107731,
+    "effort": "high",
+    "thinking_budget": 31000,
+    "max_tokens": 32000,
+    "wall_seconds": 900
+  },
+  "grading": "Use the final boxed integer; for unboxed text accept one unambiguous explicit final integer, and log the parsing path. Report agreement with the published integer keys.",
+  "limits": "This is a public historical math diagnostic. Common problem text and scoring targets; model-specific samplers, runtime, date and possible pretraining exposure differ. Do not pool with the fresh project score."
+}

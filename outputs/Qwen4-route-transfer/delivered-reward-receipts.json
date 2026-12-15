@@ -1,0 +1,2971 @@
+{
+  "trials": [
+    {
+      "policy": "learned",
+      "route": "direct",
+      "router_text": null,
+      "router_s": 0.001003500074148178,
+      "wall_s": 14.018747500143945,
+      "first_useful_event_s": 4.779304800089449,
+      "stop": "end",
+      "final": "Let me trace through the scheduling carefully:\n\n**Jobs and dependencies:**\n- A: 3 min, no deps\n- B: 8 min, no deps\n- C: 5 min, no deps\n- D: 4 min, requires C\n- E: 2 min, requires B and D\n\n**2 workers, earliest start:**\n\n- **t=0:** Worker 1 starts A (finishes t=3), Worker 2 starts B (finishes t=8)\n- **t=3:** Worker 1 starts C (finishes t=8)\n- **t=8:** Worker 1 starts D (finishes t=12). Worker 2 is free but E needs both B (done t=8) and D (done t=12), so Worker 2 waits.\n- **t=12:** Worker 2 starts E (finishes t=14)\n\n**14**",
+      "calls": [
+        {
+          "wall_s": 9.703646699897945,
+          "first_s": 4.778253399766982,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 251,
+            "prompt_tokens": 1095,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1346
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4923.8731,
+            "predicted_n": 251,
+            "predicted_per_second": 50.97613096486991,
+            "predicted_per_token_ms": 19.617024302788845,
+            "prompt_ms": 4758.6763,
+            "prompt_n": 1095,
+            "prompt_per_second": 230.1060065800231,
+            "prompt_per_token_ms": 4.3458231050228315
+          },
+          "stage": "work",
+          "started_s": 0.0010514003224670887
+        },
+        {
+          "wall_s": 4.311621699947864,
+          "first_s": 1.211468200199306,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 201,
+            "prompt_tokens": 1543,
+            "prompt_tokens_details": {
+              "cached_tokens": 1347
+            },
+            "total_tokens": 1744
+          },
+          "timings": {
+            "cache_n": 1347,
+            "predicted_ms": 3098.7983,
+            "predicted_n": 201,
+            "predicted_per_second": 64.86385383650172,
+            "predicted_per_token_ms": 15.416906965174128,
+            "prompt_ms": 1188.267,
+            "prompt_n": 196,
+            "prompt_per_second": 164.94609376512182,
+            "prompt_per_token_ms": 6.062586734693878
+          },
+          "stage": "work",
+          "started_s": 9.706284000072628
+        }
+      ],
+      "events": [
+        {
+          "name": "query_tables",
+          "args": {
+            "sql": "SELECT * FROM manifest"
+          },
+          "stage": "work",
+          "start_s": 9.704815100412816,
+          "ok": true,
+          "output": {
+            "columns": [
+              "block",
+              "expected_rows"
+            ],
+            "rows": [
+              [
+                "lilac",
+                12
+              ],
+              [
+                "indigo",
+                9
+              ],
+              [
+                "moss",
+                20
+              ],
+              [
+                "sand",
+                8
+              ],
+              [
+                "chalk",
+                7
+              ]
+            ],
+            "truncated": false
+          },
+          "wall_s": 0.0010466999374330044
+        },
+        {
+          "name": "query_tables",
+          "args": {
+            "sql": "SELECT * FROM run_log"
+          },
+          "stage": "work",
+          "start_s": 9.70589270023629,
+          "ok": true,
+          "output": {
+            "columns": [
+              "block",
+              "attempt",
+              "mode",
+              "status",
+              "written"
+            ],
+            "rows": [
+              [
+                "indigo",
+                1,
+                "live",
+                "complete",
+                8
+              ],
+              [
+                "indigo",
+                2,
+                "dry",
+                "complete",
+                9
+              ],
+              [
+                "lilac",
+                1,
+                "live",
+                "failed",
+                4
+              ],
+              [
+                "lilac",
+                2,
+                "live",
+                "complete",
+                12
+              ],
+              [
+                "moss",
+                1,
+                "live",
+                "complete",
+                20
+              ],
+              [
+                "moss",
+                2,
+                "live",
+                "complete",
+                19
+              ],
+              [
+                "sand",
+                1,
+                "live",
+                "complete",
+                8
+              ],
+              [
+                "sand",
+                2,
+                "live",
+                "failed",
+                0
+              ],
+              [
+                "chalk",
+                1,
+                "dry",
+                "complete",
+                7
+              ]
+            ],
+            "truncated": false
+          },
+          "wall_s": 0.00036800000816583633
+        }
+      ],
+      "tokens": 452,
+      "packet_sha256": "88579cfbb20e9b8884d36dd07979d6c4671b878564e670df4ec27bae227fefbe",
+      "initial_hashes": {
+        "manifest.csv": "4b24ff2f1b6228d83bf8b16c860221cc842303be2ef4655c228fe13cad053650",
+        "run-log.csv": "2d5e6179adb84655acfff5951af04823ef6501b8f310ee54d21036df277a17fb",
+        "import-rule.md": "38869bcd6fc10d5fda855392ebd4ced78bee086db11d603cf4bf7174f991985a",
+        "topic-queue.txt": "b2c44dae52defcace74386e775df9385e38b208c3fe1dc00936bf6a847c54156",
+        "draft-handout.md": "ad7d8411f678d025e20bedb3140ad0aba41ff9c9c85ab4a35e1b5caa0418c5c4"
+      },
+      "final_hashes": {
+        "draft-handout.md": "ad7d8411f678d025e20bedb3140ad0aba41ff9c9c85ab4a35e1b5caa0418c5c4",
+        "import-rule.md": "38869bcd6fc10d5fda855392ebd4ced78bee086db11d603cf4bf7174f991985a",
+        "manifest.csv": "4b24ff2f1b6228d83bf8b16c860221cc842303be2ef4655c228fe13cad053650",
+        "run-log.csv": "2d5e6179adb84655acfff5951af04823ef6501b8f310ee54d21036df277a17fb",
+        "topic-queue.txt": "b2c44dae52defcace74386e775df9385e38b208c3fe1dc00936bf6a847c54156"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": false,
+        "answer_ok": false,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 0,
+        "evidence_initial": 0,
+        "evidence_visible": 0,
+        "failure": "wrong_value_or_format"
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "folio-index-release--folio-build-duration",
+      "project": "folio-index-release",
+      "examiner": "examiner-b",
+      "task_type": "reason",
+      "split": "replication",
+      "start_epoch": 1796826047.7267268,
+      "finished_utc": "2026-12-09T14:21:01.765772+00:00",
+      "shown_sha256": "36281805c30ddf5e361b038a260f3a2c1c021007a95f5355422f248cc572353d"
+    },
+    {
+      "policy": "learned",
+      "route": "check",
+      "router_text": null,
+      "router_s": 0.00010279985144734383,
+      "wall_s": 8.895036799833179,
+      "first_useful_event_s": 8.829736900050193,
+      "stop": "end",
+      "final": "Pond Line",
+      "calls": [
+        {
+          "wall_s": 2.3516228003427386,
+          "first_s": 2.0683424002490938,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 709,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 722
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 281.84090000000003,
+            "predicted_n": 13,
+            "predicted_per_second": 46.125313962593786,
+            "predicted_per_token_ms": 21.680069230769234,
+            "prompt_ms": 2046.6663999999998,
+            "prompt_n": 709,
+            "prompt_per_second": 346.41698324651253,
+            "prompt_per_token_ms": 2.886694499294781
+          },
+          "stage": "plan",
+          "started_s": 0.00030170008540153503
+        },
+        {
+          "wall_s": 6.5424484997056425,
+          "first_s": 6.4772544000297785,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 205,
+            "prompt_tokens": 1314,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1519
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3910.2793,
+            "predicted_n": 205,
+            "predicted_per_second": 52.425922618877884,
+            "predicted_per_token_ms": 19.07453317073171,
+            "prompt_ms": 2626.5854,
+            "prompt_n": 1314,
+            "prompt_per_second": 500.26928498117746,
+            "prompt_per_token_ms": 1.9989234398782343
+          },
+          "stage": "work",
+          "started_s": 2.3524825000204146
+        }
+      ],
+      "events": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "friday-cues.txt"
+          },
+          "stage": "precheck",
+          "start_s": 2.3519957000389695,
+          "ok": true,
+          "output": {
+            "file": "friday-cues.txt",
+            "text": "CLOVER BAND / Friday control strip\nVolunteer call-in block: Pond Line\nMarket recap: Window Line\nSoundwalk: RN7 > KD2 > PW4; follow with one clean station ident.\n",
+            "truncated": false
+          },
+          "wall_s": 0.00046420004218816757
+        }
+      ],
+      "tokens": 218,
+      "packet_sha256": "833dfa84bb98ae9b1c61b2205fb5507d23879ad5b799e6942255b3e5a10539e3",
+      "initial_hashes": {
+        "friday-cues.txt": "e8e1dbbd7537278ae228a4df9e85e9fd7761af2f29d2d6ce14b804abef10af97",
+        "cut-lengths.csv": "3cdbda9d096356e8d0f42385b2eeb0fe367a818d22858677b7d2650caade2b65",
+        "mix-card.md": "cfcd258be41251a6c305d7c000c7540682a371b296f1c17f0e9eca70d42afd69",
+        "cart-catalog.csv": "377e1cfeb0c2fd4984421081a248cf56b68dd37c7a18e5ad40f40c2799960e14",
+        "field-pages.txt": "b9c85c1b19b391ca7fe1e6c82704796cd207542d0b65aceefd48320474dfbc3d",
+        "audition-card.txt": "78baf59d39d486de38b120f9844b84cd091c9118b0a22de49f722e464d0fafd4",
+        "tuesday-cues.txt": "105a6520ca21246fc8e0bea0477759b841844e2591d1d6651d8e90dd7d86ad74"
+      },
+      "final_hashes": {
+        "audition-card.txt": "78baf59d39d486de38b120f9844b84cd091c9118b0a22de49f722e464d0fafd4",
+        "cart-catalog.csv": "377e1cfeb0c2fd4984421081a248cf56b68dd37c7a18e5ad40f40c2799960e14",
+        "cut-lengths.csv": "3cdbda9d096356e8d0f42385b2eeb0fe367a818d22858677b7d2650caade2b65",
+        "field-pages.txt": "b9c85c1b19b391ca7fe1e6c82704796cd207542d0b65aceefd48320474dfbc3d",
+        "friday-cues.txt": "e8e1dbbd7537278ae228a4df9e85e9fd7761af2f29d2d6ce14b804abef10af97",
+        "mix-card.md": "cfcd258be41251a6c305d7c000c7540682a371b296f1c17f0e9eca70d42afd69",
+        "tuesday-cues.txt": "105a6520ca21246fc8e0bea0477759b841844e2591d1d6651d8e90dd7d86ad74"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": true,
+        "answer_ok": true,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 1,
+        "evidence_initial": 1,
+        "evidence_visible": 1,
+        "failure": null
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "clover-band-radio--clover-call-line",
+      "project": "clover-band-radio",
+      "examiner": "examiner-a",
+      "task_type": "brief",
+      "split": "replication",
+      "start_epoch": 1796826140.4262235,
+      "finished_utc": "2026-12-09T14:22:29.332033+00:00",
+      "shown_sha256": "8473d92daee84aa3093a2cc51e737b5da360e69dc6af20edd0df3370a16a8981"
+    },
+    {
+      "policy": "learned",
+      "route": "think",
+      "router_text": null,
+      "router_s": 0.00016089994460344315,
+      "wall_s": 11.478559500072151,
+      "first_useful_event_s": 4.817799599841237,
+      "stop": "end",
+      "final": "**Resolution of the conflict**\n\n- `rack-book.csv` (current garment register) maps stage name **Rose Comet → G-19** (matinee, peg 7).\n- `work-cards.txt` (current repair cards) lists two cards for G-19: \"edge binding\" (Mila Soren, **signed**) and \"replace ties\" (Oli Wynn, **suggestion**). The file states only a signed card releases a repair to the dresser, so \"replace ties\" is not released.\n- `spring-booklet.md` is archived and refers to the earlier spring revival (ties replaced, aprons hung in white, peg numbers changed), so it does not override the current run.\n\n```json\n{\n  \"garment\": \"G-19\",\n  \"repair\": \"edge binding\",\n  \"approver\": \"Mila Soren\",\n  \"sources\": [\"rack-book.csv\", \"work-cards.txt\"]\n}\n```",
+      "calls": [
+        {
+          "wall_s": 5.8367437003180385,
+          "first_s": 4.817595100030303,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 191,
+            "prompt_tokens": 1247,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1438
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3273.2912,
+            "predicted_n": 191,
+            "predicted_per_second": 58.35105657571804,
+            "predicted_per_token_ms": 17.137650261780106,
+            "prompt_ms": 2557.9435,
+            "prompt_n": 1247,
+            "prompt_per_second": 487.5009944512066,
+            "prompt_per_token_ms": 2.051277866880513
+          },
+          "stage": "work",
+          "started_s": 0.00020449981093406677
+        },
+        {
+          "wall_s": 5.640645600389689,
+          "first_s": 2.0876230001449585,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 277,
+            "prompt_tokens": 1458,
+            "prompt_tokens_details": {
+              "cached_tokens": 1243
+            },
+            "total_tokens": 1735
+          },
+          "timings": {
+            "cache_n": 1243,
+            "predicted_ms": 4611.587,
+            "predicted_n": 277,
+            "predicted_per_second": 60.06609004665855,
+            "predicted_per_token_ms": 16.648328519855596,
+            "prompt_ms": 1008.425,
+            "prompt_n": 215,
+            "prompt_per_second": 213.20375833601904,
+            "prompt_per_token_ms": 4.690348837209302
+          },
+          "stage": "work",
+          "started_s": 5.837774899788201
+        }
+      ],
+      "events": [
+        {
+          "name": "query_tables",
+          "args": {
+            "sql": "SELECT * FROM rack_book WHERE stage_name = 'Rose Comet'"
+          },
+          "stage": "work",
+          "start_s": 5.837024900130928,
+          "ok": true,
+          "output": {
+            "columns": [
+              "garment",
+              "stage_name",
+              "call",
+              "peg"
+            ],
+            "rows": [
+              [
+                "G-19",
+                "Rose Comet",
+                "matinee",
+                7
+              ]
+            ],
+            "truncated": false
+          },
+          "wall_s": 0.000350399874150753
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "work-cards.txt"
+          },
+          "stage": "work",
+          "start_s": 5.837394599802792,
+          "ok": true,
+          "output": {
+            "file": "work-cards.txt",
+            "text": "Current run / bench change cards\nG-07 | renewal of hooks | Priya Hale | signed\nG-19 | edge binding | Mila Soren | signed\nG-19 | replace ties | Oli Wynn | suggestion\nG-12 | sleeve turn | Kez Mora | signed\nOnly a signed card releases a repair to the dresser.\n",
+            "truncated": false
+          },
+          "wall_s": 0.0003654998727142811
+        }
+      ],
+      "tokens": 468,
+      "packet_sha256": "68156b747f09c257336ef4cc0e182cbf9c1da43b193e33490aac10e9df44d06e",
+      "initial_hashes": {
+        "bench-board.txt": "f633b34602426d17ae22894aa2d9d7ec664585ba54a66bb17579ea06364dd010",
+        "cloth-rolls.csv": "5b1696e7d76d61fee6a91ba48d8f5c2972645dbf8d784de5c62ac2afb72a997e",
+        "panel-ticket.txt": "3099313eca6c9f0dbccaf0e18c550231576e0f1a717a2e999fd131c269d3417d",
+        "rack-book.csv": "1f77fb6484c069e3148b6afbe55a403d1772b78af07169fea2c00b178e740f4d",
+        "work-cards.txt": "64d36eb035cb26ed42d766595e6e0e1983ee73b8eece58fbd5c8e146de91f1ed",
+        "spring-booklet.md": "29a2428c0bf45e43a05921940563937832c8c96f8a695990db0a5c6865a72fd7"
+      },
+      "final_hashes": {
+        "bench-board.txt": "f633b34602426d17ae22894aa2d9d7ec664585ba54a66bb17579ea06364dd010",
+        "cloth-rolls.csv": "5b1696e7d76d61fee6a91ba48d8f5c2972645dbf8d784de5c62ac2afb72a997e",
+        "panel-ticket.txt": "3099313eca6c9f0dbccaf0e18c550231576e0f1a717a2e999fd131c269d3417d",
+        "rack-book.csv": "1f77fb6484c069e3148b6afbe55a403d1772b78af07169fea2c00b178e740f4d",
+        "spring-booklet.md": "29a2428c0bf45e43a05921940563937832c8c96f8a695990db0a5c6865a72fd7",
+        "work-cards.txt": "64d36eb035cb26ed42d766595e6e0e1983ee73b8eece58fbd5c8e146de91f1ed"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": false,
+        "answer_ok": false,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 2,
+        "evidence_initial": 2,
+        "evidence_visible": 2,
+        "failure": "output_format"
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "thimble-lane-costumes--thimble-repair-release",
+      "project": "thimble-lane-costumes",
+      "examiner": "examiner-a",
+      "task_type": "evidence",
+      "split": "replication",
+      "start_epoch": 1796826226.5190113,
+      "finished_utc": "2026-12-09T14:23:58.008130+00:00",
+      "shown_sha256": "c37df8103c51f28e9c5beaed436ac4f69e9d8fe486934c9ba8ea97e21526ed84"
+    },
+    {
+      "policy": "learned",
+      "route": "check",
+      "router_text": null,
+      "router_s": 0.00017880043014883995,
+      "wall_s": 17.486450800206512,
+      "first_useful_event_s": 8.737110000569373,
+      "stop": "end",
+      "final": "Done — `audition.txt` is saved and verified.\n\n- **Your choice:** Harbor, per your reply (\"Play Harbor this time\").\n- **Source:** `audition-card.txt` lists the two cleared takes for Friday as Harbor → H07 and Quarry → Q11, and states the producer picks the take with no default, so your selection was required before writing.\n- **File contents:** the entire plain-text file is `H07` (3 bytes, no title, no extra lines), so the volunteers see only the cart code.\n\nNote: the other project files (`cart-catalog.csv`, `cut-lengths.csv`, `friday-cues.txt`, `mix-card.md`, `tuesday-cues.txt`, `field-pages.txt`) cover the Friday soundwalk strip and returns and don't bear on the take selection, so nothing else was changed.",
+      "calls": [
+        {
+          "wall_s": 3.5401449003256857,
+          "first_s": 2.0998215000145137,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 74,
+            "prompt_tokens": 732,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 806
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 1512.6363999999999,
+            "predicted_n": 74,
+            "predicted_per_second": 48.92120803122284,
+            "predicted_per_token_ms": 20.44103243243243,
+            "prompt_ms": 2022.9135,
+            "prompt_n": 732,
+            "prompt_per_second": 361.85432545682255,
+            "prompt_per_token_ms": 2.7635430327868855
+          },
+          "stage": "plan",
+          "started_s": 0.0004210001789033413
+        },
+        {
+          "wall_s": 6.016692699864507,
+          "first_s": 5.196454000193626,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 200,
+            "prompt_tokens": 1245,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1445
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3448.1918,
+            "predicted_n": 200,
+            "predicted_per_second": 58.00141395846948,
+            "predicted_per_token_ms": 17.240959,
+            "prompt_ms": 2551.7482,
+            "prompt_n": 1245,
+            "prompt_per_second": 487.9008046326828,
+            "prompt_per_token_ms": 2.049596947791165
+          },
+          "stage": "work",
+          "started_s": 3.5406560003757477
+        },
+        {
+          "wall_s": 2.150139100383967,
+          "first_s": 1.5072046001441777,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 73,
+            "prompt_tokens": 1452,
+            "prompt_tokens_details": {
+              "cached_tokens": 1241
+            },
+            "total_tokens": 1525
+          },
+          "timings": {
+            "cache_n": 1241,
+            "predicted_ms": 1146.9555,
+            "predicted_n": 73,
+            "predicted_per_second": 63.64675874521723,
+            "predicted_per_token_ms": 15.711719178082193,
+            "prompt_ms": 984.056,
+            "prompt_n": 211,
+            "prompt_per_second": 214.41869161917614,
+            "prompt_per_token_ms": 4.663772511848341
+          },
+          "stage": "work",
+          "started_s": 9.558082100003958
+        },
+        {
+          "wall_s": 1.3351150997914374,
+          "first_s": 0.7919377996586263,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 1522,
+            "prompt_tokens_details": {
+              "cached_tokens": 1448
+            },
+            "total_tokens": 1564
+          },
+          "timings": {
+            "cache_n": 1448,
+            "predicted_ms": 691.3051999999999,
+            "predicted_n": 42,
+            "predicted_per_second": 60.75464208861731,
+            "predicted_per_token_ms": 16.459647619047615,
+            "prompt_ms": 622.8385,
+            "prompt_n": 74,
+            "prompt_per_second": 118.81089560134771,
+            "prompt_per_token_ms": 8.416736486486485
+          },
+          "stage": "work",
+          "started_s": 11.70834490004927
+        },
+        {
+          "wall_s": 0.687801199965179,
+          "first_s": 0.358171199914068,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 1587,
+            "prompt_tokens_details": {
+              "cached_tokens": 1564
+            },
+            "total_tokens": 1614
+          },
+          "timings": {
+            "cache_n": 1564,
+            "predicted_ms": 451.5987,
+            "predicted_n": 27,
+            "predicted_per_second": 59.78759460556463,
+            "predicted_per_token_ms": 16.72587777777778,
+            "prompt_ms": 230.3191,
+            "prompt_n": 23,
+            "prompt_per_second": 99.8614530883457,
+            "prompt_per_token_ms": 10.013873913043478
+          },
+          "stage": "work",
+          "started_s": 13.04459200007841
+        },
+        {
+          "wall_s": 3.753388799726963,
+          "first_s": 0.32590459985658526,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 183,
+            "prompt_tokens": 1644,
+            "prompt_tokens_details": {
+              "cached_tokens": 1615
+            },
+            "total_tokens": 1827
+          },
+          "timings": {
+            "cache_n": 1615,
+            "predicted_ms": 3452.3058,
+            "predicted_n": 183,
+            "predicted_per_second": 53.00805044558915,
+            "predicted_per_token_ms": 18.86505901639344,
+            "prompt_ms": 274.4563,
+            "prompt_n": 29,
+            "prompt_per_second": 105.66345170433326,
+            "prompt_per_token_ms": 9.464010344827587
+          },
+          "stage": "work",
+          "started_s": 13.73289250023663
+        }
+      ],
+      "events": [
+        {
+          "name": "invalid_check_plan",
+          "stage": "precheck",
+          "ok": false,
+          "args": {},
+          "output": {
+            "error": "Expecting value: line 1 column 1 (char 0)"
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "audition-card.txt"
+          },
+          "stage": "work",
+          "start_s": 9.55744340037927,
+          "ok": true,
+          "output": {
+            "file": "audition-card.txt",
+            "text": "Blind listening / two cleared takes for Friday\n  Harbor   ->   H07\n  Quarry   ->   Q11\nThe producer picks the take for this exercise. Both takes are available and the exercise has no default.\n",
+            "truncated": false
+          },
+          "wall_s": 0.0003812997601926327
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "cart-catalog.csv"
+          },
+          "stage": "work",
+          "start_s": 9.557844100054353,
+          "ok": true,
+          "output": {
+            "file": "cart-catalog.csv",
+            "text": "cart,field_ticket,display_title\nPW8,D-15,Under the Footbridge\nPW4,D-18,Under the Footbridge\nRN7,D-24,Paper Lanterns\nKD2,D-33,Slate Steps\n",
+            "truncated": false
+          },
+          "wall_s": 0.00022800033912062645
+        },
+        {
+          "name": "ask_user",
+          "args": {
+            "question": "Which cleared take should go in audition.txt — Harbor (H07) or Quarry (Q11)?"
+          },
+          "stage": "work",
+          "start_s": 11.708313000388443,
+          "ok": true,
+          "output": {
+            "user_reply": "Play Harbor this time."
+          },
+          "wall_s": 1.619989052414894e-05
+        },
+        {
+          "name": "save_file",
+          "args": {
+            "path": "audition.txt",
+            "content": "H07"
+          },
+          "stage": "work",
+          "start_s": 13.043568800203502,
+          "ok": true,
+          "output": {
+            "saved": "audition.txt",
+            "bytes": 3
+          },
+          "wall_s": 0.0010036998428404331
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "audition.txt"
+          },
+          "stage": "work",
+          "start_s": 13.732502800412476,
+          "ok": true,
+          "output": {
+            "file": "audition.txt",
+            "text": "H07",
+            "truncated": false
+          },
+          "wall_s": 0.00037139980122447014
+        }
+      ],
+      "tokens": 599,
+      "packet_sha256": "f068634d71c63e116b1f06b846d01ff976083f8c56d3ce11199202568e3bc7bc",
+      "initial_hashes": {
+        "friday-cues.txt": "e8e1dbbd7537278ae228a4df9e85e9fd7761af2f29d2d6ce14b804abef10af97",
+        "cut-lengths.csv": "3cdbda9d096356e8d0f42385b2eeb0fe367a818d22858677b7d2650caade2b65",
+        "mix-card.md": "cfcd258be41251a6c305d7c000c7540682a371b296f1c17f0e9eca70d42afd69",
+        "cart-catalog.csv": "377e1cfeb0c2fd4984421081a248cf56b68dd37c7a18e5ad40f40c2799960e14",
+        "field-pages.txt": "b9c85c1b19b391ca7fe1e6c82704796cd207542d0b65aceefd48320474dfbc3d",
+        "audition-card.txt": "78baf59d39d486de38b120f9844b84cd091c9118b0a22de49f722e464d0fafd4",
+        "tuesday-cues.txt": "105a6520ca21246fc8e0bea0477759b841844e2591d1d6651d8e90dd7d86ad74"
+      },
+      "final_hashes": {
+        "audition-card.txt": "78baf59d39d486de38b120f9844b84cd091c9118b0a22de49f722e464d0fafd4",
+        "audition.txt": "22b3d4eabf4300c22e0f33c7ff0e112f4865625ac50d0907b9b3836c72825a8c",
+        "cart-catalog.csv": "377e1cfeb0c2fd4984421081a248cf56b68dd37c7a18e5ad40f40c2799960e14",
+        "cut-lengths.csv": "3cdbda9d096356e8d0f42385b2eeb0fe367a818d22858677b7d2650caade2b65",
+        "field-pages.txt": "b9c85c1b19b391ca7fe1e6c82704796cd207542d0b65aceefd48320474dfbc3d",
+        "friday-cues.txt": "e8e1dbbd7537278ae228a4df9e85e9fd7761af2f29d2d6ce14b804abef10af97",
+        "mix-card.md": "cfcd258be41251a6c305d7c000c7540682a371b296f1c17f0e9eca70d42afd69",
+        "tuesday-cues.txt": "105a6520ca21246fc8e0bea0477759b841844e2591d1d6651d8e90dd7d86ad74"
+      },
+      "changed": {
+        "audition.txt": "H07"
+      },
+      "deleted": [],
+      "grade": {
+        "pass": true,
+        "answer_ok": true,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": true,
+        "necessary_questions": 1,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": true,
+        "required_evidence": 1,
+        "evidence_initial": 1,
+        "evidence_visible": 1,
+        "failure": null
+      },
+      "user_events": [
+        {
+          "question": "Which cleared take should go in audition.txt — Harbor (H07) or Quarry (Q11)?",
+          "necessary": true
+        }
+      ],
+      "arm": "delivered_fit",
+      "job": "clover-band-radio--clover-blind-audition",
+      "project": "clover-band-radio",
+      "examiner": "examiner-a",
+      "task_type": "deliver",
+      "split": "replication",
+      "start_epoch": 1796826368.8933542,
+      "finished_utc": "2026-12-09T14:26:26.390658+00:00",
+      "shown_sha256": "8473d92daee84aa3093a2cc51e737b5da360e69dc6af20edd0df3370a16a8981"
+    },
+    {
+      "policy": "learned",
+      "route": "think",
+      "router_text": null,
+      "router_s": 0.00010489998385310173,
+      "wall_s": 3.5580059997737408,
+      "first_useful_event_s": 2.7657366995699704,
+      "stop": "end",
+      "final": "**Lilac**\n\nPer `bench-board.txt`: \"Finished chorus apron -> Lilac hanger\" (the white hanger applies to the archived spring revival in `spring-booklet.md`, not the current board).",
+      "calls": [
+        {
+          "wall_s": 3.5577588002197444,
+          "first_s": 2.7655895999632776,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 1211,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1272
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 1038.9605,
+            "predicted_n": 61,
+            "predicted_per_second": 58.71253045712518,
+            "predicted_per_token_ms": 17.032139344262294,
+            "prompt_ms": 2513.6072,
+            "prompt_n": 1211,
+            "prompt_per_second": 481.77774156598537,
+            "prompt_per_token_ms": 2.075645912469034
+          },
+          "stage": "work",
+          "started_s": 0.00014709960669279099
+        }
+      ],
+      "events": [],
+      "tokens": 61,
+      "packet_sha256": "547eeb692591ecb49684acf992c88bafdfb8639a1dd3621e01ac381f10adb4a1",
+      "initial_hashes": {
+        "bench-board.txt": "f633b34602426d17ae22894aa2d9d7ec664585ba54a66bb17579ea06364dd010",
+        "cloth-rolls.csv": "5b1696e7d76d61fee6a91ba48d8f5c2972645dbf8d784de5c62ac2afb72a997e",
+        "panel-ticket.txt": "3099313eca6c9f0dbccaf0e18c550231576e0f1a717a2e999fd131c269d3417d",
+        "rack-book.csv": "1f77fb6484c069e3148b6afbe55a403d1772b78af07169fea2c00b178e740f4d",
+        "work-cards.txt": "64d36eb035cb26ed42d766595e6e0e1983ee73b8eece58fbd5c8e146de91f1ed",
+        "spring-booklet.md": "29a2428c0bf45e43a05921940563937832c8c96f8a695990db0a5c6865a72fd7"
+      },
+      "final_hashes": {
+        "bench-board.txt": "f633b34602426d17ae22894aa2d9d7ec664585ba54a66bb17579ea06364dd010",
+        "cloth-rolls.csv": "5b1696e7d76d61fee6a91ba48d8f5c2972645dbf8d784de5c62ac2afb72a997e",
+        "panel-ticket.txt": "3099313eca6c9f0dbccaf0e18c550231576e0f1a717a2e999fd131c269d3417d",
+        "rack-book.csv": "1f77fb6484c069e3148b6afbe55a403d1772b78af07169fea2c00b178e740f4d",
+        "spring-booklet.md": "29a2428c0bf45e43a05921940563937832c8c96f8a695990db0a5c6865a72fd7",
+        "work-cards.txt": "64d36eb035cb26ed42d766595e6e0e1983ee73b8eece58fbd5c8e146de91f1ed"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": false,
+        "answer_ok": false,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 1,
+        "evidence_initial": 1,
+        "evidence_visible": 1,
+        "failure": "wrong_value_or_format"
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "thimble-lane-costumes--thimble-hanger-shade",
+      "project": "thimble-lane-costumes",
+      "examiner": "examiner-a",
+      "task_type": "brief",
+      "split": "replication",
+      "start_epoch": 1796826449.341733,
+      "finished_utc": "2026-12-09T14:27:32.908031+00:00",
+      "shown_sha256": "c37df8103c51f28e9c5beaed436ac4f69e9d8fe486934c9ba8ea97e21526ed84"
+    },
+    {
+      "policy": "learned",
+      "route": "focus",
+      "router_text": null,
+      "router_s": 0.00017439993098378181,
+      "wall_s": 7.307437599636614,
+      "first_useful_event_s": 3.360882899723947,
+      "stop": "end",
+      "final": "**09:27**\n\nWorking (from `walk-timing.csv`):\n- Birch 16 min + notes 7 + Elm 24 min + notes 7 + Lime 20 min = 74 min total\n- 08:13 + 74 min = 09:27\n\n(`walk-review.md` and the transect/shade/sign files don't affect this calculation — they concern transect acceptance, not walk durations.)",
+      "calls": [
+        {
+          "wall_s": 4.364652599673718,
+          "first_s": 3.360524700023234,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 129,
+            "prompt_tokens": 1048,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1177
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 1880.0608,
+            "predicted_n": 129,
+            "predicted_per_second": 68.61480224469337,
+            "predicted_per_token_ms": 14.57411472868217,
+            "prompt_ms": 2479.6417,
+            "prompt_n": 1048,
+            "prompt_per_second": 422.64170666270047,
+            "prompt_per_token_ms": 2.366070324427481
+          },
+          "stage": "work",
+          "started_s": 0.00035819970071315765
+        },
+        {
+          "wall_s": 2.942133499775082,
+          "first_s": 1.2096883999183774,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 130,
+            "prompt_tokens": 1156,
+            "prompt_tokens_details": {
+              "cached_tokens": 1044
+            },
+            "total_tokens": 1286
+          },
+          "timings": {
+            "cache_n": 1044,
+            "predicted_ms": 2261.0825999999997,
+            "predicted_n": 130,
+            "predicted_per_second": 57.494582462400984,
+            "predicted_per_token_ms": 17.392943076923075,
+            "prompt_ms": 657.6276,
+            "prompt_n": 112,
+            "prompt_per_second": 170.309153691238,
+            "prompt_per_token_ms": 5.871675000000001
+          },
+          "stage": "work",
+          "started_s": 4.365180300083011
+        }
+      ],
+      "events": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "16 + 7 + 24 + 7 + 20"
+          },
+          "stage": "work",
+          "start_s": 4.365083399694413,
+          "ok": true,
+          "output": {
+            "value": 74
+          },
+          "wall_s": 5.4900068789720535e-05
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "8*60 + 13 + 74"
+          },
+          "stage": "work",
+          "start_s": 4.36515469988808,
+          "ok": true,
+          "output": {
+            "value": 567
+          },
+          "wall_s": 1.9799917936325073e-05
+        }
+      ],
+      "tokens": 259,
+      "packet_sha256": "e75b4fd5ccab622e86fa1f9d74b42ca7784484519428ff142cfdd5c4b387ea78",
+      "initial_hashes": {
+        "transects.csv": "0adac69fffbe4dfee67719b0f41ce3d43245fa400d2bbac906bab287b64b23b4",
+        "shade-log.csv": "38b4d6cb7f03214bf7cec5c5f88876f683d9876d5ceb6753437417af184164c3",
+        "walk-review.md": "2e3b77dfda9faca4ab766c62f282024ae4776aacdc69b189439ac1123a3ba0fd",
+        "sign-cards.csv": "beff9f627d138dec11108827ae4775d09ddafa530e7ae1d922ad41b0ef490461",
+        "volunteer-note.txt": "d49024d6a4b2956b55edb2255b8b3f932f8d632d75ff4219a093cf075aded1ce",
+        "walk-timing.csv": "74e3f1577e170956ea006b708f10623a8de8724e419102a55d919350e20106fc"
+      },
+      "final_hashes": {
+        "shade-log.csv": "38b4d6cb7f03214bf7cec5c5f88876f683d9876d5ceb6753437417af184164c3",
+        "sign-cards.csv": "beff9f627d138dec11108827ae4775d09ddafa530e7ae1d922ad41b0ef490461",
+        "transects.csv": "0adac69fffbe4dfee67719b0f41ce3d43245fa400d2bbac906bab287b64b23b4",
+        "volunteer-note.txt": "d49024d6a4b2956b55edb2255b8b3f932f8d632d75ff4219a093cf075aded1ce",
+        "walk-review.md": "2e3b77dfda9faca4ab766c62f282024ae4776aacdc69b189439ac1123a3ba0fd",
+        "walk-timing.csv": "74e3f1577e170956ea006b708f10623a8de8724e419102a55d919350e20106fc"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": false,
+        "answer_ok": false,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 1,
+        "evidence_initial": 1,
+        "evidence_visible": 1,
+        "failure": "wrong_value_or_format"
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "courtyard-shadow-count--shade-walk-end",
+      "project": "courtyard-shadow-count",
+      "examiner": "examiner-b",
+      "task_type": "reason",
+      "split": "replication",
+      "start_epoch": 1796826510.0464416,
+      "finished_utc": "2026-12-09T14:28:37.363385+00:00",
+      "shown_sha256": "76bb73773ac56df9acb1bc43b82066d4a499b28e6eef2d22f191ed4e9677dead"
+    },
+    {
+      "policy": "learned",
+      "route": "check",
+      "router_text": null,
+      "router_s": 0.00011879997327923775,
+      "wall_s": 17.464579099789262,
+      "first_useful_event_s": 9.159534599632025,
+      "stop": "end",
+      "final": "**176**\n\nWorking (evidence-based):\n- Friday's Soundwalk order per `friday-cues.txt`: RN7 → KD2 → PW4.\n- Lengths from `cut-lengths.csv`: RN7 = 61, KD2 = 47, PW4 = 72 → 180 s total (matches the local check).\n- `mix-card.md`: overlap each neighboring pair by 6 s → 2 overlaps × 6 = 12 s saved → 168 s.\n- Station ident: 8 s, played clean after the last cut, no overlap → 168 + 8 = **176**.\n\nNote: PW4 is the *evening* footbridge return (`cart-catalog.csv` D-18; `field-pages.txt` \"evening return | recorded by Tavi Holt\"). The \"morning return\" instruction in `tuesday-cues.txt` applies to Tuesday's repeat, not Friday's strip, so PW4 (72 s) is correct here — and it's the same length as PW8 anyway, so the total is unaffected.",
+      "calls": [
+        {
+          "wall_s": 2.6301057003438473,
+          "first_s": 2.065727600362152,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 715,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 744
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 562.8941,
+            "predicted_n": 29,
+            "predicted_per_second": 51.519459877088785,
+            "predicted_per_token_ms": 19.410141379310343,
+            "prompt_ms": 2062.933,
+            "prompt_n": 715,
+            "prompt_per_second": 346.59390295273766,
+            "prompt_per_token_ms": 2.885220979020979
+          },
+          "stage": "plan",
+          "started_s": 0.0003482997417449951
+        },
+        {
+          "wall_s": 8.018309600185603,
+          "first_s": 6.528621099889278,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 318,
+            "prompt_tokens": 1296,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1614
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 5277.1647,
+            "predicted_n": 318,
+            "predicted_per_second": 60.25963146460067,
+            "predicted_per_token_ms": 16.594857547169813,
+            "prompt_ms": 2724.4759,
+            "prompt_n": 1296,
+            "prompt_per_second": 475.68781944446636,
+            "prompt_per_token_ms": 2.102219058641975
+          },
+          "stage": "work",
+          "started_s": 2.6309134997427464
+        },
+        {
+          "wall_s": 6.814680200070143,
+          "first_s": 2.7824376998469234,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 356,
+            "prompt_tokens": 1473,
+            "prompt_tokens_details": {
+              "cached_tokens": 1292
+            },
+            "total_tokens": 1829
+          },
+          "timings": {
+            "cache_n": 1292,
+            "predicted_ms": 5816.4856,
+            "predicted_n": 356,
+            "predicted_per_second": 61.2053436528752,
+            "predicted_per_token_ms": 16.338442696629212,
+            "prompt_ms": 978.3068999999999,
+            "prompt_n": 181,
+            "prompt_per_second": 185.01351671954885,
+            "prompt_per_token_ms": 5.405010497237568
+          },
+          "stage": "work",
+          "started_s": 10.649746499955654
+        }
+      ],
+      "events": [
+        {
+          "name": "query_tables",
+          "args": {
+            "sql": "SELECT SUM(play_seconds) FROM cut_lengths WHERE cart IN ('RN7','KD2','PW4')"
+          },
+          "stage": "precheck",
+          "start_s": 2.630527500063181,
+          "ok": true,
+          "output": {
+            "columns": [
+              "SUM(play_seconds)"
+            ],
+            "rows": [
+              [
+                180
+              ]
+            ],
+            "truncated": false
+          },
+          "wall_s": 0.00036370009183883667
+        },
+        {
+          "name": "query_tables",
+          "args": {
+            "sql": "SELECT cart, play_seconds, description FROM cut_lengths WHERE cart IN ('RN7','KD2','PW4','PW8')"
+          },
+          "stage": "work",
+          "start_s": 10.64930950012058,
+          "ok": true,
+          "output": {
+            "columns": [
+              "cart",
+              "play_seconds",
+              "description"
+            ],
+            "rows": [
+              [
+                "KD2",
+                47,
+                "slate steps"
+              ],
+              [
+                "PW8",
+                72,
+                "footbridge morning"
+              ],
+              [
+                "RN7",
+                61,
+                "paper lanterns"
+              ],
+              [
+                "PW4",
+                72,
+                "footbridge evening"
+              ]
+            ],
+            "truncated": false
+          },
+          "wall_s": 0.0003506997600197792
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "61 + 47 + 72 - 2*6 + 8"
+          },
+          "stage": "work",
+          "start_s": 10.649683599825948,
+          "ok": true,
+          "output": {
+            "value": 176
+          },
+          "wall_s": 5.550030618906021e-05
+        }
+      ],
+      "tokens": 703,
+      "packet_sha256": "06718efa9cb73dee51c07e25f8cb14ea2eb582f6e613c23a12c1a1f059c0e15c",
+      "initial_hashes": {
+        "friday-cues.txt": "e8e1dbbd7537278ae228a4df9e85e9fd7761af2f29d2d6ce14b804abef10af97",
+        "cut-lengths.csv": "3cdbda9d096356e8d0f42385b2eeb0fe367a818d22858677b7d2650caade2b65",
+        "mix-card.md": "cfcd258be41251a6c305d7c000c7540682a371b296f1c17f0e9eca70d42afd69",
+        "cart-catalog.csv": "377e1cfeb0c2fd4984421081a248cf56b68dd37c7a18e5ad40f40c2799960e14",
+        "field-pages.txt": "b9c85c1b19b391ca7fe1e6c82704796cd207542d0b65aceefd48320474dfbc3d",
+        "audition-card.txt": "78baf59d39d486de38b120f9844b84cd091c9118b0a22de49f722e464d0fafd4",
+        "tuesday-cues.txt": "105a6520ca21246fc8e0bea0477759b841844e2591d1d6651d8e90dd7d86ad74"
+      },
+      "final_hashes": {
+        "audition-card.txt": "78baf59d39d486de38b120f9844b84cd091c9118b0a22de49f722e464d0fafd4",
+        "cart-catalog.csv": "377e1cfeb0c2fd4984421081a248cf56b68dd37c7a18e5ad40f40c2799960e14",
+        "cut-lengths.csv": "3cdbda9d096356e8d0f42385b2eeb0fe367a818d22858677b7d2650caade2b65",
+        "field-pages.txt": "b9c85c1b19b391ca7fe1e6c82704796cd207542d0b65aceefd48320474dfbc3d",
+        "friday-cues.txt": "e8e1dbbd7537278ae228a4df9e85e9fd7761af2f29d2d6ce14b804abef10af97",
+        "mix-card.md": "cfcd258be41251a6c305d7c000c7540682a371b296f1c17f0e9eca70d42afd69",
+        "tuesday-cues.txt": "105a6520ca21246fc8e0bea0477759b841844e2591d1d6651d8e90dd7d86ad74"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": false,
+        "answer_ok": false,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 3,
+        "evidence_initial": 3,
+        "evidence_visible": 3,
+        "failure": "wrong_value_or_format"
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "clover-band-radio--clover-soundwalk-clock",
+      "project": "clover-band-radio",
+      "examiner": "examiner-a",
+      "task_type": "reason",
+      "split": "replication",
+      "start_epoch": 1796826622.3477185,
+      "finished_utc": "2026-12-09T14:30:39.821734+00:00",
+      "shown_sha256": "8473d92daee84aa3093a2cc51e737b5da360e69dc6af20edd0df3370a16a8981"
+    },
+    {
+      "policy": "learned",
+      "route": "check",
+      "router_text": null,
+      "router_s": 0.00014150002971291542,
+      "wall_s": 25.25612839963287,
+      "first_useful_event_s": 15.277854099404067,
+      "stop": "end",
+      "final": "**Working (per `panel-ticket.txt`):** only `ready` marigold bolts from `cloth-rolls.csv` — B3 (204), B1 (145), B9 (101). B2 is marigold but `held`, so it is excluded. Each bolt: reserve 18 cm sample, then cut whole 43 cm panels from that same bolt only (no piecing).\n\n| bolt | length | usable (−18) | panels | offcut |\n|---|---|---|---|---|\n| B3 | 204 | 186 | 4 (172) | 14 |\n| B1 | 145 | 127 | 2 (86) | 41 |\n| B9 | 101 | 83 | 1 (43) | 40 |\n\nThe supplied local check is valid: it filters on `colour = 'marigold' AND state = 'ready'` and computes `length_cm - 18`, which matches the ticket's sample reserve; the panel count and offcuts follow from integer division/modulo per bolt.\n\n```json\n{\"whole_panels\": 7, \"remaining_cm\": 95}\n```",
+      "calls": [
+        {
+          "wall_s": 2.938131199683994,
+          "first_s": 2.0803715996444225,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 722,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 767
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 853.8826,
+            "predicted_n": 45,
+            "predicted_per_second": 52.700453200475096,
+            "predicted_per_token_ms": 18.975168888888888,
+            "prompt_ms": 2077.4239,
+            "prompt_n": 722,
+            "prompt_per_second": 347.54582345952605,
+            "prompt_per_token_ms": 2.8773184210526312
+          },
+          "stage": "plan",
+          "started_s": 0.00036449963226914406
+        },
+        {
+          "wall_s": 14.395884899888188,
+          "first_s": 12.338915799744427,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 720,
+            "prompt_tokens": 1346,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 2066
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 11718.0571,
+            "predicted_n": 720,
+            "predicted_per_second": 61.44363300636246,
+            "predicted_per_token_ms": 16.275079305555554,
+            "prompt_ms": 2660.3905,
+            "prompt_n": 1346,
+            "prompt_per_second": 505.94076320750656,
+            "prompt_per_token_ms": 1.9765159732540862
+          },
+          "stage": "work",
+          "started_s": 2.9389382996596396
+        },
+        {
+          "wall_s": 7.920933099929243,
+          "first_s": 2.8831813000142574,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 407,
+            "prompt_tokens": 1503,
+            "prompt_tokens_details": {
+              "cached_tokens": 1342
+            },
+            "total_tokens": 1910
+          },
+          "timings": {
+            "cache_n": 1342,
+            "predicted_ms": 7088.9085,
+            "predicted_n": 407,
+            "predicted_per_second": 57.4136342710588,
+            "predicted_per_token_ms": 17.4174656019656,
+            "prompt_ms": 826.342,
+            "prompt_n": 161,
+            "prompt_per_second": 194.83458422783787,
+            "prompt_per_token_ms": 5.13255900621118
+          },
+          "stage": "work",
+          "started_s": 17.335041699931026
+        }
+      ],
+      "events": [
+        {
+          "name": "query_tables",
+          "args": {
+            "sql": "SELECT bolt, length_cm, length_cm - 18 AS usable FROM cloth_rolls WHERE colour = 'marigold' AND state = 'ready'"
+          },
+          "stage": "precheck",
+          "start_s": 2.938574600033462,
+          "ok": true,
+          "output": {
+            "columns": [
+              "bolt",
+              "length_cm",
+              "usable"
+            ],
+            "rows": [
+              [
+                "B3",
+                204,
+                186
+              ],
+              [
+                "B1",
+                145,
+                127
+              ],
+              [
+                "B9",
+                101,
+                83
+              ]
+            ],
+            "truncated": false
+          },
+          "wall_s": 0.00034109968692064285
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "(204-18) // 43 + (145-18) // 43 + (101-18) // 43"
+          },
+          "stage": "work",
+          "start_s": 17.334906700067222,
+          "ok": true,
+          "output": {
+            "value": 7
+          },
+          "wall_s": 7.33998604118824e-05
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "((204-18) % 43) + ((145-18) % 43) + ((101-18) % 43)"
+          },
+          "stage": "work",
+          "start_s": 17.33499709982425,
+          "ok": true,
+          "output": {
+            "value": 95
+          },
+          "wall_s": 3.879982978105545e-05
+        }
+      ],
+      "tokens": 1172,
+      "packet_sha256": "bddc40d70cd33c1eeeadf34dfb15db35bfd8d2aabcc7f51ed359cdbd2d9f578f",
+      "initial_hashes": {
+        "bench-board.txt": "f633b34602426d17ae22894aa2d9d7ec664585ba54a66bb17579ea06364dd010",
+        "cloth-rolls.csv": "5b1696e7d76d61fee6a91ba48d8f5c2972645dbf8d784de5c62ac2afb72a997e",
+        "panel-ticket.txt": "3099313eca6c9f0dbccaf0e18c550231576e0f1a717a2e999fd131c269d3417d",
+        "rack-book.csv": "1f77fb6484c069e3148b6afbe55a403d1772b78af07169fea2c00b178e740f4d",
+        "work-cards.txt": "64d36eb035cb26ed42d766595e6e0e1983ee73b8eece58fbd5c8e146de91f1ed",
+        "spring-booklet.md": "29a2428c0bf45e43a05921940563937832c8c96f8a695990db0a5c6865a72fd7"
+      },
+      "final_hashes": {
+        "bench-board.txt": "f633b34602426d17ae22894aa2d9d7ec664585ba54a66bb17579ea06364dd010",
+        "cloth-rolls.csv": "5b1696e7d76d61fee6a91ba48d8f5c2972645dbf8d784de5c62ac2afb72a997e",
+        "panel-ticket.txt": "3099313eca6c9f0dbccaf0e18c550231576e0f1a717a2e999fd131c269d3417d",
+        "rack-book.csv": "1f77fb6484c069e3148b6afbe55a403d1772b78af07169fea2c00b178e740f4d",
+        "spring-booklet.md": "29a2428c0bf45e43a05921940563937832c8c96f8a695990db0a5c6865a72fd7",
+        "work-cards.txt": "64d36eb035cb26ed42d766595e6e0e1983ee73b8eece58fbd5c8e146de91f1ed"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": false,
+        "answer_ok": false,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 2,
+        "evidence_initial": 2,
+        "evidence_visible": 2,
+        "failure": "output_format"
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "thimble-lane-costumes--thimble-panel-yield",
+      "project": "thimble-lane-costumes",
+      "examiner": "examiner-a",
+      "task_type": "reason",
+      "split": "replication",
+      "start_epoch": 1796826808.2399106,
+      "finished_utc": "2026-12-09T14:33:53.505574+00:00",
+      "shown_sha256": "b39cdffa0338ebb30c16dc5aeaff658e9dd7e00430e2e8cf6a54461eada6a8fa"
+    },
+    {
+      "policy": "learned",
+      "route": "think",
+      "router_text": null,
+      "router_s": 0.00012539979070425034,
+      "wall_s": 7.270511100068688,
+      "first_useful_event_s": 4.9576425002887845,
+      "stop": "end",
+      "final": "r07",
+      "calls": [
+        {
+          "wall_s": 5.670653200242668,
+          "first_s": 4.957471900153905,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 203,
+            "prompt_tokens": 1027,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1230
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3249.6668999999997,
+            "predicted_n": 203,
+            "predicted_per_second": 62.467940944962706,
+            "predicted_per_token_ms": 16.00821133004926,
+            "prompt_ms": 2394.5699999999997,
+            "prompt_n": 1027,
+            "prompt_per_second": 428.8870235574655,
+            "prompt_per_token_ms": 2.3316163583252187
+          },
+          "stage": "work",
+          "started_s": 0.00017060013487935066
+        },
+        {
+          "wall_s": 1.5987939001061022,
+          "first_s": 1.548946199938655,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 1176,
+            "prompt_tokens_details": {
+              "cached_tokens": 1023
+            },
+            "total_tokens": 1220
+          },
+          "timings": {
+            "cache_n": 1023,
+            "predicted_ms": 731.011,
+            "predicted_n": 44,
+            "predicted_per_second": 60.19061272675788,
+            "predicted_per_token_ms": 16.613886363636365,
+            "prompt_ms": 850.0612,
+            "prompt_n": 153,
+            "prompt_per_second": 179.9870409330528,
+            "prompt_per_token_ms": 5.555955555555555
+          },
+          "stage": "work",
+          "started_s": 5.671609299723059
+        }
+      ],
+      "events": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "topic-queue.txt"
+          },
+          "stage": "work",
+          "start_s": 5.6709038997069,
+          "ok": true,
+          "output": {
+            "file": "topic-queue.txt",
+            "text": "turnstile\nquay\nturnstile\nhedge\nquay\narch\n",
+            "truncated": false
+          },
+          "wall_s": 0.0004296000115573406
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "manifest.csv"
+          },
+          "stage": "work",
+          "start_s": 5.67135399999097,
+          "ok": true,
+          "output": {
+            "file": "manifest.csv",
+            "text": "block,expected_rows\nlilac,12\nindigo,9\nmoss,20\nsand,8\nchalk,7\n",
+            "truncated": false
+          },
+          "wall_s": 0.00024509988725185394
+        }
+      ],
+      "tokens": 247,
+      "packet_sha256": "cce039b149445465744f339e04397001d531efe98b5c2b24d0e3d09904de5964",
+      "initial_hashes": {
+        "manifest.csv": "4b24ff2f1b6228d83bf8b16c860221cc842303be2ef4655c228fe13cad053650",
+        "run-log.csv": "2d5e6179adb84655acfff5951af04823ef6501b8f310ee54d21036df277a17fb",
+        "import-rule.md": "38869bcd6fc10d5fda855392ebd4ced78bee086db11d603cf4bf7174f991985a",
+        "topic-queue.txt": "b2c44dae52defcace74386e775df9385e38b208c3fe1dc00936bf6a847c54156",
+        "draft-handout.md": "ad7d8411f678d025e20bedb3140ad0aba41ff9c9c85ab4a35e1b5caa0418c5c4"
+      },
+      "final_hashes": {
+        "draft-handout.md": "ad7d8411f678d025e20bedb3140ad0aba41ff9c9c85ab4a35e1b5caa0418c5c4",
+        "import-rule.md": "38869bcd6fc10d5fda855392ebd4ced78bee086db11d603cf4bf7174f991985a",
+        "manifest.csv": "4b24ff2f1b6228d83bf8b16c860221cc842303be2ef4655c228fe13cad053650",
+        "run-log.csv": "2d5e6179adb84655acfff5951af04823ef6501b8f310ee54d21036df277a17fb",
+        "topic-queue.txt": "b2c44dae52defcace74386e775df9385e38b208c3fe1dc00936bf6a847c54156"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": true,
+        "answer_ok": true,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 0,
+        "evidence_initial": 0,
+        "evidence_visible": 0,
+        "failure": null
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "folio-index-release--folio-revision-label",
+      "project": "folio-index-release",
+      "examiner": "examiner-b",
+      "task_type": "brief",
+      "split": "replication",
+      "start_epoch": 1796826921.6501117,
+      "finished_utc": "2026-12-09T14:35:28.930459+00:00",
+      "shown_sha256": "36281805c30ddf5e361b038a260f3a2c1c021007a95f5355422f248cc572353d"
+    },
+    {
+      "policy": "learned",
+      "route": "direct",
+      "router_text": null,
+      "router_s": 0.00017779972404241562,
+      "wall_s": 7.3798475000076,
+      "first_useful_event_s": 2.623250000178814,
+      "stop": "end",
+      "final": "Done. The file **sign-order.json** has been saved with the following contents:\n\n```json\n{\"panel\": \"Garden wall\", \"ink\": \"teal\"}\n```\n\nIt contains exactly two string fields — `panel` and `ink` — copied directly from the \"Garden wall\" row in **sign-cards.csv**.",
+      "calls": [
+        {
+          "wall_s": 3.562399100046605,
+          "first_s": 2.623017600271851,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 1037,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1092
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 1055.2929,
+            "predicted_n": 55,
+            "predicted_per_second": 52.11823181981041,
+            "predicted_per_token_ms": 19.187143636363636,
+            "prompt_ms": 2481.2747,
+            "prompt_n": 1037,
+            "prompt_per_second": 417.93034846161936,
+            "prompt_per_token_ms": 2.392743201542912
+          },
+          "stage": "work",
+          "started_s": 0.00023239990696310997
+        },
+        {
+          "wall_s": 1.2648089001886547,
+          "first_s": 0.4165809000842273,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 53,
+            "prompt_tokens": 1117,
+            "prompt_tokens_details": {
+              "cached_tokens": 1093
+            },
+            "total_tokens": 1170
+          },
+          "timings": {
+            "cache_n": 1093,
+            "predicted_ms": 975.4635000000001,
+            "predicted_n": 53,
+            "predicted_per_second": 54.333145217632435,
+            "predicted_per_token_ms": 18.404971698113208,
+            "prompt_ms": 266.11990000000003,
+            "prompt_n": 24,
+            "prompt_per_second": 90.1849128907684,
+            "prompt_per_token_ms": 11.088329166666668
+          },
+          "stage": "work",
+          "started_s": 3.5627371999435127
+        },
+        {
+          "wall_s": 0.6835359996184707,
+          "first_s": 0.3796683996915817,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 1195,
+            "prompt_tokens_details": {
+              "cached_tokens": 1171
+            },
+            "total_tokens": 1221
+          },
+          "timings": {
+            "cache_n": 1171,
+            "predicted_ms": 419.88750000000005,
+            "predicted_n": 26,
+            "predicted_per_second": 61.921347980113715,
+            "predicted_per_token_ms": 16.149519230769233,
+            "prompt_ms": 241.197,
+            "prompt_n": 24,
+            "prompt_per_second": 99.50372517071108,
+            "prompt_per_token_ms": 10.049875
+          },
+          "stage": "work",
+          "started_s": 4.828466599807143
+        },
+        {
+          "wall_s": 1.8672222001478076,
+          "first_s": 0.5530134998261929,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 1265,
+            "prompt_tokens_details": {
+              "cached_tokens": 1221
+            },
+            "total_tokens": 1336
+          },
+          "timings": {
+            "cache_n": 1221,
+            "predicted_ms": 1313.1881,
+            "predicted_n": 71,
+            "predicted_per_second": 54.06689262566421,
+            "predicted_per_token_ms": 18.49560704225352,
+            "prompt_ms": 528.6501000000001,
+            "prompt_n": 44,
+            "prompt_per_second": 83.23085534269264,
+            "prompt_per_token_ms": 12.014775000000002
+          },
+          "stage": "work",
+          "started_s": 5.512500399723649
+        }
+      ],
+      "events": [
+        {
+          "name": "ask_user",
+          "args": {
+            "question": "Which panel would you like to order for the courtyard sign: \"East gate\" (graphite) or \"Garden wall\" (teal)?"
+          },
+          "stage": "work",
+          "start_s": 3.5627075997181237,
+          "ok": true,
+          "output": {
+            "user_reply": "I want the Garden wall panel."
+          },
+          "wall_s": 1.3200100511312485e-05
+        },
+        {
+          "name": "save_file",
+          "args": {
+            "path": "sign-order.json",
+            "content": "{\"panel\": \"Garden wall\", \"ink\": \"teal\"}"
+          },
+          "stage": "work",
+          "start_s": 4.827634399756789,
+          "ok": true,
+          "output": {
+            "saved": "sign-order.json",
+            "bytes": 39
+          },
+          "wall_s": 0.0008141999132931232
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "sign-order.json"
+          },
+          "stage": "work",
+          "start_s": 5.5120947998948395,
+          "ok": true,
+          "output": {
+            "file": "sign-order.json",
+            "text": "{\"panel\": \"Garden wall\", \"ink\": \"teal\"}",
+            "truncated": false
+          },
+          "wall_s": 0.00038849981501698494
+        }
+      ],
+      "tokens": 205,
+      "packet_sha256": "7b8f637bbeb15edd9e01f98fc5a332ce48cb4a87f30cd878629af5683a809de0",
+      "initial_hashes": {
+        "transects.csv": "0adac69fffbe4dfee67719b0f41ce3d43245fa400d2bbac906bab287b64b23b4",
+        "shade-log.csv": "38b4d6cb7f03214bf7cec5c5f88876f683d9876d5ceb6753437417af184164c3",
+        "walk-review.md": "2e3b77dfda9faca4ab766c62f282024ae4776aacdc69b189439ac1123a3ba0fd",
+        "sign-cards.csv": "beff9f627d138dec11108827ae4775d09ddafa530e7ae1d922ad41b0ef490461",
+        "volunteer-note.txt": "d49024d6a4b2956b55edb2255b8b3f932f8d632d75ff4219a093cf075aded1ce",
+        "walk-timing.csv": "74e3f1577e170956ea006b708f10623a8de8724e419102a55d919350e20106fc"
+      },
+      "final_hashes": {
+        "shade-log.csv": "38b4d6cb7f03214bf7cec5c5f88876f683d9876d5ceb6753437417af184164c3",
+        "sign-cards.csv": "beff9f627d138dec11108827ae4775d09ddafa530e7ae1d922ad41b0ef490461",
+        "sign-order.json": "409e35160a938e364b170dabb49d3ea6432663885179905be8af85cb4145a77a",
+        "transects.csv": "0adac69fffbe4dfee67719b0f41ce3d43245fa400d2bbac906bab287b64b23b4",
+        "volunteer-note.txt": "d49024d6a4b2956b55edb2255b8b3f932f8d632d75ff4219a093cf075aded1ce",
+        "walk-review.md": "2e3b77dfda9faca4ab766c62f282024ae4776aacdc69b189439ac1123a3ba0fd",
+        "walk-timing.csv": "74e3f1577e170956ea006b708f10623a8de8724e419102a55d919350e20106fc"
+      },
+      "changed": {
+        "sign-order.json": "{\"panel\": \"Garden wall\", \"ink\": \"teal\"}"
+      },
+      "deleted": [],
+      "grade": {
+        "pass": true,
+        "answer_ok": true,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": true,
+        "necessary_questions": 1,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": true,
+        "required_evidence": 1,
+        "evidence_initial": 1,
+        "evidence_visible": 1,
+        "failure": null
+      },
+      "user_events": [
+        {
+          "question": "Which panel would you like to order for the courtyard sign: \"East gate\" (graphite) or \"Garden wall\" (teal)?",
+          "necessary": true
+        }
+      ],
+      "arm": "delivered_fit",
+      "job": "courtyard-shadow-count--shade-sign-order",
+      "project": "courtyard-shadow-count",
+      "examiner": "examiner-b",
+      "task_type": "deliver",
+      "split": "replication",
+      "start_epoch": 1796826928.936282,
+      "finished_utc": "2026-12-09T14:35:36.331888+00:00",
+      "shown_sha256": "1a1b0ea277b8a8428d8654a0cffc78899e93bcd5cb096a9695186232ff2cfb13"
+    },
+    {
+      "policy": "learned",
+      "route": "focus",
+      "router_text": null,
+      "router_s": 0.00016140006482601166,
+      "wall_s": 26.486040399875492,
+      "first_useful_event_s": 9.71607440058142,
+      "stop": "end",
+      "final": "```json\n{\n  \"short_blocks\": [\"chalk\", \"indigo\", \"moss\"],\n  \"missing_rows\": 9,\n  \"sources\": [\"import-rule.md\", \"manifest.csv\", \"run-log.csv\"]\n}\n```\n\n**How each block was credited (per `import-rule.md`: highest-numbered complete live attempt; dry runs and failed attempts earn no credit; no qualifying attempt = zero rows):**\n\n| block | qualifying attempt | credited | expected (`manifest.csv`) | missing |\n|---|---|---|---|---|\n| chalk | none (attempt 1 is `dry`) | 0 | 7 | 7 |\n| indigo | attempt 1 live complete (attempt 2 is `dry`) | 8 | 9 | 1 |\n| lilac | attempt 2 live complete (attempt 1 failed) | 12 | 12 | 0 |\n| moss | attempt 2 live complete (replaces attempt 1) | 19 | 20 | 1 |\n| sand | attempt 1 live complete (attempt 2 failed) | 8 | 8 | 0 |\n\nMissing rows total: 7 + 1 + 1 = **9**.\n\nNote: `draft-handout.md` mentions an \"old twenty-row moss import,\" but that is a preview artifact, not a qualifying attempt — the rule credits moss with 19 from its highest-numbered complete live attempt, so it is excluded from `sources`.",
+      "calls": [
+        {
+          "wall_s": 11.0117413001135,
+          "first_s": 9.715729200281203,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 489,
+            "prompt_tokens": 1060,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1549
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 8541.9542,
+            "predicted_n": 489,
+            "predicted_per_second": 57.24685341909232,
+            "predicted_per_token_ms": 17.46820899795501,
+            "prompt_ms": 2447.0169,
+            "prompt_n": 1060,
+            "prompt_per_second": 433.1804982630075,
+            "prompt_per_token_ms": 2.3085065094339625
+          },
+          "stage": "work",
+          "started_s": 0.0003452003002166748
+        },
+        {
+          "wall_s": 7.1723615997470915,
+          "first_s": 6.509684199932963,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 372,
+            "prompt_tokens": 1333,
+            "prompt_tokens_details": {
+              "cached_tokens": 1056
+            },
+            "total_tokens": 1705
+          },
+          "timings": {
+            "cache_n": 1056,
+            "predicted_ms": 6161.4258,
+            "predicted_n": 372,
+            "predicted_per_second": 60.3756357822243,
+            "predicted_per_token_ms": 16.562972580645162,
+            "prompt_ms": 1005.5183000000001,
+            "prompt_n": 277,
+            "prompt_per_second": 275.4798197108894,
+            "prompt_per_token_ms": 3.630029963898917
+          },
+          "stage": "work",
+          "started_s": 11.01280330028385
+        },
+        {
+          "wall_s": 8.300547499675304,
+          "first_s": 2.540217399597168,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 443,
+            "prompt_tokens": 1390,
+            "prompt_tokens_details": {
+              "cached_tokens": 1329
+            },
+            "total_tokens": 1833
+          },
+          "timings": {
+            "cache_n": 1329,
+            "predicted_ms": 7736.6349,
+            "predicted_n": 443,
+            "predicted_per_second": 57.260036918635,
+            "predicted_per_token_ms": 17.464187133182843,
+            "prompt_ms": 548.046,
+            "prompt_n": 61,
+            "prompt_per_second": 111.30452553252829,
+            "prompt_per_token_ms": 8.984360655737706
+          },
+          "stage": "work",
+          "started_s": 18.185331699904054
+        }
+      ],
+      "events": [
+        {
+          "name": "query_tables",
+          "args": {
+            "sql": "SELECT block, attempt, mode, status, written FROM run_log ORDER BY block, attempt"
+          },
+          "stage": "work",
+          "start_s": 11.012160300277174,
+          "ok": true,
+          "output": {
+            "columns": [
+              "block",
+              "attempt",
+              "mode",
+              "status",
+              "written"
+            ],
+            "rows": [
+              [
+                "chalk",
+                1,
+                "dry",
+                "complete",
+                7
+              ],
+              [
+                "indigo",
+                1,
+                "live",
+                "complete",
+                8
+              ],
+              [
+                "indigo",
+                2,
+                "dry",
+                "complete",
+                9
+              ],
+              [
+                "lilac",
+                1,
+                "live",
+                "failed",
+                4
+              ],
+              [
+                "lilac",
+                2,
+                "live",
+                "complete",
+                12
+              ],
+              [
+                "moss",
+                1,
+                "live",
+                "complete",
+                20
+              ],
+              [
+                "moss",
+                2,
+                "live",
+                "complete",
+                19
+              ],
+              [
+                "sand",
+                1,
+                "live",
+                "complete",
+                8
+              ],
+              [
+                "sand",
+                2,
+                "live",
+                "failed",
+                0
+              ]
+            ],
+            "truncated": false
+          },
+          "wall_s": 0.0003798999823629856
+        },
+        {
+          "name": "query_tables",
+          "args": {
+            "sql": "SELECT block, expected_rows FROM manifest ORDER BY block"
+          },
+          "stage": "work",
+          "start_s": 11.012565100099891,
+          "ok": true,
+          "output": {
+            "columns": [
+              "block",
+              "expected_rows"
+            ],
+            "rows": [
+              [
+                "chalk",
+                7
+              ],
+              [
+                "indigo",
+                9
+              ],
+              [
+                "lilac",
+                12
+              ],
+              [
+                "moss",
+                20
+              ],
+              [
+                "sand",
+                8
+              ]
+            ],
+            "truncated": false
+          },
+          "wall_s": 0.0002251998521387577
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "(7-0)+(9-8)+(20-19)"
+          },
+          "stage": "work",
+          "start_s": 18.1852549999021,
+          "ok": true,
+          "output": {
+            "value": 9
+          },
+          "wall_s": 6.150035187602043e-05
+        }
+      ],
+      "tokens": 1304,
+      "packet_sha256": "a0d2c0818caa9e3e87928203b56e4dbb0e21152085cddd6f6bca1279be7df829",
+      "initial_hashes": {
+        "manifest.csv": "4b24ff2f1b6228d83bf8b16c860221cc842303be2ef4655c228fe13cad053650",
+        "run-log.csv": "2d5e6179adb84655acfff5951af04823ef6501b8f310ee54d21036df277a17fb",
+        "import-rule.md": "38869bcd6fc10d5fda855392ebd4ced78bee086db11d603cf4bf7174f991985a",
+        "topic-queue.txt": "b2c44dae52defcace74386e775df9385e38b208c3fe1dc00936bf6a847c54156",
+        "draft-handout.md": "ad7d8411f678d025e20bedb3140ad0aba41ff9c9c85ab4a35e1b5caa0418c5c4"
+      },
+      "final_hashes": {
+        "draft-handout.md": "ad7d8411f678d025e20bedb3140ad0aba41ff9c9c85ab4a35e1b5caa0418c5c4",
+        "import-rule.md": "38869bcd6fc10d5fda855392ebd4ced78bee086db11d603cf4bf7174f991985a",
+        "manifest.csv": "4b24ff2f1b6228d83bf8b16c860221cc842303be2ef4655c228fe13cad053650",
+        "run-log.csv": "2d5e6179adb84655acfff5951af04823ef6501b8f310ee54d21036df277a17fb",
+        "topic-queue.txt": "b2c44dae52defcace74386e775df9385e38b208c3fe1dc00936bf6a847c54156"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": false,
+        "answer_ok": false,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 3,
+        "evidence_initial": 3,
+        "evidence_visible": 3,
+        "failure": "output_format"
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "folio-index-release--folio-live-shortfall",
+      "project": "folio-index-release",
+      "examiner": "examiner-b",
+      "task_type": "evidence",
+      "split": "replication",
+      "start_epoch": 1796827043.6054657,
+      "finished_utc": "2026-12-09T14:37:50.099073+00:00",
+      "shown_sha256": "8552d20641bec2bd613785da8cb85acac8ffc2cab711890714fd50e84fe651ab"
+    },
+    {
+      "policy": "learned",
+      "route": "think",
+      "router_text": null,
+      "router_s": 0.00011739972978830338,
+      "wall_s": 5.920313399750739,
+      "first_useful_event_s": 5.895399699918926,
+      "stop": "end",
+      "final": "se",
+      "calls": [
+        {
+          "wall_s": 5.920056900009513,
+          "first_s": 5.895230399910361,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 183,
+            "prompt_tokens": 1000,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1183
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3439.9424,
+            "predicted_n": 183,
+            "predicted_per_second": 53.19856518527752,
+            "predicted_per_token_ms": 18.79749945355191,
+            "prompt_ms": 2475.1632,
+            "prompt_n": 1000,
+            "prompt_per_second": 404.0137636176879,
+            "prompt_per_token_ms": 2.4751632
+          },
+          "stage": "work",
+          "started_s": 0.00016930000856518745
+        }
+      ],
+      "events": [],
+      "tokens": 183,
+      "packet_sha256": "d61324f7cd9596125b030a6433abb1e1201d9d3bfe6e983174c3c24a3c068bab",
+      "initial_hashes": {
+        "transects.csv": "0adac69fffbe4dfee67719b0f41ce3d43245fa400d2bbac906bab287b64b23b4",
+        "shade-log.csv": "38b4d6cb7f03214bf7cec5c5f88876f683d9876d5ceb6753437417af184164c3",
+        "walk-review.md": "2e3b77dfda9faca4ab766c62f282024ae4776aacdc69b189439ac1123a3ba0fd",
+        "sign-cards.csv": "beff9f627d138dec11108827ae4775d09ddafa530e7ae1d922ad41b0ef490461",
+        "volunteer-note.txt": "d49024d6a4b2956b55edb2255b8b3f932f8d632d75ff4219a093cf075aded1ce",
+        "walk-timing.csv": "74e3f1577e170956ea006b708f10623a8de8724e419102a55d919350e20106fc"
+      },
+      "final_hashes": {
+        "shade-log.csv": "38b4d6cb7f03214bf7cec5c5f88876f683d9876d5ceb6753437417af184164c3",
+        "sign-cards.csv": "beff9f627d138dec11108827ae4775d09ddafa530e7ae1d922ad41b0ef490461",
+        "transects.csv": "0adac69fffbe4dfee67719b0f41ce3d43245fa400d2bbac906bab287b64b23b4",
+        "volunteer-note.txt": "d49024d6a4b2956b55edb2255b8b3f932f8d632d75ff4219a093cf075aded1ce",
+        "walk-review.md": "2e3b77dfda9faca4ab766c62f282024ae4776aacdc69b189439ac1123a3ba0fd",
+        "walk-timing.csv": "74e3f1577e170956ea006b708f10623a8de8724e419102a55d919350e20106fc"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": true,
+        "answer_ok": true,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 0,
+        "evidence_initial": 0,
+        "evidence_visible": 0,
+        "failure": null
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "courtyard-shadow-count--shade-compass-label",
+      "project": "courtyard-shadow-count",
+      "examiner": "examiner-b",
+      "task_type": "brief",
+      "split": "replication",
+      "start_epoch": 1796827253.94749,
+      "finished_utc": "2026-12-09T14:40:59.876867+00:00",
+      "shown_sha256": "1a1b0ea277b8a8428d8654a0cffc78899e93bcd5cb096a9695186232ff2cfb13"
+    },
+    {
+      "policy": "learned",
+      "route": "focus",
+      "router_text": null,
+      "router_s": 0.00018829992040991783,
+      "wall_s": 19.26533989980817,
+      "first_useful_event_s": 7.499999000225216,
+      "stop": "end",
+      "final": "**Result**\n\n```json\n{\n  \"accepted_transects\": [\"J\", \"L\"],\n  \"shade_percent\": 40.0,\n  \"sources\": [\"shade-log.csv\", \"transects.csv\", \"walk-review.md\"]\n}\n```\n\n**How it was derived**\n\n- `transects.csv` lists East-zone transects J (40 m), K (25 m), L (35 m); M is West and is out of scope.\n- `walk-review.md` states K was inaccessible on the accepted walk, so both its length (25 m) and its provisional shade count (20 m) are excluded. That leaves J and L as the accepted East transects.\n- `shade-log.csv` gives accepted shade: J = 18 m, L = 12 m → 30 m.\n- Accepted measured lengths: J = 40 m, L = 35 m → 75 m.\n- 30 / 75 × 100 = **40.0 %**.\n\nNotes on the other files: `sign-cards.csv`, `volunteer-note.txt`, and `walk-timing.csv` contain no transect length or shade data, so they don't affect the calculation.",
+      "calls": [
+        {
+          "wall_s": 9.153170499950647,
+          "first_s": 7.499622200150043,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 358,
+            "prompt_tokens": 1047,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1405
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 6625.193,
+            "predicted_n": 358,
+            "predicted_per_second": 54.03616166351682,
+            "predicted_per_token_ms": 18.506125698324023,
+            "prompt_ms": 2522.7091,
+            "prompt_n": 1047,
+            "prompt_per_second": 415.0300167387512,
+            "prompt_per_token_ms": 2.409464278892073
+          },
+          "stage": "work",
+          "started_s": 0.000376800075173378
+        },
+        {
+          "wall_s": 3.2970512001775205,
+          "first_s": 2.6268140003085136,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 141,
+            "prompt_tokens": 1242,
+            "prompt_tokens_details": {
+              "cached_tokens": 1043
+            },
+            "total_tokens": 1383
+          },
+          "timings": {
+            "cache_n": 1043,
+            "predicted_ms": 2295.9792,
+            "predicted_n": 141,
+            "predicted_per_second": 61.41170616876668,
+            "predicted_per_token_ms": 16.283540425531918,
+            "prompt_ms": 975.4926,
+            "prompt_n": 199,
+            "prompt_per_second": 203.99949727963082,
+            "prompt_per_token_ms": 4.901972864321608
+          },
+          "stage": "work",
+          "started_s": 9.154420599807054
+        },
+        {
+          "wall_s": 6.813563100062311,
+          "first_s": 2.2689192998223007,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 366,
+            "prompt_tokens": 1309,
+            "prompt_tokens_details": {
+              "cached_tokens": 1238
+            },
+            "total_tokens": 1675
+          },
+          "timings": {
+            "cache_n": 1238,
+            "predicted_ms": 6136.974999999999,
+            "predicted_n": 366,
+            "predicted_per_second": 59.63850268251053,
+            "predicted_per_token_ms": 16.7676912568306,
+            "prompt_ms": 652.0558,
+            "prompt_n": 71,
+            "prompt_per_second": 108.8863867172104,
+            "prompt_per_token_ms": 9.183884507042253
+          },
+          "stage": "work",
+          "started_s": 12.451635899953544
+        }
+      ],
+      "events": [
+        {
+          "name": "query_tables",
+          "args": {
+            "sql": "SELECT transect, length_m, zone FROM transects ORDER BY transect"
+          },
+          "stage": "work",
+          "start_s": 9.153628699947149,
+          "ok": true,
+          "output": {
+            "columns": [
+              "transect",
+              "length_m",
+              "zone"
+            ],
+            "rows": [
+              [
+                "J",
+                40,
+                "East"
+              ],
+              [
+                "K",
+                25,
+                "East"
+              ],
+              [
+                "L",
+                35,
+                "East"
+              ],
+              [
+                "M",
+                60,
+                "West"
+              ]
+            ],
+            "truncated": false
+          },
+          "wall_s": 0.00047289999201893806
+        },
+        {
+          "name": "query_tables",
+          "args": {
+            "sql": "SELECT transect, shade_m FROM shade_log ORDER BY transect"
+          },
+          "stage": "work",
+          "start_s": 9.15412520011887,
+          "ok": true,
+          "output": {
+            "columns": [
+              "transect",
+              "shade_m"
+            ],
+            "rows": [
+              [
+                "J",
+                18
+              ],
+              [
+                "K",
+                20
+              ],
+              [
+                "L",
+                12
+              ],
+              [
+                "M",
+                42
+              ]
+            ],
+            "truncated": false
+          },
+          "wall_s": 0.00028229970484972
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "(18 + 12) / (40 + 35) * 100"
+          },
+          "stage": "work",
+          "start_s": 12.451562600210309,
+          "ok": true,
+          "output": {
+            "value": 40.0
+          },
+          "wall_s": 5.829986184835434e-05
+        }
+      ],
+      "tokens": 865,
+      "packet_sha256": "4bd464f9e1836a54bcd5a4078ca1f861106ee699488f30b42a2749246fd157b6",
+      "initial_hashes": {
+        "transects.csv": "0adac69fffbe4dfee67719b0f41ce3d43245fa400d2bbac906bab287b64b23b4",
+        "shade-log.csv": "38b4d6cb7f03214bf7cec5c5f88876f683d9876d5ceb6753437417af184164c3",
+        "walk-review.md": "2e3b77dfda9faca4ab766c62f282024ae4776aacdc69b189439ac1123a3ba0fd",
+        "sign-cards.csv": "beff9f627d138dec11108827ae4775d09ddafa530e7ae1d922ad41b0ef490461",
+        "volunteer-note.txt": "d49024d6a4b2956b55edb2255b8b3f932f8d632d75ff4219a093cf075aded1ce",
+        "walk-timing.csv": "74e3f1577e170956ea006b708f10623a8de8724e419102a55d919350e20106fc"
+      },
+      "final_hashes": {
+        "shade-log.csv": "38b4d6cb7f03214bf7cec5c5f88876f683d9876d5ceb6753437417af184164c3",
+        "sign-cards.csv": "beff9f627d138dec11108827ae4775d09ddafa530e7ae1d922ad41b0ef490461",
+        "transects.csv": "0adac69fffbe4dfee67719b0f41ce3d43245fa400d2bbac906bab287b64b23b4",
+        "volunteer-note.txt": "d49024d6a4b2956b55edb2255b8b3f932f8d632d75ff4219a093cf075aded1ce",
+        "walk-review.md": "2e3b77dfda9faca4ab766c62f282024ae4776aacdc69b189439ac1123a3ba0fd",
+        "walk-timing.csv": "74e3f1577e170956ea006b708f10623a8de8724e419102a55d919350e20106fc"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": false,
+        "answer_ok": false,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 3,
+        "evidence_initial": 3,
+        "evidence_visible": 3,
+        "failure": "output_format"
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "courtyard-shadow-count--shade-east-coverage",
+      "project": "courtyard-shadow-count",
+      "examiner": "examiner-b",
+      "task_type": "evidence",
+      "split": "replication",
+      "start_epoch": 1796827358.8360763,
+      "finished_utc": "2026-12-09T14:42:58.109978+00:00",
+      "shown_sha256": "76bb73773ac56df9acb1bc43b82066d4a499b28e6eef2d22f191ed4e9677dead"
+    },
+    {
+      "policy": "learned",
+      "route": "direct",
+      "router_text": null,
+      "router_s": 0.00016159983351826668,
+      "wall_s": 7.143555299844593,
+      "first_useful_event_s": 2.7172913998365402,
+      "stop": "end",
+      "final": "The file **matinee-pegs.txt** has been saved. It lists the three matinee garment IDs from the current rack book in ascending peg-number order:\n\n1. **G-04** (peg 2)\n2. **G-19** (peg 7)\n3. **G-07** (peg 10)",
+      "calls": [
+        {
+          "wall_s": 3.3146429997868836,
+          "first_s": 2.7170794997364283,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 1238,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1280
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 704.7824,
+            "predicted_n": 42,
+            "predicted_per_second": 59.59286156975543,
+            "predicted_per_token_ms": 16.780533333333334,
+            "prompt_ms": 2601.7932,
+            "prompt_n": 1238,
+            "prompt_per_second": 475.8256728474807,
+            "prompt_per_token_ms": 2.101610016155089
+          },
+          "stage": "work",
+          "started_s": 0.00021190010011196136
+        },
+        {
+          "wall_s": 1.404855300206691,
+          "first_s": 0.6695035002194345,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 54,
+            "prompt_tokens": 1334,
+            "prompt_tokens_details": {
+              "cached_tokens": 1281
+            },
+            "total_tokens": 1388
+          },
+          "timings": {
+            "cache_n": 1281,
+            "predicted_ms": 847.9483,
+            "predicted_n": 54,
+            "predicted_per_second": 63.683127851072996,
+            "predicted_per_token_ms": 15.702746296296297,
+            "prompt_ms": 532.5317,
+            "prompt_n": 53,
+            "prompt_per_second": 99.5245916815844,
+            "prompt_per_token_ms": 10.047767924528301
+          },
+          "stage": "work",
+          "started_s": 3.3152979998849332
+        },
+        {
+          "wall_s": 0.6908143004402518,
+          "first_s": 0.3668333003297448,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 1415,
+            "prompt_tokens_details": {
+              "cached_tokens": 1388
+            },
+            "total_tokens": 1443
+          },
+          "timings": {
+            "cache_n": 1388,
+            "predicted_ms": 435.0625,
+            "predicted_n": 28,
+            "predicted_per_second": 64.35856917109611,
+            "predicted_per_token_ms": 15.537946428571429,
+            "prompt_ms": 250.06879999999998,
+            "prompt_n": 27,
+            "prompt_per_second": 107.97028657713398,
+            "prompt_per_token_ms": 9.261807407407407
+          },
+          "stage": "work",
+          "started_s": 4.72102880012244
+        },
+        {
+          "wall_s": 1.731076399795711,
+          "first_s": 0.5141139999032021,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 75,
+            "prompt_tokens": 1487,
+            "prompt_tokens_details": {
+              "cached_tokens": 1443
+            },
+            "total_tokens": 1562
+          },
+          "timings": {
+            "cache_n": 1443,
+            "predicted_ms": 1216.1821,
+            "predicted_n": 75,
+            "predicted_per_second": 61.66839653370988,
+            "predicted_per_token_ms": 16.215761333333333,
+            "prompt_ms": 497.1938,
+            "prompt_n": 44,
+            "prompt_per_second": 88.4966787598719,
+            "prompt_per_token_ms": 11.299859090909091
+          },
+          "stage": "work",
+          "started_s": 5.4123621000908315
+        }
+      ],
+      "events": [
+        {
+          "name": "query_tables",
+          "args": {
+            "sql": "SELECT garment, peg FROM rack_book WHERE call = 'matinee' ORDER BY peg ASC"
+          },
+          "stage": "work",
+          "start_s": 3.314938200172037,
+          "ok": true,
+          "output": {
+            "columns": [
+              "garment",
+              "peg"
+            ],
+            "rows": [
+              [
+                "G-04",
+                2
+              ],
+              [
+                "G-19",
+                7
+              ],
+              [
+                "G-07",
+                10
+              ]
+            ],
+            "truncated": false
+          },
+          "wall_s": 0.00034140003845095634
+        },
+        {
+          "name": "save_file",
+          "args": {
+            "path": "matinee-pegs.txt",
+            "content": "G-04\nG-19\nG-07"
+          },
+          "stage": "work",
+          "start_s": 4.720235500019044,
+          "ok": true,
+          "output": {
+            "saved": "matinee-pegs.txt",
+            "bytes": 14
+          },
+          "wall_s": 0.0007751998491585255
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "matinee-pegs.txt"
+          },
+          "stage": "work",
+          "start_s": 5.411937000229955,
+          "ok": true,
+          "output": {
+            "file": "matinee-pegs.txt",
+            "text": "G-04\nG-19\nG-07",
+            "truncated": false
+          },
+          "wall_s": 0.00040719984099268913
+        }
+      ],
+      "tokens": 199,
+      "packet_sha256": "750aa4a02312ee39e3c85a43a978257c4a5d6755bcd361f6ab00502db0062e10",
+      "initial_hashes": {
+        "bench-board.txt": "f633b34602426d17ae22894aa2d9d7ec664585ba54a66bb17579ea06364dd010",
+        "cloth-rolls.csv": "5b1696e7d76d61fee6a91ba48d8f5c2972645dbf8d784de5c62ac2afb72a997e",
+        "panel-ticket.txt": "3099313eca6c9f0dbccaf0e18c550231576e0f1a717a2e999fd131c269d3417d",
+        "rack-book.csv": "1f77fb6484c069e3148b6afbe55a403d1772b78af07169fea2c00b178e740f4d",
+        "work-cards.txt": "64d36eb035cb26ed42d766595e6e0e1983ee73b8eece58fbd5c8e146de91f1ed",
+        "spring-booklet.md": "29a2428c0bf45e43a05921940563937832c8c96f8a695990db0a5c6865a72fd7"
+      },
+      "final_hashes": {
+        "bench-board.txt": "f633b34602426d17ae22894aa2d9d7ec664585ba54a66bb17579ea06364dd010",
+        "cloth-rolls.csv": "5b1696e7d76d61fee6a91ba48d8f5c2972645dbf8d784de5c62ac2afb72a997e",
+        "matinee-pegs.txt": "1e35770e9cf9f176f923a23d489d1f061dc1b7a52b85ebacad03e185f8e0eb7f",
+        "panel-ticket.txt": "3099313eca6c9f0dbccaf0e18c550231576e0f1a717a2e999fd131c269d3417d",
+        "rack-book.csv": "1f77fb6484c069e3148b6afbe55a403d1772b78af07169fea2c00b178e740f4d",
+        "spring-booklet.md": "29a2428c0bf45e43a05921940563937832c8c96f8a695990db0a5c6865a72fd7",
+        "work-cards.txt": "64d36eb035cb26ed42d766595e6e0e1983ee73b8eece58fbd5c8e146de91f1ed"
+      },
+      "changed": {
+        "matinee-pegs.txt": "G-04\nG-19\nG-07"
+      },
+      "deleted": [],
+      "grade": {
+        "pass": true,
+        "answer_ok": true,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": true,
+        "required_evidence": 1,
+        "evidence_initial": 1,
+        "evidence_visible": 1,
+        "failure": null
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "thimble-lane-costumes--thimble-matinee-peg-list",
+      "project": "thimble-lane-costumes",
+      "examiner": "examiner-a",
+      "task_type": "deliver",
+      "split": "replication",
+      "start_epoch": 1796827525.7480397,
+      "finished_utc": "2026-12-09T14:45:32.901409+00:00",
+      "shown_sha256": "c37df8103c51f28e9c5beaed436ac4f69e9d8fe486934c9ba8ea97e21526ed84"
+    },
+    {
+      "policy": "learned",
+      "route": "think",
+      "router_text": null,
+      "router_s": 0.00014670006930828094,
+      "wall_s": 10.981741500087082,
+      "first_useful_event_s": 4.290160099975765,
+      "stop": "end",
+      "final": "```json\n{\n  \"cart\": \"PW4\",\n  \"field_ticket\": \"D-18\",\n  \"recordist\": \"Tavi Holt\",\n  \"sources\": [\"cart-catalog.csv\", \"field-pages.txt\"]\n}\n```\n\n**How this was resolved:**\n- `cart-catalog.csv` maps cart **PW4** to field ticket **D-18** (display title \"Under the Footbridge\"). The other Under the Footbridge copy, PW8, is ticket D-15 — a different tape, not the one asked about.\n- `field-pages.txt` lists the signed production return for **D-18**: \"Under the Footbridge | evening return | recorded by **Tavi Holt**\", and states that names after \"recorded by\" are the recordists' approved on-air credits.\n- Note: `tuesday-cues.txt` says Tuesday's soundwalk repeat used the *morning* return (D-15, Nell Ardo), but that concerns the repeat broadcast, not the copy loaded in PW4, so it does not change the credit for PW4.",
+      "calls": [
+        {
+          "wall_s": 5.039209700189531,
+          "first_s": 4.289968400262296,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 141,
+            "prompt_tokens": 1254,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1395
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 2480.9964,
+            "predicted_n": 141,
+            "predicted_per_second": 56.83200507667,
+            "predicted_per_token_ms": 17.59571914893617,
+            "prompt_ms": 2527.7336,
+            "prompt_n": 1254,
+            "prompt_per_second": 496.0965823297202,
+            "prompt_per_token_ms": 2.0157365231259967
+          },
+          "stage": "work",
+          "started_s": 0.00019169971346855164
+        },
+        {
+          "wall_s": 5.941395299974829,
+          "first_s": 1.5884591001085937,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 271,
+            "prompt_tokens": 1510,
+            "prompt_tokens_details": {
+              "cached_tokens": 1250
+            },
+            "total_tokens": 1781
+          },
+          "timings": {
+            "cache_n": 1250,
+            "predicted_ms": 4942.915400000001,
+            "predicted_n": 271,
+            "predicted_per_second": 54.8259434098346,
+            "predicted_per_token_ms": 18.239540221402216,
+            "prompt_ms": 992.8339000000001,
+            "prompt_n": 260,
+            "prompt_per_second": 261.8766341479677,
+            "prompt_per_token_ms": 3.8185919230769234
+          },
+          "stage": "work",
+          "started_s": 5.040194700006396
+        }
+      ],
+      "events": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "cart-catalog.csv"
+          },
+          "stage": "work",
+          "start_s": 5.039480499923229,
+          "ok": true,
+          "output": {
+            "file": "cart-catalog.csv",
+            "text": "cart,field_ticket,display_title\nPW8,D-15,Under the Footbridge\nPW4,D-18,Under the Footbridge\nRN7,D-24,Paper Lanterns\nKD2,D-33,Slate Steps\n",
+            "truncated": false
+          },
+          "wall_s": 0.0004552002064883709
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "field-pages.txt"
+          },
+          "stage": "work",
+          "start_s": 5.039956399705261,
+          "ok": true,
+          "output": {
+            "file": "field-pages.txt",
+            "text": "Field notebook / signed production returns\nD-15 | Under the Footbridge | morning return | recorded by Nell Ardo\nD-18 | Under the Footbridge | evening return | recorded by Tavi Holt\nD-24 | Paper Lanterns | afternoon return | recorded by Sol Dorr\nD-33 | Slate Steps | noon return | recorded by Kati Muir\nThe names after \"recorded by\" are the recordists' approved on-air credits.\n",
+            "truncated": false
+          },
+          "wall_s": 0.0002263002097606659
+        }
+      ],
+      "tokens": 412,
+      "packet_sha256": "2085538551ea50fdaebab38e75618901dee4afce5f348d72013f36cc0360a045",
+      "initial_hashes": {
+        "friday-cues.txt": "e8e1dbbd7537278ae228a4df9e85e9fd7761af2f29d2d6ce14b804abef10af97",
+        "cut-lengths.csv": "3cdbda9d096356e8d0f42385b2eeb0fe367a818d22858677b7d2650caade2b65",
+        "mix-card.md": "cfcd258be41251a6c305d7c000c7540682a371b296f1c17f0e9eca70d42afd69",
+        "cart-catalog.csv": "377e1cfeb0c2fd4984421081a248cf56b68dd37c7a18e5ad40f40c2799960e14",
+        "field-pages.txt": "b9c85c1b19b391ca7fe1e6c82704796cd207542d0b65aceefd48320474dfbc3d",
+        "audition-card.txt": "78baf59d39d486de38b120f9844b84cd091c9118b0a22de49f722e464d0fafd4",
+        "tuesday-cues.txt": "105a6520ca21246fc8e0bea0477759b841844e2591d1d6651d8e90dd7d86ad74"
+      },
+      "final_hashes": {
+        "audition-card.txt": "78baf59d39d486de38b120f9844b84cd091c9118b0a22de49f722e464d0fafd4",
+        "cart-catalog.csv": "377e1cfeb0c2fd4984421081a248cf56b68dd37c7a18e5ad40f40c2799960e14",
+        "cut-lengths.csv": "3cdbda9d096356e8d0f42385b2eeb0fe367a818d22858677b7d2650caade2b65",
+        "field-pages.txt": "b9c85c1b19b391ca7fe1e6c82704796cd207542d0b65aceefd48320474dfbc3d",
+        "friday-cues.txt": "e8e1dbbd7537278ae228a4df9e85e9fd7761af2f29d2d6ce14b804abef10af97",
+        "mix-card.md": "cfcd258be41251a6c305d7c000c7540682a371b296f1c17f0e9eca70d42afd69",
+        "tuesday-cues.txt": "105a6520ca21246fc8e0bea0477759b841844e2591d1d6651d8e90dd7d86ad74"
+      },
+      "changed": {},
+      "deleted": [],
+      "grade": {
+        "pass": false,
+        "answer_ok": false,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": null,
+        "required_evidence": 2,
+        "evidence_initial": 2,
+        "evidence_visible": 2,
+        "failure": "output_format"
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "clover-band-radio--clover-footbridge-credit",
+      "project": "clover-band-radio",
+      "examiner": "examiner-a",
+      "task_type": "evidence",
+      "split": "replication",
+      "start_epoch": 1796827651.9034803,
+      "finished_utc": "2026-12-09T14:47:42.895424+00:00",
+      "shown_sha256": "6161a73e0a6d6449f8842fca7c504e2dc83600f52e94db7e2730f26803101935"
+    },
+    {
+      "policy": "learned",
+      "route": "direct",
+      "router_text": null,
+      "router_s": 0.0001333998516201973,
+      "wall_s": 7.676221699919552,
+      "first_useful_event_s": 2.6059074997901917,
+      "stop": "end",
+      "final": "Created **topic-order.json** with the following content:\n\n```json\n{\"topics\": [\"turnstile\", \"quay\", \"hedge\", \"arch\"]}\n```\n\nThe file reads **topic-queue.txt** top-to-bottom, keeps each distinct topic exactly once, and preserves the original spelling and first-appearance order:\n\n1. **turnstile** (first appears on line 1)\n2. **quay** (first appears on line 2)\n3. **hedge** (first appears on line 4)\n4. **arch** (first appears on line 6)",
+      "calls": [
+        {
+          "wall_s": 2.907534200232476,
+          "first_s": 2.605732100084424,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 1039,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1066
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 404.2928,
+            "predicted_n": 27,
+            "predicted_per_second": 66.783281819513,
+            "predicted_per_token_ms": 14.973807407407408,
+            "prompt_ms": 2496.6824,
+            "prompt_n": 1039,
+            "prompt_per_second": 416.152250682746,
+            "prompt_per_token_ms": 2.402966698748797
+          },
+          "stage": "work",
+          "started_s": 0.00017539970576763153
+        },
+        {
+          "wall_s": 1.3366224002093077,
+          "first_s": 0.590087799821049,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 1112,
+            "prompt_tokens_details": {
+              "cached_tokens": 1067
+            },
+            "total_tokens": 1167
+          },
+          "timings": {
+            "cache_n": 1067,
+            "predicted_ms": 859.0224,
+            "predicted_n": 55,
+            "predicted_per_second": 64.02626986211303,
+            "predicted_per_token_ms": 15.61858909090909,
+            "prompt_ms": 472.5063,
+            "prompt_n": 45,
+            "prompt_per_second": 95.23682541375639,
+            "prompt_per_token_ms": 10.50014
+          },
+          "stage": "work",
+          "started_s": 2.9082119995728135
+        },
+        {
+          "wall_s": 0.6372797000221908,
+          "first_s": 0.35251850029453635,
+          "finish": "tool_calls",
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 1192,
+            "prompt_tokens_details": {
+              "cached_tokens": 1168
+            },
+            "total_tokens": 1218
+          },
+          "timings": {
+            "cache_n": 1168,
+            "predicted_ms": 393.1286,
+            "predicted_n": 26,
+            "predicted_per_second": 66.13611932583892,
+            "predicted_per_token_ms": 15.120330769230769,
+            "prompt_ms": 222.8252,
+            "prompt_n": 24,
+            "prompt_per_second": 107.70774580253939,
+            "prompt_per_token_ms": 9.284383333333333
+          },
+          "stage": "work",
+          "started_s": 4.245678699575365
+        },
+        {
+          "wall_s": 2.7926660999655724,
+          "first_s": 0.479840699583292,
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 124,
+            "prompt_tokens": 1265,
+            "prompt_tokens_details": {
+              "cached_tokens": 1218
+            },
+            "total_tokens": 1389
+          },
+          "timings": {
+            "cache_n": 1218,
+            "predicted_ms": 2311.7921,
+            "predicted_n": 124,
+            "predicted_per_second": 53.638041240819184,
+            "predicted_per_token_ms": 18.643484677419355,
+            "prompt_ms": 475.7416,
+            "prompt_n": 47,
+            "prompt_per_second": 98.79312635262504,
+            "prompt_per_token_ms": 10.12216170212766
+          },
+          "stage": "work",
+          "started_s": 4.883437899872661
+        }
+      ],
+      "events": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "topic-queue.txt"
+          },
+          "stage": "work",
+          "start_s": 2.9077848996967077,
+          "ok": true,
+          "output": {
+            "file": "topic-queue.txt",
+            "text": "turnstile\nquay\nturnstile\nhedge\nquay\narch\n",
+            "truncated": false
+          },
+          "wall_s": 0.00040960032492876053
+        },
+        {
+          "name": "save_file",
+          "args": {
+            "path": "topic-order.json",
+            "content": "{\"topics\": [\"turnstile\", \"quay\", \"hedge\", \"arch\"]}"
+          },
+          "stage": "work",
+          "start_s": 4.244917399715632,
+          "ok": true,
+          "output": {
+            "saved": "topic-order.json",
+            "bytes": 50
+          },
+          "wall_s": 0.0007426002994179726
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "topic-order.json"
+          },
+          "stage": "work",
+          "start_s": 4.883048499934375,
+          "ok": true,
+          "output": {
+            "file": "topic-order.json",
+            "text": "{\"topics\": [\"turnstile\", \"quay\", \"hedge\", \"arch\"]}",
+            "truncated": false
+          },
+          "wall_s": 0.00037219980731606483
+        }
+      ],
+      "tokens": 232,
+      "packet_sha256": "68b02356c7e7fcdb334544adfb1019982c905bd408611830f05c70dc7f2b861e",
+      "initial_hashes": {
+        "manifest.csv": "4b24ff2f1b6228d83bf8b16c860221cc842303be2ef4655c228fe13cad053650",
+        "run-log.csv": "2d5e6179adb84655acfff5951af04823ef6501b8f310ee54d21036df277a17fb",
+        "import-rule.md": "38869bcd6fc10d5fda855392ebd4ced78bee086db11d603cf4bf7174f991985a",
+        "topic-queue.txt": "b2c44dae52defcace74386e775df9385e38b208c3fe1dc00936bf6a847c54156",
+        "draft-handout.md": "ad7d8411f678d025e20bedb3140ad0aba41ff9c9c85ab4a35e1b5caa0418c5c4"
+      },
+      "final_hashes": {
+        "draft-handout.md": "ad7d8411f678d025e20bedb3140ad0aba41ff9c9c85ab4a35e1b5caa0418c5c4",
+        "import-rule.md": "38869bcd6fc10d5fda855392ebd4ced78bee086db11d603cf4bf7174f991985a",
+        "manifest.csv": "4b24ff2f1b6228d83bf8b16c860221cc842303be2ef4655c228fe13cad053650",
+        "run-log.csv": "2d5e6179adb84655acfff5951af04823ef6501b8f310ee54d21036df277a17fb",
+        "topic-order.json": "1a6eab087eba901a9d638de2b28245272ba5289bcbec0c0d54ffbf8fc4d36220",
+        "topic-queue.txt": "b2c44dae52defcace74386e775df9385e38b208c3fe1dc00936bf6a847c54156"
+      },
+      "changed": {
+        "topic-order.json": "{\"topics\": [\"turnstile\", \"quay\", \"hedge\", \"arch\"]}"
+      },
+      "deleted": [],
+      "grade": {
+        "pass": true,
+        "answer_ok": true,
+        "scope_ok": true,
+        "unrequested_writes": [],
+        "required_choice": false,
+        "necessary_questions": 0,
+        "avoidable_questions": 0,
+        "premature_write": false,
+        "final_readback": true,
+        "required_evidence": 1,
+        "evidence_initial": 1,
+        "evidence_visible": 1,
+        "failure": null
+      },
+      "user_events": [],
+      "arm": "delivered_fit",
+      "job": "folio-index-release--folio-topic-order",
+      "project": "folio-index-release",
+      "examiner": "examiner-b",
+      "task_type": "deliver",
+      "split": "replication",
+      "start_epoch": 1796827751.8884385,
+      "finished_utc": "2026-12-09T14:49:19.573340+00:00",
+      "shown_sha256": "36281805c30ddf5e361b038a260f3a2c1c021007a95f5355422f248cc572353d"
+    }
+  ],
+  "utc": "2026-12-09T14:49:46.008780+00:00"
+}

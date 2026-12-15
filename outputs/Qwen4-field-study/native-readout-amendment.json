@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-09T11:10:05.020681+00:00",
+  "original_protocol_sha256": "fc12b13a37742ffb122a934f09def228534eec02c21586ebe19d821e696b2c8e",
+  "first_build_controls": [
+    {
+      "prompt": "lantern-workshop--sources-1",
+      "correlation": 0.07376035851737152,
+      "relative_rmse": 1.0498362298147497
+    },
+    {
+      "prompt": "micro-explain-7",
+      "correlation": 0.0941694264675435,
+      "relative_rmse": 1.0700816690243469
+    },
+    {
+      "prompt": "postcard-exchange--brief-1",
+      "correlation": -0.07381178495321408,
+      "relative_rmse": 1.103318144732245
+    }
+  ],
+  "reason": "A calibration prompt failed the preregistered GPU/CPU output check before any action weights were fitted. The initial getter read row zero of reusable scratch. In short multi-row prefill the returned scores correspond to the last row, and the draft head may reuse scratch. The corrected engine snapshots the input row at the actual vocabulary projection in both prefill paths. Every feature is recaptured in a separate directory. The original code and rejected controls are retained.",
+  "unchanged_design": "The training set, regularization grid, validation thresholds, stress prompts, output token, task controls, outcome criteria and outcome rubrics retain the original lock. The implementation now publishes the final receipt after the ordinary service is restored.",
+  "revised_sources": {
+    "native_head.py": "7be0d8ce7b52ffdc3716a9752d9925d718cbc00a634387840c8f2fb45b3a9cf8",
+    "action-engine/src/gpu_model.rs": "8281d23d4c6b95529ce580cf01461335019dd1b398f7f818c2e3f47458b6dc77",
+    "action-engine/src/gpu_model/prefill.rs": "06bb8d44e824cda93ace1d7072d305164c2777d726fdbd59fb89c8e06adb966c",
+    "action-engine/src/main.rs": "7aba422d493fe750c3b5a14a2dcb45f91c3e0d4ce83aea2b9e98ff992c946265"
+  }
+}

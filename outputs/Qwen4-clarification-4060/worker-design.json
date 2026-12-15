@@ -1,0 +1,30 @@
+{
+  "script": "4f0c1d161102be6dc9941cda5b408f86bfb42ac83a500bb6b903f10241b4f046",
+  "host": "e472ebf9c2120f354419bb7d4a06bbe1c24f3f216092f5fd3fd871707e343d71",
+  "settings": [
+    [
+      "threads4",
+      4,
+      true
+    ],
+    [
+      "threads8",
+      8,
+      true
+    ],
+    [
+      "threads12",
+      12,
+      true
+    ],
+    [
+      "normal8",
+      8,
+      false
+    ]
+  ],
+  "source": "3b684a1d0ef13ab0614af10f29373b7365ecf6c36f931dcc795ecc25fdfd1bb1",
+  "after": "The initial 512-slot 2048 trace spent over half the generation window in moe_combine, a kernel which can wait on CPU results. This is not a direct count of stalled instructions.",
+  "prediction": "If coordination with CPU experts contributes, changing CPU worker count with the same GPU work should change time per combine and throughput. Run one primer and two 256-token counting slices per process. Screen 4, 8 and 12 workers under 512 fixed slots. Also measure adaptive 8 as a distinct reference. Compare output hashes, traced event counts, cache hits, CPU core equivalents and heat. This is one low-entropy task with high draft acceptance. No everyday setting change.",
+  "created": "2026-12-13T18:51:35.013936+00:00"
+}

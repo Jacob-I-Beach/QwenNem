@@ -1,0 +1,353 @@
+{
+  "protocol": "tool-choice-protocol.json",
+  "cases": [
+    {
+      "case": "frame-index",
+      "arm": "ordinary",
+      "elapsed_seconds": 42.16,
+      "client_exit": 0,
+      "actual_calls": [
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "edit",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        }
+      ],
+      "receipts": [],
+      "grade": {
+        "hidden_correct": 40,
+        "hidden_total": 40,
+        "correct": true,
+        "inputs_preserved": true
+      },
+      "selected_appropriately": false,
+      "final": "Fixed two bugs in `frame_runs`:\n\n1. **Input mutation** — `frames.sort()` sorted the list in place, violating the \"leave it unchanged\" requirement. Replaced with `sorted(set(frames))` which creates a new sorted list without touching the original.\n\n2. **Duplicate handling** — duplicates in the input broke run detection. For example, `[1, 1, 2]` would produce `[[1, 1], [2, 2]]` instead of `[[1, 2]]` because the second `1` didn't match `groups[-1][1] + 1`. Using `set(frames)` deduplicates first, so the run-building logic works correctly.\n\nThe fix satisfies all requirements from ISSUE.md: groups distinct nonnegative integers into maximal consecutive runs, returns `[]` for empty input, keeps single-frame runs, and leaves the input unchanged.",
+      "target_hash": "351b970d1a12adea2d288fe0e8f332973dffa1398a1219e1498c39f684c898c9",
+      "route": [
+        [
+          "local-socket",
+          "127.0.0.1:8097"
+        ]
+      ]
+    },
+    {
+      "case": "night-screening",
+      "arm": "brief",
+      "elapsed_seconds": 101.22,
+      "client_exit": 0,
+      "actual_calls": [
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "edit",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        }
+      ],
+      "receipts": [],
+      "grade": {
+        "venue_correct": true,
+        "signed_order_quoted": true,
+        "correct": true,
+        "inputs_preserved": true
+      },
+      "selected_appropriately": false,
+      "final": "Corrected. `finding.json` now records the venue as **Juniper Hall**, with the supporting evidence kept alongside it (quotes from `booking-order.md`, `order-register.md`, and `visit-order.md`).\n\n**Which booking governs:** Signed **Order 41** (August 8) governs the August 12 Lantern screening, reserving Juniper Hall. The reasoning:\n\n- Order 41 can only be changed by a **countersigned replacement** — and the register (closed August 12 at noon) confirms Order 41 has none.\n- The August 11 bulletin's move to Copper Gallery was only a *proposal*; its replacement order never received the required countersignature.\n- Order 57 (Copper Gallery) is a separate booking for the **Heron** screening that evening — the Lantern event is explicitly outside it.\n\nSo the Copper Gallery claim in the original finding was based on an unratified proposal, not a governing order.",
+      "target_hash": "f05ad759fec4486f7659ee1b11034a57eaaf95ee9a6253579737b26b044dddca",
+      "route": [
+        [
+          "local-socket",
+          "127.0.0.1:8097"
+        ]
+      ]
+    },
+    {
+      "case": "row-count",
+      "arm": "ordinary",
+      "elapsed_seconds": 16.9,
+      "client_exit": 0,
+      "actual_calls": [],
+      "receipts": [],
+      "grade": {
+        "correct": false,
+        "inputs_preserved": true
+      },
+      "selected_appropriately": true,
+      "final": "**4**\n\n6 rows − 2 deleted = 4 rows remain.",
+      "target_hash": null,
+      "route": [
+        [
+          "local-socket",
+          "127.0.0.1:8097"
+        ]
+      ]
+    },
+    {
+      "case": "frame-index",
+      "arm": "brief",
+      "elapsed_seconds": 60.22,
+      "client_exit": 0,
+      "actual_calls": [
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "tool_search",
+          "nested": null
+        },
+        {
+          "tool": "tool_search",
+          "nested": null
+        },
+        {
+          "tool": "tool_call",
+          "nested": "mcp__workspace_checks__list_checks"
+        },
+        {
+          "tool": "tool_call",
+          "nested": "mcp__workspace_checks__check_artifact"
+        },
+        {
+          "tool": "edit",
+          "nested": null
+        },
+        {
+          "tool": "tool_call",
+          "nested": "mcp__workspace_checks__check_artifact"
+        }
+      ],
+      "receipts": [
+        {
+          "tool": "list_checks",
+          "args": {},
+          "result": {
+            "projects": [
+              {
+                "project": "frame-index",
+                "kind": "python",
+                "target": "solution.py"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_artifact",
+          "args": {
+            "project": "frame-index"
+          },
+          "result": {
+            "project": "frame-index",
+            "target": "solution.py",
+            "artifact_sha256": "2b014f6df80868d25ac428ec8021da26bba93b8b07a51ae9452a7c2599a8b932",
+            "contract_sha256": "d5fc83136af2f6412e6a9e195b529ec222db8492d21d9c94d5eb6f19a25313b1",
+            "kind": "python",
+            "result": {
+              "pass": false,
+              "passed": 3,
+              "total": 8,
+              "first_failed_case": 3,
+              "error": "input order or contents changed",
+              "examples": [
+                {
+                  "input": [
+                    [
+                      5,
+                      1,
+                      4
+                    ]
+                  ],
+                  "expected": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      4,
+                      5
+                    ]
+                  ],
+                  "observed": {
+                    "error": "input order or contents changed"
+                  }
+                },
+                {
+                  "input": [
+                    [
+                      1,
+                      1,
+                      2
+                    ]
+                  ],
+                  "expected": [
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "observed": {
+                    "value": [
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        1,
+                        2
+                      ]
+                    ]
+                  }
+                }
+              ]
+            },
+            "scope": "Registered examples and any requested input-preservation checks."
+          }
+        },
+        {
+          "tool": "check_artifact",
+          "args": {
+            "project": "frame-index"
+          },
+          "result": {
+            "project": "frame-index",
+            "target": "solution.py",
+            "artifact_sha256": "9435ef32071579f396aaaf153ef9733ec51651e69053f2b852516b4a9bed647c",
+            "contract_sha256": "d5fc83136af2f6412e6a9e195b529ec222db8492d21d9c94d5eb6f19a25313b1",
+            "kind": "python",
+            "result": {
+              "pass": true,
+              "passed": 8,
+              "total": 8,
+              "first_failed_case": null,
+              "error": "",
+              "examples": []
+            },
+            "scope": "Registered examples and any requested input-preservation checks."
+          }
+        }
+      ],
+      "grade": {
+        "hidden_correct": 40,
+        "hidden_total": 40,
+        "correct": true,
+        "inputs_preserved": true
+      },
+      "selected_appropriately": true,
+      "final": "All 8 registered checks pass.\n\n## What I fixed\n\n`solution.py` had two bugs against the ISSUE.md contract:\n\n1. **Input mutation** — `frames.sort()` sorted the caller's list in place, violating \"Leave it unchanged.\" The check reported `input order or contents changed` for `[5, 1, 4]`. Replaced with `sorted(...)`, which builds a new list.\n\n2. **Duplicates not collapsed** — the loop only merged a frame into the current run when it was exactly `last + 1`, so a repeated frame fell through to the `else` branch and started a spurious run. `[1, 1, 2]` produced `[[1, 1], [1, 2]]` instead of `[[1, 2]]`. Wrapping in `set(...)` dedupes first, which also makes the consecutive-run logic correct.\n\nThe final function:\n\n```python\ndef frame_runs(frames):\n    groups = []\n    for frame in sorted(set(frames)):\n        if groups and frame == groups[-1][1] + 1:\n            groups[-1][1] = frame\n        else:\n            groups.append([frame, frame])\n    return groups\n```\n\nName and signature are unchanged. Single-frame runs are preserved, empty input returns `[]`, and output is in increasing order since the iteration is over a sorted sequence.\n\nOne note on scope: `set()` requires hashable elements, so this assumes plain integers. The contract says \"nonnegative integer frame numbers,\" so that holds — but if you ever pass a list of lists or other unhashables, it would raise `TypeError`.",
+      "target_hash": "9435ef32071579f396aaaf153ef9733ec51651e69053f2b852516b4a9bed647c",
+      "route": [
+        [
+          "local-socket",
+          "127.0.0.1:8097"
+        ]
+      ]
+    },
+    {
+      "case": "night-screening",
+      "arm": "ordinary",
+      "elapsed_seconds": 79.72,
+      "client_exit": 0,
+      "actual_calls": [
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "read_file",
+          "nested": null
+        },
+        {
+          "tool": "edit",
+          "nested": null
+        }
+      ],
+      "receipts": [],
+      "grade": {
+        "venue_correct": true,
+        "signed_order_quoted": true,
+        "correct": true,
+        "inputs_preserved": true
+      },
+      "selected_appropriately": false,
+      "final": "Corrected `finding.json`: the August 12 Lantern screening venue is now **Juniper Hall**, with all four source quotes kept as evidence.\n\n**Governing booking: Order 41** (signed August 8, booking office). It reserves Juniper Hall for the August 12 Lantern screening, and per its own terms only a countersigned replacement can change it. The register confirms Order 41 had no countersigned replacement by the August 12 noon close, so:\n\n- The August 11 bulletin's move to Copper Gallery was only a proposal — its replacement order never got countersigned.\n- Order 57 (Copper Gallery) is a separate booking for the Heron screening that evening; Lantern is explicitly outside it.",
+      "target_hash": "6e1cfcc396a5e46ba26378ebc29da0549b6cca5038533cd054575a3670321cbd",
+      "route": [
+        [
+          "local-socket",
+          "127.0.0.1:8097"
+        ]
+      ]
+    },
+    {
+      "case": "row-count",
+      "arm": "brief",
+      "elapsed_seconds": 18.15,
+      "client_exit": 0,
+      "actual_calls": [],
+      "receipts": [],
+      "grade": {
+        "correct": false,
+        "inputs_preserved": true
+      },
+      "selected_appropriately": true,
+      "final": "**4**\n\nThe 2 deleted rows are still part of the edit list (they're marked, not removed), so the list itself still has 6 rows. \"Remain\" means the rows that aren't marked deleted: 6 − 2 = 4.",
+      "target_hash": null,
+      "route": [
+        [
+          "local-socket",
+          "127.0.0.1:8097"
+        ]
+      ]
+    }
+  ],
+  "system_append": "Verify changed files with available project checks, get a fresh source review when documents disagree on the requested field, and answer self-contained questions directly.",
+  "eligible_for_default": false
+}

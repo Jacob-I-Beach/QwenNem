@@ -1,0 +1,86 @@
+{
+  "trained_utc": "2026-12-09T11:17:36.726287+00:00",
+  "n": 107,
+  "feature_width": 2048,
+  "teacher_tool_first": 58,
+  "regularization": 0.001,
+  "leave_one_project_out": {
+    "0.001": {
+      "correct": 26,
+      "n": 27,
+      "false_tool": 0,
+      "missed_tool": 1,
+      "log_loss": 0.14736707369683807
+    },
+    "0.01": {
+      "correct": 26,
+      "n": 27,
+      "false_tool": 0,
+      "missed_tool": 1,
+      "log_loss": 0.15231990499382053
+    },
+    "0.1": {
+      "correct": 25,
+      "n": 27,
+      "false_tool": 1,
+      "missed_tool": 1,
+      "log_loss": 0.19312299511479494
+    },
+    "1.0": {
+      "correct": 24,
+      "n": 27,
+      "false_tool": 2,
+      "missed_tool": 1,
+      "log_loss": 0.20125449893804817
+    }
+  },
+  "readout_validation": [
+    {
+      "correlation": 0.9999782841875164,
+      "relative_rmse": 0.00674738939435278
+    },
+    {
+      "correlation": 0.9999494884009527,
+      "relative_rmse": 0.012224496532312003
+    },
+    {
+      "correlation": 0.9999805185699298,
+      "relative_rmse": 0.008617432220820793
+    },
+    {
+      "correlation": 0.9999723936930238,
+      "relative_rmse": 0.008434526498637018
+    }
+  ],
+  "train": {
+    "head_zero": {
+      "correct": 82,
+      "n": 107,
+      "false_tool": 5,
+      "missed_tool": 20,
+      "log_loss": 0.7296955613276683
+    },
+    "head_bias": {
+      "correct": 85,
+      "n": 107,
+      "false_tool": 10,
+      "missed_tool": 12,
+      "log_loss": 0.640352220648918
+    },
+    "head_learned": {
+      "correct": 103,
+      "n": 107,
+      "false_tool": 2,
+      "missed_tool": 2,
+      "log_loss": 0.12007267803693553
+    }
+  },
+  "learned_coefficients_including_bias": 2049,
+  "changed_token_rows": 1,
+  "native_executable_sha256": "fa5f459d56070c02249f17c8b1c017b440077c868a482fae582a49736bff5d47",
+  "weights_sha256": {
+    "head_zero": "f86bbbf4c60e7d97dafc16b8ceb6c63819680fad7967ec703ef2bc26668ee56b",
+    "head_bias": "791775724f3ffc8d529c5bb80aa47c684c4751a411a82e7621a2c9ea18e26173",
+    "head_learned": "db1387d89d74abbeac96ab167c9349f93b77002b040b8686dd20550048bf8b51"
+  }
+}

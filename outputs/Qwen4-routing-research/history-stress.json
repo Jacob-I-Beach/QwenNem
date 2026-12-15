@@ -1,0 +1,731 @@
+{
+  "scope": "Post-hoc. For eight negative controls per trace, relabel every historical expert by a constant offset modulo 256 inside each layer. This is synthetic mismatch, not eight new tasks. The gate compares hits on positions 32:64 from historical placement with a map fitted to positions 0:32. It falls back to rolling-64 when the prior loses. Score from position 64. No accuracy, live speed or daily-runtime claim.",
+  "proxy": "Approximation inspired by local serve defaults. Warm from counts of the historical trace scaled to 160 positions. Add observations, multiply by 0.95, up to 16 swaps per pool every 16 target positions for a missed score at least 1.5x resident score plus two. Charge initial map and subsequent changes. Omits actual disk history, prompt settling, drafts, memory resizing, first-position offset, scheduling, original tie order and any changes in demand. Model memory counts only.",
+  "script_sha256": "26cee7ea2eb9271a98634cf01fd2c766a17926ad15ae4c1936fff479ce597369",
+  "arms": {
+    "B": {
+      "0": {
+        "prior_fraction": 0.53779296875,
+        "recent_fraction": 0.3716796875,
+        "use_prior": true,
+        "blend": {
+          "hits": 331138,
+          "fraction": 0.4855965509150634,
+          "initial_bytes": 1526726656,
+          "later_bytes": 10349707264,
+          "total_bytes": 11876433920
+        },
+        "blend_bounded": {
+          "hits": 312827,
+          "fraction": 0.4587444274988268,
+          "initial_bytes": 1526726656,
+          "later_bytes": 1158676480,
+          "total_bytes": 2685403136
+        },
+        "decay_approximation": {
+          "hits": 319362,
+          "fraction": 0.4683276630689817,
+          "initial_bytes": 1526726656,
+          "later_bytes": 2724593664,
+          "total_bytes": 4251320320
+        },
+        "recent": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        },
+        "gated": {
+          "hits": 331138,
+          "fraction": 0.4855965509150634,
+          "initial_bytes": 1526726656,
+          "later_bytes": 10349707264,
+          "total_bytes": 11876433920
+        }
+      },
+      "1": {
+        "prior_fraction": 0.08994140625,
+        "recent_fraction": 0.3716796875,
+        "use_prior": false,
+        "blend": {
+          "hits": 200978,
+          "fraction": 0.2947237212576255,
+          "initial_bytes": 1526726656,
+          "later_bytes": 11815092224,
+          "total_bytes": 13341818880
+        },
+        "blend_bounded": {
+          "hits": 128939,
+          "fraction": 0.1890822970436415,
+          "initial_bytes": 1526726656,
+          "later_bytes": 1158676480,
+          "total_bytes": 2685403136
+        },
+        "decay_approximation": {
+          "hits": 306740,
+          "fraction": 0.4498181604880338,
+          "initial_bytes": 1526726656,
+          "later_bytes": 3746955264,
+          "total_bytes": 5273681920
+        },
+        "recent": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        },
+        "gated": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        }
+      },
+      "7": {
+        "prior_fraction": 0.108203125,
+        "recent_fraction": 0.3716796875,
+        "use_prior": false,
+        "blend": {
+          "hits": 201441,
+          "fraction": 0.2954026865321445,
+          "initial_bytes": 1516503040,
+          "later_bytes": 11942887424,
+          "total_bytes": 13459390464
+        },
+        "blend_bounded": {
+          "hits": 129907,
+          "fraction": 0.19050181839511965,
+          "initial_bytes": 1516503040,
+          "later_bytes": 1158676480,
+          "total_bytes": 2675179520
+        },
+        "decay_approximation": {
+          "hits": 306883,
+          "fraction": 0.4500278625058658,
+          "initial_bytes": 1516503040,
+          "later_bytes": 3724804096,
+          "total_bytes": 5241307136
+        },
+        "recent": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        },
+        "gated": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        }
+      },
+      "31": {
+        "prior_fraction": 0.1037109375,
+        "recent_fraction": 0.3716796875,
+        "use_prior": false,
+        "blend": {
+          "hits": 206555,
+          "fraction": 0.30290209995307366,
+          "initial_bytes": 1525022720,
+          "later_bytes": 11803164672,
+          "total_bytes": 13328187392
+        },
+        "blend_bounded": {
+          "hits": 135765,
+          "fraction": 0.1990922688878461,
+          "initial_bytes": 1525022720,
+          "later_bytes": 1158676480,
+          "total_bytes": 2683699200
+        },
+        "decay_approximation": {
+          "hits": 307428,
+          "fraction": 0.4508270764899108,
+          "initial_bytes": 1525022720,
+          "later_bytes": 3699245056,
+          "total_bytes": 5224267776
+        },
+        "recent": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        },
+        "gated": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        }
+      },
+      "67": {
+        "prior_fraction": 0.08505859375,
+        "recent_fraction": 0.3716796875,
+        "use_prior": false,
+        "blend": {
+          "hits": 204089,
+          "fraction": 0.2992858399812295,
+          "initial_bytes": 1526726656,
+          "later_bytes": 11861098496,
+          "total_bytes": 13387825152
+        },
+        "blend_bounded": {
+          "hits": 129993,
+          "fraction": 0.1906279328953543,
+          "initial_bytes": 1526726656,
+          "later_bytes": 1158676480,
+          "total_bytes": 2685403136
+        },
+        "decay_approximation": {
+          "hits": 307261,
+          "fraction": 0.4505821797278273,
+          "initial_bytes": 1526726656,
+          "later_bytes": 3707764736,
+          "total_bytes": 5234491392
+        },
+        "recent": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        },
+        "gated": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        }
+      },
+      "91": {
+        "prior_fraction": 0.10380859375,
+        "recent_fraction": 0.3716796875,
+        "use_prior": false,
+        "blend": {
+          "hits": 203942,
+          "fraction": 0.2990702721726889,
+          "initial_bytes": 1521614848,
+          "later_bytes": 11886657536,
+          "total_bytes": 13408272384
+        },
+        "blend_bounded": {
+          "hits": 130619,
+          "fraction": 0.19154592914124824,
+          "initial_bytes": 1521614848,
+          "later_bytes": 1158676480,
+          "total_bytes": 2680291328
+        },
+        "decay_approximation": {
+          "hits": 306649,
+          "fraction": 0.44968471374941343,
+          "initial_bytes": 1521614848,
+          "later_bytes": 3743547392,
+          "total_bytes": 5265162240
+        },
+        "recent": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        },
+        "gated": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        }
+      },
+      "127": {
+        "prior_fraction": 0.09189453125,
+        "recent_fraction": 0.3716796875,
+        "use_prior": false,
+        "blend": {
+          "hits": 205546,
+          "fraction": 0.30142245424683245,
+          "initial_bytes": 1519910912,
+          "later_bytes": 11888361472,
+          "total_bytes": 13408272384
+        },
+        "blend_bounded": {
+          "hits": 131628,
+          "fraction": 0.19302557484748945,
+          "initial_bytes": 1519910912,
+          "later_bytes": 1158676480,
+          "total_bytes": 2678587392
+        },
+        "decay_approximation": {
+          "hits": 307390,
+          "fraction": 0.45077135147817926,
+          "initial_bytes": 1519910912,
+          "later_bytes": 3707764736,
+          "total_bytes": 5227675648
+        },
+        "recent": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        },
+        "gated": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        }
+      },
+      "193": {
+        "prior_fraction": 0.0857421875,
+        "recent_fraction": 0.3716796875,
+        "use_prior": false,
+        "blend": {
+          "hits": 201414,
+          "fraction": 0.2953630924448616,
+          "initial_bytes": 1506279424,
+          "later_bytes": 11733303296,
+          "total_bytes": 13239582720
+        },
+        "blend_bounded": {
+          "hits": 131705,
+          "fraction": 0.19313849131862976,
+          "initial_bytes": 1506279424,
+          "later_bytes": 1158676480,
+          "total_bytes": 2664955904
+        },
+        "decay_approximation": {
+          "hits": 307236,
+          "fraction": 0.45054551853589864,
+          "initial_bytes": 1506279424,
+          "later_bytes": 3707764736,
+          "total_bytes": 5214044160
+        },
+        "recent": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        },
+        "gated": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        }
+      },
+      "233": {
+        "prior_fraction": 0.09453125,
+        "recent_fraction": 0.3716796875,
+        "use_prior": false,
+        "blend": {
+          "hits": 199432,
+          "fraction": 0.29245659314875644,
+          "initial_bytes": 1504575488,
+          "later_bytes": 12074090496,
+          "total_bytes": 13578665984
+        },
+        "blend_bounded": {
+          "hits": 127687,
+          "fraction": 0.1872463045518536,
+          "initial_bytes": 1504575488,
+          "later_bytes": 1158676480,
+          "total_bytes": 2663251968
+        },
+        "decay_approximation": {
+          "hits": 306727,
+          "fraction": 0.44979909666823087,
+          "initial_bytes": 1504575488,
+          "later_bytes": 3745251328,
+          "total_bytes": 5249826816
+        },
+        "recent": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        },
+        "gated": {
+          "hits": 321017,
+          "fraction": 0.4707546339746598,
+          "initial_bytes": 0,
+          "later_bytes": 24877465600,
+          "total_bytes": 24877465600
+        }
+      }
+    },
+    "C": {
+      "0": {
+        "prior_fraction": 0.62314453125,
+        "recent_fraction": 0.46181640625,
+        "use_prior": true,
+        "blend": {
+          "hits": 393412,
+          "fraction": 0.5896462829736211,
+          "initial_bytes": 2053242880,
+          "later_bytes": 12658540544,
+          "total_bytes": 14711783424
+        },
+        "blend_bounded": {
+          "hits": 382334,
+          "fraction": 0.5730425659472422,
+          "initial_bytes": 2053242880,
+          "later_bytes": 1124597760,
+          "total_bytes": 3177840640
+        },
+        "decay_approximation": {
+          "hits": 386487,
+          "fraction": 0.5792670863309353,
+          "initial_bytes": 2053242880,
+          "later_bytes": 2768896000,
+          "total_bytes": 4822138880
+        },
+        "recent": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        },
+        "gated": {
+          "hits": 393412,
+          "fraction": 0.5896462829736211,
+          "initial_bytes": 2053242880,
+          "later_bytes": 12658540544,
+          "total_bytes": 14711783424
+        }
+      },
+      "1": {
+        "prior_fraction": 0.1248046875,
+        "recent_fraction": 0.46181640625,
+        "use_prior": false,
+        "blend": {
+          "hits": 251787,
+          "fraction": 0.37737859712230215,
+          "initial_bytes": 2056650752,
+          "later_bytes": 15061090304,
+          "total_bytes": 17117741056
+        },
+        "blend_bounded": {
+          "hits": 165536,
+          "fraction": 0.24810551558752997,
+          "initial_bytes": 2056650752,
+          "later_bytes": 1124597760,
+          "total_bytes": 3181248512
+        },
+        "decay_approximation": {
+          "hits": 370180,
+          "fraction": 0.554826139088729,
+          "initial_bytes": 2056650752,
+          "later_bytes": 4244504576,
+          "total_bytes": 6301155328
+        },
+        "recent": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        },
+        "gated": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        }
+      },
+      "7": {
+        "prior_fraction": 0.153125,
+        "recent_fraction": 0.46181640625,
+        "use_prior": false,
+        "blend": {
+          "hits": 253980,
+          "fraction": 0.38066546762589926,
+          "initial_bytes": 2049835008,
+          "later_bytes": 14836170752,
+          "total_bytes": 16886005760
+        },
+        "blend_bounded": {
+          "hits": 168401,
+          "fraction": 0.2523995803357314,
+          "initial_bytes": 2049835008,
+          "later_bytes": 1124597760,
+          "total_bytes": 3174432768
+        },
+        "decay_approximation": {
+          "hits": 370930,
+          "fraction": 0.5559502398081535,
+          "initial_bytes": 2049835008,
+          "later_bytes": 4184866816,
+          "total_bytes": 6234701824
+        },
+        "recent": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        },
+        "gated": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        }
+      },
+      "31": {
+        "prior_fraction": 0.14267578125,
+        "recent_fraction": 0.46181640625,
+        "use_prior": false,
+        "blend": {
+          "hits": 257132,
+          "fraction": 0.38538968824940045,
+          "initial_bytes": 2058354688,
+          "later_bytes": 14658961408,
+          "total_bytes": 16717316096
+        },
+        "blend_bounded": {
+          "hits": 172843,
+          "fraction": 0.25905725419664266,
+          "initial_bytes": 2058354688,
+          "later_bytes": 1124597760,
+          "total_bytes": 3182952448
+        },
+        "decay_approximation": {
+          "hits": 370609,
+          "fraction": 0.5554691247002398,
+          "initial_bytes": 2058354688,
+          "later_bytes": 4217241600,
+          "total_bytes": 6275596288
+        },
+        "recent": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        },
+        "gated": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        }
+      },
+      "67": {
+        "prior_fraction": 0.12490234375,
+        "recent_fraction": 0.46181640625,
+        "use_prior": false,
+        "blend": {
+          "hits": 252693,
+          "fraction": 0.3787365107913669,
+          "initial_bytes": 2053242880,
+          "later_bytes": 15067906048,
+          "total_bytes": 17121148928
+        },
+        "blend_bounded": {
+          "hits": 167393,
+          "fraction": 0.25088878896882494,
+          "initial_bytes": 2053242880,
+          "later_bytes": 1124597760,
+          "total_bytes": 3177840640
+        },
+        "decay_approximation": {
+          "hits": 370459,
+          "fraction": 0.5552443045563549,
+          "initial_bytes": 2053242880,
+          "later_bytes": 4232577024,
+          "total_bytes": 6285819904
+        },
+        "recent": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        },
+        "gated": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        }
+      },
+      "91": {
+        "prior_fraction": 0.14287109375,
+        "recent_fraction": 0.46181640625,
+        "use_prior": false,
+        "blend": {
+          "hits": 256820,
+          "fraction": 0.3849220623501199,
+          "initial_bytes": 2043019264,
+          "later_bytes": 14747566080,
+          "total_bytes": 16790585344
+        },
+        "blend_bounded": {
+          "hits": 173817,
+          "fraction": 0.26051708633093523,
+          "initial_bytes": 2043019264,
+          "later_bytes": 1124597760,
+          "total_bytes": 3167617024
+        },
+        "decay_approximation": {
+          "hits": 371006,
+          "fraction": 0.5560641486810551,
+          "initial_bytes": 2043019264,
+          "later_bytes": 4161011712,
+          "total_bytes": 6204030976
+        },
+        "recent": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        },
+        "gated": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        }
+      },
+      "127": {
+        "prior_fraction": 0.1291015625,
+        "recent_fraction": 0.46181640625,
+        "use_prior": false,
+        "blend": {
+          "hits": 255860,
+          "fraction": 0.3834832134292566,
+          "initial_bytes": 2036203520,
+          "later_bytes": 14955446272,
+          "total_bytes": 16991649792
+        },
+        "blend_bounded": {
+          "hits": 171130,
+          "fraction": 0.2564898081534772,
+          "initial_bytes": 2036203520,
+          "later_bytes": 1124597760,
+          "total_bytes": 3160801280
+        },
+        "decay_approximation": {
+          "hits": 370984,
+          "fraction": 0.556031175059952,
+          "initial_bytes": 2036203520,
+          "later_bytes": 4186570752,
+          "total_bytes": 6222774272
+        },
+        "recent": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        },
+        "gated": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        }
+      },
+      "193": {
+        "prior_fraction": 0.12001953125,
+        "recent_fraction": 0.46181640625,
+        "use_prior": false,
+        "blend": {
+          "hits": 251181,
+          "fraction": 0.3764703237410072,
+          "initial_bytes": 2031091712,
+          "later_bytes": 14916255744,
+          "total_bytes": 16947347456
+        },
+        "blend_bounded": {
+          "hits": 165967,
+          "fraction": 0.24875149880095923,
+          "initial_bytes": 2031091712,
+          "later_bytes": 1124597760,
+          "total_bytes": 3155689472
+        },
+        "decay_approximation": {
+          "hits": 370644,
+          "fraction": 0.5555215827338129,
+          "initial_bytes": 2031091712,
+          "later_bytes": 4222353408,
+          "total_bytes": 6253445120
+        },
+        "recent": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        },
+        "gated": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        }
+      },
+      "233": {
+        "prior_fraction": 0.1298828125,
+        "recent_fraction": 0.46181640625,
+        "use_prior": false,
+        "blend": {
+          "hits": 253877,
+          "fraction": 0.3805110911270983,
+          "initial_bytes": 2039611392,
+          "later_bytes": 14660665344,
+          "total_bytes": 16700276736
+        },
+        "blend_bounded": {
+          "hits": 167820,
+          "fraction": 0.25152877697841725,
+          "initial_bytes": 2039611392,
+          "later_bytes": 1124597760,
+          "total_bytes": 3164209152
+        },
+        "decay_approximation": {
+          "hits": 370331,
+          "fraction": 0.5550524580335732,
+          "initial_bytes": 2039611392,
+          "later_bytes": 4217241600,
+          "total_bytes": 6256852992
+        },
+        "recent": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        },
+        "gated": {
+          "hits": 373855,
+          "fraction": 0.5603342326139089,
+          "initial_bytes": 0,
+          "later_bytes": 31359238144,
+          "total_bytes": 31359238144
+        }
+      }
+    }
+  }
+}

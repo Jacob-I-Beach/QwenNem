@@ -1,0 +1,48 @@
+{
+  "utc": "2026-12-09T15:04:36.281412+00:00",
+  "source_id": "getmoto__moto-7365",
+  "source_url": "https://github.com/getmoto/moto/issues/7349",
+  "scope": "An executable extraction of DynamoType.__add__ for a numeric attribute updated by ADD, including negative deltas. The two original update sequences are retained. Coverage is confined to valid fixed-point numeric strings, an in-memory one-attribute adapter and the running balances. Cloud APIs, boto3's transport and serialization, table storage, expression parsing, the separate subtraction operator and the full repository test suite are outside this extraction.",
+  "provenance": {
+    "dataset": "SWE-Gym",
+    "instance_id": "getmoto__moto-7365",
+    "repository": "getmoto/moto",
+    "issue_url": "https://github.com/getmoto/moto/issues/7349",
+    "pull_request_url": "https://github.com/getmoto/moto/pull/7365",
+    "base_commit": "7f6c9cb1deafb280fe7fcc7551c38e397f11a706",
+    "pr_head_commit": "da1432d488c67a2cce9835353b357c756b7d00b9",
+    "merge_commit": "7c87bddeae2e222f29def0aa73735baac1d32eb6",
+    "production_before": "https://github.com/getmoto/moto/blob/7f6c9cb1deafb280fe7fcc7551c38e397f11a706/moto/dynamodb/models/dynamo_type.py#L99-L107",
+    "production_after": "https://github.com/getmoto/moto/blob/7c87bddeae2e222f29def0aa73735baac1d32eb6/moto/dynamodb/models/dynamo_type.py#L99-L112",
+    "regression_test": "https://github.com/getmoto/moto/blob/7c87bddeae2e222f29def0aa73735baac1d32eb6/tests/test_dynamodb/test_dynamodb_update_expressions.py#L47-L91",
+    "upstream_test_nodeid": "tests/test_dynamodb/test_dynamodb_update_expressions.py::test_update_item_add_float",
+    "adaptations": [
+      "Both versions include the complete, unchanged DynamoType.__add__ from their respective pinned commits. The numeric is_number predicate is also unchanged.",
+      "The adapter accepts only the DynamoDB N tag. A one-entry mapping constructor supplies the same type and value fields on this path. Other type constants and container branches are omitted. A local exception stands in for the unreachable nonnumeric error.",
+      "Solution.apply_adds carries the actual DynamoType result into the next addition. Its display adapter canonicalizes the numeric strings solely for JSON equality. The upstream assertions use Decimal numeric equality, which ignores scale and signed zero.",
+      "The first two public cases preserve the upstream test's separate amount and nr starting values and update ordering. Both upstream branches together account for five assertions. The remaining cases are independently authored. A scaled-integer oracle verifies their expected values.",
+      "No upstream decorators, SDK, service, transport, repository installation or live environment are invoked. The extracted method runs inside the existing resource-limited WASI Python guest."
+    ],
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2012 Steve Pulec",
+    "license_url": "https://github.com/getmoto/moto/blob/7f6c9cb1deafb280fe7fcc7551c38e397f11a706/LICENSE",
+    "original_snippets": "upstream-snippets.json",
+    "local_license": "LICENSE.txt"
+  },
+  "challenge_sha256": "80c3c2f6622e057f7875703840656b8e4a11384e7e06edd24cb19945f41e9b37",
+  "starter": {
+    "pass": false,
+    "passed": 6,
+    "total": 14,
+    "first_failed_case": 0,
+    "error": "wrong value"
+  },
+  "reference": {
+    "pass": true,
+    "passed": 14,
+    "total": 14,
+    "first_failed_case": null,
+    "error": ""
+  },
+  "student": "Fix saved solution.py and verify its final revision using real WASI public tests. Both modes see identical files, tools, example cases, timing and generation limits. Hidden tests grade the final saved file. This is a functional slice, not an upstream repository benchmark score."
+}

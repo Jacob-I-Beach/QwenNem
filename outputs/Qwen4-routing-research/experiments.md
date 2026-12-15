@@ -1,0 +1,87 @@
+# Combining interventions on the local assistant
+
+December 12, 2026 · [Research decisions](report.md) · [Evidence guide](evidence.md) · [CPU replay](replay.md)
+
+These are proposed tests. The initial program uses the unchanged 8 GB RTX 4060, private fixtures and no paid calls. Training, laptop testing, firmware changes, user-media inspection and deployment remain separate decisions. The lead's hypotheses are combinations of mechanisms in the reading guide. Novelty has not been established.
+
+**Live update, December 13.** [Routing](../Qwen4-routing-observer/report.md) · [Width](../Qwen4-routing-observer/width-pilot/report.md) · [Reasoning](../Qwen4-reasoning-width/report.md) · [Format](../Qwen4-auto-format/report.md) · [Roles](../Qwen4-action-study/report.md) · [Turns](../Qwen4-turns/report.md) · [Recovery](../Qwen4-evidence-recovery/report.md) · [Stopping](../Qwen4-selective-answer/report.md) · [Initiative](../Qwen4-initiative/report.md) · [Correction](../Qwen4-self-correction/report.md) · [Clarification and 4060 traces](../Qwen4-clarification-4060/backend.md). Separate resident expert count from routed width. Keep eight routed experts. [Dynamic workspace](../Qwen4-phase-memory/report.md). Item 90 recovered 574 expert slots per 128K read without wider routing. A failed arithmetic comparison blocks promotion. [Partial transfer](../Qwen4-adaptive-verification/report.md). Reduced host traffic did not translate into lower elapsed time versus full refill on the same policy. Separate useful evidence from a repeated attempt. In the 16-task verification study, optional direct tools delivered 15/16, then 3/8 under new conditions. A linked calculator and a reminder each recovered 6/6 substantive numeric answers at Extra High. Test grounded selection before making either universal. [Discovery and generalization](../Qwen4-tool-discovery/report.md). Workspace evidence reduced failed guesses, but tool exposure interacted with effort on transfer. Compare the same tool result under corrected, uncorrected and missing conditions before attributing a model failure. Keep device and inference policy trials separate. [Shared-expert study](../Qwen4-shared-transfer/report.md). Contrast at layer 24 predicted order on 16/16 new quantity pairs with equal token counts, versus 23/32 stand-alone classifications. Direction interventions vary one path at every token. Never infer useful generalization from linear decodability alone. Keep no-op, perturbed and adaptive-history controls separate.
+
+**December 14 · Current mechanism evidence.** [Activation interchange](../Qwen4-activation-stability/methods.md) · [Blocks 35 and 38](../Qwen4-activation-stability/fine-results.json) · [Response-code comparison](../Qwen4-activation-stability/label-results.json). The frozen block-24 readout fell to 7/12 pairs for quantities and 7/12 for decisions. Approval versus software status split 6/6 and 1/6. The block-35 increment exceeded adjacent changes, while 38 had the largest average late increment. Changing letters to digit labels reduced that mean for both subjects without changing forced-choice counts. Keep the earlier positive pairs in development. Future tests must distinguish the ability to rank two known variants, classify a single case, alter the intended answer and actually deliver correct work.
+
+## Start with a common failure
+
+A new inference policy can look superior because its first attempt was easier to repair. Control that before introducing another expensive variable. Use new development projects from arithmetic with changing units, revisions, ordinary code, scoped files, private or retrievable choices, and short writing. Include complete evidence and partial evidence. Include already-correct drafts. Keep all variants and teacher solutions for each family on one side of the split. Keep the existing replication reserve closed.
+
+1. Record the user's goal, permitted operations, initial file hashes, visible observation history, draft, checker result and remaining time. Have a reference verifier classify whether a complete supported answer exists. The model must never see the grader answer or future observations.
+2. Store exact rendered token IDs, model and template identities, runner build, sampling state, complete placement map, actual cache prefix and model-state policy. Restore file effects on disposable copies. If a live engine cannot restore all state, cold-start each branch from the identical prefix and declare the lost equivalence. A snapshot across a changed routing policy is a separate hybrid treatment.
+3. From the identical failed proposal compare a short correction using the first failed test, a full new answer with the same evidence, and a checkable deterministic repair where a complete contract exists. Include the original response as a no-change comparator. Give both model paths the same failure witness in the primary comparison. Charge all branches the common prefix once per hypothetical deployment. Report incremental cost as well.
+4. The delivery gate checks the entire proposed action or answer, any extra numeric recommendation, supporting provenance, actual file result and contradictions. The old rejected-answer path remains an explicit negative control. A recognized exact repair may be independently derived and retested. An ambiguous source needs a new observation or an honest limitation. A private choice needs one question. A failed check never authorizes an irreversible action.
+5. Use separate runs to vary only presentation. Compare direct final text, a structured decision followed by a renderer, and a single editing pass preserving quantities, dates, units, actors, conditions and negations. A grammar can enforce structure while degrading content. Check losses as well as gains. Test unexpected word order, negative conditions, multiple valid options and exceptions. Measure the first visible wrong conclusion, even if corrected later.
+6. Begin with repeated short no-change attempts under fixed placement and no speculation. Then repeat under daily adaptive placement and normal speculation. Randomize ordering, use multiple seeds and block cache warmth. Three repeats per branch are a diagnostic starting point. Repetitions estimate variation, not new independent projects. Use the same 90-second job limit for comparison to the last study, plus a separately reported diagnostic with enough headroom for censored cases. No silent retries.
+
+**Exit decision.** Advance a policy to wider replication only when it rescues actual tasks with acceptable time and no new unjustified external effects. If a deterministic correction covers nearly all of a typed domain, preserve it as a small tool. Measure the student on unseen unstructured analogues without that tool. A model that cannot do the underlying reasoning may still warrant a weight study.
+
+## Router experiment
+
+Qwen's 40 main layers each select eight of 256 routed experts alongside a shared expert. Let p be the nonnegative scores before selection, sorted in descending order, and M(r) the sum of the first r of them. For the same input hidden state, compare these separate changes.
+
+| Treatment | Routed contribution, before any existing model-wide factor | Why run it |
+|---|---|---|
+| Native | Weighted sum of eight experts divided by M(8) | Reference and no-op control |
+| Plain r | Weighted sum of r experts divided by M(r) | Changes the selected set and the original experts' coefficients |
+| Per-token reference | Weighted sum of r experts divided by M(8) | Holds each retained expert's local coefficient at its native value on the same input |
+| Fixed scale | Plain r multiplied by a constant chosen only on development examples | Distinguishes an adaptive effect from a global magnitude change |
+| Gain alone | Eight native experts with an experimental scale derived from M(r)/M(8) | Detects a gain effect without executing extra expert transforms |
+
+Preserve the shared path and any existing scale. The per-token treatment is equivalent to multiplying plain r by M(r)/M(8) away from numerical floors. At r=8 make the implementation take the unmodified path. Log floors, ties, non-finite values, normalization, output norms and layerwise changes. This arithmetic does not guarantee an unchanged activation norm. Once an earlier layer changes, later router inputs can change too. The [source paper's Eq. 4](https://arxiv.org/pdf/2612.13386#page=7) concerns reduction. Extending it above eight is experimental. The [Qwen4 report](https://github.com/sgl-project/sglang/issues/57122) provides a concrete replication target.
+
+### Budget ladder and stopping decisions
+
+| Width | Increment over stock routed parameters per main pass | Encoded expert weights selected per token | Role |
+|---:|---:|---:|---|
+| 4 | −503M | 260 MiB | Stress only, after tool and language checks |
+| 6 | −252M | 390 MiB | Lower-cost control, plain and calibrated |
+| 8 | 0 | 520 MiB | Native and sham engine changes |
+| 10 | +252M | 650 MiB | Low-cost step if 12 is too slow |
+| 12 | +503M | 780 MiB | First expansion |
+| 16 | +1.007B | 1,040 MiB | Primary replication, plain and calibrated |
+| 24 | +2.013B | 1,560 MiB | Conditional roughly 5B-active boundary |
+| 32 | +3.020B | 2,080 MiB | Conditional roughly 6B-active boundary |
+
+Parameter changes are measured from the original eight, independent of whether output and embedding weights are included in a headline parameter count. Values are weights selected, not physical transfers. The [local checkpoint atlas](../Qwen4-divergence-study/tensor-atlas.json) and [official model overview](https://huggingface.co/Qwen/Qwen4-35B-A3B#model-overview) support this accounting.
+
+**Gate 0 — compatibility.** Audit CPU, CUDA prefill, decode, batched verification, memory pools, graph shapes and draft module independently. In this version, [the CUDA dispatch](https://github.com/RustingStudio/RustingStrata/blob/v1.8.0/src/cuda/mod.rs#L2318-L2324) explicitly checks k ≤ 32. That bound does not certify every call path at 32. A change to sampling top_k affects vocabulary sampling. Existing tail skipping drops certain nonresident experts, leaving others and their old weights. It cannot substitute for uniform k or calibrated reduction.
+
+**Gate 1 — observe first.** Capture ranked router mass through at least 16 before truncation in a separate research build. Confirm the k=8 no-op against stock on shared prefixes before logging speed. Compare first logits, chosen actions, final answers, device locations and no-op variance. The original traces have only eight selected scores. Do not invent ranks nine through sixteen. Include repeated stock runs, fixed placement, normal placement and a snapshot of the initial cache profile. Protect the existing model files.
+
+**Gate 2 — fixed width first.** Test 8, 12 and 16 in that order for compatibility, then randomize measurement order. Separate trained-denominator and plain aggregation. Compare math, code with tests, sources, valid tool JSON, no-tool actions, multilingual answers, ordinary conversation and exact file scope. Measure correctness as well as generated tokens, per-token speed, cold prefill, first useful output, peak VRAM/RAM, page faults, wait time, expert misses, visible wrong statements, and time to a checked result. A faster failure earns no quality credit. Widen to 24 or 32 only if quality improves or a unique teacher capability is verified and the hardware stays usable. A slow but accurate teacher can earn a separate role.
+
+**Gate 3 — reserve more computation for the important part.** Test choosing a width per user request, then per collection or correction call on fresh state. Only later consider per-layer, then per-token allocation. Compare the 320-selection plan in the [replay](replay.md) against uniform eight, randomized masks, placement-blind sensitivity and an equal-time ordinary retry. Calibrate on one project group and test on other groups. A flat router can indicate uncertainty about expert preference without indicating an incorrect answer.
+
+**Gate 4 — compress an improvement.** If a wider model produces verified repairs that ordinary Qwen misses, let it demonstrate at *the student's actual failed state*. Compare ordinary self-retry, calibrated wider teacher, eligible external teacher and explicit short rule. Validate every correction. Grade the exported eight-expert student without helpers on new families and with its normal app on delivered work. Check the high-precision no-op export first. Only then price a narrow rental.
+
+## Test combinations, including their downsides
+
+Every pair below starts with the baseline, the first change alone, the second alone, and both changes. A single job should branch from identical observations where meaningful, with separate workspace copies. Repeating work that changes a file must never repeat a real-world side effect.
+
+| Pair | Hypothesis and observable prediction | Counterexample or reason to stop |
+|---|---|---|
+| Width × normalization | If collaboration matters more than gain, widening at native reference mass will beat a gain-only control on ambiguous problems. | Extra experts amplify a plausible false interpretation, or help code but damage math. |
+| Width × physical placement | A wider profile might use different experts, making an old placement less useful. Compare copied warm profiles and intentionally separated profiles with identical questions. | A gain disappears with isolated profiles, or required movement and waiting swamp the token savings. |
+| Width × selective precision | Preserve weights near influential routing boundaries. Predict fewer damaging rank flips at fixed memory cost. | Router agreement improves while answers do not, or larger experts displace enough useful slots to slow the job. |
+| Routing signals × independent evidence | Use router trends to propose a check near a decision. Only a valid independent test can approve a supported early answer. | A stable wrong answer, a new source that should reverse a decision, or an unseen language causes early commitment. |
+| Cache prior × recent demand | Use past locality only where first observations support it. Count hits per added byte and actual critical-path wait. | A style or project change invalidates the prior. Short responses can finish before calibration. |
+| Drafting × cache preparation | Use predicted IDs as a low-priority prefetch hint. Verify resulting tokens with the unchanged target. Test zero draft, built-in draft and CPU lookup first. | Acceptance looks good while the draft evicts experts, slows verification or changes the supported recommendation. |
+| Context reuse × widened correction | Prefill a stable prompt once, then compare a native continuation against a separately defined width switch. | A continuation after a k=8 prefill is a hybrid. It cannot be scored as a full k=16 run. Charge for a real full-width control. |
+| Source structure × narrow repair | Tagged values, units and edition IDs should allow a failed arithmetic check to produce a targeted counterexample. | A wrong record or missing header contaminates both proposal and verifier. Flip one upstream fact and verify the response changes. |
+| Tool menu × evidence reuse | A small initial set with a complete fallback and cached declarations should reduce first errors and auxiliary work. | Useful rare tools vanish. Discovery savings disappear when charging the second turn. |
+| Compression × long-horizon state | Reuse unchanged prefixes and keep a compact list of claims with pointers to the exact sources. Retest after two genuine compactions. | Stale source IDs, lost behavioral instructions or a missing exception. Measure citations and actions separately from recall. |
+| Teacher width × privileged feedback | Teach a corrected operation or a general instruction, then withdraw the teacher's advantage. | The student can recite the original answer only, or repeats failed searches when tools are missing. |
+| Presentation × drafting | An exact response schema may reduce rewriting but suppress drafting. Time format, validation and generation together. | Valid JSON still carries a wrong claim or an otherwise useful option is deleted. |
+| Image caching × fidelity checks | Evaluate rendered text and object relations on approved test material at equal wall time. | Throughput improves but a sign, count, color or spatial relationship changes. Score each backend separately. |
+
+### When is a combination actually better?
+
+For a higher-is-better outcome such as fraction of correctly delivered jobs, compute the interaction as both − first alone − second alone + baseline, using the same task families. Report the four raw cells, paired wins/losses, uncertainty clustered by family, and timing separately. A positive interaction can still lose to baseline. For latency compare paired ratios and explicitly include the timeout rate. Do not average successful timings while hiding failed work. Show complete-job throughput over total time including failures.
+
+Use the existing three-extra-jobs-per-32 screening example only as a development heuristic. Before a release test, set a minimum meaningful improvement and maximum tolerated losses by domain. Choose sample sizes from observed paired disagreements, record the selection rule, and use a new independent comparison after selecting a configuration. Keep every examined task on the development side. Any advertised frontier equivalence still requires the separate [flagship comparison](../2025-flagship-research-brief.md).

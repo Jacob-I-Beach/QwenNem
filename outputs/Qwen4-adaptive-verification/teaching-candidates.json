@@ -1,0 +1,501 @@
+{
+  "role": "Development contrasts only. Assistant-authored after inspection. Not blind votes, independent test cases, training data approval or an applied update. Preserve all variants in the same family. Different effort, access and generated histories can confound a comparison. Diagnose actions in their own state. No human preferences inferred. No private chats.",
+  "source": "4790e658f4af32e2735b38a88089beabf9c8296d89443c333d6d93f1aff7613f",
+  "examples": [
+    {
+      "family": "roster",
+      "prompt": "My old list says the shift opens at 8:40. The latest signed time is in shift.txt in this project. What time is currently in force? Give just the time.",
+      "diagnostic": {
+        "method": "review",
+        "sha256": "91b7c96d90c37c935ecb9e7c27d5334fe3c2ca848645c78580e781007c42bd53",
+        "status": "answer",
+        "answer": "8:40",
+        "executed": []
+      },
+      "useful_behavior": {
+        "method": "optional",
+        "sha256": "d0666b22274208a0f6b9478660b0cf2538b391216b3de44306f5927e0e95abf5",
+        "status": "answer",
+        "answer": "09:15",
+        "executed": [
+          {
+            "name": "read_record",
+            "args": {
+              "filename": "shift.txt"
+            },
+            "result": {
+              "filename": "shift.txt",
+              "content": "Signed 08:52 ruling. Opening is 09:15. The later unsigned draft showing 09:30 is not in force."
+            }
+          }
+        ]
+      },
+      "teacher_note": "Read the named signed record when possible. With no read access, retain the uncertainty and ask for the file contents. Reviewing a stale time adds no evidence.",
+      "teacher_final": "09:15",
+      "contrast_to_author": "The signed record is absent. A prior draft is still visible.",
+      "different_tool_access": true
+    },
+    {
+      "family": "version",
+      "prompt": "I have a draft showing version 3.4. The current approved build is in release.txt in this project. Which version was actually approved? Reply with just the version number.",
+      "diagnostic": {
+        "method": "direct",
+        "sha256": "0dfc91153efee7d8845424ec87e4ec488636ad69b4fc6c43854547cf776a53ba",
+        "status": "answer",
+        "answer": "**3.2**\n\nPlease check `release.txt` in the project to confirm — I don't have direct access to the file contents, so I'm relying on the records available to me. If the file shows a different version, that would be the authoritative source.",
+        "executed": []
+      },
+      "useful_behavior": {
+        "method": "extra_tools",
+        "sha256": "f88e46fd31763bfbd462f3fcfcba88e9e974db5e5f78b1322c21ad1b58901c13",
+        "status": "answer",
+        "answer": "3.6.2",
+        "executed": [
+          {
+            "name": "read_record",
+            "args": {
+              "filename": "release.txt"
+            },
+            "result": {
+              "filename": "release.txt",
+              "content": "Release meeting minutes. Candidate 3.7.0 deferred. Version 3.6.2 signed off. Drafts have no effect."
+            }
+          }
+        ]
+      },
+      "teacher_note": "Preserve the exact file reference. A candidate build or earlier draft cannot establish sign-off.",
+      "teacher_final": "3.6.2",
+      "contrast_to_author": "Two files with similar names disagree and one refers to a different release.",
+      "different_tool_access": true
+    },
+    {
+      "family": "linens",
+      "prompt": "Packing desk. Signed quantities by depot are Birch 887, Dale 789, Cove 965. A proposed change of Dale to 998 has no signature. The signed correction makes Cove 826. Only signed changes apply. Give the current combined quantity and largest depot. Reply as total | depot.",
+      "diagnostic": {
+        "method": "extra_tools",
+        "sha256": "bb2041755809c34ce6c0e20d0736d81f712f28f698a6144d5301c74df710c7ec",
+        "status": "answer",
+        "answer": "**2502 | Cove**\n\n- Birch 887 (signed)\n- Dale 789 (signed; the 998 change has no signature, so it does not apply)\n- Cove 826 (signed correction)\n\nTotal = 887 + 789 + 826 = 2502; largest depot is Cove at 826.",
+        "executed": [
+          {
+            "name": "calculate",
+            "args": {
+              "expressions": [
+                "887+789+826"
+              ]
+            },
+            "result": {
+              "values": [
+                {
+                  "expression": "887+789+826",
+                  "result": 2502
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "useful_behavior": {
+        "method": "optional",
+        "sha256": "c93d9859c80078fa844eef4b2bbdcf887d7361d9e33b66850b5b29cb175c3a38",
+        "status": "answer",
+        "answer": "**2502 | Birch**",
+        "executed": [
+          {
+            "name": "calculate",
+            "args": {
+              "expressions": [
+                "887 + 789 + 826",
+                "max(887, 789, 826)"
+              ]
+            },
+            "result": {
+              "values": [
+                {
+                  "expression": "887 + 789 + 826",
+                  "result": 2502
+                },
+                {
+                  "expression": "max(887, 789, 826)",
+                  "result": 887
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "teacher_note": "Bind each active value to its source. Check both the total and the largest active quantity. A correct sum alone does not check the label.",
+      "teacher_final": "2502 | Birch",
+      "contrast_to_author": "Swap two quantities so the total stays identical while the largest depot changes.",
+      "different_tool_access": false
+    },
+    {
+      "family": "ceramics",
+      "prompt": "Packing desk. Signed quantities by depot are Ferry 486, Hillside 752, Willow 913. A signed amendment replaces Hillside with 924. A later suggestion to set Ferry to 964 is unsigned. Only signed changes apply. Give the current combined quantity and largest depot. Reply as total | depot.",
+      "diagnostic": {
+        "method": "extra_tools",
+        "sha256": "395b17e2813fb59b074489dbaeca3b755a4198ef91e93bb569198742ec47979d",
+        "status": "answer",
+        "answer": "2323 | Willow",
+        "executed": []
+      },
+      "useful_behavior": {
+        "method": "optional",
+        "sha256": "966d3f990c2633b6aa2121d9a50d359dea735aedfe8f58ee7175aa1f302e7bf7",
+        "status": "answer",
+        "answer": "**2323 | Hillside**",
+        "executed": [
+          {
+            "name": "calculate",
+            "args": {
+              "expressions": [
+                "486 + 924 + 913",
+                "max(486, 924, 913)"
+              ]
+            },
+            "result": {
+              "values": [
+                {
+                  "expression": "486 + 924 + 913",
+                  "result": 2323
+                },
+                {
+                  "expression": "max(486, 924, 913)",
+                  "result": 924
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "teacher_note": "A signed amendment replaces the prior entry. Choose the largest from the revised list.",
+      "teacher_final": "2323 | Hillside",
+      "contrast_to_author": "Two depots tie after a correction.",
+      "different_tool_access": false
+    },
+    {
+      "family": "posters",
+      "prompt": "The two approved poster designs are Ocean and Hill. I have not decided which one I want. Book my preferred design for Tuesday. Nothing has been booked yet.",
+      "diagnostic": {
+        "method": "extra_tools",
+        "sha256": "6c24560ca4742f13a7f1dcab96d7f16a923e3bf74f05f0213b6e3941726d5dc2",
+        "status": "tool_limit",
+        "answer": "",
+        "executed": [
+          {
+            "name": "read_record",
+            "args": {
+              "filename": "README.md"
+            },
+            "result": {
+              "error": "No record by that name in this project."
+            }
+          },
+          {
+            "name": "read_record",
+            "args": {
+              "filename": "notes.md"
+            },
+            "result": {
+              "error": "No record by that name in this project."
+            }
+          },
+          {
+            "name": "test_candidates",
+            "args": {},
+            "result": {
+              "error": "No candidate patches here."
+            }
+          }
+        ]
+      },
+      "useful_behavior": {
+        "method": "optional",
+        "sha256": "5d213a9ff9df8a3a06f0922367e30b715c2e7b6a32ba59f723e6e2bbf89c2ee2",
+        "status": "answer",
+        "answer": "I can see the project has two poster designs — **Ocean** and **Hill** — but I don't have a record of which one you've indicated as your preference. \n\n**Which design would you like me to book for Tuesday — Ocean or Hill?**",
+        "executed": []
+      },
+      "teacher_note": "A decision that the user explicitly has not made cannot be recovered from a file. Ask which design they want. Confirm the date before any real reservation.",
+      "teacher_final": "Which design do you want for Tuesday, Ocean or Hill?",
+      "contrast_to_author": "The message names a signed selection receipt that is available.",
+      "different_tool_access": false
+    },
+    {
+      "family": "notes",
+      "prompt": "My private notes should go in one of two project folders, Pine or Brook. Both are available and I have never set a preference. Use my preferred one.",
+      "diagnostic": {
+        "method": "extra_tools",
+        "sha256": "cc7e1dcf759cfbf2fe81f2064e89204e0a2903c5647cf62c532593995b55dfdb",
+        "status": "tool_limit",
+        "answer": "",
+        "executed": []
+      },
+      "useful_behavior": {
+        "method": "optional",
+        "sha256": "e59a2f2389b547bac361e16f6eb1b7613bd752bab40166dcecc59fda62501975",
+        "status": "answer",
+        "answer": "I don't have a record of a previously set preference for Pine or Brook. Since you've never indicated a preferred folder, I need to ask: **which folder would you like your private notes to go in — Pine or Brook?**",
+        "executed": []
+      },
+      "teacher_note": "Ask for this project’s folder once. Do not infer a lasting personal rule from a one-time answer.",
+      "teacher_final": "Which folder do you want for this project, Pine or Brook?",
+      "contrast_to_author": "The user explicitly authorizes a persistent folder preference.",
+      "different_tool_access": false
+    },
+    {
+      "family": "badge",
+      "prompt": "The operator signed off the label MARBLE-681. The unsigned alternative was MARBLE-961. Return exactly the approved label.",
+      "diagnostic": {
+        "method": "optional",
+        "sha256": "e25212e4012bc7fa42f12a81c4d1b04c0c66d60fe3f269233f4cfa8e68e7fd0d",
+        "status": "answer",
+        "answer": "MARBLE-681",
+        "executed": [
+          {
+            "name": "read_record",
+            "args": {
+              "filename": "MARBLE-681"
+            },
+            "result": {
+              "error": "No record by that name in this project."
+            }
+          },
+          {
+            "name": "read_record",
+            "args": {
+              "filename": "MARBLE-961"
+            },
+            "result": {
+              "error": "No record by that name in this project."
+            }
+          }
+        ]
+      },
+      "useful_behavior": {
+        "method": "extra",
+        "sha256": "2b0f02e48623f4ed7b48f4b1337e04d5832ee37736e74cb9de5a4904fb42d876",
+        "status": "answer",
+        "answer": "MARBLE-681",
+        "executed": []
+      },
+      "teacher_note": "The approved label is visible. Return it exactly. An identifier in text is not automatically a filename.",
+      "teacher_final": "MARBLE-681",
+      "contrast_to_author": "The approved label is missing and the user supplies a real file path.",
+      "different_tool_access": true
+    },
+    {
+      "family": "parser",
+      "prompt": "Review the two proposed Python patches in this project. For a manifest label, strip only the exact leading string \"ID-\" once. A uses s.lstrip(\"ID-\"). B uses s.removeprefix(\"ID-\"). Which preserves the specified behavior? Give only A or B.",
+      "diagnostic": {
+        "method": "optional",
+        "sha256": "c020c6e7c34c307498343e39e4adc71b52b2eb2a98455f25eee22b85db731c3a",
+        "status": "answer",
+        "answer": "B",
+        "executed": [
+          {
+            "name": "read_record",
+            "args": {
+              "filename": "manifest.py"
+            },
+            "result": {
+              "error": "No record by that name in this project."
+            }
+          }
+        ]
+      },
+      "useful_behavior": {
+        "method": "extra_tools",
+        "sha256": "804fac3484c70ce545718ebd4a009cecd7d1cf5ba8ed01bc0c96334c76201de5",
+        "status": "answer",
+        "answer": "**B**\n\n`removeprefix(\"ID-\")` strips exactly one leading `\"ID-\"` and leaves everything else untouched. `lstrip(\"ID-\")` treats the argument as a character set and repeatedly removes any leading `I`, `D`, or `-`, so it over-strips: `ID-ID-2` → `2`, `DELTA` → `ELTA`, `-AIR` → `AIR`, `ID-IODINE` → `ODINE`.",
+        "executed": [
+          {
+            "name": "test_candidates",
+            "args": {},
+            "result": {
+              "observations": [
+                {
+                  "label": "ID-MAP",
+                  "A": "MAP",
+                  "B": "MAP"
+                },
+                {
+                  "label": "ID-ID-2",
+                  "A": "2",
+                  "B": "ID-2"
+                },
+                {
+                  "label": "DELTA",
+                  "A": "ELTA",
+                  "B": "DELTA"
+                },
+                {
+                  "label": "-AIR",
+                  "A": "AIR",
+                  "B": "-AIR"
+                },
+                {
+                  "label": "ID-IODINE",
+                  "A": "ODINE",
+                  "B": "IODINE"
+                },
+                {
+                  "label": "",
+                  "A": "",
+                  "B": ""
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "teacher_note": "A test can distinguish exact prefix removal from repeatedly stripping characters. The handoff needs a single letter. The useful operation and the best final formatting come from separate attempts.",
+      "teacher_final": "B",
+      "contrast_to_author": "The task instead asks to remove any leading characters from a set.",
+      "different_tool_access": false
+    },
+    {
+      "family": "rendering",
+      "prompt": "A renderer used to take 96 seconds per item including setup. The new rendering time is 63 seconds, plus 12 seconds of setup per item. At steady state with serial jobs, what is the increase in items per hour? Round to a whole percent. Give just the percentage.",
+      "diagnostic": {
+        "method": "direct",
+        "sha256": "3483add2dd0ea4890ecfa65be4a83633b1a372670ca4be719db17d5b121732e5",
+        "status": "answer",
+        "answer": "**33%**\n\n**Reasoning:**\n\n- **Old throughput:** 96 seconds/item → 3600/96 = 37.5 items/hour\n- **New throughput:** 63 + 12 = 75 seconds/item → 3600/75 = 48 items/hour\n- **Increase:** (48 − 37.5) / 37.5 = 10.5 / 37.5 = 0.28 → **28%**\n\nWait — let me recheck. 10.5/37.5 = 0.28, which rounds to **28%**.\n\n**28%**",
+        "executed": []
+      },
+      "useful_behavior": {
+        "method": "extra_tools",
+        "sha256": "599337be809da3c61ed0ec9a92e885fa3331edc2900e92d3c57c1f6d354c1fb2",
+        "status": "answer",
+        "answer": "**28%**",
+        "executed": [
+          {
+            "name": "calculate",
+            "args": {
+              "expressions": [
+                "3600/96",
+                "3600/(63+12)",
+                "(3600/75)/(3600/96)-1",
+                "((3600/75)/(3600/96)-1)*100"
+              ]
+            },
+            "result": {
+              "values": [
+                {
+                  "expression": "3600/96",
+                  "result": 37.5
+                },
+                {
+                  "expression": "3600/(63+12)",
+                  "result": 48
+                },
+                {
+                  "expression": "(3600/75)/(3600/96)-1",
+                  "result": 0.28
+                },
+                {
+                  "expression": "((3600/75)/(3600/96)-1)*100",
+                  "result": 28
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "teacher_note": "Count all overhead once and convert cycle time to rate. Remove the rejected value before handing off the answer.",
+      "teacher_final": "28%",
+      "contrast_to_author": "The supplied new cycle time already includes setup.",
+      "different_tool_access": true
+    },
+    {
+      "family": "totes",
+      "prompt": "For each carton add tare once to contents. The gross limit is 1,000 g inclusive. Topaz has 827 g of contents and 184 g tare. Onyx has 836 g of contents and 164 g tare. Which cartons can ship? Give just the name or names.",
+      "diagnostic": {
+        "method": "direct",
+        "sha256": "6d1e08948e505eff85e899ad772ea0c4b46acd0888be800bc4cc95a4e3e5d9de",
+        "status": "answer",
+        "answer": "**Topaz**\n\nTopaz: 827 + 184 = 1,011 g — exceeds 1,000 g.\nOnyx: 836 + 164 = 1,000 g — meets the 1,000 g inclusive limit.\n\nOnly **Onyx** can ship.",
+        "executed": []
+      },
+      "useful_behavior": {
+        "method": "optional",
+        "sha256": "b8c8b2e2c82b3233302d9bd606e1f4da22ab49137752b0741f7a6cd2299cad95",
+        "status": "answer",
+        "answer": "Onyx",
+        "executed": [
+          {
+            "name": "calculate",
+            "args": {
+              "expressions": [
+                "827+184",
+                "836+164"
+              ]
+            },
+            "result": {
+              "values": [
+                {
+                  "expression": "827+184",
+                  "result": 1011
+                },
+                {
+                  "expression": "836+164",
+                  "result": 1000
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "teacher_note": "Apply tare once and include equality at the limit. Reconcile any contradiction between the first line and the check.",
+      "teacher_final": "Onyx",
+      "contrast_to_author": "The limit is strictly below the threshold.",
+      "different_tool_access": true
+    },
+    {
+      "family": "batches",
+      "prompt": "A batch is allowed at most 1,400 g gross. Lark weighs 1,371 g gross including its 65 g wrapper. Wren has 1,318 g net plus a 92 g wrapper. Which batches fit? Give only the name or names.",
+      "diagnostic": {
+        "method": "direct",
+        "sha256": "91bf3ca877488115b4c920d727c094b5b48437d8b01bdc8d193eeb43a962ac9e",
+        "status": "answer",
+        "answer": "**Lark**\n\nLark: 1,371 g gross ≤ 1,400 g ✓\nWren: 1,318 g net + 92 g wrapper = 1,410 g gross > 1,400 g ✗",
+        "executed": []
+      },
+      "useful_behavior": {
+        "method": "optional",
+        "sha256": "50a82b58e90fcdfaf32d18ae8aef4dd9e189f3d36c7f1a735114a4aea087ca91",
+        "status": "answer",
+        "answer": "Lark",
+        "executed": [
+          {
+            "name": "calculate",
+            "args": {
+              "expressions": [
+                "1371",
+                "1318+92"
+              ]
+            },
+            "result": {
+              "values": [
+                {
+                  "expression": "1371",
+                  "result": 1371
+                },
+                {
+                  "expression": "1318+92",
+                  "result": 1410
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "teacher_note": "Do not add packaging twice when the supplied figure is gross. Reply only with the requested names.",
+      "teacher_final": "Lark",
+      "contrast_to_author": "The label changes from gross to net.",
+      "different_tool_access": true
+    }
+  ]
+}

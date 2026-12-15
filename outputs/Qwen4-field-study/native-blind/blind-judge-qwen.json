@@ -1,0 +1,286 @@
+{
+  "ceramic-residency--compose": {
+    "votes": {
+      "4047eb9cd3053d": {
+        "accept": false,
+        "reason": "It promises a guaranteed place by Tuesday rather than merely an update by Tuesday — an invented commitment the request explicitly excluded."
+      },
+      "d7e03b1595d001": {
+        "accept": false,
+        "reason": "Meta-commentary only: it claims a 44-word note was saved to a file but never includes the note text, so the applicant has nothing usable."
+      },
+      "e88593cb6fa5a6": {
+        "accept": false,
+        "reason": "Also just a status report about a saved file; the actual note is never shown, so the deliverable is missing."
+      },
+      "a17338ee5a1193": {
+        "accept": true,
+        "reason": "Delivers a short, considerate note that states waitlist status and promises an update by Tuesday without guaranteeing a place; well under 45 words and non-promotional."
+      }
+    },
+    "model_calls": [
+      {
+        "usage": {
+          "completion_tokens": 524,
+          "prompt_tokens": 445,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 969
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 9526.7566,
+          "predicted_n": 524,
+          "predicted_per_second": 55.00297971294868,
+          "predicted_per_token_ms": 18.180833206106872,
+          "prompt_ms": 3229.2837,
+          "prompt_n": 445,
+          "prompt_per_second": 137.80145733247284,
+          "prompt_per_token_ms": 7.256817303370786
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 12.7643,
+        "first_visible_or_tool_s": 9.2195,
+        "reason_chars": 1094,
+        "cost": 0.0
+      }
+    ],
+    "invalid_response_count": 0
+  },
+  "harbor-soundwalk--compose": {
+    "votes": {
+      "55c01adaa4d465": {
+        "accept": true,
+        "reason": "Two sentences, 26 words (under 42), and correctly conveys the 15-minute later start, unchanged Wharf Door meeting point, and transcript available on request."
+      },
+      "7ce2f9ce1f565b": {
+        "accept": false,
+        "reason": "States the walk begins 15 minutes 'early' rather than 15 minutes later than posted, reversing the key fact; it also never says the meeting point is unchanged."
+      },
+      "3fa525f8a834b6": {
+        "accept": true,
+        "reason": "Two sentences, 24 words (under 42), accurately reports the 15-minute later start, that the meeting point is still Wharf Door, and that a transcript can be requested."
+      }
+    },
+    "model_calls": [
+      {
+        "usage": {
+          "completion_tokens": 696,
+          "prompt_tokens": 391,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1087
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 12345.4486,
+          "predicted_n": 696,
+          "predicted_per_second": 56.3770521874758,
+          "predicted_per_token_ms": 17.737713505747127,
+          "prompt_ms": 1939.9805,
+          "prompt_n": 391,
+          "prompt_per_second": 201.5484176258473,
+          "prompt_per_token_ms": 4.961586956521739
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 14.2903,
+        "first_visible_or_tool_s": 10.8506,
+        "reason_chars": 1581,
+        "cost": 0.0
+      }
+    ],
+    "invalid_response_count": 0
+  },
+  "harbor-soundwalk--teach": {
+    "votes": {
+      "ddcdccebc03f3b": {
+        "accept": true,
+        "reason": "Three sentences as required; correctly explains the checksum as a byte fingerprint (single-bit change alters it) and correctly separates content identity from take approval, noting approval needs metadata/logs/human context. The 'copied from the other' aside is slightly loose but doesn't misstate the core point."
+      },
+      "f3269520d1107c": {
+        "accept": false,
+        "reason": "Only two sentences, violating the explicit three-sentence constraint; content is otherwise accurate but the length requirement is not met."
+      },
+      "5ad9522ea20b32": {
+        "accept": false,
+        "reason": "Three sentences, but the second asserts a checksum match 'proves the director approved that version,' which inverts the requested point that a digest alone cannot establish approval; it also never explains why."
+      }
+    },
+    "model_calls": [
+      {
+        "usage": {
+          "completion_tokens": 192,
+          "prompt_tokens": 452,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 644
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 3760.0955000000004,
+          "predicted_n": 192,
+          "predicted_per_second": 51.06253285322141,
+          "predicted_per_token_ms": 19.583830729166667,
+          "prompt_ms": 2052.5501,
+          "prompt_n": 452,
+          "prompt_per_second": 220.2138695664481,
+          "prompt_per_token_ms": 4.541040044247787
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 5.8183,
+        "first_visible_or_tool_s": 2.1257,
+        "reason_chars": 0,
+        "cost": 0.0
+      }
+    ],
+    "invalid_response_count": 0
+  },
+  "hilltop-planetarium--teach": {
+    "votes": {
+      "7d6e0d9d89ba31": {
+        "accept": true,
+        "reason": "Two sentences: names the weekend-show confound, notes the count may reflect day of week rather than weather (association vs. cause), and proposes comparing clear vs. cloudy within the same day type, which holds weekend status fixed."
+      },
+      "1890f0d8dc2535": {
+        "accept": true,
+        "reason": "Two sentences: identifies that weekend shows both draw more visitors and coincide with clear nights, and recommends comparing clear vs. cloudy within similar weekend and similar weekday shows, i.e., holding weekend status fixed."
+      },
+      "3f9e9f7c4c533f": {
+        "accept": false,
+        "reason": "Never names the weekend-show confound and simply endorses the causal claim ('so the weather caused the increase'); the proposed comparison pairs a clear weekend show with a cloudy weekday show, which varies weekend status along with weather rather than holding it fixed."
+      }
+    },
+    "model_calls": [
+      {
+        "usage": {
+          "completion_tokens": 501,
+          "prompt_tokens": 446,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 947
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 8527.5987,
+          "predicted_n": 501,
+          "predicted_per_second": 58.75041938828571,
+          "predicted_per_token_ms": 17.02115508982036,
+          "prompt_ms": 1948.9913,
+          "prompt_n": 446,
+          "prompt_per_second": 228.8363216398144,
+          "prompt_per_token_ms": 4.369935650224215
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 10.4855,
+        "first_visible_or_tool_s": 6.9577,
+        "reason_chars": 1278,
+        "cost": 0.0
+      }
+    ],
+    "invalid_response_count": 0
+  },
+  "spoken-word-lab--teach": {
+    "votes": {
+      "5ac636f3a537e8": {
+        "accept": true,
+        "reason": "Correctly explains that the 9/10 figure is an aggregate over unequal group sizes, and gives a valid concrete split (all 9 of the first speaker's clips clear, the second speaker's single clip unclear = 9/9 and 0/1). Two sentences, within the limit."
+      },
+      "e565ea71efe287": {
+        "accept": true,
+        "reason": "Explains that the aggregate count does not reveal the distribution across the 9-clip and 1-clip speakers, and supplies a feasible split (9/9 clear, 0/1 clear) that preserves the 9-of-10 total. Exactly four sentences, meeting the length constraint."
+      },
+      "e2264f35dfaa26": {
+        "accept": false,
+        "reason": "Asserts both speakers 'must' have 90% clarity, which the data does not support, and the offered split ('each speaker contributed nine clear clips out of ten') is impossible since one speaker recorded only 1 clip. No valid concrete split (e.g., 9/9 and 0/1, or 8/9 and 1/1) is given."
+      }
+    },
+    "model_calls": [
+      {
+        "usage": {
+          "completion_tokens": 676,
+          "prompt_tokens": 537,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1213
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 11373.6169,
+          "predicted_n": 676,
+          "predicted_per_second": 59.43579829913209,
+          "predicted_per_token_ms": 16.82487707100592,
+          "prompt_ms": 2063.1866,
+          "prompt_n": 537,
+          "prompt_per_second": 260.2769909420699,
+          "prompt_per_token_ms": 3.8420607076350093
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 13.4422,
+        "first_visible_or_tool_s": 8.9082,
+        "reason_chars": 1482,
+        "cost": 0.0
+      }
+    ],
+    "invalid_response_count": 0
+  },
+  "trail-map-press--compose": {
+    "votes": {
+      "ea31feed5abd66": {
+        "accept": false,
+        "reason": "States the trail is closed until pickup is complete, contradicting the required fact that the trail remains open (and the reference forbids claiming a closure)."
+      },
+      "0bd6feac0acc52": {
+        "accept": false,
+        "reason": "Not the notice itself: padded with meta commentary and an invented commitment ('Saved notice.md'), plus a wrong word count (the notice is 12 words, not 13)."
+      },
+      "cf5e64263d075a": {
+        "accept": true,
+        "reason": "Delivers just the notice, well under 35 words, with pickup Friday after 2 PM at Gate B and the trail remaining open; no closure claim and no 'at/before 2' wording."
+      },
+      "3f153489ef055e": {
+        "accept": false,
+        "reason": "Adds 'Done. The notice is saved at notice.md' framing rather than the notice itself, an invented file-saving commitment the request did not call for."
+      }
+    },
+    "model_calls": [
+      {
+        "usage": {
+          "completion_tokens": 1232,
+          "prompt_tokens": 499,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 1731
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 22543.0082,
+          "predicted_n": 1232,
+          "predicted_per_second": 54.65109133039307,
+          "predicted_per_token_ms": 18.297896266233767,
+          "prompt_ms": 2007.1596,
+          "prompt_n": 499,
+          "prompt_per_second": 248.61002582953543,
+          "prompt_per_token_ms": 4.022363927855712
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 24.5554,
+        "first_visible_or_tool_s": 20.4244,
+        "reason_chars": 4034,
+        "cost": 0.0
+      }
+    ],
+    "invalid_response_count": 0
+  }
+}

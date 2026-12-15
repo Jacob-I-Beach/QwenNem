@@ -1,0 +1,18 @@
+{
+  "stage": "Exploratory diagnostic triggered by s01 missing the initial lookup. No primary attempt may be replaced.",
+  "logic": "(1) Force both actual archived read_source outputs into the exact first s01 request, with identical assistant action IDs. Compare one answer with tools removed. Xhigh, 240 s each. Fixed shared field query. Only the returned text differs. This measures reading and use, not whether the assistant would seek that evidence. (2) Change just first-request effort to none on the same two model prompts s01 and s03. Observe first action or answer for at most 60 s, no tool execution. No credit as delivered if an action is proposed. Ask whether a cheap first move can distinguish missing from present evidence. Test it again on the independent tray queries. This is not a deployment test.",
+  "extension": "If at least one freely attempted tray lookup times out without the exact read, also run both tray evidence conditions at the same 240 s. No tray replay otherwise.",
+  "comparator": "No display speed measurements. Same CUDA process. Report cached input tokens, wall and generated tokens. Keep effects on action and accuracy separate.",
+  "primary_sha256": "3bbcc3a9e0e6e4d1425d142f845c790ed1bab350a1d5206d096631421a399f93",
+  "script_sha256": "acb55c6ddbb324edbcafcdd8610cca309d8afed6b041d737a36ee58724a28910",
+  "order": [
+    "read-structured",
+    "read-passage",
+    "entry-s01",
+    "entry-s03",
+    "entry-s05",
+    "entry-s07",
+    "conditional-tray-passage",
+    "conditional-tray-structured"
+  ]
+}

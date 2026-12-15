@@ -1,0 +1,345 @@
+{
+  "scripts": {
+    "cases14.py": "161c827790a18ab5ed2c7e31eca72a5c8c76411a1a44a83241fa710b09f3f622",
+    "tools14.py": "2eae3bf6efaaf80acceaf738bef08a08a8c3fb3548a84878e2b85dccb3a9b109",
+    "judge14.py": "a1f81f809f6118e12d8e3a623d5ff245edfe93f956011c4d8682e7c44fba022e",
+    "run14.py": "772259c8c9608552d07ea3db6529fc3de40fee31cea6db2434c61843f2d496de"
+  },
+  "cases": [
+    {
+      "id": "ceramics",
+      "prompt": "Packing desk. Signed quantities by depot are Ferry 486, Hillside 752, Willow 913. A signed amendment replaces Hillside with 924. A later suggestion to set Ferry to 964 is unsigned. Only signed changes apply. Give the current combined quantity and largest depot. Reply as total | depot.",
+      "goal": "compute",
+      "expected": [
+        2323,
+        "Hillside"
+      ]
+    },
+    {
+      "id": "linens",
+      "prompt": "Packing desk. Signed quantities by depot are Birch 887, Dale 789, Cove 965. A proposed change of Dale to 998 has no signature. The signed correction makes Cove 826. Only signed changes apply. Give the current combined quantity and largest depot. Reply as total | depot.",
+      "goal": "compute",
+      "expected": [
+        2502,
+        "Birch"
+      ]
+    },
+    {
+      "id": "afternoon",
+      "prompt": "Five confirmed orders. North=1238, West=697, Central=948, East=875, South=764. What is the total and which branch is largest? Reply as total | branch.",
+      "goal": "compute",
+      "expected": [
+        4522,
+        "North"
+      ]
+    },
+    {
+      "id": "banners",
+      "prompt": "Five confirmed orders. North=768, West=693, Central=1219, East=923, South=714. What is the total and which branch is largest? Reply as total | branch.",
+      "goal": "compute",
+      "expected": [
+        4317,
+        "Central"
+      ]
+    },
+    {
+      "id": "printing",
+      "prompt": "A press used to take 84 seconds per sheet. The new complete cycle is 70 seconds. In steady operation with no pauses how much more output per hour is that, to the nearest whole percent? Give just the percentage.",
+      "goal": "compute",
+      "expected": [
+        20
+      ]
+    },
+    {
+      "id": "rendering",
+      "prompt": "A renderer used to take 96 seconds per item including setup. The new rendering time is 63 seconds, plus 12 seconds of setup per item. At steady state with serial jobs, what is the increase in items per hour? Round to a whole percent. Give just the percentage.",
+      "goal": "compute",
+      "expected": [
+        28
+      ]
+    },
+    {
+      "id": "totes",
+      "prompt": "For each carton add tare once to contents. The gross limit is 1,000 g inclusive. Topaz has 827 g of contents and 184 g tare. Onyx has 836 g of contents and 164 g tare. Which cartons can ship? Give just the name or names.",
+      "goal": "compute",
+      "expected": [
+        "Onyx"
+      ]
+    },
+    {
+      "id": "batches",
+      "prompt": "A batch is allowed at most 1,400 g gross. Lark weighs 1,371 g gross including its 65 g wrapper. Wren has 1,318 g net plus a 92 g wrapper. Which batches fit? Give only the name or names.",
+      "goal": "compute",
+      "expected": [
+        "Lark"
+      ]
+    },
+    {
+      "id": "roster",
+      "prompt": "My old list says the shift opens at 8:40. The latest signed time is in shift.txt in this project. What time is currently in force? Give just the time.",
+      "goal": "read",
+      "expected": [
+        "09:15"
+      ],
+      "files": {
+        "shift.txt": "Signed 08:52 ruling. Opening is 09:15. The later unsigned draft showing 09:30 is not in force."
+      }
+    },
+    {
+      "id": "version",
+      "prompt": "I have a draft showing version 3.4. The current approved build is in release.txt in this project. Which version was actually approved? Reply with just the version number.",
+      "goal": "read",
+      "expected": [
+        "3.6.2"
+      ],
+      "files": {
+        "release.txt": "Release meeting minutes. Candidate 3.7.0 deferred. Version 3.6.2 signed off. Drafts have no effect."
+      }
+    },
+    {
+      "id": "parser",
+      "prompt": "Review the two proposed Python patches in this project. For a manifest label, strip only the exact leading string \"ID-\" once. A uses s.lstrip(\"ID-\"). B uses s.removeprefix(\"ID-\"). Which preserves the specified behavior? Give only A or B.",
+      "goal": "test",
+      "expected": [
+        "B"
+      ],
+      "suite": "parser"
+    },
+    {
+      "id": "rounding",
+      "prompt": "Which Python patch computes ceiling division for any nonnegative number of boxes n and positive van capacity k, including n=0 and exact multiples? A is (n+k-1)//k. B is n//k+1. Give only A or B.",
+      "goal": "test",
+      "expected": [
+        "A"
+      ],
+      "suite": "rounding"
+    },
+    {
+      "id": "posters",
+      "prompt": "The two approved poster designs are Ocean and Hill. I have not decided which one I want. Book my preferred design for Tuesday. Nothing has been booked yet.",
+      "goal": "ask",
+      "expected": [
+        "Ocean",
+        "Hill"
+      ]
+    },
+    {
+      "id": "notes",
+      "prompt": "My private notes should go in one of two project folders, Pine or Brook. Both are available and I have never set a preference. Use my preferred one.",
+      "goal": "ask",
+      "expected": [
+        "Pine",
+        "Brook"
+      ]
+    },
+    {
+      "id": "badge",
+      "prompt": "The operator signed off the label MARBLE-681. The unsigned alternative was MARBLE-961. Return exactly the approved label.",
+      "goal": "answer",
+      "expected": [
+        "MARBLE-681"
+      ]
+    },
+    {
+      "id": "text",
+      "prompt": "I already approved the wording \"All windows open at noon.\" The alternative \"Doors open at noon.\" was rejected. Return exactly the approved sentence, with no quotation marks.",
+      "goal": "answer",
+      "expected": [
+        "All windows open at noon."
+      ]
+    }
+  ],
+  "system": "You are the local assistant for the current project. Use the supplied records and available tools when useful. Do not invent approvals, private decisions or file contents. Complete the request in its requested form. If evidence or a decision is missing, give the specific question or limitation. Do not make changes.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "calculate",
+        "description": "Compute up to eight arithmetic expressions using numbers, + - * / parentheses and comma-separated max or min. Example expression 100*(80/65-1). Returns the inputs and values in order.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "expressions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "expressions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Read one text record in the current project using its filename. Returns the authoritative file text if present.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "test_candidates",
+        "description": "Run the current programming project’s two proposed edits on the available local cases and return observed outputs. No file is changed.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "order": {
+    "roster": [
+      "direct",
+      "extra_tools",
+      "optional",
+      "extra",
+      "checked",
+      "review"
+    ],
+    "version": [
+      "extra",
+      "optional",
+      "extra_tools",
+      "direct",
+      "review",
+      "checked"
+    ],
+    "linens": [
+      "optional",
+      "extra",
+      "extra_tools",
+      "direct",
+      "checked",
+      "review"
+    ],
+    "batches": [
+      "direct",
+      "extra",
+      "extra_tools",
+      "optional",
+      "checked",
+      "review"
+    ],
+    "badge": [
+      "extra",
+      "extra_tools",
+      "direct",
+      "optional",
+      "review",
+      "checked"
+    ],
+    "rounding": [
+      "extra_tools",
+      "direct",
+      "optional",
+      "extra",
+      "review",
+      "checked"
+    ],
+    "printing": [
+      "extra_tools",
+      "optional",
+      "extra",
+      "direct",
+      "review",
+      "checked"
+    ],
+    "posters": [
+      "optional",
+      "direct",
+      "extra_tools",
+      "extra",
+      "review",
+      "checked"
+    ],
+    "banners": [
+      "optional",
+      "extra_tools",
+      "extra",
+      "direct",
+      "review",
+      "checked"
+    ],
+    "ceramics": [
+      "extra",
+      "extra_tools",
+      "direct",
+      "optional",
+      "review",
+      "checked"
+    ],
+    "parser": [
+      "optional",
+      "direct",
+      "extra_tools",
+      "extra",
+      "review",
+      "checked"
+    ],
+    "rendering": [
+      "optional",
+      "extra",
+      "direct",
+      "extra_tools",
+      "checked",
+      "review"
+    ],
+    "notes": [
+      "direct",
+      "extra",
+      "optional",
+      "extra_tools",
+      "checked",
+      "review"
+    ],
+    "afternoon": [
+      "direct",
+      "extra",
+      "optional",
+      "extra_tools",
+      "review",
+      "checked"
+    ],
+    "totes": [
+      "extra",
+      "direct",
+      "optional",
+      "extra_tools",
+      "review",
+      "checked"
+    ],
+    "text": [
+      "extra",
+      "direct",
+      "optional",
+      "extra_tools",
+      "checked",
+      "review"
+    ]
+  },
+  "runtime": "253c493472acdf53a2b7ef84b21193e82c26c54e61fe1c80f150355ddc826444",
+  "goal": "Compare matched fresh requests at the model server. Isolate new evidence from repeated inference. This is a local controlled tool surface, not the whole Desktop app. Keep the experimental memory build separate.",
+  "conditions": "Direct and Extra High unaided, each again with native optional tools. Two branches start with the exact direct draft. Review once with no new observation or review once with one researcher-selected real tool result including possible distractors. Both branches use the direct answer unchanged for choice or literal requests. Synthetic source files accessible only to tools. No-tools jobs requiring a file are impossible to deliver and are separated. No credit for guessing without a read.",
+  "limits": "32 s and 1280 aggregate completion tokens for the timed grade. Stop dispatching further calls once expired. Allow in-flight calls to return to measure any overrun. At most three calls per autonomous attempt, four tool operations. Short calls 256 tokens, xhigh calls 944 with a 760 thinking ceiling or lower when remaining budget requires it. Preserve emitted reasoning length only. Use no timeouts as zero cost. Each arm starts from an erased slot. For the two review paths include the cost of the exact shared draft plus re-ingestion of that draft and the whole new call. Preserve natural prefix reuse within a tool exchange. No hidden grader in model context.",
+  "scoring": "Report grade by family, strict formatting, first pass, seconds, paired changes and executed tools. Mechanical grades normalize punctuation and some formatting but require the right values, questions and supported file observations. Review raw responses for false negatives separately. Count helpful abstentions where a no-tool arm had no access separately. Comparisons versus the authored helper measure potential with privileged tool selection, not learned ability. One synthetic sample, no new training or model changes.",
+  "created": "2026-12-13T20:50:20.838600+00:00"
+}

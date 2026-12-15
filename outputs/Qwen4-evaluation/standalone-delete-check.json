@@ -1,0 +1,156 @@
+{
+  "fixture": "Fresh native daemon confined to its own registered conversation root. All three IDs generated inside the fixture. The Windows lock is a separate process holding the test chat as its working directory. The sibling fixture stayed intact. No personal conversations were opened or deleted.",
+  "pre_fix_os_error": {
+    "code": "EBUSY",
+    "syscall": "rename"
+  },
+  "results": {
+    "original": {
+      "attached": {
+        "http": 200,
+        "removed": 0,
+        "notFound": 0,
+        "fileCleanupPending": 0,
+        "errors": [
+          {
+            "code": "session_busy",
+            "message": "The standalone session is busy."
+          }
+        ]
+      },
+      "detach": {
+        "http": 204,
+        "errors": []
+      },
+      "persistent_windows_cwd": {
+        "http": 200,
+        "removed": 0,
+        "notFound": 0,
+        "fileCleanupPending": 0,
+        "errors": [
+          {
+            "code": "standalone_session_operation_failed",
+            "message": "The standalone session operation failed."
+          }
+        ]
+      },
+      "brief_windows_cwd": {
+        "http": 200,
+        "removed": 0,
+        "notFound": 0,
+        "fileCleanupPending": 0,
+        "errors": [
+          {
+            "code": "standalone_session_operation_failed",
+            "message": "The standalone session operation failed."
+          }
+        ]
+      },
+      "detached": {
+        "http": 200,
+        "removed": 1,
+        "notFound": 0,
+        "fileCleanupPending": 0,
+        "errors": []
+      },
+      "retry": {
+        "http": 200,
+        "removed": 0,
+        "notFound": 1,
+        "fileCleanupPending": 0,
+        "errors": []
+      },
+      "after_restart": {
+        "http": 200,
+        "removed": 1,
+        "notFound": 0,
+        "fileCleanupPending": 0,
+        "errors": []
+      },
+      "archive": {
+        "http": 200,
+        "notFound": 0,
+        "archived": 1,
+        "errors": []
+      },
+      "from_archive": {
+        "http": 200,
+        "removed": 1,
+        "notFound": 0,
+        "fileCleanupPending": 0,
+        "errors": []
+      }
+    },
+    "fixed": {
+      "attached": {
+        "http": 200,
+        "removed": 0,
+        "notFound": 0,
+        "fileCleanupPending": 0,
+        "errors": [
+          {
+            "code": "session_busy",
+            "message": "The standalone session is busy."
+          }
+        ]
+      },
+      "detach": {
+        "http": 204,
+        "errors": []
+      },
+      "persistent_windows_cwd": {
+        "http": 200,
+        "removed": 0,
+        "notFound": 0,
+        "fileCleanupPending": 0,
+        "errors": [
+          {
+            "code": "session_storage_busy",
+            "message": "Windows could not move this chat folder. Close anything using the folder and try deleting the chat again. If it persists, check folder permissions."
+          }
+        ]
+      },
+      "brief_windows_cwd": {
+        "http": 200,
+        "removed": 1,
+        "notFound": 0,
+        "fileCleanupPending": 0,
+        "errors": []
+      },
+      "detached": {
+        "http": 200,
+        "removed": 0,
+        "notFound": 1,
+        "fileCleanupPending": 0,
+        "errors": []
+      },
+      "retry": {
+        "http": 200,
+        "removed": 0,
+        "notFound": 1,
+        "fileCleanupPending": 0,
+        "errors": []
+      },
+      "after_restart": {
+        "http": 200,
+        "removed": 1,
+        "notFound": 0,
+        "fileCleanupPending": 0,
+        "errors": []
+      },
+      "archive": {
+        "http": 200,
+        "notFound": 0,
+        "archived": 1,
+        "errors": []
+      },
+      "from_archive": {
+        "http": 200,
+        "removed": 1,
+        "notFound": 0,
+        "fileCleanupPending": 0,
+        "errors": []
+      }
+    }
+  }
+}

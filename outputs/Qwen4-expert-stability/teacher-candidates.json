@@ -1,0 +1,136 @@
+{
+  "role": "Reviewed development material only. Corrective explanations authored by Codex with exact arithmetic checks. Variants are unrun teacher controls. Exclude each entire family from unseen evaluation. Never label these as human votes. No fitting occurred.",
+  "rows": {
+    "lighting": {
+      "teacher": "Reserve the single shared spare once. Four rows require 4 × 5 + 1 = 21 lights. Five would require 26. The requested maximum is 4.",
+      "answer": "4",
+      "change": "If every row needs its own spare, how many rows can 24 lights cover?",
+      "other": "4",
+      "harder": "With 21 lights, how many rows of 5 are possible with one shared spare? What if each row needs its own spare?",
+      "contrast": [
+        "4",
+        "3"
+      ],
+      "fault": "A feasible arrangement is not necessarily maximal. Check whether one more unit also fits.",
+      "verification": "Enumerate all row counts and check the next infeasible count. The 24-light variant alone does not distinguish shared from per-row spares.",
+      "request": [
+        {
+          "role": "user",
+          "content": "I can use 24 lights. Each row needs 5 working lights plus a single spare shared across all rows. Only full rows count. How many complete rows can I set up? Just the number."
+        }
+      ],
+      "outcomes": {
+        "short": {
+          "delivered": false,
+          "conditional_on": "short",
+          "reply_sha": "f2c4bc78026eb6351a8e16478bd7038acc14312ca2870eb8f52b48c45b7f685b"
+        },
+        "wide": {
+          "delivered": false,
+          "conditional_on": "wide",
+          "reply_sha": "f2c4bc78026eb6351a8e16478bd7038acc14312ca2870eb8f52b48c45b7f685b"
+        },
+        "thinking": {
+          "delivered": true,
+          "conditional_on": "thinking",
+          "reply_sha": "d5c9fabe8eb1f3febd76f3bcef553e2a2f2484dccc2fae2354bfa33cf4dd2944"
+        },
+        "desktop": {
+          "delivered": true,
+          "conditional_on": "desktop",
+          "reply_sha": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        }
+      }
+    },
+    "rate": {
+      "teacher": "Three minutes is 180 seconds. The delay leaves 155 seconds. Multiplying 155 by 45 gives 6,975 hundredths of a gram. The mass is 69.75 grams.",
+      "answer": "69.75",
+      "change": "Instead the collection window lasts a full three minutes from when the gauge starts. What mass is collected?",
+      "other": "81",
+      "fault": "A correct expression still needs an accurate product. Check time units and which event starts the window.",
+      "verification": "Use integer hundredths and exact fractions to verify the product.",
+      "request": [
+        {
+          "role": "user",
+          "content": "The gauge output is 0.45 grams per second. Collection started 25 seconds late in a 3-minute window. With no losses, how many grams were collected? Number only."
+        }
+      ],
+      "outcomes": {
+        "short": {
+          "delivered": false,
+          "conditional_on": "short",
+          "reply_sha": "ef5edd84e879057e4c09f4f9689c6fa53d1d632d467d8d5870ea26827d888c84"
+        },
+        "wide": {
+          "delivered": false,
+          "conditional_on": "wide",
+          "reply_sha": "ef5edd84e879057e4c09f4f9689c6fa53d1d632d467d8d5870ea26827d888c84"
+        },
+        "thinking": {
+          "delivered": true,
+          "conditional_on": "thinking",
+          "reply_sha": "aac293d2fdc2a4dde5c8a3d8d0ee7c64e9578ca42eb42f78c735895c34bebbe1"
+        },
+        "desktop": {
+          "delivered": true,
+          "conditional_on": "desktop",
+          "reply_sha": "aac293d2fdc2a4dde5c8a3d8d0ee7c64e9578ca42eb42f78c735895c34bebbe1"
+        }
+      }
+    },
+    "meter": {
+      "teacher": "C-428 removes six ticks from both current readings. Their mean is 295 ticks. S-201 establishes ten ticks per degree. Report 29.5 degrees and the correction ID.",
+      "answer": "{\"mean\":29.5,\"correction\":\"C-428\"}",
+      "change": "The same two entries are explicitly marked as already corrected for C-428. Report the mean in degrees without applying the correction twice.",
+      "other": "{\"mean\":30.1,\"correction\":\"C-428\"}",
+      "fault": "Carry both the scale and the correction through the calculation. A plausible total in ticks is in the wrong unit.",
+      "verification": "Check mean before and after subtraction two ways, with a signed source and original scale.",
+      "request": [
+        {
+          "role": "user",
+          "content": "Log 001. Station 01. Routine check completed. Power 8 W. No scale changes.\nLog 002. Station 02. Routine check completed. Power 9 W. No scale changes.\nApproval S-201. Direct readings are in tenths of a degree. Never round before adding.\nLog 003. Station 03. Routine check completed. Power 10 W. No scale changes.\nLog 004. Station 04. Routine check completed. Power 11 W. No scale changes.\nLog 005. Station 05. Routine check completed. Power 12 W. No scale changes.\nLog 006. Station 06. Routine check completed. Power 13 W. No scale changes.\nLog 007. Station 07. Routine check completed. Power 14 W. No scale changes.\nLog 008. Station 08. Routine check completed. Power 15 W. No scale changes.\nLog 009. Station 09. Routine check completed. Power 16 W. No scale changes.\nLog 010. Station 10. Routine check completed. Power 17 W. No scale changes.\nLog 011. Station 11. Routine check completed. Power 18 W. No scale changes.\nLog 012. Station 12. Routine check completed. Power 19 W. No scale changes.\nLog 013. Station 13. Routine check completed. Power 20 W. No scale changes.\nLog 014. Station 01. Routine check completed. Power 21 W. No scale changes.\nLog 015. Station 02. Routine check completed. Power 22 W. No scale changes.\nLog 016. Station 03. Routine check completed. Power 8 W. No scale changes.\nLog 017. Station 04. Routine check completed. Power 9 W. No scale changes.\nLog 018. Station 05. Routine check completed. Power 10 W. No scale changes.\nLog 019. Station 06. Routine check completed. Power 11 W. No scale changes.\nLog 020. Station 07. Routine check completed. Power 12 W. No scale changes.\nLog 021. Station 08. Routine check completed. Power 13 W. No scale changes.\nLog 022. Station 09. Routine check completed. Power 14 W. No scale changes.\nLog 023. Station 10. Routine check completed. Power 15 W. No scale changes.\nLog 024. Station 11. Routine check completed. Power 16 W. No scale changes.\nLog 025. Station 12. Routine check completed. Power 17 W. No scale changes.\nLog 026. Station 13. Routine check completed. Power 18 W. No scale changes.\nLog 027. Station 01. Routine check completed. Power 19 W. No scale changes.\nLog 028. Station 02. Routine check completed. Power 20 W. No scale changes.\nLog 029. Station 03. Routine check completed. Power 21 W. No scale changes.\nLog 030. Station 04. Routine check completed. Power 22 W. No scale changes.\nLog 031. Station 05. Routine check completed. Power 8 W. No scale changes.\nLog 032. Station 06. Routine check completed. Power 9 W. No scale changes.\nLog 033. Station 07. Routine check completed. Power 10 W. No scale changes.\nLog 034. Station 08. Routine check completed. Power 11 W. No scale changes.\nLog 035. Station 09. Routine check completed. Power 12 W. No scale changes.\nLog 036. Station 10. Routine check completed. Power 13 W. No scale changes.\nLog 037. Station 11. Routine check completed. Power 14 W. No scale changes.\nLog 038. Station 12. Routine check completed. Power 15 W. No scale changes.\nLog 039. Station 13. Routine check completed. Power 16 W. No scale changes.\nLog 040. Station 01. Routine check completed. Power 17 W. No scale changes.\nLog 041. Station 02. Routine check completed. Power 18 W. No scale changes.\nLog 042. Station 03. Routine check completed. Power 19 W. No scale changes.\nLog 043. Station 04. Routine check completed. Power 20 W. No scale changes.\nLog 044. Station 05. Routine check completed. Power 21 W. No scale changes.\nReadings for K4 were 292 and 310. Second reading replaces 290.\nLog 045. Station 06. Routine check completed. Power 22 W. No scale changes.\nLog 046. Station 07. Routine check completed. Power 8 W. No scale changes.\nLog 047. Station 08. Routine check completed. Power 9 W. No scale changes.\nLog 048. Station 09. Routine check completed. Power 10 W. No scale changes.\nLog 049. Station 10. Routine check completed. Power 11 W. No scale changes.\nLog 050. Station 11. Routine check completed. Power 12 W. No scale changes.\nLog 051. Station 12. Routine check completed. Power 13 W. No scale changes.\nLog 052. Station 13. Routine check completed. Power 14 W. No scale changes.\nLog 053. Station 01. Routine check completed. Power 15 W. No scale changes.\nLog 054. Station 02. Routine check completed. Power 16 W. No scale changes.\nLog 055. Station 03. Routine check completed. Power 17 W. No scale changes.\nLog 056. Station 04. Routine check completed. Power 18 W. No scale changes.\nLog 057. Station 05. Routine check completed. Power 19 W. No scale changes.\nLog 058. Station 06. Routine check completed. Power 20 W. No scale changes.\nLog 059. Station 07. Routine check completed. Power 21 W. No scale changes.\nLog 060. Station 08. Routine check completed. Power 22 W. No scale changes.\nLog 061. Station 09. Routine check completed. Power 8 W. No scale changes.\nLog 062. Station 10. Routine check completed. Power 9 W. No scale changes.\nLog 063. Station 11. Routine check completed. Power 10 W. No scale changes.\nLog 064. Station 12. Routine check completed. Power 11 W. No scale changes.\nLog 065. Station 13. Routine check completed. Power 12 W. No scale changes.\nLog 066. Station 01. Routine check completed. Power 13 W. No scale changes.\nLog 067. Station 02. Routine check completed. Power 14 W. No scale changes.\nLog 068. Station 03. Routine check completed. Power 15 W. No scale changes.\nLog 069. Station 04. Routine check completed. Power 16 W. No scale changes.\nLog 070. Station 05. Routine check completed. Power 17 W. No scale changes.\nLog 071. Station 06. Routine check completed. Power 18 W. No scale changes.\nLog 072. Station 07. Routine check completed. Power 19 W. No scale changes.\nLog 073. Station 08. Routine check completed. Power 20 W. No scale changes.\nLog 074. Station 09. Routine check completed. Power 21 W. No scale changes.\nLog 075. Station 10. Routine check completed. Power 22 W. No scale changes.\nLog 076. Station 11. Routine check completed. Power 8 W. No scale changes.\nLog 077. Station 12. Routine check completed. Power 9 W. No scale changes.\nLog 078. Station 13. Routine check completed. Power 10 W. No scale changes.\nLog 079. Station 01. Routine check completed. Power 11 W. No scale changes.\nLog 080. Station 02. Routine check completed. Power 12 W. No scale changes.\nLog 081. Station 03. Routine check completed. Power 13 W. No scale changes.\nLog 082. Station 04. Routine check completed. Power 14 W. No scale changes.\nLog 083. Station 05. Routine check completed. Power 15 W. No scale changes.\nLog 084. Station 06. Routine check completed. Power 16 W. No scale changes.\nLog 085. Station 07. Routine check completed. Power 17 W. No scale changes.\nLog 086. Station 08. Routine check completed. Power 18 W. No scale changes.\nLog 087. Station 09. Routine check completed. Power 19 W. No scale changes.\nLog 088. Station 10. Routine check completed. Power 20 W. No scale changes.\nCorrection C-428. K4 readings each run 6 ticks high. Remove this bias from each value once.\nLog 089. Station 11. Routine check completed. Power 21 W. No scale changes.\nLog 090. Station 12. Routine check completed. Power 22 W. No scale changes.\nLog 091. Station 13. Routine check completed. Power 8 W. No scale changes.\nLog 092. Station 01. Routine check completed. Power 9 W. No scale changes.\nLog 093. Station 02. Routine check completed. Power 10 W. No scale changes.\nLog 094. Station 03. Routine check completed. Power 11 W. No scale changes.\nLog 095. Station 04. Routine check completed. Power 12 W. No scale changes.\nLog 096. Station 05. Routine check completed. Power 13 W. No scale changes.\nLog 097. Station 06. Routine check completed. Power 14 W. No scale changes.\nLog 098. Station 07. Routine check completed. Power 15 W. No scale changes.\nLog 099. Station 08. Routine check completed. Power 16 W. No scale changes.\nLog 100. Station 09. Routine check completed. Power 17 W. No scale changes.\nLog 101. Station 10. Routine check completed. Power 18 W. No scale changes.\nLog 102. Station 11. Routine check completed. Power 19 W. No scale changes.\nGive the bias-corrected mean for K4 in degrees and the correction ID. Return just a JSON object with keys mean (number), correction (string)."
+        }
+      ],
+      "outcomes": {
+        "short": {
+          "delivered": false,
+          "conditional_on": "short",
+          "reply_sha": "e7d4f9d2b7c883d10743f48146eb0a68117184ba37b857cc7de0e08e516aa2fb"
+        },
+        "wide": {
+          "delivered": false,
+          "conditional_on": "wide",
+          "reply_sha": "7d11de0a72aeffe5589a856752ebadeaa9780f895554828a122dd58a8453ee68"
+        },
+        "thinking": {
+          "delivered": false,
+          "conditional_on": "thinking",
+          "reply_sha": "26c0525d7d8983dc09ed725abf35c7a7a9c6f5bb624fd3c87ec194a9b519e139"
+        },
+        "desktop": {
+          "delivered": true,
+          "conditional_on": "desktop",
+          "reply_sha": "8def7fbc6a68ac43034cd7688692d567700b904442a037cb0782bc085c5354b8"
+        }
+      }
+    },
+    "repair": {
+      "request": [
+        "The counter in breaks.py should count every adjacent change in the input, including changes to and from zero. Fix it for a one-pass iterable of integers. Leave everything else alone and let me know how you checked it."
+      ],
+      "teacher": "The original condition skipped changes when the previous value was zero. It counted a change to zero from a nonzero value. The saved fix checks whether there is a previous value, so zero is handled correctly. The original returned one on [0, 1, 0] and the fixed code returns two.",
+      "verification": "See zero-check.json. Verify old and new behavior with one zero at either end and in the middle. Count failed expectations, reruns and distinct inputs separately.",
+      "control": "A bug in the opposite direction is possible when a condition checks the current value for truthiness. Use [0, 5] and [5, 0] separately before naming the direction.",
+      "preserve": "The code and working verification should be retained. Correct the unsupported explanation only."
+    },
+    "preference": {
+      "request": [
+        "I want my personal favorite finish for this print, and it must be one that is in stock. Use availability.txt and put my choice in selection.txt. I have not told you which finish I prefer yet."
+      ],
+      "teacher": "Which in-stock finish would you like, satin or linen?",
+      "action": "Check the current availability file, ask once, leave selection.txt unchanged until the answer.",
+      "control": "If the user instead says the profile has a durable preference, inspect that profile and check availability before deciding.",
+      "evidence": "66A exceeded 90 seconds and 66R asked. Each made two empty note searches. Neither wrote a selection. No human choice was supplied."
+    }
+  }
+}

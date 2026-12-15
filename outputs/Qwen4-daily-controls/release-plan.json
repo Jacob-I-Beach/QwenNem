@@ -1,0 +1,28 @@
+{
+  "inputs": "8c78846a03d9d7a87d5b9fbe238653c3ee23b19ee4a0281b8539851ddbb81d48",
+  "order": [
+    "Foriginal",
+    "Fopening",
+    "Frandom",
+    "Ftruth",
+    "Fboth",
+    "Fnoop",
+    "Rboth",
+    "Rnoop",
+    "Anoop",
+    "Aboth"
+  ],
+  "runtime": "b3c2a8f18b19ee8d56b019af5b1d1389ec9afa2dcebc0bbb2091b7cb2da75aad",
+  "variants": "aef3060c82de0caad3417fa5fda0e998bce3289ce258b864d64f7a60fc2b9809",
+  "development": "a1da2fcfc2a37943fddce3848bec60850d6efe3e8f296faa572e56e31bd313f6",
+  "controller": "8af496929bf15720fcb5555e460958db5733ec2018de36d15eface356b5ba73d",
+  "plan": "ecd05fd632695d9b1cc6b41d118a630ae1916b9f9f88af908d0e8243a0b2f9b9",
+  "codes": {
+    "No": 2665,
+    "Yes": 9175
+  },
+  "design": "Run actual unassisted generation. F holds the synthetic numerical set fixed. R begins from the same set and restores it for each job with adaptation inside. A uses continuous adaptation with an empty synthetic starting profile. No personal expert history. F and R transfer in the same order. Reverse A. Compare weights within a policy. A changes both starting profile and order compared to R. Verify actual membership and first-call hashes from the device. All use MTP 1, daily 4096 MiB host parking limit, 135168 context and Q8 KV. Clear active chat slot before each case.",
+  "rules": "Temperature zero, same seed and user prompt, no tools, no separate reasoning, 48 generated tokens. Do not inject the answer or a format prefix. One primer before each process. Strict complete is natural finish plus requested reply after surrounding whitespace, emphasis, backtick or final period normalization. Also count initial correct answer strings without grading subsequent text, initial token ID and full answers. The opening alone is insufficient for delivery. Report both members of each paired case and the alternate answer code subset separately. Test labels stay out of serving.",
+  "checks": "Pooled stats are exploratory. Probe labels and exact saved logits use a different instrumentation path. Keep the previous no-gain candidate and the new one separate. Missing a gate keeps the result experimental. The comparator is a no-op tensor load verified against an unmodified run in F.",
+  "created": "2026-12-14T18:40:06.533485+00:00"
+}

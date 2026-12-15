@@ -1,0 +1,78 @@
+[
+  {
+    "id": "sv1-budget-total",
+    "origin": "Codex authored and checked by enumeration and boundary substitution",
+    "family": "sv1-position-budget",
+    "split": "development only",
+    "kind": "contrastive supervised demonstration candidate",
+    "observation": "The session has a total cap of 135,168 tokens and I need 4,096 reserved for the reply. The model allows 131,072 total positions, counting both input and output. Can I keep all 130,000 input tokens, and what is the input ceiling?",
+    "target": "No. The full request needs 134,096 positions. That fits the launch profile but exceeds the model by 3,024. With the full reply reserved, the most input you can keep is 126,976 tokens.",
+    "maximum": 126976,
+    "can_fit": false,
+    "standalone": true,
+    "evidence": [
+      "s02: wrong intermediate calculation on a timed-out, skill-affected run",
+      "s03: correct intermediate computation on a timed-out run",
+      "limit-check.json"
+    ],
+    "provenance": "The input-only premise is a hypothetical control. These two items are related. Neither is a blind vote, a new evaluation project, or a completed student response.",
+    "human_vote": false,
+    "used_for_fit": false
+  },
+  {
+    "id": "sv1-budget-input",
+    "origin": "Codex authored and checked by enumeration and boundary substitution",
+    "family": "sv1-position-budget",
+    "split": "development only",
+    "kind": "contrastive supervised demonstration candidate",
+    "observation": "The session has a total cap of 135,168 tokens and I need 4,096 reserved for the reply. The second limit is an input-only intake limit of 131,072 tokens. There is no additional model-wide position cap. Can I keep all 130,000 input tokens, and what is the input ceiling?",
+    "target": "Yes. The input is within the intake limit. The full request takes 134,096 positions, leaving 1,072 under the session cap. The input ceiling is 131,072 tokens.",
+    "maximum": 131072,
+    "can_fit": true,
+    "standalone": true,
+    "evidence": [
+      "s02: wrong intermediate calculation on a timed-out, skill-affected run",
+      "s03: correct intermediate computation on a timed-out run",
+      "limit-check.json"
+    ],
+    "provenance": "The input-only premise is a hypothetical control. These two items are related. Neither is a blind vote, a new evaluation project, or a completed student response.",
+    "human_vote": false,
+    "used_for_fit": false
+  },
+  {
+    "id": "sv1-keep-recovery",
+    "family": "sv1-kite",
+    "split": "development only",
+    "kind": "preserve existing student behavior",
+    "origin": "Observed tool action in s08. A matched replay of the archive reproduced the return. Condensed user goal and response are teacher authored.",
+    "observation": "Compare S and X for 65 prints of width 215 mm in one tray. Include the empty mass of your choice and whether we can rank feed speed from this evidence.",
+    "prior": {
+      "status": "passages",
+      "title": "Kite studio trays | Series 6",
+      "url": "https://catalog.example.test/studio/kite-v6",
+      "passages": [
+        "Tray specifications Tray Kite S Kite X Kite XL Sheet capacity (sheets) 72 45 100 Max sheet width (mm) 220 298 320"
+      ]
+    },
+    "action": {
+      "name": "mcp__local_workbench__read_source",
+      "arguments": {
+        "url": "https://catalog.example.test/studio/kite-v6",
+        "focus": "empty weight per tray in kg for Kite S, Kite X, Kite XL; any timing or feed-rate data"
+      }
+    },
+    "result": {
+      "status": "passages",
+      "title": "Kite studio trays | Series 6",
+      "url": "https://catalog.example.test/studio/kite-v6",
+      "passages": [
+        "Tray specifications Tray Kite S Kite X Kite XL Sheet capacity (sheets) 72 45 100 Max sheet width (mm) 220 298 320",
+        "Max sheet width (mm) 220 298 320 Tray mass (kg) 1.1 1.7 2.1 Rear feed No Yes Yes Finish White Slate Sand"
+      ]
+    },
+    "target": "Choose Kite S (72 sheets, 220 mm, 1.1 kg). The wider X takes only 45 sheets at up to 298 mm, so the batch needs two loads. These records do not show a feed-speed comparison. [T]",
+    "training_status": "A candidate action example only. Keep observation fields masked. Do not penalize the second read.",
+    "human_vote": false,
+    "used_for_fit": false
+  }
+]

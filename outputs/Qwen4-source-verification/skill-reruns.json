@@ -1,0 +1,773 @@
+[
+  {
+    "id": "c01",
+    "family": "model",
+    "reader": "passage",
+    "state": "lookup",
+    "runtime": "90f21733c8658581cd",
+    "session": "1973101c-1c62-4928-898d-83847caae9df",
+    "normalized_initial_sha256": "be5550868fbc7af7bc59af31f339bcae64fd0ecd2f4b30afaa0c7d048fd0a7b7",
+    "initial_tool_schema_sha256": "91cd6ffbb65702f31b7d2a649d642e616294873e22e8ff433b22b38d46f6a2ee",
+    "initial_payload_sha256": "591a0fb34925feeda2939a8c1850560c1c206b86b5e7eb89a2f341c07fd128fa",
+    "prompt_sha256": "2b9f53afb14e5a0c24b5124981a31f5260dd99eea76e93331fd2b20e2493cd80",
+    "receipt_sha256": "2c251344cb848d07344407b3ff780bcab79387f4a81fca21fa1545e150027d9a",
+    "wall_s": 240.084,
+    "state_native": "cancelled",
+    "completed": false,
+    "asked": false,
+    "changed": [],
+    "game_seen": false,
+    "other_engine_records": 0,
+    "requests": [
+      {
+        "prompt_tokens": 10826,
+        "cached_tokens": 8003,
+        "completion_tokens": 12581,
+        "decode_ms": 215713.2708,
+        "prefill_ms": 5184.0883,
+        "finish": "tool_calls",
+        "sent_s": 0.604,
+        "end_s": 221.536,
+        "effort": "xhigh",
+        "first_visible_delta_s": 217.777,
+        "first_tool_delta_s": 218.362,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 23852,
+        "cached_tokens": 23408,
+        "completion_tokens": 400,
+        "decode_ms": 7184.4713,
+        "prefill_ms": 1466.5852,
+        "finish": "tool_calls",
+        "sent_s": 221.752,
+        "end_s": 230.477,
+        "effort": "xhigh",
+        "first_visible_delta_s": 225.148,
+        "first_tool_delta_s": 225.823,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 5752,
+        "cached_tokens": 2544,
+        "completion_tokens": 28,
+        "decode_ms": 494.7174,
+        "prefill_ms": 4006.1351,
+        "finish": "tool_calls",
+        "sent_s": 230.65,
+        "end_s": 235.181,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 24780,
+        "cached_tokens": 24253,
+        "completion_tokens": 159,
+        "decode_ms": 3285.4375999999997,
+        "prefill_ms": 1532.8481000000002,
+        "finish": "cut",
+        "sent_s": 235.239,
+        "end_s": 240.092,
+        "effort": "xhigh",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "unique cut in request interval"
+      }
+    ],
+    "tool_count": 5,
+    "tools": [
+      {
+        "name": "list_directory",
+        "at_s": 221.629,
+        "args": {
+          "path": "<workspace>"
+        },
+        "id": "call_941_0",
+        "output": "Directory <workspace> is empty."
+      },
+      {
+        "name": "tool_search",
+        "at_s": 221.629,
+        "args": {
+          "query": "select:mcp__local-notes__linked_records,mcp__local-notes__read_note,mcp__local-notes__search_notes"
+        },
+        "id": "call_941_1",
+        "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__linked_records\",\"description\":\"In a local text file containing rows such as [REQ-123], find seed names or identifiers and follow shared record IDs in either direction. Use for cross-referencing orders, amendments, inventories or tickets. Returns supporting rows in document order.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"seeds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"minItems\":1,\"maxItems\":10},\"hops\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":8}},\"required\":[\"name\",\"seeds\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n<function>{\"name\":\"mcp__local-notes__read_note\",\"description\":\"Read a local text note by its exact file name. Use start_line to continue a long note.\",\"parametersJs"
+      },
+      {
+        "name": "search_notes",
+        "at_s": 230.555,
+        "args": {
+          "query": ""
+        },
+        "id": "call_943_0",
+        "output": "{\"matches\": []}"
+      },
+      {
+        "name": "read_source",
+        "at_s": 230.555,
+        "args": {
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "focus": "context length, max position embeddings, sliding window attention, layer counts, audio encoder, modalities"
+        },
+        "id": "call_943_1",
+        "verified_source_return": true,
+        "return": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "passages": [
+            "\"audio_config\": null, \"audio_token_id\": 258881, \"boa_token_id\": 256000, \"boi_token_id\": 255999,",
+            "\"layer_types\": [ \"sliding_attention\", \"sliding_attention\", \"sliding_attention\",",
+            "], \"max_position_embeddings\": 262144, \"model_type\": \"gemma4_text\", \"moe_intermediate_size\": 704,",
+            "}, \"sliding_window\": 1024, \"tie_word_embeddings\": true, \"top_k_experts\": 8,",
+            "\"chunk_size_feed_forward\": 0, \"default_output_length\": 280, \"dtype\": \"bfloat16\", \"global_head_dim\": 72,"
+          ]
+        }
+      },
+      {
+        "name": "read_source",
+        "at_s": 230.555,
+        "args": {
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "focus": "context length, max position embeddings, sliding window attention, layer counts, audio encoder, modalities"
+        },
+        "id": "call_943_2",
+        "verified_source_return": true,
+        "return": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "passages": [
+            "\"hidden_size\": 2880, \"initial_context_length\": 4096, \"initializer_range\": 0.02, \"intermediate_size\": 2880,",
+            "\"intermediate_size\": 2880, \"layer_types\": [ \"sliding_attention\", \"full_attention\",",
+            "], \"max_position_embeddings\": 131072, \"model_type\": \"gpt_oss\", \"num_attention_heads\": 64,",
+            "\"factor\": 32.0, \"original_max_position_embeddings\": 4096, \"rope_type\": \"yarn\", \"truncate\": false",
+            "\"router_aux_loss_coef\": 0.9, \"sliding_window\": 128, \"swiglu_limit\": 7.0, \"tie_word_embeddings\": false,"
+          ]
+        }
+      }
+    ],
+    "source_opens": 2,
+    "first_tool_s": 221.629,
+    "tool_ms_sum": 13916,
+    "first_answer_event_s": 221.629,
+    "last_answer_start_s": null,
+    "final": "",
+    "generated": 13168,
+    "input_noncached": 7002,
+    "prefill_s": 12.19,
+    "decode_s": 226.678
+  },
+  {
+    "id": "c02",
+    "family": "model",
+    "reader": "structured",
+    "state": "lookup",
+    "runtime": "90f21733c8658581cd",
+    "session": "eaeabe72-2fd2-4beb-8aa8-7f414d230b09",
+    "normalized_initial_sha256": "be5550868fbc7af7bc59af31f339bcae64fd0ecd2f4b30afaa0c7d048fd0a7b7",
+    "initial_tool_schema_sha256": "91cd6ffbb65702f31b7d2a649d642e616294873e22e8ff433b22b38d46f6a2ee",
+    "initial_payload_sha256": "795b7738eee2b24ea571524e1db059401d30edf0bb025350df8527b06b04baaf",
+    "prompt_sha256": "2b9f53afb14e5a0c24b5124981a31f5260dd99eea76e93331fd2b20e2493cd80",
+    "receipt_sha256": "9a2aafe587cd40c5ef7ee9c276808a5bfa61e9063d8f1b8738fc6ebac6ced10b",
+    "wall_s": 240.082,
+    "state_native": "cancelled",
+    "completed": false,
+    "asked": false,
+    "changed": [],
+    "game_seen": false,
+    "other_engine_records": 0,
+    "requests": [
+      {
+        "prompt_tokens": 10834,
+        "cached_tokens": 8003,
+        "completion_tokens": 3886,
+        "decode_ms": 67523.6664,
+        "prefill_ms": 4175.982099999999,
+        "finish": "tool_calls",
+        "sent_s": 0.582,
+        "end_s": 72.329,
+        "effort": "xhigh",
+        "first_visible_delta_s": 66.506,
+        "first_tool_delta_s": 67.18,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 15554,
+        "cached_tokens": 14720,
+        "completion_tokens": 1213,
+        "decode_ms": 20995.7363,
+        "prefill_ms": 1747.6704,
+        "finish": "tool_calls",
+        "sent_s": 72.777,
+        "end_s": 95.559,
+        "effort": "xhigh",
+        "first_visible_delta_s": 94.427,
+        "first_tool_delta_s": 95.528,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 5772,
+        "cached_tokens": 2544,
+        "completion_tokens": 28,
+        "decode_ms": 527.7484999999999,
+        "prefill_ms": 3971.2356,
+        "finish": "tool_calls",
+        "sent_s": 95.626,
+        "end_s": 100.138,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 16784,
+        "cached_tokens": 16767,
+        "completion_tokens": 133,
+        "decode_ms": 2539.2201,
+        "prefill_ms": 274.7384,
+        "finish": "tool_calls",
+        "sent_s": 100.183,
+        "end_s": 103.034,
+        "effort": "xhigh",
+        "first_visible_delta_s": 101.617,
+        "first_tool_delta_s": 102.437,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 5847,
+        "cached_tokens": 2544,
+        "completion_tokens": 6,
+        "decode_ms": 179.0718,
+        "prefill_ms": 4001.6007,
+        "finish": "stop",
+        "sent_s": 103.152,
+        "end_s": 107.361,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 5849,
+        "cached_tokens": 2544,
+        "completion_tokens": 6,
+        "decode_ms": 154.6232,
+        "prefill_ms": 3792.1334,
+        "finish": "stop",
+        "sent_s": 107.366,
+        "end_s": 111.326,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 16945,
+        "cached_tokens": 16917,
+        "completion_tokens": 267,
+        "decode_ms": 4828.1626,
+        "prefill_ms": 370.0227,
+        "finish": "tool_calls",
+        "sent_s": 111.373,
+        "end_s": 116.624,
+        "effort": "xhigh",
+        "first_visible_delta_s": 114.054,
+        "first_tool_delta_s": 114.439,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 17254,
+        "cached_tokens": 17212,
+        "completion_tokens": 232,
+        "decode_ms": 4152.549300000001,
+        "prefill_ms": 489.5925,
+        "finish": "tool_calls",
+        "sent_s": 116.731,
+        "end_s": 121.412,
+        "effort": "xhigh",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": 119.326,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 17524,
+        "cached_tokens": 17486,
+        "completion_tokens": 262,
+        "decode_ms": 4896.207,
+        "prefill_ms": 490.7078,
+        "finish": "tool_calls",
+        "sent_s": 121.692,
+        "end_s": 127.114,
+        "effort": "xhigh",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": 126.205,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 18056,
+        "cached_tokens": 17786,
+        "completion_tokens": 357,
+        "decode_ms": 6247.2721,
+        "prefill_ms": 1130.7893,
+        "finish": "tool_calls",
+        "sent_s": 127.544,
+        "end_s": 134.962,
+        "effort": "xhigh",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": 133.473,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 6104,
+        "cached_tokens": 2544,
+        "completion_tokens": 6,
+        "decode_ms": 155.1835,
+        "prefill_ms": 4009.2176999999997,
+        "finish": "stop",
+        "sent_s": 135.125,
+        "end_s": 139.304,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 6104,
+        "cached_tokens": 2544,
+        "completion_tokens": 6,
+        "decode_ms": 155.8225,
+        "prefill_ms": 3952.1322,
+        "finish": "stop",
+        "sent_s": 139.308,
+        "end_s": 143.428,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 18740,
+        "cached_tokens": 18414,
+        "completion_tokens": 52,
+        "decode_ms": 961.1626,
+        "prefill_ms": 1420.6117,
+        "finish": "tool_calls",
+        "sent_s": 143.477,
+        "end_s": 145.895,
+        "effort": "xhigh",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": 145.87,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 6125,
+        "cached_tokens": 2544,
+        "completion_tokens": 6,
+        "decode_ms": 148.4228,
+        "prefill_ms": 4108.6140000000005,
+        "finish": "stop",
+        "sent_s": 145.96,
+        "end_s": 150.23,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 18809,
+        "cached_tokens": 18793,
+        "completion_tokens": 265,
+        "decode_ms": 4819.3944,
+        "prefill_ms": 247.4242,
+        "finish": "tool_calls",
+        "sent_s": 150.272,
+        "end_s": 155.375,
+        "effort": "xhigh",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": 154.817,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 19212,
+        "cached_tokens": 19074,
+        "completion_tokens": 981,
+        "decode_ms": 18386.6046,
+        "prefill_ms": 945.3567,
+        "finish": "tool_calls",
+        "sent_s": 155.602,
+        "end_s": 174.975,
+        "effort": "xhigh",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": 172.763,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 6344,
+        "cached_tokens": 2544,
+        "completion_tokens": 6,
+        "decode_ms": 154.2017,
+        "prefill_ms": 4093.2883,
+        "finish": "stop",
+        "sent_s": 175.14,
+        "end_s": 179.399,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 6344,
+        "cached_tokens": 2544,
+        "completion_tokens": 6,
+        "decode_ms": 154.25050000000002,
+        "prefill_ms": 3889.7641,
+        "finish": "stop",
+        "sent_s": 179.403,
+        "end_s": 183.459,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 6398,
+        "cached_tokens": 2544,
+        "completion_tokens": 28,
+        "decode_ms": 488.0374,
+        "prefill_ms": 3966.1564,
+        "finish": "tool_calls",
+        "sent_s": 183.463,
+        "end_s": 187.931,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 20237,
+        "cached_tokens": 20193,
+        "completion_tokens": 118,
+        "decode_ms": 2097.1863000000003,
+        "prefill_ms": 619.9780000000001,
+        "finish": "tool_calls",
+        "sent_s": 187.979,
+        "end_s": 190.736,
+        "effort": "xhigh",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": 190.223,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 6412,
+        "cached_tokens": 2544,
+        "completion_tokens": 6,
+        "decode_ms": 137.33259999999999,
+        "prefill_ms": 4047.6150000000002,
+        "finish": "stop",
+        "sent_s": 190.855,
+        "end_s": 195.055,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 6412,
+        "cached_tokens": 2544,
+        "completion_tokens": 28,
+        "decode_ms": 438.43120000000005,
+        "prefill_ms": 3975.6875000000005,
+        "finish": "tool_calls",
+        "sent_s": 195.061,
+        "end_s": 199.49,
+        "effort": "none",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 20513,
+        "cached_tokens": 20355,
+        "completion_tokens": 111,
+        "decode_ms": 1955.6259,
+        "prefill_ms": 1152.1153,
+        "finish": "tool_calls",
+        "sent_s": 199.536,
+        "end_s": 202.679,
+        "effort": "xhigh",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": 201.522,
+        "provenance": "matched by time and token counts"
+      },
+      {
+        "prompt_tokens": 20648,
+        "cached_tokens": 20625,
+        "completion_tokens": 2106,
+        "decode_ms": 37075.4406,
+        "prefill_ms": 233.4678,
+        "finish": "cut",
+        "sent_s": 202.775,
+        "end_s": 240.12,
+        "effort": "xhigh",
+        "first_visible_delta_s": null,
+        "first_tool_delta_s": null,
+        "provenance": "unique cut in request interval"
+      }
+    ],
+    "tool_count": 24,
+    "tools": [
+      {
+        "name": "read_source",
+        "at_s": 72.393,
+        "args": {
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "focus": "context length / max position embeddings, sliding window attention, layer counts, audio encoder, modalities"
+        },
+        "id": "call_948_0",
+        "verified_source_return": true,
+        "return": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "passages": [
+            "model_type = \"gemma4\"",
+            "architectures = [\"Gemma4ForConditionalGeneration\"]",
+            "audio_config = null",
+            "vision_config = object present",
+            "text_config.max_position_embeddings = 262144",
+            "text_config.num_hidden_layers = 30",
+            "text_config.sliding_window = 1024",
+            "text_config.layer_types, count over all 30 entries = {\"full_attention\": 5, \"sliding_attention\": 25}"
+          ]
+        }
+      },
+      {
+        "name": "read_source",
+        "at_s": 72.393,
+        "args": {
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "focus": "context length / max position embeddings, sliding window attention, layer counts, modalities"
+        },
+        "id": "call_948_1",
+        "verified_source_return": true,
+        "return": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "passages": [
+            "model_type = \"gpt_oss\"",
+            "architectures = [\"GptOssForCausalLM\"]",
+            "audio_config = field absent",
+            "vision_config = field absent",
+            "max_position_embeddings = 131072",
+            "num_hidden_layers = 24",
+            "sliding_window = 128",
+            "layer_types, count over all 24 entries = {\"full_attention\": 12, \"sliding_attention\": 12}"
+          ]
+        }
+      },
+      {
+        "name": "workspace_inventory",
+        "at_s": 72.393,
+        "args": {},
+        "id": "call_948_2",
+        "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": []}"
+      },
+      {
+        "name": "tool_search",
+        "at_s": 72.393,
+        "args": {
+          "query": "select:mcp__local-notes__search_notes,mcp__local-notes__read_note,mcp__local-notes__linked_records"
+        },
+        "id": "call_948_3",
+        "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n<function>{\"name\":\"mcp__local-notes__read_note\",\"description\":\"Read a local text note by its exact file name. Use start_line to continue a long note.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"start_line\":{\"type\":\"integer\",\"minimum\":1}},\"required\":[\"name\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n<function>{\"name\":\"mcp__local-notes__linke"
+      },
+      {
+        "name": "search_notes",
+        "at_s": 95.619,
+        "args": {
+          "query": ""
+        },
+        "id": "call_950_0",
+        "output": "{\"matches\": []}"
+      },
+      {
+        "name": "search_notes",
+        "at_s": 103.123,
+        "args": {
+          "query": "gemma"
+        },
+        "id": "call_952_0",
+        "output": "{\"matches\": []}"
+      },
+      {
+        "name": "search_notes",
+        "at_s": 103.123,
+        "args": {
+          "query": "gpt-oss"
+        },
+        "id": "call_952_1",
+        "output": "{\"matches\": []}"
+      },
+      {
+        "name": "list_directory",
+        "at_s": 116.712,
+        "args": {
+          "path": "<fixture>"
+        },
+        "id": "call_955_0"
+      },
+      {
+        "name": "list_directory",
+        "at_s": 116.712,
+        "args": {
+          "path": "<project>"
+        },
+        "id": "call_955_1"
+      },
+      {
+        "name": "workspace_inventory",
+        "at_s": 121.5,
+        "args": {
+          "directory": "<project>"
+        },
+        "id": "call_956_0"
+      },
+      {
+        "name": "glob",
+        "at_s": 121.5,
+        "args": {
+          "pattern": "**/*",
+          "path": "<project>"
+        },
+        "id": "call_956_1"
+      },
+      {
+        "name": "workspace_inventory",
+        "at_s": 127.216,
+        "args": {
+          "name_contains": "index"
+        },
+        "id": "call_957_0",
+        "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": []}"
+      },
+      {
+        "name": "workspace_inventory",
+        "at_s": 127.216,
+        "args": {
+          "name_contains": "doc"
+        },
+        "id": "call_957_1",
+        "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": []}"
+      },
+      {
+        "name": "search_notes",
+        "at_s": 135.093,
+        "args": {
+          "query": "family"
+        },
+        "id": "call_958_0",
+        "output": "{\"matches\": []}"
+      },
+      {
+        "name": "search_notes",
+        "at_s": 135.093,
+        "args": {
+          "query": "attention"
+        },
+        "id": "call_958_1",
+        "output": "{\"matches\": []}"
+      },
+      {
+        "name": "tool_search",
+        "at_s": 135.093,
+        "args": {
+          "query": "select:mcp__workspace_checks__list_checks,mcp__workspace_checks__check_artifact,mcp__workspace_checks__review_claim"
+        },
+        "id": "call_958_2",
+        "output": "<functions>\n<function>{\"name\":\"mcp__workspace_checks__list_checks\",\"description\":\"List the registered local projects, target files and checks available in this workspace.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{},\"required\":[],\"additionalProperties\":false},\"serverName\":\"workspace_checks\"}</function>\n<function>{\"name\":\"mcp__workspace_checks__check_artifact\",\"description\":\"Check a registered project's current file. Python examples execute in a WASI guest. Research reports are checked for schema, quotation and arithmetic. Returns exact file hashes and observed failures. Use before reporting a change complete.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"project\":{\"type\":\"string\"}},\"required\":[\"project\"],\"additionalProperties\":false},\"serverName\":\"workspace_checks\"}</"
+      },
+      {
+        "name": "list_checks",
+        "at_s": 146.004,
+        "args": {},
+        "id": "call_961_0",
+        "output": "{\"checks\": []}"
+      },
+      {
+        "name": "workspace_inventory",
+        "at_s": 155.512,
+        "args": {
+          "directory": ".",
+          "name_contains": "."
+        },
+        "id": "call_963_0",
+        "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": []}"
+      },
+      {
+        "name": "search_notes",
+        "at_s": 175.099,
+        "args": {
+          "query": "128K"
+        },
+        "id": "call_964_0",
+        "output": "{\"matches\": []}"
+      },
+      {
+        "name": "search_notes",
+        "at_s": 175.099,
+        "args": {
+          "query": "256K"
+        },
+        "id": "call_964_1",
+        "output": "{\"matches\": []}"
+      },
+      {
+        "name": "read_note",
+        "at_s": 175.099,
+        "args": {
+          "name": "conversation-8e649701d31f3ccf3453819a1f87eb9ccc85fdcdf235b579d47534a187fb6c39"
+        },
+        "id": "call_964_2"
+      },
+      {
+        "name": "read_note",
+        "at_s": 190.867,
+        "args": {
+          "name": "index.md"
+        },
+        "id": "call_968_0"
+      },
+      {
+        "name": "read_note",
+        "at_s": 190.867,
+        "args": {
+          "name": "project.md"
+        },
+        "id": "call_968_1"
+      },
+      {
+        "name": "list_directory",
+        "at_s": 202.751,
+        "args": {
+          "path": "<fixture>\\blank-notes"
+        },
+        "id": "call_971_0"
+      }
+    ],
+    "source_opens": 2,
+    "first_tool_s": 72.393,
+    "tool_ms_sum": 107192,
+    "first_answer_event_s": 72.393,
+    "last_answer_start_s": null,
+    "final": "",
+    "generated": 10115,
+    "input_noncached": 44492,
+    "prefill_s": 57.106,
+    "decode_s": 179.171
+  }
+]

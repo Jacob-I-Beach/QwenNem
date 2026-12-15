@@ -1,0 +1,157 @@
+{
+  "catalog": {
+    "projects": [
+      {
+        "project": "occupancy-lab",
+        "kind": "python",
+        "target": "solution.py"
+      },
+      {
+        "project": "studio-source-lab",
+        "kind": "citations",
+        "target": "finding.json"
+      }
+    ]
+  },
+  "fixed_code": {
+    "project": "occupancy-lab",
+    "target": "solution.py",
+    "artifact_sha256": "4352f32a48c8473b86cbe7e53c26dbe54a93351fbe660488127c100312865678",
+    "contract_sha256": "9aeddee65219eeee3a73eff3be7fc98f5e069a61385b6b60220d83a476d52cde",
+    "kind": "python",
+    "result": {
+      "pass": true,
+      "passed": 16,
+      "total": 16,
+      "first_failed_case": null,
+      "error": "",
+      "examples": []
+    },
+    "scope": "Registered examples and any requested input-preservation checks."
+  },
+  "faulty_code": {
+    "project": "occupancy-lab",
+    "target": "solution.py",
+    "artifact_sha256": "8f76dc3436d05ee17f9ca0a45630ad7750b8cb9ae49e7fbb89b60a9da8b0807f",
+    "contract_sha256": "9aeddee65219eeee3a73eff3be7fc98f5e069a61385b6b60220d83a476d52cde",
+    "kind": "python",
+    "result": {
+      "pass": false,
+      "passed": 10,
+      "total": 16,
+      "first_failed_case": 4,
+      "error": "wrong value",
+      "examples": [
+        {
+          "input": [
+            0,
+            10,
+            [
+              [
+                1,
+                6,
+                "occupied"
+              ],
+              [
+                4,
+                8,
+                "occupied"
+              ],
+              [
+                33,
+                39,
+                "occupied"
+              ]
+            ]
+          ],
+          "expected": 7,
+          "observed": {
+            "value": -16
+          }
+        },
+        {
+          "input": [
+            0,
+            10,
+            [
+              [
+                1,
+                6,
+                "occupied"
+              ],
+              [
+                4,
+                8,
+                "occupied"
+              ],
+              [
+                -17,
+                -9,
+                "turnaround"
+              ],
+              [
+                1,
+                6,
+                "occupied"
+              ],
+              [
+                4,
+                8,
+                "occupied"
+              ]
+            ]
+          ],
+          "expected": 7,
+          "observed": {
+            "value": -2
+          }
+        }
+      ]
+    },
+    "scope": "Registered examples and any requested input-preservation checks."
+  },
+  "cited_report": {
+    "project": "studio-source-lab",
+    "target": "finding.json",
+    "artifact_sha256": "496142fc357549379e56560654f429804ac503d99f4d03cfb114f99f7ff2bf3d",
+    "contract_sha256": "2868fc5f52d3e8f7cae3fa1f4c9491559143f316940bfa5a694bab2d4e11c40c",
+    "kind": "citations",
+    "result": {
+      "pass": true,
+      "problems": []
+    },
+    "sources_sha256": "d49e372e5809dc482fdab243bf3963043fb51eea19de4b29113d84bddb61a42e",
+    "scope": "Fields, quote occurrence and arithmetic. Source authority, applicability and missing evidence require a content review."
+  },
+  "web_mcp": {
+    "occupancy-lab": {
+      "project": "occupancy-lab",
+      "target": "solution.py",
+      "artifact_sha256": "4352f32a48c8473b86cbe7e53c26dbe54a93351fbe660488127c100312865678",
+      "contract_sha256": "9aeddee65219eeee3a73eff3be7fc98f5e069a61385b6b60220d83a476d52cde",
+      "kind": "python",
+      "result": {
+        "pass": true,
+        "passed": 16,
+        "total": 16,
+        "first_failed_case": null,
+        "error": "",
+        "examples": []
+      },
+      "scope": "Registered examples and any requested input-preservation checks."
+    },
+    "studio-source-lab": {
+      "project": "studio-source-lab",
+      "target": "finding.json",
+      "artifact_sha256": "496142fc357549379e56560654f429804ac503d99f4d03cfb114f99f7ff2bf3d",
+      "contract_sha256": "2868fc5f52d3e8f7cae3fa1f4c9491559143f316940bfa5a694bab2d4e11c40c",
+      "kind": "citations",
+      "result": {
+        "pass": true,
+        "problems": []
+      },
+      "sources_sha256": "d49e372e5809dc482fdab243bf3963043fb51eea19de4b29113d84bddb61a42e",
+      "scope": "Fields, quote occurrence and arithmetic. Source authority, applicability and missing evidence require a content review."
+    }
+  }
+}

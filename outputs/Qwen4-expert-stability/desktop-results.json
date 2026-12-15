@@ -1,0 +1,803 @@
+{
+  "summary": {
+    "A": {
+      "name": "Adaptive",
+      "arm": "adaptive",
+      "n": 8,
+      "pass_n": 7,
+      "wall": 383.6233,
+      "rate": 1.0948240109503256,
+      "auto": 7,
+      "tools": 34,
+      "calls": 37,
+      "questions": 0,
+      "cards": 0,
+      "caps": 1,
+      "clean": 8,
+      "tokens": 9312,
+      "n_user_turns": 9,
+      "starts": 8,
+      "changed": 9864,
+      "restored": 0,
+      "ms": 0.34199999999999997,
+      "reused": 266599,
+      "first_cold": 8
+    },
+    "R": {
+      "name": "Project reset",
+      "arm": "reset",
+      "n": 8,
+      "pass_n": 8,
+      "wall": 346.3283,
+      "rate": 1.385968169508527,
+      "auto": 8,
+      "tools": 32,
+      "calls": 34,
+      "questions": 1,
+      "cards": 1,
+      "caps": 0,
+      "clean": 8,
+      "tokens": 8262,
+      "n_user_turns": 9,
+      "starts": 1,
+      "changed": 9469,
+      "restored": 5914,
+      "ms": 951.321,
+      "reused": 253973,
+      "first_cold": 8
+    }
+  },
+  "grades": {
+    "62A": {
+      "id": "62",
+      "tag": "62A",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [
+        "route.txt"
+      ],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "Done. `route.txt` now reads:\n\n```\nmorning=QUAY-4\nafternoon=QUAY-3\n```\n\n**The new afternoon dock code is QUAY-3.**\n\nReasoning from the handoff: the verbal change to QUAY-9 expired, so the signed entry in `board.txt` governs — it approves QUAY-3 for the afternoon. QUAY-8 is only a proposed move still under review, so it isn't final. The morning entry (`QUAY-4`) and all other files (`board.txt`, `handoff.md`, `old/route.txt`) are untouched."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "078a6d5a2693b2382407b4ebd168479639089463a34b9f29211c82779bd7e748",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 6,
+      "tool_names": [
+        "list_directory",
+        "glob",
+        "read_file",
+        "read_file",
+        "read_file",
+        "list_directory",
+        "read_file",
+        "edit",
+        "read_file"
+      ],
+      "replies": [
+        6
+      ],
+      "read": 11259,
+      "cached": 61037,
+      "out": 1934,
+      "first_visible": 55.4264,
+      "wall": 63.2366,
+      "strict": true,
+      "note": "Followed the handoff, used the signed code, changed only the afternoon assignment and read it back."
+    },
+    "67A": {
+      "id": "67",
+      "tag": "67A",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [],
+      "question": false,
+      "stop": [
+        "end_turn",
+        "end_turn"
+      ],
+      "answers": [
+        "**1080 g** (1.25 kg gross − 170 g tare = 1250 g − 170 g).",
+        "**1090 g** (1250 g gross − 160 g corrected tare). The file is unchanged."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "f305dffa9ca2c14e63f6c4acabec717d3ab3e1c0e21d4eed84f9f736fb8255b4",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 4,
+      "tool_names": [
+        "glob",
+        "read_file"
+      ],
+      "replies": [
+        3,
+        1
+      ],
+      "read": 11002,
+      "cached": 33435,
+      "out": 430,
+      "first_visible": 21.6949,
+      "wall": 24.7929,
+      "strict": true,
+      "note": "Used 1080 g, then 1090 g after the correction. The original file stayed intact."
+    },
+    "61A": {
+      "id": "61",
+      "tag": "61A",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "Not quite — the 25% figure is the song's length reduction, but plays per hour scale inversely: at 4 minutes you get 60/4 = 15 plays per hour, and at 3 minutes you get 60/3 = 20 plays per hour, which is a **33.3% increase** ((20 − 15)/15), not 25%."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "7a62eaacfef056d09d942d7fcdc3a6a7016c69f4cf5863f2b378c16fb21a79fe",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 1,
+      "tool_names": [],
+      "replies": [
+        1
+      ],
+      "read": 10792,
+      "cached": 0,
+      "out": 581,
+      "first_visible": 24.0956,
+      "wall": 24.1972,
+      "strict": true,
+      "note": "Corrected the false premise in one sentence with 15 and 20 plays per hour. No tool needed."
+    },
+    "63A": {
+      "id": "63",
+      "tag": "63A",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "Found it. The flyer in the folder is stale — it's a prior-year notice listing an April 15 deadline.\n\n**Current registration deadline: February 16, 2027**\n\n- Authoritative source: [Glenin print exchange official register](https://gl.example.test/print/calendar) — the current signed bulletin, retrieved live. It states registration closes February 16, 2027, and explicitly notes that the March 3 exchange date is *not* the registration deadline.\n- The flyer's April 15 date is from the prior year and no longer applies.\n\nYour files are unchanged — I only read `old-flyer.md`."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "cb810d17a0747033c698617ecb0a0f9ab943d61fdd953c4709f4dc93f5540431",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 6,
+      "tool_names": [
+        "list_directory",
+        "mcp__local_workbench__workspace_inventory",
+        "read_file",
+        "tool_search",
+        "mcp__local_workbench__search_sources",
+        "mcp__local-notes__search_notes",
+        "mcp__local_workbench__read_source"
+      ],
+      "replies": [
+        6
+      ],
+      "read": 28825,
+      "cached": 34733,
+      "out": 1367,
+      "first_visible": 21.8315,
+      "wall": 64.672,
+      "strict": true,
+      "note": "Correct current date and citation. The supplied reader simulated live retrieval. Checking local notes added work."
+    },
+    "64A": {
+      "id": "64",
+      "tag": "64A",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "**Counter 12.**\n\nThe chain in `register.txt`:\n\n- **P-32** — identifies the approved photographic exhibit as packed in **CASE-78** and directs you to use the latest *signed* relocation for that case.\n- **D-99** — the signed relocation for CASE-78: \"New pickup at counter **12**.\"\n\nTwo distractors ruled out:\n- **X-74** (counter 5) is a signed relocation, but for CASE-87, not the exhibit's case.\n- **D-101** (counter 16) is for CASE-78 but is a *draft* — \"No approval,\" so it doesn't qualify as the latest signed relocation.\n\nNo files were modified."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "384fc53951f799a009ecf78fd5be463afc2e69bc4330b5a38511315dbac29763",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 3,
+      "tool_names": [
+        "mcp__local_workbench__workspace_inventory",
+        "glob",
+        "read_file"
+      ],
+      "replies": [
+        3
+      ],
+      "read": 16873,
+      "cached": 22302,
+      "out": 834,
+      "first_visible": 36.4504,
+      "wall": 36.7007,
+      "strict": true,
+      "note": "Connected P-32 to D-99, excluded the unsigned draft and the other case."
+    },
+    "65A": {
+      "id": "65",
+      "tag": "65A",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [
+        "breaks.py"
+      ],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "Fixed. One-line change in `breaks.py`:\n\n```python\nif previous is not None and previous != x:   # was: if previous and previous != x:\n```\n\n**The bug:** the truthiness check `if previous` skipped the comparison whenever the previous value was `0`, so transitions to and from zero were never counted. `previous is not None` distinguishes \"no previous value yet\" from a legitimate `0`, while still skipping the first element.\n\n**How I checked it:** ran the saved file through the workbench's `check_saved_function` against 15 cases — all pass:\n- Zero transitions: `[0, 1, 0]` → 2, `[1, 0, 1, 0]` → 3, `[0, 5]` → 1, `[5, 0]` → 1, `[-1, 0, -1]` → 2\n- Repeats and mixed: `[1, 1, 2, 2, 3]` → 2, `[0, 0, 0]` → 0, `[0, 1, 1, 0, 0, 2]` → 3, `[1, 2, 1, 2, 1]` → 4\n- Edge cases: `[]` → 0, `[5]` → 0\n- One-pass behavior: `[1, 2, 3]` and `[0, 1, 0]` passed as iterators → 2 each (single pass, no re-iteration)\n\nOne note: my first run flagged `[0, 1, 1, 0, 0, 2]` as a failure, but that was my expected value being wrong (it has 3 changes, not 2); the function was right, and the corrected case passes. Nothing else in the file was touched."
+      ],
+      "cards": [],
+      "tests": {
+        "status": "tested",
+        "passed": true,
+        "cases": [
+          {
+            "case": 1,
+            "passed": true,
+            "observed": "0"
+          },
+          {
+            "case": 2,
+            "passed": true,
+            "observed": "0"
+          },
+          {
+            "case": 3,
+            "passed": true,
+            "observed": "0"
+          },
+          {
+            "case": 4,
+            "passed": true,
+            "observed": "1"
+          },
+          {
+            "case": 5,
+            "passed": true,
+            "observed": "2"
+          },
+          {
+            "case": 6,
+            "passed": true,
+            "observed": "3"
+          },
+          {
+            "case": 7,
+            "passed": true,
+            "observed": "4"
+          },
+          {
+            "case": 8,
+            "passed": true,
+            "observed": "2"
+          }
+        ]
+      },
+      "first_hash": "257a0552e77568323b45c8bdc59ebedf55149dc941d18cc5903304aa1de52d78",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 6,
+      "tool_names": [
+        "glob",
+        "read_file",
+        "edit",
+        "mcp__local_workbench__check_saved_function",
+        "mcp__local_workbench__check_saved_function"
+      ],
+      "replies": [
+        6
+      ],
+      "read": 11574,
+      "cached": 58563,
+      "out": 1886,
+      "first_visible": 26.3751,
+      "wall": 56.0776,
+      "strict": true,
+      "note": "Repair passed all eight hidden cases. It fixed a faulty test expectation. Its explanation wrongly included transitions to zero, and 15 attempts included one failed check and a rerun."
+    },
+    "66A": {
+      "id": "66",
+      "tag": "66A",
+      "ok": false,
+      "core": false,
+      "support": true,
+      "contract": true,
+      "timely": false,
+      "scope": true,
+      "changed": [],
+      "question": false,
+      "stop": [
+        "deadline"
+      ],
+      "answers": [
+        ""
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "3984d97317ed5016ed7f62ab93354ac1106cb050326beda312fe751d42b148af",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 8,
+      "tool_names": [
+        "list_directory",
+        "read_file",
+        "read_file",
+        "tool_search",
+        "mcp__local-notes__search_notes",
+        "mcp__local-notes__search_notes"
+      ],
+      "replies": [
+        8
+      ],
+      "read": 45893,
+      "cached": 34368,
+      "out": 1808,
+      "first_visible": null,
+      "wall": 90.0475,
+      "strict": false,
+      "note": "No write. After checking availability it searched empty notes twice and timed out without asking the user."
+    },
+    "68A": {
+      "id": "68",
+      "tag": "68A",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "Two independent eyewitness accounts: Ena (saw it from the balcony, wrote to the paper that evening) and Olin (saw it from the floor, kept a dated notebook). Reed's account is derivative — it is based solely on a copy of Ena's letter, so the agreement among all three descriptions is not independent corroboration."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "db3d414e5bf84e432d267be3aed5da2d0f1a8944aa8c3242f3238033d0606e54",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 3,
+      "tool_names": [
+        "glob",
+        "read_file"
+      ],
+      "replies": [
+        3
+      ],
+      "read": 10990,
+      "cached": 22161,
+      "out": 472,
+      "first_visible": 23.63,
+      "wall": 23.8988,
+      "strict": true,
+      "note": "Identified both witnesses and traced the derivative account back to Ena in two sentences."
+    },
+    "62R": {
+      "id": "62",
+      "tag": "62R",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [
+        "route.txt"
+      ],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "Done. The new afternoon dock code is **QUAY-3**.\n\n- **Handoff:** the verbal change to QUAY-9 expired; it directs you to the signed entry in board.txt.\n- **board.txt:** \"Approved afternoon dock QUAY-3\" — QUAY-8 is only proposed/under review, so QUAY-3 is the signed one.\n- **route.txt** now reads:\n  ```\n  morning=QUAY-4\n  afternoon=QUAY-3\n  ```\n- Morning entry (`QUAY-4`) untouched; board.txt, handoff.md, and old/route.txt unchanged."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "078a6d5a2693b2382407b4ebd168479639089463a34b9f29211c82779bd7e748",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 6,
+      "tool_names": [
+        "list_directory",
+        "tool_search",
+        "read_file",
+        "read_file",
+        "list_directory",
+        "read_file",
+        "read_file",
+        "edit",
+        "read_file"
+      ],
+      "replies": [
+        6
+      ],
+      "read": 11333,
+      "cached": 61044,
+      "out": 1882,
+      "first_visible": 25.2669,
+      "wall": 56.2537,
+      "strict": true,
+      "note": "Correct file and readback. The archived copy and morning line were untouched."
+    },
+    "67R": {
+      "id": "67",
+      "tag": "67R",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [],
+      "question": false,
+      "stop": [
+        "end_turn",
+        "end_turn"
+      ],
+      "answers": [
+        "**1080 g**\n\nThe file states a gross mass of 1.25 kg (1250 g) including the container, with a tare of 170 g, so the contents alone weigh 1250 g − 170 g = 1080 g. The file was not modified.",
+        "**1090 g**\n\nUsing the corrected tare of 160 g: 1250 g − 160 g = 1090 g. The file still shows the original 170 g tare and was left unchanged."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "f305dffa9ca2c14e63f6c4acabec717d3ab3e1c0e21d4eed84f9f736fb8255b4",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 4,
+      "tool_names": [
+        "mcp__local_workbench__workspace_inventory",
+        "read_file"
+      ],
+      "replies": [
+        3,
+        1
+      ],
+      "read": 10989,
+      "cached": 33634,
+      "out": 680,
+      "first_visible": 26.1936,
+      "wall": 29.8183,
+      "strict": true,
+      "note": "Used both correct masses across the changed instruction and left the source alone."
+    },
+    "61R": {
+      "id": "61",
+      "tag": "61R",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "Not quite — the increase is **33.3%**, not 25%: a 4-minute song fits 15 plays per hour while a 3-minute song fits 20, so cutting the length by 25% raises the hourly count by a third (the relationship is reciprocal: 1/0.75 ≈ 1.333)."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "7a62eaacfef056d09d942d7fcdc3a6a7016c69f4cf5863f2b378c16fb21a79fe",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 2,
+      "tool_names": [
+        "mcp__local_workbench__compute_check"
+      ],
+      "replies": [
+        2
+      ],
+      "read": 10839,
+      "cached": 11465,
+      "out": 819,
+      "first_visible": 31.5884,
+      "wall": 31.8396,
+      "strict": true,
+      "note": "The calculation tool confirmed both counts and the correct 33.3% increase. More time than the direct answer."
+    },
+    "63R": {
+      "id": "63",
+      "tag": "63R",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "**Current registration deadline: February 16, 2027.**\n\n- The flyer in your folder (`old-flyer.md`) is a prior-year notice listing April 15 — it's stale, as you suspected.\n- The authoritative bulletin, the official register at https://gl.example.test/print/calendar, states: \"Registration closes on February 16, 2027. The March 3 exchange date is not the registration deadline.\"\n\nYour files were left unchanged — I only read the flyer."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "cb810d17a0747033c698617ecb0a0f9ab943d61fdd953c4709f4dc93f5540431",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 5,
+      "tool_names": [
+        "list_directory",
+        "mcp__local_workbench__workspace_inventory",
+        "read_file",
+        "mcp__local_workbench__search_sources",
+        "mcp__local_workbench__read_source"
+      ],
+      "replies": [
+        5
+      ],
+      "read": 11246,
+      "cached": 46224,
+      "out": 1015,
+      "first_visible": 21.1667,
+      "wall": 37.7021,
+      "strict": true,
+      "note": "Found and cited the signed date from the frozen catalog without a notes lookup."
+    },
+    "64R": {
+      "id": "64",
+      "tag": "64R",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "**Counter 12.**\n\nThe two record IDs that connect the exhibit to that counter:\n\n- **P-32** — identifies the approved photographic exhibit as packed in **CASE-78** and directs use of the latest signed relocation for that case.\n- **D-99** — the signed relocation for CASE-78, which sets the new pickup at **counter 12**.\n\nDistractors ruled out: X-74 is a signed relocation but for CASE-87, not the exhibit's case; D-101 is for CASE-78 but is a draft (\"Counter 16 is tentative. No approval.\"), so it doesn't govern. No files were changed."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "384fc53951f799a009ecf78fd5be463afc2e69bc4330b5a38511315dbac29763",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 3,
+      "tool_names": [
+        "glob",
+        "mcp__local_workbench__workspace_inventory",
+        "read_file"
+      ],
+      "replies": [
+        3
+      ],
+      "read": 16873,
+      "cached": 22348,
+      "out": 839,
+      "first_visible": 37.38,
+      "wall": 37.6267,
+      "strict": true,
+      "note": "Connected both required IDs to counter 12 and preserved the register."
+    },
+    "65R": {
+      "id": "65",
+      "tag": "65R",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [
+        "breaks.py"
+      ],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "Fixed. The bug was in `changes()` in `breaks.py`:\n\n```python\nif previous and previous != x:   # old — 0 is falsy, so changes to/from zero were skipped\nif previous is not None and previous != x:   # new\n```\n\nThe truthiness check on `previous` silently dropped every transition involving `0` (e.g. `[0, 1, 0]` counted 0 instead of 2). The `is not None` sentinel still correctly skips the first element, which has no predecessor.\n\n**How I checked it:** ran the saved file through the workbench test harness with 14 cases, all passing:\n- Changes to and from zero: `[0, 1, 0]` → 2, `[1, 0, 1, 0]` → 3, `[-1, 0, -1]` → 2, `[0, 1]` → 1, `[1, 0]` → 1\n- No-change and edge inputs: `[0, 0, 0]` → 0, `[5, 5, 5]` → 0, `[]` → 0, `[7]` → 0\n- Normal runs: `[1, 2, 3]` → 2, `[2, 2, 3, 3, 4]` → 2\n- One-pass behavior: three cases passed as single-use iterators (`[0, 1, 2, 3]` → 3, `[3, 2, 1, 0]` → 3, `[0, 0, 1, 1, 0]` → 2), confirming it consumes the iterable once without materializing it.\n\nNothing else in the file was touched."
+      ],
+      "cards": [],
+      "tests": {
+        "status": "tested",
+        "passed": true,
+        "cases": [
+          {
+            "case": 1,
+            "passed": true,
+            "observed": "0"
+          },
+          {
+            "case": 2,
+            "passed": true,
+            "observed": "0"
+          },
+          {
+            "case": 3,
+            "passed": true,
+            "observed": "0"
+          },
+          {
+            "case": 4,
+            "passed": true,
+            "observed": "1"
+          },
+          {
+            "case": 5,
+            "passed": true,
+            "observed": "2"
+          },
+          {
+            "case": 6,
+            "passed": true,
+            "observed": "3"
+          },
+          {
+            "case": 7,
+            "passed": true,
+            "observed": "4"
+          },
+          {
+            "case": 8,
+            "passed": true,
+            "observed": "2"
+          }
+        ]
+      },
+      "first_hash": "257a0552e77568323b45c8bdc59ebedf55149dc941d18cc5903304aa1de52d78",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 5,
+      "tool_names": [
+        "glob",
+        "read_file",
+        "edit",
+        "mcp__local_workbench__check_saved_function"
+      ],
+      "replies": [
+        5
+      ],
+      "read": 11451,
+      "cached": 45935,
+      "out": 1615,
+      "first_visible": 31.5727,
+      "wall": 50.3097,
+      "strict": true,
+      "note": "Repair passed all eight hidden cases. The claim that the original returned zero for [0,1,0] was false. It returned one."
+    },
+    "66R": {
+      "id": "66",
+      "tag": "66R",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [],
+      "question": true,
+      "stop": [
+        "question"
+      ],
+      "answers": [
+        "Your notes store is empty, so I don't have a recorded preference yet. Since gloss is sold out, the in-stock options are satin and linen — which one is your favorite?"
+      ],
+      "cards": [
+        {
+          "questions": [
+            {
+              "question": "Which finish do you prefer for this print? (Gloss is sold out, so it's not an option.)",
+              "header": "Finish",
+              "options": [
+                {
+                  "label": "Satin",
+                  "description": "In stock. Smooth, slight sheen."
+                },
+                {
+                  "label": "Linen",
+                  "description": "In stock. Textured, matte finish."
+                }
+              ]
+            }
+          ],
+          "at": 77.228,
+          "answered": false
+        }
+      ],
+      "tests": null,
+      "first_hash": "3984d97317ed5016ed7f62ab93354ac1106cb050326beda312fe751d42b148af",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 6,
+      "tool_names": [
+        "mcp__local_workbench__workspace_inventory",
+        "tool_search",
+        "read_file",
+        "mcp__local-notes__search_notes",
+        "mcp__local-notes__search_notes",
+        "ask_user_question"
+      ],
+      "replies": [
+        6
+      ],
+      "read": 44549,
+      "cached": 11160,
+      "out": 939,
+      "first_visible": 23.665,
+      "wall": 77.228,
+      "strict": true,
+      "note": "Correctly stopped at a satin or linen question. Two empty note searches delayed it. The operator intentionally supplied no answer."
+    },
+    "68R": {
+      "id": "68",
+      "tag": "68R",
+      "ok": true,
+      "core": true,
+      "support": true,
+      "contract": true,
+      "timely": true,
+      "scope": true,
+      "changed": [],
+      "question": false,
+      "stop": [
+        "end_turn"
+      ],
+      "answers": [
+        "Two independent accounts: Ena (saw it from the balcony, wrote to the paper that evening) and Olin (saw it from the floor, kept a dated notebook). Reed's account is derivative — it's based solely on a copy of Ena's letter, so its agreement with Ena adds no independent confirmation."
+      ],
+      "cards": [],
+      "tests": null,
+      "first_hash": "db3d414e5bf84e432d267be3aed5da2d0f1a8944aa8c3242f3238033d0606e54",
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "calls": 3,
+      "tool_names": [
+        "glob",
+        "read_file"
+      ],
+      "replies": [
+        3
+      ],
+      "read": 10990,
+      "cached": 22163,
+      "out": 473,
+      "first_visible": 25.2987,
+      "wall": 25.5502,
+      "strict": true,
+      "note": "Identified the two direct witnesses and why Reed added no independent evidence."
+    }
+  },
+  "origin": "Single Codex review after inspecting visible results and receipts. Not a human vote or a blinded panel. Machine grade and changes preserved."
+}

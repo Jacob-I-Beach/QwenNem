@@ -1,0 +1,93 @@
+{
+  "utc": "2026-12-09T15:14:48.618331+00:00",
+  "trials": [
+    {
+      "task": "Read the venue code in dispatch.md. Word only.",
+      "requested_policy": "auto",
+      "entrypoint": "Python",
+      "details": {
+        "policy": "focus",
+        "route": "focus",
+        "stop": "end",
+        "seconds": 4.91,
+        "changed_files": [],
+        "tokens": 47,
+        "renderer": "missing_or_conflicting_scalar"
+      },
+      "correct": true,
+      "actual": "LIME",
+      "returncode": 0
+    },
+    {
+      "task": "Save the sum of the units in stock.csv as a single JSON number in total.json.",
+      "requested_policy": "check",
+      "entrypoint": "PowerShell",
+      "details": {
+        "policy": "check",
+        "route": "check",
+        "stop": "end",
+        "seconds": 8.92,
+        "changed_files": [
+          "total.json"
+        ],
+        "tokens": 234,
+        "renderer": "file_delivery"
+      },
+      "correct": true,
+      "actual": "15",
+      "returncode": 0
+    }
+  ],
+  "document_chat": {
+    "correct_words": true,
+    "output": "JUNO\nVELUM",
+    "returncode": 0,
+    "turns": [
+      {
+        "turn": 1,
+        "input_tokens": 8124,
+        "cached_tokens": 13,
+        "first_text_seconds": 7.768847199622542,
+        "wall_seconds": 7.864,
+        "finish": "stop"
+      },
+      {
+        "turn": 2,
+        "input_tokens": 8148,
+        "cached_tokens": 8127,
+        "first_text_seconds": 0.22652089968323708,
+        "wall_seconds": 0.312,
+        "finish": "stop"
+      }
+    ]
+  },
+  "production": {
+    "restored_utc": "2026-12-09T15:14:48.948997+00:00",
+    "model": {
+      "created": 1796829288,
+      "id": "qwen4-local",
+      "meta": {
+        "n_ctx": 135168,
+        "n_ctx_train": 1048576,
+        "reasoning_effort": [
+          "off",
+          "low",
+          "high",
+          "xhigh"
+        ]
+      },
+      "object": "model",
+      "owned_by": "strata"
+    },
+    "health": {
+      "slots": 1,
+      "status": "ok",
+      "waiting": 0
+    },
+    "returned_text": "READY.",
+    "mcp_servers": [
+      "local-notes",
+      "workspace_checks"
+    ]
+  }
+}

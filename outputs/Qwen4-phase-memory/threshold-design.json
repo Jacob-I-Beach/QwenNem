@@ -1,0 +1,35 @@
+{
+  "hypothesis": "A 512-token idle workspace can hurt prompts below the 3072 uncached-token threshold. A switch starting at 1024 may prevent a mid-length latency cliff at the cost of unnecessary moves. Neither finding changes the original long test.",
+  "script": "0281e499edaf625ce6fe66ba4030ee0a7dbeccc2b34a721eed135ce4a1617437",
+  "runtime": "5ddf24af87d2fcf0462b18c6c1631b96be08b8bb1ed594b5c7cdaeaafef775a9",
+  "base": "6d8aa176e0c9598dcc7bb75c02b25a5eafb66f488b61154734fd1b87e2195d08",
+  "sizes": [
+    512,
+    1024,
+    1536,
+    2048,
+    2560,
+    3071,
+    3072,
+    4096
+  ],
+  "order": [
+    3072,
+    1024,
+    3071,
+    512,
+    4096,
+    1536,
+    2560,
+    2048
+  ],
+  "conditions": [
+    "compact",
+    "static2",
+    "early",
+    "static4"
+  ],
+  "measurement": "Fresh empty prompt slot for each request, 2 synthetic files per size with one signed update vs a later draft. Same renderer, warm-up, one process per arm, first pass in listed order and second in reverse. Score the correct ID and grade delivery as ID only. The 3071 and 3072 prompts within a pass differ only by one neutral token. Primary is first visible text per matched input, including workspace changes. Skip warm-up. Compare the mean across sizes 1024 to 3071 inclusive and both 3071 vs 3072. Log unusual delays. This diagnostic selects no default.",
+  "scope": "Use ordinary static 2048, static 4096, 4096 to 512 with the original threshold, and the same binary with 1024 threshold. No artifact writes or user data. No change to the long test. No exposure to reserved material.",
+  "created": "2026-12-13T19:54:05.902770+00:00"
+}

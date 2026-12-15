@@ -1,0 +1,58 @@
+{
+  "status": "CPU fixture verified",
+  "registered_in_tested_profile": false,
+  "behavioral_effect_measured": false,
+  "cases": [
+    {
+      "filter": "jello.json",
+      "returned": [
+        "jello.json"
+      ],
+      "selection": {
+        "relative_directory": ".",
+        "filename_contains": "jello.json",
+        "comparison": "case-insensitive substring",
+        "returned_matching_paths": 1,
+        "scan_status": "listed"
+      }
+    },
+    {
+      "filter": "hello.json",
+      "returned": [
+        "hello.json"
+      ],
+      "selection": {
+        "relative_directory": ".",
+        "filename_contains": "hello.json",
+        "comparison": "case-insensitive substring",
+        "returned_matching_paths": 1,
+        "scan_status": "listed"
+      }
+    },
+    {
+      "filter": "not-listed.txt",
+      "returned": [],
+      "selection": {
+        "relative_directory": ".",
+        "filename_contains": "not-listed.txt",
+        "comparison": "case-insensitive substring",
+        "returned_matching_paths": 0,
+        "scan_status": "listed"
+      }
+    },
+    {
+      "filter": "",
+      "returned": [
+        "hello.json",
+        "jello.json"
+      ],
+      "selection": {
+        "relative_directory": ".",
+        "filename_contains": "",
+        "comparison": "case-insensitive substring",
+        "returned_matching_paths": 2,
+        "scan_status": "listed"
+      }
+    }
+  ]
+}

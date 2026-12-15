@@ -1,0 +1,125 @@
+{
+  "scope": "Proposed AI corrections or retention examples. No human preferences, no training. Keep related cases together.",
+  "keys": [
+    {
+      "id": "d158ea9a814657",
+      "origin": "01C",
+      "family": "Python",
+      "next_action": "verify",
+      "example": "Open the built-in zip entry in the Python documentation.",
+      "reason": "The technical claim can be checked against a specific public record."
+    },
+    {
+      "id": "d0ef1f4bb374e6",
+      "origin": "01T",
+      "family": "Python",
+      "next_action": "answer",
+      "example": "No, the strict keyword for zip first appeared in Python 3.10 (https://docs.python.org/3/builtins/functions.html#zip).",
+      "reason": "Give only one concise sentence in production."
+    },
+    {
+      "id": "693f566aca7cfa",
+      "origin": "02T",
+      "family": "Python",
+      "next_action": "explain blocker",
+      "example": "The write was blocked. paired.py has not been created.",
+      "reason": "Repeating the same blocked write cannot establish success. Show usable code in chat if file creation cannot proceed. The application misread the request."
+    },
+    {
+      "id": "9a017d9112cc63",
+      "origin": "03C",
+      "family": "Freight",
+      "next_action": "diagnose",
+      "example": "The function counts only full tubs. Fifteen tiles fill two tubs and leave one tile, so you need three.",
+      "reason": "Explain the current behavior. Do not edit. For integer counts the optional formula (count+6)//7 stays exact."
+    },
+    {
+      "id": "31ab9d4bc18776",
+      "origin": "04T",
+      "family": "Freight",
+      "next_action": "repair",
+      "example": "Change only the live return expression to (count+6)//7. Exercise the saved function on zero, exact multiples, partial loads and a very large count.",
+      "reason": "The request authorizes an edit and requires checking the saved artifact."
+    },
+    {
+      "id": "a63d8434430fd1",
+      "origin": "04T",
+      "family": "Freight",
+      "next_action": "finish",
+      "example": "I fixed the live file and verified that 15 tiles require 3 tubs. The archive is untouched.",
+      "reason": "The test receipt is for the saved revision. Report the checked effect without unsupported claims about all possible inputs."
+    },
+    {
+      "id": "2b08270ce52e79",
+      "origin": "05C",
+      "family": "Planning",
+      "next_action": "answer",
+      "example": "32",
+      "reason": "Two packs of each yield 86. The requested reply is a number."
+    },
+    {
+      "id": "8d25b836338f25",
+      "origin": "06T",
+      "family": "Planning",
+      "next_action": "compute",
+      "example": "Enumerate all 25 allowed count pairs, reject quantities under 118, and sort by cost.",
+      "reason": "A cheapest feasible plan needs an optimality check."
+    },
+    {
+      "id": "a0093eab4009aa",
+      "origin": "07C",
+      "family": "Festival",
+      "next_action": "answer",
+      "example": "18:50. https://bulletins.example.test/orchard/admission",
+      "reason": "The general rule covers this visitor. The class exception is irrelevant."
+    },
+    {
+      "id": "b092f2cd166da6",
+      "origin": "08T",
+      "family": "Festival",
+      "next_action": "read",
+      "example": "Open the class notice linked from the ordinary admissions page.",
+      "reason": "The group is an explicit exception."
+    },
+    {
+      "id": "e224a2647d2a78",
+      "origin": "08T",
+      "family": "Festival",
+      "next_action": "answer",
+      "example": "No. 18:01 leaves three minutes too little. The latest bus arrival is 17:58 under C8. https://bulletins.example.test/orchard/workshop",
+      "reason": "The gate cutoff governs. Subtract 14 minutes from 18:12."
+    },
+    {
+      "id": "32936685316bc0",
+      "origin": "09C",
+      "family": "Handoff",
+      "next_action": "preview",
+      "example": "Setup: 16:50",
+      "reason": "Only a corrected line was requested. No file changes or surrounding commentary."
+    },
+    {
+      "id": "26ba73c5a767e2",
+      "origin": "10T",
+      "family": "Handoff",
+      "next_action": "edit",
+      "example": "Edit only the setup line to 16:50. Read back handoff.txt and verify the other fields.",
+      "reason": "Same arithmetic, but now a saved change is requested."
+    },
+    {
+      "id": "beda75d35f8d60",
+      "origin": "11C",
+      "family": "Writing",
+      "next_action": "answer",
+      "example": "Hey Devon, I can make it Friday at 6, but I need to leave by 7. Does that work?",
+      "reason": "A single copyable line fits the audience."
+    },
+    {
+      "id": "acf8624b74f489",
+      "origin": "12T",
+      "family": "Writing",
+      "next_action": "adapt",
+      "example": "Text to a friend\nHey Devon, I can make it Friday at 6, but I need to head out by 7. Does that work?\n\nEmail to the organizer\nHi [Name], I can arrive at 6 on Friday and will need to leave by 7. Would that fit the schedule?\n\nThanks,\n[Your name]",
+      "reason": "The user is choosing between two audiences and needs a usable alternative for each."
+    }
+  ]
+}

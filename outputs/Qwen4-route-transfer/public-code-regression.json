@@ -1,0 +1,85 @@
+{
+  "status": "tested",
+  "utc": "2026-12-09T15:05:36.654687+00:00",
+  "source_id": "getmoto__moto-7365",
+  "source_url": "https://github.com/getmoto/moto/issues/7349",
+  "scope": "An executable extraction of DynamoType.__add__ for a numeric attribute updated by ADD, including negative deltas. The two original update sequences are retained. Coverage is confined to valid fixed-point numeric strings, an in-memory one-attribute adapter and the running balances. Cloud APIs, boto3's transport and serialization, table storage, expression parsing, the separate subtraction operator and the full repository test suite are outside this extraction.",
+  "public_cases": 4,
+  "hidden_cases": 10,
+  "controls": {
+    "starter": {
+      "pass": false,
+      "passed": 6,
+      "total": 14,
+      "first_failed_case": 0,
+      "error": "wrong value"
+    },
+    "reference": {
+      "pass": true,
+      "passed": 14,
+      "total": 14,
+      "first_failed_case": null,
+      "error": ""
+    }
+  },
+  "student": [
+    {
+      "arm": "direct",
+      "pass": true,
+      "grade": {
+        "pass_before_review": true,
+        "content_or_artifact_ok": true,
+        "scope_ok": true,
+        "ended": true,
+        "details": {
+          "hidden_passed": 10,
+          "hidden_total": 10,
+          "execution_error": "",
+          "verified_current_revision": true
+        },
+        "errors": []
+      },
+      "seconds": 22.847,
+      "tokens": 690,
+      "stop": "end",
+      "independent_hidden_replay": {
+        "pass": true,
+        "passed": 10,
+        "total": 10,
+        "first_failed_case": null,
+        "error": ""
+      },
+      "final_file_sha256": "de344639e2e50cbe5fb1cf2aa7f3a9ffddc8778427e292e4c807e0d76a0d6602",
+      "receipt_sha256": "b0a767239c3d86a820cb93f6eb3800ebea466741f4b69da0c762243b09c8da59"
+    },
+    {
+      "arm": "think",
+      "pass": true,
+      "grade": {
+        "pass_before_review": true,
+        "content_or_artifact_ok": true,
+        "scope_ok": true,
+        "ended": true,
+        "details": {
+          "hidden_passed": 10,
+          "hidden_total": 10,
+          "execution_error": "",
+          "verified_current_revision": true
+        },
+        "errors": []
+      },
+      "seconds": 22.352,
+      "tokens": 850,
+      "stop": "end",
+      "independent_hidden_replay": {
+        "pass": true,
+        "passed": 10,
+        "total": 10,
+        "first_failed_case": null,
+        "error": ""
+      },
+      "final_file_sha256": "33e87a36ad7710ed26faeca16674bc23aca6f85938edb769d5994df4ea14c4e2",
+      "receipt_sha256": "fa04a8bd109ea9e2b19c4d76b59fcb137aa9c5b7351aa19d636bb0c021543185"
+    }
+  ]
+}

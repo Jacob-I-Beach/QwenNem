@@ -1,0 +1,12 @@
+{
+  "reason": "All four original model trials missed the deadline. The session driver imposed zero temperature and a seed. Compare what Qwen does in the first 60 seconds when those overrides are removed.",
+  "design": "Use initial requests s01-s04 exactly as saved. Extra High remains on. Restore the absence of temperature and seed in the incoming Desktop payload, confirmed in a scripted session before live trials. Compare first completed generation or action within 60 s with those same requests from the free runs (censor both at 60 s). No second action, no user intervention. The comparison is exploratory, not a completion grade or an estimate of ordinary latency. Dispatch running tools is outside the first move test. If this leads to useful first moves, use it in a follow-up full native comparison under the repaired rule.",
+  "run_order": [
+    "s03",
+    "s01",
+    "s04",
+    "s02"
+  ],
+  "script": "61009c27f7d780b1e2b5fab9f1fcc6699a1774d80915b31b4878e70fccba4ab9",
+  "driver": "acb55c6ddbb324edbcafcdd8610cca309d8afed6b041d737a36ee58724a28910"
+}

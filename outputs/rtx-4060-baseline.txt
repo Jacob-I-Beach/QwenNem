@@ -1,0 +1,33 @@
+ASUS ROG Strix G13CH inference benchmark
+December 8, 2026
+
+Intel Core i7-13700F, 32 GB system RAM, NVIDIA GeForce RTX 4060 8 GB
+Windows, NVIDIA driver 610.88, Vulkan backend, Resizable BAR enabled
+llama.cpp b12973, commit 59b716523
+TheBloke/Llama-2-7B-GGUF, llama-2-7b.Q4_0.gguf
+Verified model SHA-256 78b8f9777dd620ad29cd2cffb6653b17fa8a5b1fddc1b8821180d60eedd24d48
+
+The tests used one GPU, full layer offload, flash attention and five repetitions.
+pp512 measures synthetic 512-token prompt throughput. tg128 measures generation of
+128 tokens. d3072 starts that generation test with 3,072 tokens of prior context.
+The prompt and generation rows are separate tests. The measurements exclude model
+loading and are reported as mean tokens per second plus or minus standard deviation.
+
+Command for the first two rows
+llama-bench -m llama-2-7b.Q4_0.gguf -ngl 100 -p 512 -n 128 -fa 1 -r 5 -o md
+
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| llama 7B Q4_0                  |   3.56 GiB |     6.74 B | Vulkan     | 100 |   1 |           pp512 |      2785.26 ± 40.81 |
+| llama 7B Q4_0                  |   3.56 GiB |     6.74 B | Vulkan     | 100 |   1 |           tg128 |         63.42 ± 0.65 |
+
+build: 59b716523 (12973)
+
+Command for generation after a 3,072-token prefix
+llama-bench -m llama-2-7b.Q4_0.gguf -ngl 100 -p 0 -n 128 -d 3072 -fa 1 -r 5 -o md
+
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| llama 7B Q4_0                  |   3.56 GiB |     6.74 B | Vulkan     | 100 |   1 |   tg128 @ d3072 |         44.87 ± 0.08 |
+
+build: 59b716523 (12973)

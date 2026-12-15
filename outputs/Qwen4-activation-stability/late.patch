@@ -1,0 +1,275 @@
+--- a/src/gpu_model.rs
++++ b/src/gpu_model.rs
+@@ -595,6 +595,7 @@
+     ctx: usize,
+     pub pos: usize,
+     pub cache: Option<ExpertCache>,
++    signal17: Option<Probes17>,
+     /// Swap experts every this many tokens (0 = fixed placement).
+     pub adapt_every: usize,
+     /// Experts one `adapt` may swap per pool (default 64; `STRATA_ADAPT_SWAPS`).
+@@ -1440,7 +1441,11 @@
+         let keep_decode_set = std::env::var_os("STRATA_RESET_COUNTS").is_some();
+         let _ = &mut ext_draft;
+         crate::weights::trim_working_set();
+-        Ok(GpuModel { m, gpu, layers, output_norm, output_hc, output, ple_ring, qsa, ple_prev: [-1, -1], saved_ple_prev: [-1, -1], ple_undo: ([-1, -1], vec![]), bufs, x, worker, logits, amax, ids, slots, step_buf, rope_buf, rope_offset: 0, hada, mrope: false, mrope_buf: gpu_mrope, pf_mrope: None, pf_mrope_buf: None, ctx, pos: 0, saved, saved_pos: 0, saved_ids: vec![], reply_base: vec![], reply_mark: 0, sys: None, parked: vec![], owner: 0, saved_owner: 0, sys_owner: 0, cache_ram: 0, cache, adapt_every, adapt_swaps, keep_decode_set, hits: 0, misses: 0, tokens: 0, mailbox_writes: Default::default(), mailbox_reads: Default::default(), pids, host_exp, hc_defer: Default::default(), hc_pend: Default::default(), hc_cnt, cpu_time: Duration::ZERO, resumed: Default::default(), lora_applied: Default::default(), lora_down, lora_tmp, lora_host, lora_host_deltas: lora_host || std::env::var_os("STRATA_LORA_HOST").is_some(), drafts: (0, 0), split_time: Default::default(), k, nsnap, short: 32, pf, prompt_cache_path: None, bt, mtp, dflash, ext_draft, ext_draft_pend: Vec::new(), drafts_off: None, mhc_ones, graph_tag: 0, ngram: None, first: range.start, next: None, vram_margin,
++        let signal17=if std::env::var_os("Q17_JOB").is_some(){
++            anyhow::ensure!(c.hc_n==4 && c.n_embd==2048 && c.hc_rank==256 && c.n_ff_shexp==512 && c.n_layer==40 && c.n_expert==256 && c.n_expert_used==8 && gpu.name()=="cuda" && ns==1,"unsupported intervention geometry");
++            Some(Probes17{state:gpu.alloc(4*SIZE17*DEPTH17.len())?,staged:gpu.alloc(4*SIZE17)?,action:std::cell::Cell::new((0,0))})
++        }else{None};
++        Ok(GpuModel {signal17, m, gpu, layers, output_norm, output_hc, output, ple_ring, qsa, ple_prev: [-1, -1], saved_ple_prev: [-1, -1], ple_undo: ([-1, -1], vec![]), bufs, x, worker, logits, amax, ids, slots, step_buf, rope_buf, rope_offset: 0, hada, mrope: false, mrope_buf: gpu_mrope, pf_mrope: None, pf_mrope_buf: None, ctx, pos: 0, saved, saved_pos: 0, saved_ids: vec![], reply_base: vec![], reply_mark: 0, sys: None, parked: vec![], owner: 0, saved_owner: 0, sys_owner: 0, cache_ram: 0, cache, adapt_every, adapt_swaps, keep_decode_set, hits: 0, misses: 0, tokens: 0, mailbox_writes: Default::default(), mailbox_reads: Default::default(), pids, host_exp, hc_defer: Default::default(), hc_pend: Default::default(), hc_cnt, cpu_time: Duration::ZERO, resumed: Default::default(), lora_applied: Default::default(), lora_down, lora_tmp, lora_host, lora_host_deltas: lora_host || std::env::var_os("STRATA_LORA_HOST").is_some(), drafts: (0, 0), split_time: Default::default(), k, nsnap, short: 32, pf, prompt_cache_path: None, bt, mtp, dflash, ext_draft, ext_draft_pend: Vec::new(), drafts_off: None, mhc_ones, graph_tag: 0, ngram: None, first: range.start, next: None, vram_margin,
+                       cur: 0, seqs, kv_cap: if grow { vec![kv0; ns] } else { vec![] }, kv0,
+                       kv_win: if grow { vec![0; ns] } else { vec![] }, kv_drop: if grow { vec![0; ns] } else { vec![] },
+                       kv_window_on: std::env::var_os("STRATA_KV_WINDOW").is_some_and(|v| v != "0"), rows: vec![], row_keys: HashMap::new(), row_tokens: 0, cpu_frac: 0.5, cpu_unsampled: 0, kv_stage, hand: Vec::new() })
+@@ -2831,6 +2836,7 @@
+     /// Run the forward of `nt` tokens as a recorded graph (graph key `nt` and the attention regime), recorded on first use.
+     fn run(&self, nt: usize) -> anyhow::Result<()> {
+         let gq = gq_min(self.pos, nt);
++        if self.signal17.as_ref().is_some_and(|q|q.action.get().0!=0){return self.forward(nt,gq,None);}
+         if !self.lora_host {
+             // The RoPE path (fused, offset positions, M-RoPE) is part of the recorded ops.
+             let rope = if self.mrope { 2 } else { (self.rope_offset != 0) as u64 } | (self.windowed(self.cur) as u64) << 2;
+@@ -4300,12 +4306,14 @@
+                 g.hc_mix(p("mr"), mhc_f.buf.addr(), p("h"), ne, code_f, nt)?;
+                 g.rms_norm_q(p("h"), ne, l.post_norm.as_ref().unwrap().ptr, p("h"), ne, ne, nt, eps, post_hq, 0)?;
+             } else {
++                self.point17(il,0,nt)?;
+                 match (&l.post_norm, &l.hc) {
+                     (Some(pn), _) => g.rms_norm_q(x, ne, pn.ptr, p("h"), ne, ne, nt, eps, post_hq, p("mix"))?,
+                     (None, Some(hc)) => self.hc_read(&hc[1], x, nt, &ha, Some((p("mix"), false)))?,
+                     _ => unreachable!(),
+                 }
+             }
++            self.point17(il,1,nt)?;
+             rot_h()?;
+         }
+         {
+@@ -4446,6 +4454,7 @@
+                         })?;
+                     }
+                     }
++                    self.point17(il,2,nt)?;
+                     let (sh, sg) = match shared { Some(s) => (p("shy"), if s.gate_inp.is_some() { p("sg") } else { 0 }), None => (0, 0) };
+                     // Hyper-connections: the FFN output collects in "mo" (zero) and goes to the streams from there.
+                     let fx = if l.hc.is_some() { p("mo") } else { x };
+@@ -4463,6 +4472,7 @@
+                         let use_ge = md.ty.float_x();
+                         self.apply_lora_gpu_down(il, nt, k, c.n_ff_exp, c.n_embd, l.hc.is_some(), use_ge)?;
+                     }
++                    self.point17(il,3,nt)?;
+                     // Deferred into the next layer's hc_read, where it runs fused with the norm (`hc_defer`).
+                     if l.hc.is_some() {
+                         if self.hc_defer.get() { self.hc_pend.set(p("mo")); } else { g.hc_write(x, p("mo"), p("inj"), ne, c.hc_n, nt, true)?; }
+@@ -5048,3 +5058,85 @@
+ fn kv_alloc(gpu: &dyn Backend, il: usize, bytes: usize) -> anyhow::Result<Buf> {
+     if crate::host_attn::on_host(il) { gpu.alloc_host(bytes) } else { gpu.alloc(bytes) }
+ }
++
++// Isolated measurement hooks for RustingStrata by Vasyl Trefilov.
++// The only mutable intervention is a one-token GPU activation in a research job.
++pub const DEPTH17:[usize;14]=[23,24,28,29,30,31,32,33,34,35,36,37,38,39];
++pub const SIZE17:usize=16789;  // mix, h, shared+gate, combined, inject, residual, packed shared, router
++struct Probes17 {
++    state:Buf,
++    staged:Buf,
++    action:std::cell::Cell<(usize,usize)>,
++}
++impl GpuModel<'_>{
++    pub fn expert_fingerprint17(&self,when:&str){
++        if std::env::var_os("Q17_PLACEMENT").is_none(){return}
++        let Some(cache)=self.cache.as_ref()else{return};
++        let mut bits=String::new();let mut count=0;
++        let mut hash=14695981039346656037u64;
++        for il in 0..cache.layers_len() {
++            for a in 0..self.m.cfg.n_expert/4 {
++                let mut n=0u8;
++                for b in 0..4 {
++                    let slot=cache.slot(il,a*4+b);
++                    if slot>=0{
++                        let slot=slot as usize;
++                        count+=1;n|=1<<b;
++                        for v in [il,a*4+b,slot]{hash=(hash^v as u64).wrapping_mul(1099511628211);}
++                    }
++                }
++                bits.push(char::from_digit(n as u32,16).unwrap());
++            }
++        }
++        eprintln!("Q17PLACEMENT {when} {count} {hash} {bits}");
++    }
++    pub fn probe17_prepare(&self,op:usize,il:usize,contents:&[u8])->anyhow::Result<()>{
++        let q=self.signal17.as_ref().expect("research mode");
++        anyhow::ensure!(op<=9 && (op<=1 || DEPTH17.contains(&il)) && (op<8 || il>=29),"unrecognized test");
++        if op>1 {
++            anyhow::ensure!(contents.len()==SIZE17*4,"wrong activation size");
++            self.gpu.htod(contents,&q.staged,0)?;
++        }
++        q.action.set((op,il));Ok(())
++    }
++    pub fn probe17_read(&self)->anyhow::Result<Vec<u8>>{
++        let q=self.signal17.as_ref().expect("research mode");
++        let mut bytes=vec![0u8;q.state.len()];
++        self.gpu.dtoh(&q.state,0,&mut bytes)?;Ok(bytes)
++    }
++    // Stage 0 is just before the FFN input is formed. Stage 1 is the input, stage 2 is
++    // the shared expert contribution and stage 3 is immediately before the residual write.
++    fn point17(&self,il:usize,at:usize,nt:usize)->anyhow::Result<()>{
++        let Some(q)=self.signal17.as_ref()else{return Ok(())};
++        let (op,target)=q.action.get();
++        let other=(op==8 && il+1==target)||(op==9 && il==24);
++        if op==0 || (op>1 && target!=il && !other){return Ok(())}
++        let Some(j)=DEPTH17.iter().position(|&v|v==il)else{return Ok(())};
++        anyhow::ensure!(nt==1 && self.hc_defer.get(),"only one-token intervention supported");
++        let fields:&[(&str,usize,usize)]=match at{
++            0=>&[("mix",0,2048)],
++            1=>&[("h",2048,2048)],
++            2=>&[("shy",4096,2048),("sg",6144,1),("shq",16389,144),("rl",16533,256)],
++            _=>&[("mo",6145,2048),("inj",8193,4),("x",8197,8192)]
++        };
++        for &(key,offset,size) in fields{
++            let buf=if key=="x"{&self.x}else{&self.bufs[key]};
++            if op==1 {
++                self.gpu.dtod(buf,0,&q.state,4*(j*SIZE17+offset),4*size)?;
++            }else{
++                let patch=match op{
++                    2=>key=="mix",3=>key=="h",4=>key=="shy"||key=="sg",
++                    5=>key=="mo"||key=="inj",6=>key=="mo"||key=="inj"||key=="x",
++                    7=>key=="shy",
++                    8|9=>if other{key=="x"||key=="mo"||key=="inj"}else{key=="mix"},
++                    _=>false
++                };
++                if patch{
++                    self.gpu.dtod(&q.staged,offset*4,buf,0,size*4)?;
++                    if key=="h" {self.gpu.quant_xq(buf.addr(),2048,2048,1,self.bufs["hq"].addr())?;}
++                }
++            }
++        }
++        Ok(())
++    }
++}
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,3 +1,4 @@
++mod run17;
+ use clap::{Args, Parser, Subcommand};
+ use anyhow::Context;
+ use rusting_strata::memory;
+@@ -2721,6 +2722,10 @@
+             let mut r = engine.runner(&m, &model)?;
+             let mut smp = engine.sampler();
+             let tpl = template(&g);
++            if let Some(path)=std::env::var_os("Q17_JOB"){
++                let Runner::Gpu(ref mut gpu)=r else {anyhow::bail!("GPU required")};
++                return run17::run(gpu,&tok,&tpl,std::path::Path::new(&path));
++            }
+             // The video's vision tokens (nx * ny a group), stamps and markers sit in every prompt, so they count against --ctx.
+             let video_cost = match &video_input {
+                 Some(v) => v.grids.iter().map(|&(nx, ny)| nx * ny).sum::<usize>()
+@@ -5905,6 +5910,7 @@
+             };
+             if !matches!(r, Runner::Slot(_)) { start(&mut busy); }
+             // Whether the prompt reached the model: a client that left while it waited in the queue is not logged.
++            if let Runner::Gpu(g) = &*r { g.expert_fingerprint17("before"); }
+             let mut prefilled = false;
+             let res = (|| -> anyhow::Result<(Vec<u32>, bool)> {
+                 let logits;
+@@ -5921,6 +5927,7 @@
+                                    if system.is_empty() { &[] } else { &sys_ids }, &mut _live)?,
+                 }))?;
+                 (_, logits, cached) = (chat_ids, chat_logits, chat_cached);
++            if let Runner::Gpu(g) = &*r { g.expert_fingerprint17("prefilled"); }
+                 _live.prefill_cached(cached);
+                 if let Runner::Slot(c) = &*r && let Some(t) = c.started { t0 = t; start(&mut busy); }
+                 prefilled = true;
+@@ -5937,7 +5944,7 @@
+                 }
+                 let mut last_stream_activity = Instant::now();
+                 let think_cap = Some((think_open, req.thinking_budget.unwrap_or(e.thinking_budget)));
+-                decode(r, tok, e.mtp() > 0, &mut smp, logits, n, think_cap, &mut |t| {
++                decode(r, tok, e.mtp() > 0 && std::env::var_os("Q17_NODRAFT").is_none(), &mut smp, logits, n, think_cap, &mut |t| {
+                     s.stats.lock().unwrap().live_tokens += 1;
+                     // A client that left stops the reply (a stream notices on the next write; held text writes nothing).
+                     k += 1;
+@@ -5978,6 +5985,7 @@
+             };
+             let decoded = t1.elapsed();
+             let ms = |d: Duration| d.as_secs_f64() * 1e3;
++            if let Runner::Gpu(g) = &*r { g.expert_fingerprint17("after"); }
+             let mut last = serve::Last { at: created, model: name.into(), system_tokens: n_system, cached_tokens: cached,
+                 prompt_tokens: ids.len(), completion_tokens: k, prefill_ms: ms(t1 - t0), decode_ms: ms(decoded), finish: String::new() };
+             // The next request starts from the saved history state or from scratch. A stream that already started is just cut off.
+--- /dev/null
++++ b/src/run17.rs
+@@ -0,0 +1,73 @@
++//! Offline intervention study on paired synthetic prompts. One real prefill per prefix.
++//! State snapshots allow branching at the very same model token, including a sham repeat.
++use anyhow::{Result,Context,ensure};
++use std::fs::{self,File};
++use std::io::{BufWriter,Write,Read};
++use std::path::Path;
++use rusting_strata::{chat::Template,gpu_model::{GpuModel,SIZE17,DEPTH17},tokenizer::Tokenizer,serve};
++use serde_json::{Value,json};
++fn logits(v:&[f32],ids:&[usize])->Result<Value>{
++    ensure!(v.iter().all(|z|z.is_finite()),"invalid score");
++    let mut index:Vec<usize>=(0..v.len()).collect();
++    let cmp=|a:&usize,b:&usize|v[*b].total_cmp(&v[*a]).then(a.cmp(b));
++    index.select_nth_unstable_by(4,cmp);index.truncate(4);index.sort_unstable_by(cmp);
++    let mut signature=14695981039346656037u64;
++    for x in v {signature=(signature^(x.to_bits() as u64)).wrapping_mul(1099511628211);}
++    Ok(json!({"labels":ids,"values":ids.iter().map(|&i|v[i]).collect::<Vec<_>>(),"best":index[0],"top":index,"margin":v[ids[0]]-v[ids[1]],"hash":format!("{:016x}",signature)}))
++}
++fn trial(g:&mut GpuModel<'_>,suffix:&[u32],mode:usize,layer:usize,buf:&[u8],ids:&[usize],capture:Option<&mut BufWriter<File>>)->Result<Value>{
++    g.restore_state()?;
++    g.probe17_prepare(mode,layer,buf)?;
++    let mut y=g.verify(&suffix[..1])?;
++    if let Some(w)=capture{w.write_all(&g.probe17_read()?)?;}
++    g.probe17_prepare(0,0,&[])?;
++    for &token in &suffix[1..]{y=g.verify(&[token])?;}
++    logits(&y[0],ids)
++}
++pub fn run(g:&mut GpuModel,tok:&Tokenizer,tpl:&Template,request:&Path)->Result<()>{
++    let job:Value=serde_json::from_slice(&fs::read(request)?)?;
++    let folder=Path::new(job["folder"].as_str().context("directory")?);
++    let mut out=BufWriter::new(File::create(folder.join("results.jsonl"))?);
++    let mut buf=BufWriter::new(File::create(folder.join("taps.bin"))?);
++    let mut patches=File::open(folder.join("patches.bin"))?;
++    let mut count=0;let mut forwards=0;
++    for t in job["items"].as_array().context("items")?{
++        let req=serve::chat_request(&serde_json::to_vec(&json!({"messages":t["messages"]}))?)?;
++        let (tpl,think)=tpl.clone().with_effort(Some("none"),Some(false));
++        let text=tpl.render(&req.messages,&req.tools,think.unwrap_or(false),false,true);
++        let mut tokens=tok.encode(&text)?;
++        if let Some(v)=t.get("prefix").and_then(|v|v.as_str()){tokens.extend(tok.encode(v)?);}
++        let ids:Vec<usize>=t["labels"].as_array().context("labels")?.iter().map(|x|{
++            let v=tok.encode(x.as_str().context("label")?)?;ensure!(!v.is_empty(),"empty token");Ok(v[0]as usize)
++        }).collect::<Result<_>>()?;
++        let lag=t["lag"].as_u64().context("lag")?as usize;
++        ensure!(ids.len()==2 && ids[0]!=ids[1] && tokens.len()>lag+2 && lag<=12,"bad dimensions");
++        let (initial,suffix)=tokens.split_at(tokens.len()-1-lag);
++        g.probe17_prepare(0,0,&[])?;
++        g.reset()?;let _=g.prefill(initial)?;g.save_state()?;
++        let orig=trial(g,suffix,0,0,&[],&ids,None)?;
++        let mut rows=vec![json!({"tag":"base","scores":orig})];
++        if job["capture"].as_bool()==Some(true){
++            let result=trial(g,suffix,1,0,&[],&ids,Some(&mut buf))?;
++            rows.push(json!({"tag":"observe","scores":result}));
++        }
++        let mut data=vec![0u8;4*SIZE17];
++        for act in t["ops"].as_array().context("ops")?{
++            let kind=act["op"].as_u64().context("op")? as usize;
++            let il=act["block"].as_u64().context("layer")? as usize;
++            patches.read_exact(&mut data)?;
++            let z=trial(g,suffix,kind,il,&data,&ids,None)?;
++            rows.push(json!({"tag":act["tag"],"scores":z}));
++        }
++        let ret=trial(g,suffix,0,0,&[],&ids,None)?;
++        rows.push(json!({"tag":"restore","scores":ret}));
++        forwards+=rows.len()*(1+lag);
++        writeln!(out,"{}",json!({"id":t["id"],"tokens":tokens.len(),"suffix":suffix,"rows":rows}))?;
++        out.flush()?;count+=1;
++        if count%8==0{eprintln!("Read {count} prefixes, {forwards} single-position passes");}
++    }
++    let mut test=[0u8;1];ensure!(patches.read(&mut test)?==0,"unused interventions");
++    buf.flush()?;out.flush()?;
++    fs::write(folder.join("done.json"),serde_json::to_vec(&json!({"prefixes":count,"positions":forwards,"depths":DEPTH17,"width":SIZE17}))?)?;
++    Ok(())
++}

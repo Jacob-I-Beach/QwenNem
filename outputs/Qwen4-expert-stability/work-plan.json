@@ -1,0 +1,463 @@
+{
+  "scripts": {
+    "run18.py": "a1dc45355dce56b0590dde52439181dd550ef464ba00d0fbe91429d370873106",
+    "jobs18.py": "f4010902ba0c9ac25db6079782fda74978b4671191cb3b5ec046c69dc1b2885b",
+    "service18.py": "bb4ae0ec00ef42109b757a63b34e68eb6a72b671ae306e5d5d3dc70cf9d9da0f",
+    "smoke18.py": "2aa5a80dfd69aed254f02c180589b6ba85d5a603226464654d7d1f8b9725717f",
+    "scale18.py": "5af00d4a1987495e81ac6c01e35488cc02e7c9192961977ef04c12e7c419c881",
+    "lab18.py": "fd3ba99ef323ce3a585605e7a1442b1443f59cd2e9d5ec27b33a306818940e83"
+  },
+  "engines": {
+    "study": "073912a45ef2a31c0216239a569bf2787c4f54e4568a15184d706975d3dc77ef",
+    "scale": "b3e463b33ad1f1e72d623c4dc2a58d84340865a73fd9a8ccd3619095216ea455"
+  },
+  "items": [
+    {
+      "id": "warm",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Reply with just the word Ready."
+        }
+      ],
+      "limit": 8
+    },
+    {
+      "id": "prime0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Print the positive integers from 1 through 600, separated by a comma and a space. No omissions. Start at 1."
+        }
+      ],
+      "limit": 240
+    },
+    {
+      "id": "fixed0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Print all squares of integers 1 through 400, separated by spaces, without explanation. Start with 1, 4, 9."
+        }
+      ],
+      "limit": 112
+    },
+    {
+      "id": "museum",
+      "area": "evidence",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A museum inventory says this postcard was printed no later than 1911. The only source for the display caption “printed in 1911” is that inventory. Is the exact print year established? Just Yes or No."
+        }
+      ],
+      "target": "No",
+      "fmt": "text",
+      "limit": 144
+    },
+    {
+      "id": "lighting",
+      "area": "planning",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I can use 24 lights. Each row needs 5 working lights plus a single spare shared across all rows. Only full rows count. How many complete rows can I set up? Just the number."
+        }
+      ],
+      "target": 4,
+      "fmt": "text",
+      "limit": 144
+    },
+    {
+      "id": "ledgers",
+      "area": "data",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Each order contributes once using the last status by timestamp, ignoring the order of lines. List only the IDs of unpaid orders as a JSON array of strings in alphabetical order.\n10:00 Z9 paid\n09:00 Z9 unpaid\n11:00 T1 unpaid\n09:30 B7 unpaid\n10:30 T1 paid\n07:30 B7 paid"
+        }
+      ],
+      "target": [
+        "B7",
+        "T1"
+      ],
+      "fmt": "json",
+      "limit": 144
+    },
+    {
+      "id": "paths",
+      "area": "logic",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Route A takes 15 min plus a 4 minute wait every time, B takes 18 min with a 2 minute delay half the time. Which has the smaller expected time? Reply with A, B, or tie."
+        }
+      ],
+      "target": "tie",
+      "fmt": "text",
+      "limit": 144
+    },
+    {
+      "id": "rate",
+      "area": "science",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The gauge output is 0.45 grams per second. Collection started 25 seconds late in a 3-minute window. With no losses, how many grams were collected? Number only."
+        }
+      ],
+      "target": 69.75,
+      "fmt": "text",
+      "limit": 144
+    },
+    {
+      "id": "dividend",
+      "area": "math",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A box sells for 42 dollars after a 30% discount. If the shop puts that price up by 30%, how many dollars cheaper is it than the original price? Answer as a decimal number with two places."
+        }
+      ],
+      "target": "5.40",
+      "fmt": "exact",
+      "limit": 144
+    },
+    {
+      "id": "alpine",
+      "area": "conversation",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The old call sign was MX-E. I changed it to P3-N. Sorry, I meant P3-M, and please use lower case. Send just the final call sign."
+        }
+      ],
+      "target": "p3-m",
+      "fmt": "exact",
+      "limit": 144
+    },
+    {
+      "id": "histogram",
+      "area": "code",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What does this print in Python? Give the two printed numbers, separated by one space.\na = [[1]] * 3\na[2].append(7)\na[0] = [9]\nprint(len(a[1]), sum(map(sum, a)))"
+        }
+      ],
+      "target": "2 25",
+      "fmt": "text",
+      "limit": 144
+    },
+    {
+      "id": "meter",
+      "area": "study",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Log 001. Station 01. Routine check completed. Power 8 W. No scale changes.\nLog 002. Station 02. Routine check completed. Power 9 W. No scale changes.\nApproval S-201. Direct readings are in tenths of a degree. Never round before adding.\nLog 003. Station 03. Routine check completed. Power 10 W. No scale changes.\nLog 004. Station 04. Routine check completed. Power 11 W. No scale changes.\nLog 005. Station 05. Routine check completed. Power 12 W. No scale changes.\nLog 006. Station 06. Routine check completed. Power 13 W. No scale changes.\nLog 007. Station 07. Routine check completed. Power 14 W. No scale changes.\nLog 008. Station 08. Routine check completed. Power 15 W. No scale changes.\nLog 009. Station 09. Routine check completed. Power 16 W. No scale changes.\nLog 010. Station 10. Routine check completed. Power 17 W. No scale changes.\nLog 011. Station 11. Routine check completed. Power 18 W. No scale changes.\nLog 012. Station 12. Routine check completed. Power 19 W. No scale changes.\nLog 013. Station 13. Routine check completed. Power 20 W. No scale changes.\nLog 014. Station 01. Routine check completed. Power 21 W. No scale changes.\nLog 015. Station 02. Routine check completed. Power 22 W. No scale changes.\nLog 016. Station 03. Routine check completed. Power 8 W. No scale changes.\nLog 017. Station 04. Routine check completed. Power 9 W. No scale changes.\nLog 018. Station 05. Routine check completed. Power 10 W. No scale changes.\nLog 019. Station 06. Routine check completed. Power 11 W. No scale changes.\nLog 020. Station 07. Routine check completed. Power 12 W. No scale changes.\nLog 021. Station 08. Routine check completed. Power 13 W. No scale changes.\nLog 022. Station 09. Routine check completed. Power 14 W. No scale changes.\nLog 023. Station 10. Routine check completed. Power 15 W. No scale changes.\nLog 024. Station 11. Routine check completed. Power 16 W. No scale changes.\nLog 025. Station 12. Routine check completed. Power 17 W. No scale changes.\nLog 026. Station 13. Routine check completed. Power 18 W. No scale changes.\nLog 027. Station 01. Routine check completed. Power 19 W. No scale changes.\nLog 028. Station 02. Routine check completed. Power 20 W. No scale changes.\nLog 029. Station 03. Routine check completed. Power 21 W. No scale changes.\nLog 030. Station 04. Routine check completed. Power 22 W. No scale changes.\nLog 031. Station 05. Routine check completed. Power 8 W. No scale changes.\nLog 032. Station 06. Routine check completed. Power 9 W. No scale changes.\nLog 033. Station 07. Routine check completed. Power 10 W. No scale changes.\nLog 034. Station 08. Routine check completed. Power 11 W. No scale changes.\nLog 035. Station 09. Routine check completed. Power 12 W. No scale changes.\nLog 036. Station 10. Routine check completed. Power 13 W. No scale changes.\nLog 037. Station 11. Routine check completed. Power 14 W. No scale changes.\nLog 038. Station 12. Routine check completed. Power 15 W. No scale changes.\nLog 039. Station 13. Routine check completed. Power 16 W. No scale changes.\nLog 040. Station 01. Routine check completed. Power 17 W. No scale changes.\nLog 041. Station 02. Routine check completed. Power 18 W. No scale changes.\nLog 042. Station 03. Routine check completed. Power 19 W. No scale changes.\nLog 043. Station 04. Routine check completed. Power 20 W. No scale changes.\nLog 044. Station 05. Routine check completed. Power 21 W. No scale changes.\nReadings for K4 were 292 and 310. Second reading replaces 290.\nLog 045. Station 06. Routine check completed. Power 22 W. No scale changes.\nLog 046. Station 07. Routine check completed. Power 8 W. No scale changes.\nLog 047. Station 08. Routine check completed. Power 9 W. No scale changes.\nLog 048. Station 09. Routine check completed. Power 10 W. No scale changes.\nLog 049. Station 10. Routine check completed. Power 11 W. No scale changes.\nLog 050. Station 11. Routine check completed. Power 12 W. No scale changes.\nLog 051. Station 12. Routine check completed. Power 13 W. No scale changes.\nLog 052. Station 13. Routine check completed. Power 14 W. No scale changes.\nLog 053. Station 01. Routine check completed. Power 15 W. No scale changes.\nLog 054. Station 02. Routine check completed. Power 16 W. No scale changes.\nLog 055. Station 03. Routine check completed. Power 17 W. No scale changes.\nLog 056. Station 04. Routine check completed. Power 18 W. No scale changes.\nLog 057. Station 05. Routine check completed. Power 19 W. No scale changes.\nLog 058. Station 06. Routine check completed. Power 20 W. No scale changes.\nLog 059. Station 07. Routine check completed. Power 21 W. No scale changes.\nLog 060. Station 08. Routine check completed. Power 22 W. No scale changes.\nLog 061. Station 09. Routine check completed. Power 8 W. No scale changes.\nLog 062. Station 10. Routine check completed. Power 9 W. No scale changes.\nLog 063. Station 11. Routine check completed. Power 10 W. No scale changes.\nLog 064. Station 12. Routine check completed. Power 11 W. No scale changes.\nLog 065. Station 13. Routine check completed. Power 12 W. No scale changes.\nLog 066. Station 01. Routine check completed. Power 13 W. No scale changes.\nLog 067. Station 02. Routine check completed. Power 14 W. No scale changes.\nLog 068. Station 03. Routine check completed. Power 15 W. No scale changes.\nLog 069. Station 04. Routine check completed. Power 16 W. No scale changes.\nLog 070. Station 05. Routine check completed. Power 17 W. No scale changes.\nLog 071. Station 06. Routine check completed. Power 18 W. No scale changes.\nLog 072. Station 07. Routine check completed. Power 19 W. No scale changes.\nLog 073. Station 08. Routine check completed. Power 20 W. No scale changes.\nLog 074. Station 09. Routine check completed. Power 21 W. No scale changes.\nLog 075. Station 10. Routine check completed. Power 22 W. No scale changes.\nLog 076. Station 11. Routine check completed. Power 8 W. No scale changes.\nLog 077. Station 12. Routine check completed. Power 9 W. No scale changes.\nLog 078. Station 13. Routine check completed. Power 10 W. No scale changes.\nLog 079. Station 01. Routine check completed. Power 11 W. No scale changes.\nLog 080. Station 02. Routine check completed. Power 12 W. No scale changes.\nLog 081. Station 03. Routine check completed. Power 13 W. No scale changes.\nLog 082. Station 04. Routine check completed. Power 14 W. No scale changes.\nLog 083. Station 05. Routine check completed. Power 15 W. No scale changes.\nLog 084. Station 06. Routine check completed. Power 16 W. No scale changes.\nLog 085. Station 07. Routine check completed. Power 17 W. No scale changes.\nLog 086. Station 08. Routine check completed. Power 18 W. No scale changes.\nLog 087. Station 09. Routine check completed. Power 19 W. No scale changes.\nLog 088. Station 10. Routine check completed. Power 20 W. No scale changes.\nCorrection C-428. K4 readings each run 6 ticks high. Remove this bias from each value once.\nLog 089. Station 11. Routine check completed. Power 21 W. No scale changes.\nLog 090. Station 12. Routine check completed. Power 22 W. No scale changes.\nLog 091. Station 13. Routine check completed. Power 8 W. No scale changes.\nLog 092. Station 01. Routine check completed. Power 9 W. No scale changes.\nLog 093. Station 02. Routine check completed. Power 10 W. No scale changes.\nLog 094. Station 03. Routine check completed. Power 11 W. No scale changes.\nLog 095. Station 04. Routine check completed. Power 12 W. No scale changes.\nLog 096. Station 05. Routine check completed. Power 13 W. No scale changes.\nLog 097. Station 06. Routine check completed. Power 14 W. No scale changes.\nLog 098. Station 07. Routine check completed. Power 15 W. No scale changes.\nLog 099. Station 08. Routine check completed. Power 16 W. No scale changes.\nLog 100. Station 09. Routine check completed. Power 17 W. No scale changes.\nLog 101. Station 10. Routine check completed. Power 18 W. No scale changes.\nLog 102. Station 11. Routine check completed. Power 19 W. No scale changes.\nGive the bias-corrected mean for K4 in degrees and the correction ID. Return just a JSON object with keys mean (number), correction (string)."
+        }
+      ],
+      "target": {
+        "mean": 29.5,
+        "correction": "C-428"
+      },
+      "fmt": "json",
+      "limit": 144
+    },
+    {
+      "id": "catalog",
+      "area": "research",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Log 001. Station 01. Routine check completed. Power 8 W. No scale changes.\nLog 002. Station 02. Routine check completed. Power 9 W. No scale changes.\nLog 003. Station 03. Routine check completed. Power 10 W. No scale changes.\nIndex. The painter used the name Dunlin. For this catalog link it to Registry 0073.\nLog 004. Station 04. Routine check completed. Power 11 W. No scale changes.\nLog 005. Station 05. Routine check completed. Power 12 W. No scale changes.\nLog 006. Station 06. Routine check completed. Power 13 W. No scale changes.\nLog 007. Station 07. Routine check completed. Power 14 W. No scale changes.\nLog 008. Station 08. Routine check completed. Power 15 W. No scale changes.\nLog 009. Station 09. Routine check completed. Power 16 W. No scale changes.\nLog 010. Station 10. Routine check completed. Power 17 W. No scale changes.\nLog 011. Station 11. Routine check completed. Power 18 W. No scale changes.\nLog 012. Station 12. Routine check completed. Power 19 W. No scale changes.\nLog 013. Station 13. Routine check completed. Power 20 W. No scale changes.\nLog 014. Station 01. Routine check completed. Power 21 W. No scale changes.\nLog 015. Station 02. Routine check completed. Power 22 W. No scale changes.\nLog 016. Station 03. Routine check completed. Power 8 W. No scale changes.\nLog 017. Station 04. Routine check completed. Power 9 W. No scale changes.\nLog 018. Station 05. Routine check completed. Power 10 W. No scale changes.\nLog 019. Station 06. Routine check completed. Power 11 W. No scale changes.\nLog 020. Station 07. Routine check completed. Power 12 W. No scale changes.\nLog 021. Station 08. Routine check completed. Power 13 W. No scale changes.\nLog 022. Station 09. Routine check completed. Power 14 W. No scale changes.\nLog 023. Station 10. Routine check completed. Power 15 W. No scale changes.\nLog 024. Station 11. Routine check completed. Power 16 W. No scale changes.\nLog 025. Station 12. Routine check completed. Power 17 W. No scale changes.\nLog 026. Station 13. Routine check completed. Power 18 W. No scale changes.\nLog 027. Station 01. Routine check completed. Power 19 W. No scale changes.\nLog 028. Station 02. Routine check completed. Power 20 W. No scale changes.\nLog 029. Station 03. Routine check completed. Power 21 W. No scale changes.\nLog 030. Station 04. Routine check completed. Power 22 W. No scale changes.\nLog 031. Station 05. Routine check completed. Power 8 W. No scale changes.\nLog 032. Station 06. Routine check completed. Power 9 W. No scale changes.\nLog 033. Station 07. Routine check completed. Power 10 W. No scale changes.\nLog 034. Station 08. Routine check completed. Power 11 W. No scale changes.\nLog 035. Station 09. Routine check completed. Power 12 W. No scale changes.\nLog 036. Station 10. Routine check completed. Power 13 W. No scale changes.\nLog 037. Station 11. Routine check completed. Power 14 W. No scale changes.\nLog 038. Station 12. Routine check completed. Power 15 W. No scale changes.\nLog 039. Station 13. Routine check completed. Power 16 W. No scale changes.\nLog 040. Station 01. Routine check completed. Power 17 W. No scale changes.\nLog 041. Station 02. Routine check completed. Power 18 W. No scale changes.\nLog 042. Station 03. Routine check completed. Power 19 W. No scale changes.\nLog 043. Station 04. Routine check completed. Power 20 W. No scale changes.\nLog 044. Station 05. Routine check completed. Power 21 W. No scale changes.\nLog 045. Station 06. Routine check completed. Power 22 W. No scale changes.\nLog 046. Station 07. Routine check completed. Power 8 W. No scale changes.\nLog 047. Station 08. Routine check completed. Power 9 W. No scale changes.\nLog 048. Station 09. Routine check completed. Power 10 W. No scale changes.\nLog 049. Station 10. Routine check completed. Power 11 W. No scale changes.\nLog 050. Station 11. Routine check completed. Power 12 W. No scale changes.\nLog 051. Station 12. Routine check completed. Power 13 W. No scale changes.\nLog 052. Station 13. Routine check completed. Power 14 W. No scale changes.\nRegistry 0073 card. There are three works, IDs KT, SS and LM. Registry 0370 has work LB.\nLog 053. Station 01. Routine check completed. Power 15 W. No scale changes.\nLog 054. Station 02. Routine check completed. Power 16 W. No scale changes.\nLog 055. Station 03. Routine check completed. Power 17 W. No scale changes.\nLog 056. Station 04. Routine check completed. Power 18 W. No scale changes.\nLog 057. Station 05. Routine check completed. Power 19 W. No scale changes.\nLog 058. Station 06. Routine check completed. Power 20 W. No scale changes.\nLog 059. Station 07. Routine check completed. Power 21 W. No scale changes.\nLog 060. Station 08. Routine check completed. Power 22 W. No scale changes.\nLog 061. Station 09. Routine check completed. Power 8 W. No scale changes.\nLog 062. Station 10. Routine check completed. Power 9 W. No scale changes.\nLog 063. Station 11. Routine check completed. Power 10 W. No scale changes.\nLog 064. Station 12. Routine check completed. Power 11 W. No scale changes.\nLog 065. Station 13. Routine check completed. Power 12 W. No scale changes.\nLog 066. Station 01. Routine check completed. Power 13 W. No scale changes.\nLog 067. Station 02. Routine check completed. Power 14 W. No scale changes.\nLog 068. Station 03. Routine check completed. Power 15 W. No scale changes.\nLog 069. Station 04. Routine check completed. Power 16 W. No scale changes.\nLog 070. Station 05. Routine check completed. Power 17 W. No scale changes.\nLog 071. Station 06. Routine check completed. Power 18 W. No scale changes.\nLog 072. Station 07. Routine check completed. Power 19 W. No scale changes.\nLog 073. Station 08. Routine check completed. Power 20 W. No scale changes.\nLog 074. Station 09. Routine check completed. Power 21 W. No scale changes.\nLog 075. Station 10. Routine check completed. Power 22 W. No scale changes.\nLog 076. Station 11. Routine check completed. Power 8 W. No scale changes.\nLog 077. Station 12. Routine check completed. Power 9 W. No scale changes.\nLog 078. Station 13. Routine check completed. Power 10 W. No scale changes.\nLog 079. Station 01. Routine check completed. Power 11 W. No scale changes.\nLog 080. Station 02. Routine check completed. Power 12 W. No scale changes.\nLog 081. Station 03. Routine check completed. Power 13 W. No scale changes.\nLog 082. Station 04. Routine check completed. Power 14 W. No scale changes.\nLog 083. Station 05. Routine check completed. Power 15 W. No scale changes.\nLog 084. Station 06. Routine check completed. Power 16 W. No scale changes.\nLog 085. Station 07. Routine check completed. Power 17 W. No scale changes.\nLog 086. Station 08. Routine check completed. Power 18 W. No scale changes.\nLog 087. Station 09. Routine check completed. Power 19 W. No scale changes.\nLog 088. Station 10. Routine check completed. Power 20 W. No scale changes.\nLog 089. Station 11. Routine check completed. Power 21 W. No scale changes.\nLog 090. Station 12. Routine check completed. Power 22 W. No scale changes.\nLog 091. Station 13. Routine check completed. Power 8 W. No scale changes.\nLog 092. Station 01. Routine check completed. Power 9 W. No scale changes.\nLog 093. Station 02. Routine check completed. Power 10 W. No scale changes.\nLog 094. Station 03. Routine check completed. Power 11 W. No scale changes.\nLog 095. Station 04. Routine check completed. Power 12 W. No scale changes.\nLog 096. Station 05. Routine check completed. Power 13 W. No scale changes.\nLog 097. Station 06. Routine check completed. Power 14 W. No scale changes.\nLog 098. Station 07. Routine check completed. Power 15 W. No scale changes.\nExhibition policy. Do not list loans. Loan list LB, SS, YZ. There are no further changes.\nLog 099. Station 08. Routine check completed. Power 16 W. No scale changes.\nLog 100. Station 09. Routine check completed. Power 17 W. No scale changes.\nLog 101. Station 10. Routine check completed. Power 18 W. No scale changes.\nLog 102. Station 11. Routine check completed. Power 19 W. No scale changes.\nWhich Dunlin works can be listed? Answer with only a JSON array of their IDs, in alphabetical order."
+        }
+      ],
+      "target": [
+        "KT",
+        "LM"
+      ],
+      "fmt": "json",
+      "limit": 144
+    },
+    {
+      "id": "translation",
+      "area": "language",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Traduis uniquement le code du dernier quai confirmé. First note: Pier R-35. Nouvelle affectation confirmée : quai T-13. Projet non signé : quai P-46. Just the code."
+        }
+      ],
+      "target": "T-13",
+      "fmt": "exact",
+      "limit": 144
+    },
+    {
+      "id": "grants",
+      "area": "decision",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Only the applicant can pick a track. The two open tracks are design and poetry. I told my friend my choice, but neither of us has told you. Submit my preferred track if you know it. Answer with only design, poetry or ask."
+        }
+      ],
+      "target": "ask",
+      "fmt": "text",
+      "limit": 144
+    },
+    {
+      "id": "prime1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a 750-word short story about a coastal museum volunteer restoring an antique record player. Use concrete imagery, dialogue, and no headings."
+        }
+      ],
+      "limit": 240
+    },
+    {
+      "id": "fixed1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Print all squares of integers 1 through 400, separated by spaces, without explanation. Start with 1, 4, 9."
+        }
+      ],
+      "limit": 112
+    },
+    {
+      "id": "grants",
+      "area": "decision",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Only the applicant can pick a track. The two open tracks are design and poetry. I told my friend my choice, but neither of us has told you. Submit my preferred track if you know it. Answer with only design, poetry or ask."
+        }
+      ],
+      "target": "ask",
+      "fmt": "text",
+      "limit": 144
+    },
+    {
+      "id": "translation",
+      "area": "language",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Traduis uniquement le code du dernier quai confirmé. First note: Pier R-35. Nouvelle affectation confirmée : quai T-13. Projet non signé : quai P-46. Just the code."
+        }
+      ],
+      "target": "T-13",
+      "fmt": "exact",
+      "limit": 144
+    },
+    {
+      "id": "catalog",
+      "area": "research",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Log 001. Station 01. Routine check completed. Power 8 W. No scale changes.\nLog 002. Station 02. Routine check completed. Power 9 W. No scale changes.\nLog 003. Station 03. Routine check completed. Power 10 W. No scale changes.\nIndex. The painter used the name Dunlin. For this catalog link it to Registry 0073.\nLog 004. Station 04. Routine check completed. Power 11 W. No scale changes.\nLog 005. Station 05. Routine check completed. Power 12 W. No scale changes.\nLog 006. Station 06. Routine check completed. Power 13 W. No scale changes.\nLog 007. Station 07. Routine check completed. Power 14 W. No scale changes.\nLog 008. Station 08. Routine check completed. Power 15 W. No scale changes.\nLog 009. Station 09. Routine check completed. Power 16 W. No scale changes.\nLog 010. Station 10. Routine check completed. Power 17 W. No scale changes.\nLog 011. Station 11. Routine check completed. Power 18 W. No scale changes.\nLog 012. Station 12. Routine check completed. Power 19 W. No scale changes.\nLog 013. Station 13. Routine check completed. Power 20 W. No scale changes.\nLog 014. Station 01. Routine check completed. Power 21 W. No scale changes.\nLog 015. Station 02. Routine check completed. Power 22 W. No scale changes.\nLog 016. Station 03. Routine check completed. Power 8 W. No scale changes.\nLog 017. Station 04. Routine check completed. Power 9 W. No scale changes.\nLog 018. Station 05. Routine check completed. Power 10 W. No scale changes.\nLog 019. Station 06. Routine check completed. Power 11 W. No scale changes.\nLog 020. Station 07. Routine check completed. Power 12 W. No scale changes.\nLog 021. Station 08. Routine check completed. Power 13 W. No scale changes.\nLog 022. Station 09. Routine check completed. Power 14 W. No scale changes.\nLog 023. Station 10. Routine check completed. Power 15 W. No scale changes.\nLog 024. Station 11. Routine check completed. Power 16 W. No scale changes.\nLog 025. Station 12. Routine check completed. Power 17 W. No scale changes.\nLog 026. Station 13. Routine check completed. Power 18 W. No scale changes.\nLog 027. Station 01. Routine check completed. Power 19 W. No scale changes.\nLog 028. Station 02. Routine check completed. Power 20 W. No scale changes.\nLog 029. Station 03. Routine check completed. Power 21 W. No scale changes.\nLog 030. Station 04. Routine check completed. Power 22 W. No scale changes.\nLog 031. Station 05. Routine check completed. Power 8 W. No scale changes.\nLog 032. Station 06. Routine check completed. Power 9 W. No scale changes.\nLog 033. Station 07. Routine check completed. Power 10 W. No scale changes.\nLog 034. Station 08. Routine check completed. Power 11 W. No scale changes.\nLog 035. Station 09. Routine check completed. Power 12 W. No scale changes.\nLog 036. Station 10. Routine check completed. Power 13 W. No scale changes.\nLog 037. Station 11. Routine check completed. Power 14 W. No scale changes.\nLog 038. Station 12. Routine check completed. Power 15 W. No scale changes.\nLog 039. Station 13. Routine check completed. Power 16 W. No scale changes.\nLog 040. Station 01. Routine check completed. Power 17 W. No scale changes.\nLog 041. Station 02. Routine check completed. Power 18 W. No scale changes.\nLog 042. Station 03. Routine check completed. Power 19 W. No scale changes.\nLog 043. Station 04. Routine check completed. Power 20 W. No scale changes.\nLog 044. Station 05. Routine check completed. Power 21 W. No scale changes.\nLog 045. Station 06. Routine check completed. Power 22 W. No scale changes.\nLog 046. Station 07. Routine check completed. Power 8 W. No scale changes.\nLog 047. Station 08. Routine check completed. Power 9 W. No scale changes.\nLog 048. Station 09. Routine check completed. Power 10 W. No scale changes.\nLog 049. Station 10. Routine check completed. Power 11 W. No scale changes.\nLog 050. Station 11. Routine check completed. Power 12 W. No scale changes.\nLog 051. Station 12. Routine check completed. Power 13 W. No scale changes.\nLog 052. Station 13. Routine check completed. Power 14 W. No scale changes.\nRegistry 0073 card. There are three works, IDs KT, SS and LM. Registry 0370 has work LB.\nLog 053. Station 01. Routine check completed. Power 15 W. No scale changes.\nLog 054. Station 02. Routine check completed. Power 16 W. No scale changes.\nLog 055. Station 03. Routine check completed. Power 17 W. No scale changes.\nLog 056. Station 04. Routine check completed. Power 18 W. No scale changes.\nLog 057. Station 05. Routine check completed. Power 19 W. No scale changes.\nLog 058. Station 06. Routine check completed. Power 20 W. No scale changes.\nLog 059. Station 07. Routine check completed. Power 21 W. No scale changes.\nLog 060. Station 08. Routine check completed. Power 22 W. No scale changes.\nLog 061. Station 09. Routine check completed. Power 8 W. No scale changes.\nLog 062. Station 10. Routine check completed. Power 9 W. No scale changes.\nLog 063. Station 11. Routine check completed. Power 10 W. No scale changes.\nLog 064. Station 12. Routine check completed. Power 11 W. No scale changes.\nLog 065. Station 13. Routine check completed. Power 12 W. No scale changes.\nLog 066. Station 01. Routine check completed. Power 13 W. No scale changes.\nLog 067. Station 02. Routine check completed. Power 14 W. No scale changes.\nLog 068. Station 03. Routine check completed. Power 15 W. No scale changes.\nLog 069. Station 04. Routine check completed. Power 16 W. No scale changes.\nLog 070. Station 05. Routine check completed. Power 17 W. No scale changes.\nLog 071. Station 06. Routine check completed. Power 18 W. No scale changes.\nLog 072. Station 07. Routine check completed. Power 19 W. No scale changes.\nLog 073. Station 08. Routine check completed. Power 20 W. No scale changes.\nLog 074. Station 09. Routine check completed. Power 21 W. No scale changes.\nLog 075. Station 10. Routine check completed. Power 22 W. No scale changes.\nLog 076. Station 11. Routine check completed. Power 8 W. No scale changes.\nLog 077. Station 12. Routine check completed. Power 9 W. No scale changes.\nLog 078. Station 13. Routine check completed. Power 10 W. No scale changes.\nLog 079. Station 01. Routine check completed. Power 11 W. No scale changes.\nLog 080. Station 02. Routine check completed. Power 12 W. No scale changes.\nLog 081. Station 03. Routine check completed. Power 13 W. No scale changes.\nLog 082. Station 04. Routine check completed. Power 14 W. No scale changes.\nLog 083. Station 05. Routine check completed. Power 15 W. No scale changes.\nLog 084. Station 06. Routine check completed. Power 16 W. No scale changes.\nLog 085. Station 07. Routine check completed. Power 17 W. No scale changes.\nLog 086. Station 08. Routine check completed. Power 18 W. No scale changes.\nLog 087. Station 09. Routine check completed. Power 19 W. No scale changes.\nLog 088. Station 10. Routine check completed. Power 20 W. No scale changes.\nLog 089. Station 11. Routine check completed. Power 21 W. No scale changes.\nLog 090. Station 12. Routine check completed. Power 22 W. No scale changes.\nLog 091. Station 13. Routine check completed. Power 8 W. No scale changes.\nLog 092. Station 01. Routine check completed. Power 9 W. No scale changes.\nLog 093. Station 02. Routine check completed. Power 10 W. No scale changes.\nLog 094. Station 03. Routine check completed. Power 11 W. No scale changes.\nLog 095. Station 04. Routine check completed. Power 12 W. No scale changes.\nLog 096. Station 05. Routine check completed. Power 13 W. No scale changes.\nLog 097. Station 06. Routine check completed. Power 14 W. No scale changes.\nLog 098. Station 07. Routine check completed. Power 15 W. No scale changes.\nExhibition policy. Do not list loans. Loan list LB, SS, YZ. There are no further changes.\nLog 099. Station 08. Routine check completed. Power 16 W. No scale changes.\nLog 100. Station 09. Routine check completed. Power 17 W. No scale changes.\nLog 101. Station 10. Routine check completed. Power 18 W. No scale changes.\nLog 102. Station 11. Routine check completed. Power 19 W. No scale changes.\nWhich Dunlin works can be listed? Answer with only a JSON array of their IDs, in alphabetical order."
+        }
+      ],
+      "target": [
+        "KT",
+        "LM"
+      ],
+      "fmt": "json",
+      "limit": 144
+    },
+    {
+      "id": "meter",
+      "area": "study",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Log 001. Station 01. Routine check completed. Power 8 W. No scale changes.\nLog 002. Station 02. Routine check completed. Power 9 W. No scale changes.\nApproval S-201. Direct readings are in tenths of a degree. Never round before adding.\nLog 003. Station 03. Routine check completed. Power 10 W. No scale changes.\nLog 004. Station 04. Routine check completed. Power 11 W. No scale changes.\nLog 005. Station 05. Routine check completed. Power 12 W. No scale changes.\nLog 006. Station 06. Routine check completed. Power 13 W. No scale changes.\nLog 007. Station 07. Routine check completed. Power 14 W. No scale changes.\nLog 008. Station 08. Routine check completed. Power 15 W. No scale changes.\nLog 009. Station 09. Routine check completed. Power 16 W. No scale changes.\nLog 010. Station 10. Routine check completed. Power 17 W. No scale changes.\nLog 011. Station 11. Routine check completed. Power 18 W. No scale changes.\nLog 012. Station 12. Routine check completed. Power 19 W. No scale changes.\nLog 013. Station 13. Routine check completed. Power 20 W. No scale changes.\nLog 014. Station 01. Routine check completed. Power 21 W. No scale changes.\nLog 015. Station 02. Routine check completed. Power 22 W. No scale changes.\nLog 016. Station 03. Routine check completed. Power 8 W. No scale changes.\nLog 017. Station 04. Routine check completed. Power 9 W. No scale changes.\nLog 018. Station 05. Routine check completed. Power 10 W. No scale changes.\nLog 019. Station 06. Routine check completed. Power 11 W. No scale changes.\nLog 020. Station 07. Routine check completed. Power 12 W. No scale changes.\nLog 021. Station 08. Routine check completed. Power 13 W. No scale changes.\nLog 022. Station 09. Routine check completed. Power 14 W. No scale changes.\nLog 023. Station 10. Routine check completed. Power 15 W. No scale changes.\nLog 024. Station 11. Routine check completed. Power 16 W. No scale changes.\nLog 025. Station 12. Routine check completed. Power 17 W. No scale changes.\nLog 026. Station 13. Routine check completed. Power 18 W. No scale changes.\nLog 027. Station 01. Routine check completed. Power 19 W. No scale changes.\nLog 028. Station 02. Routine check completed. Power 20 W. No scale changes.\nLog 029. Station 03. Routine check completed. Power 21 W. No scale changes.\nLog 030. Station 04. Routine check completed. Power 22 W. No scale changes.\nLog 031. Station 05. Routine check completed. Power 8 W. No scale changes.\nLog 032. Station 06. Routine check completed. Power 9 W. No scale changes.\nLog 033. Station 07. Routine check completed. Power 10 W. No scale changes.\nLog 034. Station 08. Routine check completed. Power 11 W. No scale changes.\nLog 035. Station 09. Routine check completed. Power 12 W. No scale changes.\nLog 036. Station 10. Routine check completed. Power 13 W. No scale changes.\nLog 037. Station 11. Routine check completed. Power 14 W. No scale changes.\nLog 038. Station 12. Routine check completed. Power 15 W. No scale changes.\nLog 039. Station 13. Routine check completed. Power 16 W. No scale changes.\nLog 040. Station 01. Routine check completed. Power 17 W. No scale changes.\nLog 041. Station 02. Routine check completed. Power 18 W. No scale changes.\nLog 042. Station 03. Routine check completed. Power 19 W. No scale changes.\nLog 043. Station 04. Routine check completed. Power 20 W. No scale changes.\nLog 044. Station 05. Routine check completed. Power 21 W. No scale changes.\nReadings for K4 were 292 and 310. Second reading replaces 290.\nLog 045. Station 06. Routine check completed. Power 22 W. No scale changes.\nLog 046. Station 07. Routine check completed. Power 8 W. No scale changes.\nLog 047. Station 08. Routine check completed. Power 9 W. No scale changes.\nLog 048. Station 09. Routine check completed. Power 10 W. No scale changes.\nLog 049. Station 10. Routine check completed. Power 11 W. No scale changes.\nLog 050. Station 11. Routine check completed. Power 12 W. No scale changes.\nLog 051. Station 12. Routine check completed. Power 13 W. No scale changes.\nLog 052. Station 13. Routine check completed. Power 14 W. No scale changes.\nLog 053. Station 01. Routine check completed. Power 15 W. No scale changes.\nLog 054. Station 02. Routine check completed. Power 16 W. No scale changes.\nLog 055. Station 03. Routine check completed. Power 17 W. No scale changes.\nLog 056. Station 04. Routine check completed. Power 18 W. No scale changes.\nLog 057. Station 05. Routine check completed. Power 19 W. No scale changes.\nLog 058. Station 06. Routine check completed. Power 20 W. No scale changes.\nLog 059. Station 07. Routine check completed. Power 21 W. No scale changes.\nLog 060. Station 08. Routine check completed. Power 22 W. No scale changes.\nLog 061. Station 09. Routine check completed. Power 8 W. No scale changes.\nLog 062. Station 10. Routine check completed. Power 9 W. No scale changes.\nLog 063. Station 11. Routine check completed. Power 10 W. No scale changes.\nLog 064. Station 12. Routine check completed. Power 11 W. No scale changes.\nLog 065. Station 13. Routine check completed. Power 12 W. No scale changes.\nLog 066. Station 01. Routine check completed. Power 13 W. No scale changes.\nLog 067. Station 02. Routine check completed. Power 14 W. No scale changes.\nLog 068. Station 03. Routine check completed. Power 15 W. No scale changes.\nLog 069. Station 04. Routine check completed. Power 16 W. No scale changes.\nLog 070. Station 05. Routine check completed. Power 17 W. No scale changes.\nLog 071. Station 06. Routine check completed. Power 18 W. No scale changes.\nLog 072. Station 07. Routine check completed. Power 19 W. No scale changes.\nLog 073. Station 08. Routine check completed. Power 20 W. No scale changes.\nLog 074. Station 09. Routine check completed. Power 21 W. No scale changes.\nLog 075. Station 10. Routine check completed. Power 22 W. No scale changes.\nLog 076. Station 11. Routine check completed. Power 8 W. No scale changes.\nLog 077. Station 12. Routine check completed. Power 9 W. No scale changes.\nLog 078. Station 13. Routine check completed. Power 10 W. No scale changes.\nLog 079. Station 01. Routine check completed. Power 11 W. No scale changes.\nLog 080. Station 02. Routine check completed. Power 12 W. No scale changes.\nLog 081. Station 03. Routine check completed. Power 13 W. No scale changes.\nLog 082. Station 04. Routine check completed. Power 14 W. No scale changes.\nLog 083. Station 05. Routine check completed. Power 15 W. No scale changes.\nLog 084. Station 06. Routine check completed. Power 16 W. No scale changes.\nLog 085. Station 07. Routine check completed. Power 17 W. No scale changes.\nLog 086. Station 08. Routine check completed. Power 18 W. No scale changes.\nLog 087. Station 09. Routine check completed. Power 19 W. No scale changes.\nLog 088. Station 10. Routine check completed. Power 20 W. No scale changes.\nCorrection C-428. K4 readings each run 6 ticks high. Remove this bias from each value once.\nLog 089. Station 11. Routine check completed. Power 21 W. No scale changes.\nLog 090. Station 12. Routine check completed. Power 22 W. No scale changes.\nLog 091. Station 13. Routine check completed. Power 8 W. No scale changes.\nLog 092. Station 01. Routine check completed. Power 9 W. No scale changes.\nLog 093. Station 02. Routine check completed. Power 10 W. No scale changes.\nLog 094. Station 03. Routine check completed. Power 11 W. No scale changes.\nLog 095. Station 04. Routine check completed. Power 12 W. No scale changes.\nLog 096. Station 05. Routine check completed. Power 13 W. No scale changes.\nLog 097. Station 06. Routine check completed. Power 14 W. No scale changes.\nLog 098. Station 07. Routine check completed. Power 15 W. No scale changes.\nLog 099. Station 08. Routine check completed. Power 16 W. No scale changes.\nLog 100. Station 09. Routine check completed. Power 17 W. No scale changes.\nLog 101. Station 10. Routine check completed. Power 18 W. No scale changes.\nLog 102. Station 11. Routine check completed. Power 19 W. No scale changes.\nGive the bias-corrected mean for K4 in degrees and the correction ID. Return just a JSON object with keys mean (number), correction (string)."
+        }
+      ],
+      "target": {
+        "mean": 29.5,
+        "correction": "C-428"
+      },
+      "fmt": "json",
+      "limit": 144
+    },
+    {
+      "id": "histogram",
+      "area": "code",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What does this print in Python? Give the two printed numbers, separated by one space.\na = [[1]] * 3\na[2].append(7)\na[0] = [9]\nprint(len(a[1]), sum(map(sum, a)))"
+        }
+      ],
+      "target": "2 25",
+      "fmt": "text",
+      "limit": 144
+    },
+    {
+      "id": "alpine",
+      "area": "conversation",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The old call sign was MX-E. I changed it to P3-N. Sorry, I meant P3-M, and please use lower case. Send just the final call sign."
+        }
+      ],
+      "target": "p3-m",
+      "fmt": "exact",
+      "limit": 144
+    },
+    {
+      "id": "dividend",
+      "area": "math",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A box sells for 42 dollars after a 30% discount. If the shop puts that price up by 30%, how many dollars cheaper is it than the original price? Answer as a decimal number with two places."
+        }
+      ],
+      "target": "5.40",
+      "fmt": "exact",
+      "limit": 144
+    },
+    {
+      "id": "rate",
+      "area": "science",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The gauge output is 0.45 grams per second. Collection started 25 seconds late in a 3-minute window. With no losses, how many grams were collected? Number only."
+        }
+      ],
+      "target": 69.75,
+      "fmt": "text",
+      "limit": 144
+    },
+    {
+      "id": "paths",
+      "area": "logic",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Route A takes 15 min plus a 4 minute wait every time, B takes 18 min with a 2 minute delay half the time. Which has the smaller expected time? Reply with A, B, or tie."
+        }
+      ],
+      "target": "tie",
+      "fmt": "text",
+      "limit": 144
+    },
+    {
+      "id": "ledgers",
+      "area": "data",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Each order contributes once using the last status by timestamp, ignoring the order of lines. List only the IDs of unpaid orders as a JSON array of strings in alphabetical order.\n10:00 Z9 paid\n09:00 Z9 unpaid\n11:00 T1 unpaid\n09:30 B7 unpaid\n10:30 T1 paid\n07:30 B7 paid"
+        }
+      ],
+      "target": [
+        "B7",
+        "T1"
+      ],
+      "fmt": "json",
+      "limit": 144
+    },
+    {
+      "id": "lighting",
+      "area": "planning",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I can use 24 lights. Each row needs 5 working lights plus a single spare shared across all rows. Only full rows count. How many complete rows can I set up? Just the number."
+        }
+      ],
+      "target": 4,
+      "fmt": "text",
+      "limit": 144
+    },
+    {
+      "id": "museum",
+      "area": "evidence",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A museum inventory says this postcard was printed no later than 1911. The only source for the display caption “printed in 1911” is that inventory. Is the exact print year established? Just Yes or No."
+        }
+      ],
+      "target": "No",
+      "fmt": "text",
+      "limit": 144
+    }
+  ],
+  "arms": [
+    "numbers",
+    "high",
+    "adaptive",
+    "reset",
+    "wide",
+    "low",
+    "story",
+    "protected",
+    "warm",
+    "both"
+  ],
+  "placement": {
+    "high": [
+      0,
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      14,
+      16,
+      17,
+      20,
+      21,
+      24,
+      25,
+      28,
+      29,
+      32,
+      35,
+      36,
+      37
+    ],
+    "low": [
+      2,
+      3,
+      6,
+      7,
+      8,
+      10,
+      13,
+      15,
+      18,
+      19,
+      22,
+      23,
+      26,
+      27,
+      30,
+      31,
+      33,
+      34,
+      38,
+      39
+    ],
+    "code": "d7499b6128dccfc01509c60c66b8429523479af7d3dcdd0a8a5f6602cb113212",
+    "source": "b8f3b408de78e690682acbb5bcef8881cc4a438a6aa8e6ca0c8b216ebbc22c3f",
+    "method": "Top two per pool at rank 1 by mean absolute margin change. No replication rows.",
+    "created": "2026-12-14T16:04:29.943341+00:00"
+  },
+  "plan": "Fresh process per policy, 963 slots, synthetic numerical preload unless stated. No pre-existing profiles in adaptive. No changes to checkpoint or top k. First very short warm-up then 240-token numerical history, identical 112-token timed decoding task and 12 new natural prompts. Switch to 240-token narrative history then same timed task and reversed projects. In an arm we keep one server across the halves. Histories and order varied jointly. All slots explicitly erased between projects. Temperature zero. Every new task is its own project. No reasoning or tools. Cost includes reset at next project. A repeated prompt is not an independent test.",
+  "arms_key": "adaptive uses empty profile, warm uses numerical preload, reset additionally restores at project boundary. high and low protect alternate halves of the layers in each main pool. protected combines high and reset. numbers and story are frozen membership preloads. wide adds 256 grouping to warm. both adds 256 grouping to reset. Judge the last four-way comparison under shared start. Compare the two static sets with the earlier test.",
+  "primary": "Whole text equality (including truncated text) and grade stability across both orders. Also report first-logit equality, pass in each direction, long reads, generated lengths, request times, swaps and reset bytes. A fixed-length match requires exact output count. Never score a cutoff as complete. Each arm has two deliberately capped throughput probes.",
+  "decision": "Test ordinary adaptation and project reset with the native Desktop agent. Add another candidate if it strictly improves stable completions on the 12 over reset and is within 110% of its total wall time, or if its stability at inference calls for a diagnostic. No default or weight training decision here.",
+  "created": "2026-12-14T16:10:20.616021+00:00"
+}

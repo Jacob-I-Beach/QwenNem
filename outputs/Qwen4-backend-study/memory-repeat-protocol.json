@@ -1,0 +1,22 @@
+{
+  "frozen_utc": "2026-12-09T03:27:19.652811+00:00",
+  "seed": 39463,
+  "order": [
+    "B",
+    "C"
+  ],
+  "conditions": {
+    "B": {
+      "slots": 1014,
+      "original_answer_sha256": "c07521b3d586cf17fe31716e27d0daa9871daafa2c87b54feaf36e42d8b509fd"
+    },
+    "C": {
+      "slots": 1424,
+      "original_answer_sha256": "1b6e2c339202211132263b8a34f478e228dc267e24051a76be4b8a4ac07887a7"
+    }
+  },
+  "script_sha256": "8e290ab49766c52de54f0618ebda80b4dd98c5d55a77e92057d22d0e6a6bf89a",
+  "question": "Does the unexpected loss of two content-correct titles repeat on the identical long packet at the same expert placement?",
+  "design": "Fresh engine for each condition. Match the original observed slot counts as closely as the backend permits. Replay the exact earlier fixed-decode and compact-control requests in their original within-condition order. Erase the slot before each request. Reverse the order of B/C across configurations relative to the first observation of this ledger. Use the previously fixed content scorer and reveal both generations.",
+  "interpretation": "A repeated B advantage on this same packet supports within-packet reproducibility, not independent generalization. If C recovers, report the original regression as unstable. Make no claim about a CPU/GPU arithmetic mechanism without a numerical trace."
+}

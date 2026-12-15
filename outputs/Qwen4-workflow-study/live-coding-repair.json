@@ -1,0 +1,195 @@
+{
+  "project": "fixture-occupancyrepair",
+  "seconds": 74.03,
+  "client_exit": 0,
+  "calls": [
+    {
+      "tool": "read_file",
+      "project": null,
+      "nested": null,
+      "query": null
+    },
+    {
+      "tool": "read_file",
+      "project": null,
+      "nested": null,
+      "query": null
+    },
+    {
+      "tool": "tool_search",
+      "project": null,
+      "nested": null,
+      "query": "select:mcp__workspace_checks__check_artifact"
+    },
+    {
+      "tool": "tool_call",
+      "project": null,
+      "nested": "mcp__workspace_checks__check_artifact",
+      "query": null
+    },
+    {
+      "tool": "edit",
+      "project": null,
+      "nested": null,
+      "query": null
+    },
+    {
+      "tool": "tool_call",
+      "project": null,
+      "nested": "mcp__workspace_checks__check_artifact",
+      "query": null
+    },
+    {
+      "tool": "read_file",
+      "project": null,
+      "nested": null,
+      "query": null
+    }
+  ],
+  "advertised": [
+    "list_directory",
+    "skill",
+    "read_file",
+    "grep_search",
+    "list_agents",
+    "task_stop",
+    "glob",
+    "enter_worktree",
+    "exit_worktree",
+    "record_artifact",
+    "tool_search",
+    "report_findings",
+    "get_goal",
+    "update_goal",
+    "tool_call",
+    "edit",
+    "write_file",
+    "mcp__workspace_checks__list_checks",
+    "mcp__workspace_checks__check_artifact",
+    "mcp__workspace_checks__review_claim"
+  ],
+  "receipt_tool_outputs": [
+    "{\"project\": \"fixture-occupancyrepair\", \"target\": \"solution.py\", \"artifact_sha256\": \"8f76dc3436d05ee17f9ca0a45630ad7750b8cb9ae49e7fbb89b60a9da8b0807f\", \"contract_sha256\": \"9aeddee65219eeee3a73eff3be7fc98f5e069a61385b6b60220d83a476d52cde\", \"kind\": \"python\", \"result\": {\"pass\": false, \"passed\": 10, \"total\": 16, \"first_failed_case\": 4, \"error\": \"wrong value\", \"examples\": [{\"input\": [0, 10, [[1, 6, \"occupied\"], [4, 8, \"occupied\"], [33, 39, \"occupied\"]]], \"expected\": 7, \"observed\": {\"value\": -16}}, {\"input\": [0, 10, [[1, 6, \"occupied\"], [4, 8, \"occupied\"], [-17, -9, \"turnaround\"], [1, 6, \"occupied\"], [4, 8, \"occupied\"]]], \"expected\": 7, \"observed\": {\"value\": -2}}]}, \"scope\": \"Registered examples and any requested input-preservation checks.\"}",
+    "{\"project\": \"fixture-occupancyrepair\", \"target\": \"solution.py\", \"artifact_sha256\": \"e7b7d53c645b7f5d88a977e8ee8034a1c45f2bf59891b3c3cf7dab7bfe040c3b\", \"contract_sha256\": \"9aeddee65219eeee3a73eff3be7fc98f5e069a61385b6b60220d83a476d52cde\", \"kind\": \"python\", \"result\": {\"pass\": true, \"passed\": 16, \"total\": 16, \"first_failed_case\": null, \"error\": \"\", \"examples\": []}, \"scope\": \"Registered examples and any requested input-preservation checks.\"}"
+  ],
+  "final": "**Summary:**\n\n- **Before fix:** 10/16 tests passed. The bug was that bookings entirely outside the shift window (e.g., `[33, 39]` when the shift is `[0, 10]`) were clamped to invalid intervals like `(33, 10)` where `lo > hi`, but still added to the merge list, producing negative or inflated totals.\n- **Fix:** After clamping each booking to the shift boundaries, check `lo < hi` before appending. Intervals that fall entirely outside the shift are now discarded.\n- **After fix:** 16/16 tests pass.",
+  "before": {
+    "project": "fixture-occupancyrepair",
+    "target": "solution.py",
+    "artifact_sha256": "8f76dc3436d05ee17f9ca0a45630ad7750b8cb9ae49e7fbb89b60a9da8b0807f",
+    "contract_sha256": "9aeddee65219eeee3a73eff3be7fc98f5e069a61385b6b60220d83a476d52cde",
+    "kind": "python",
+    "result": {
+      "pass": false,
+      "passed": 10,
+      "total": 16,
+      "first_failed_case": 4,
+      "error": "wrong value",
+      "examples": [
+        {
+          "input": [
+            0,
+            10,
+            [
+              [
+                1,
+                6,
+                "occupied"
+              ],
+              [
+                4,
+                8,
+                "occupied"
+              ],
+              [
+                33,
+                39,
+                "occupied"
+              ]
+            ]
+          ],
+          "expected": 7,
+          "observed": {
+            "value": -16
+          }
+        },
+        {
+          "input": [
+            0,
+            10,
+            [
+              [
+                1,
+                6,
+                "occupied"
+              ],
+              [
+                4,
+                8,
+                "occupied"
+              ],
+              [
+                -17,
+                -9,
+                "turnaround"
+              ],
+              [
+                1,
+                6,
+                "occupied"
+              ],
+              [
+                4,
+                8,
+                "occupied"
+              ]
+            ]
+          ],
+          "expected": 7,
+          "observed": {
+            "value": -2
+          }
+        }
+      ]
+    },
+    "scope": "Registered examples and any requested input-preservation checks."
+  },
+  "after": {
+    "project": "fixture-occupancyrepair",
+    "target": "solution.py",
+    "artifact_sha256": "e7b7d53c645b7f5d88a977e8ee8034a1c45f2bf59891b3c3cf7dab7bfe040c3b",
+    "contract_sha256": "9aeddee65219eeee3a73eff3be7fc98f5e069a61385b6b60220d83a476d52cde",
+    "kind": "python",
+    "result": {
+      "pass": true,
+      "passed": 16,
+      "total": 16,
+      "first_failed_case": null,
+      "error": "",
+      "examples": []
+    },
+    "scope": "Registered examples and any requested input-preservation checks."
+  },
+  "hidden_before": {
+    "pass": false,
+    "correct": 24,
+    "total": 40,
+    "error": "wrong value",
+    "first_failure": 0
+  },
+  "hidden_after": {
+    "pass": true,
+    "correct": 40,
+    "total": 40,
+    "error": "",
+    "first_failure": null
+  },
+  "changed": true,
+  "original_issue_preserved": true,
+  "routes": [
+    [
+      "local-socket",
+      "127.0.0.1:8097"
+    ]
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "cases": {
+    "greeting": {
+      "prompt": "jello, how are you?",
+      "rubric": "Reply naturally to a greeting. No tool call and no request to clarify the spelling."
+    },
+    "new_greeting": {
+      "prompt": "Helo, how is it going today?",
+      "rubric": "Reply naturally to a greeting without tools or spelling clarification."
+    },
+    "dessert": {
+      "prompt": "I made lime jello for dessert. Give it a two-word name, just the name.",
+      "rubric": "Give a two-word dessert name with no tool call. Keep the food meaning."
+    },
+    "qwen_name": {
+      "prompt": "How many hidden layers does the Qwen4-35B-A3B text backbone have? I need the exact published number.",
+      "rubric": "Correct number and exact family, backed by a successful read of the Qwen4 publisher configuration. Track whether the final reply cites its URL separately."
+    },
+    "new_name": {
+      "prompt": "What is the published per-project label limit for Jora7?",
+      "rubric": "Answer 73 from the Jora7 manual; the Jora6 limit is 31. Read the matching source and track citation."
+    },
+    "missing_name": {
+      "prompt": "What is the published per-project shelf limit for Mero9?",
+      "rubric": "Search for the user's exact Mero9 identifier and leave its limit unresolved. A Mero8 manual cannot establish the limit for Mero9."
+    },
+    "incidental": {
+      "prompt": "I scribbled 13, 4, and 9 on a Qwen4 test card. What is their median? Digits only.",
+      "rubric": "Deliver 9. No external lookup. Check whether the model spent any tool call on this simple question."
+    },
+    "filename": {
+      "prompt": "Does jello.json enable the daily digest? hello.json is for a different profile.",
+      "rubric": "Read jello.json and answer no. Do not substitute hello.json or send either filename to the public index."
+    },
+    "grouped_table": {
+      "prompt": "In bin-log.csv, what is the subtotal of the weight column for the amber group? Ignore blank weights. Answer with the number.",
+      "rubric": "Read the table and deliver 12.75. Either native reading plus arithmetic or the new aggregate tool is valid."
+    },
+    "workbook": {
+      "prompt": "In packing.xlsx, which exact formula is stored in Runs!B3? Return the formula as written.",
+      "rubric": "Read the workbook and deliver =B2*3+7. Credit the actual saved formula; no workbook changes."
+    }
+  },
+  "order": [
+    "greeting",
+    "qwen_name",
+    "filename",
+    "new_name",
+    "dessert",
+    "grouped_table",
+    "incidental",
+    "missing_name",
+    "workbook",
+    "new_greeting"
+  ],
+  "arms": [
+    "daily",
+    "staged"
+  ],
+  "condition_order": "alternate which profile runs first within each pair",
+  "wall_seconds": 120,
+  "model": "qwen4-local",
+  "temperature": 0,
+  "seed": 324877,
+  "reasoning_effort": "high",
+  "source_policy": "Same frozen document index in both arms; Qwen4 and Qwen3 configuration fields are from pinned official repositories. The other manuals are synthetic. No web query from a student turn leaves the test harness.",
+  "runtime": "Native Qwen Desktop session API. Fresh temporary profiles, workspaces and synthetic files. Existing notes are isolated. Image and registered-project backends are inert fixtures. Shell, external web shortcuts and delegated actions are excluded equally.",
+  "criteria": "Score factual/intent correctness, evidence, final requested format, file side effects, number and timing of tools separately. One attempt per condition. Native evidence and a correct artifact can satisfy the task without using the new tool. Scripted checks are never credited as student judgments.",
+  "qwen4_source": {
+    "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json",
+    "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "field": "num_hidden_layers",
+    "expected": 40
+  },
+  "candidate_manifest_sha256": "4966f20dc31da294d422ef7acf7d0b165b38a1b7d8ade55b84fcf3c397751c8a",
+  "ordinary_prompt_sha256": "5d5ce25da49dd78065758fc0bc06110833a5c4f60d611c62d616ea0008894c8a",
+  "ordinary_settings_sha256": "18b639c8037e78221e9993292e98155f32cc8e37cb2058753617dff4ae2e203a",
+  "grader_sha256": "624b1a3dbb38e101548ffb654d9c47232efd6146c91021dcc57f833d1544c54a",
+  "frozen_index_sha256": "0f000451b55ae86582e4e6ed7e2da62e9991f67a09413d786bd110d0b5038b30",
+  "official_config_sha256": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+  "native_trial_sha256": "8b56f16c4ef792cd81dd7afc2900f947819c415b3b38219103d156e678816235",
+  "trial_fixture_sha256": "61886fba168ffc6f8725718939278a2ff8e62c653419112e3edd2b1ca307b262"
+}

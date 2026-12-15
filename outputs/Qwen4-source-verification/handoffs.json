@@ -1,0 +1,566 @@
+[
+  {
+    "id": "m01",
+    "request_sha256": "025867b71fd3d08918b37b705f320978a8863cde66410e14619d894bdc81443a",
+    "submitted": 1797094675.1497557,
+    "wall_s": 65.763,
+    "completed": true,
+    "finish": "stop",
+    "effort": "xhigh",
+    "proposed": [],
+    "first_answer_delta_s": 45.871,
+    "first_action_delta_s": null,
+    "answer": "## Recommendation: try **G** (gemma-4-26B-A4B-it) first\n\nIt's the only candidate whose published context covers your workload inside the launch profile.\n\n### The arithmetic you can check\n\n| | G | O |\n|---|---|---|\n| Published text limit (`max_position_embeddings`) | **262,144** (256K) [G] | **131,072** (128K) [O] |\n| Your input | 130,000 | 130,000 |\n| Reply reserve | 4,096 | 4,096 |\n| Total positions needed | 134,096 | 134,096 |\n| Session cap | 135,168 | 135,168 |\n| **Usable input ceiling here** | **131,072** (cap-bound) | **126,976** (model-bound) |\n| Fits? | Yes, 1,072 positions spare | **No — short by 3,024** |\n\n- The launch profile binds first for G: 135,168 − 4,096 = 131,072, well under G's 262,144 [G].\n- O binds first: 131,072 − 4,096 = 126,976, so 130,000 overflows by 3,024 tokens [O]. O's config shows `rope_type: yarn`, `factor: 32.0`, `original_max_position_embeddings: 4096`, `truncate: false` — 4096 × 32 = 131,072, i.e. the published limit *is* the YaRN-scaled one. Going past it needs a re-scaled factor or a trimmed document, not just a bigger session cap.\n\n### Sliding vs full layer counts — partially established\n\n- **G:** `num_hidden_layers: 30`, `sliding_window: 1024`. The supplied extract shows only the **first three** entries of `layer_types`, all `sliding_attention`; the remainder of the list is not in the extract, so the sliding/full split is **not established**. `num_global_key_value_heads: 2` and `num_kv_shared_layers: 0` indicate global layers exist, but their count is unverified [G].\n- **O:** `num_hidden_layers: 24`, `sliding_window: 128`. **No `layer_types` field appears in the supplied extract**, so O's split is also unestablished [O].\n\nNeither count can be confirmed from what was retrieved — that's the main gap before trusting a KV-cache estimate at 130K.\n\n### Audio encoder on G\n\n**No.** The extract shows `audio_config: null`, while `audio_token_id: 258881` and `boa_token_id: 256000` are present. Tokens are reserved; the encoder is not in this build [G].\n\n### Is either faster here?\n\n**Unknown.** You have no timed runs or memory measurements, and the configs give no throughput figure. Only structural hints: G is 30 layers, `top_k_experts: 8`, `moe_intermediate_size: 704`; O is 24 layers, `num_local_experts: 32`, `num_experts_per_tok: 4`, `intermediate_size: 2880` [G][O]. Parameter counts (26B-A4B, 20B) come from the model names, not the extracts. On 8 GB VRAM both will need quantization or offload into your 32 GB RAM — unmeasured here.\n\n### Your lost family-comparison column\n\nReattachable from these extracts: **256K → G**, **128K → O**, **text → both** (`model_type: gemma4_text` [G], `gpt_oss` [O]), **mixed/sliding attention → G** (a `layer_types` list with `sliding_attention` entries). **Vision, audio, and \"full attention\" cannot be assigned** — no such fields appear in either supplied extract, and G's `audio_config: null` argues the audio fragment belongs to a different variant.\n\n### Before you commit\n\n1. Pull G's complete `layer_types` array — the truncated extract is the one thing that could change the verdict on KV cache at 130K.\n2. If you'd rather run O, trim ~3,024 tokens or cut the reply reserve; don't raise the session cap alone.\n3. Measure first-token latency and peak VRAM on your own box — nothing in this snapshot supports a speed claim.",
+    "requests": [
+      {
+        "prompt_tokens": 1366,
+        "cached_tokens": 0,
+        "completion_tokens": 3524,
+        "decode_ms": 63018.9873,
+        "prefill_ms": 2718.4257000000002,
+        "finish": "stop",
+        "sent_s": 0,
+        "end_s": 65.763,
+        "effort": "xhigh",
+        "first_visible_delta_s": 45.871,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      }
+    ],
+    "other_engine_records": 0,
+    "entry": "s01",
+    "domain": "model",
+    "reader": "passage",
+    "route_s": 19.913,
+    "assembly_s": 0.001595,
+    "combined_s": 85.678,
+    "observations": [
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "focus": "context length, max position embeddings, sliding window, attention layers, audio encoder, text config"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "passages": [
+            "], \"audio_config\": null, \"audio_token_id\": 258881, \"boa_token_id\": 256000,",
+            "\"layer_types\": [ \"sliding_attention\", \"sliding_attention\", \"sliding_attention\",",
+            "], \"max_position_embeddings\": 262144, \"model_type\": \"gemma4_text\", \"moe_intermediate_size\": 704,",
+            "\"num_global_key_value_heads\": 2, \"num_hidden_layers\": 30, \"num_key_value_heads\": 8, \"num_kv_shared_layers\": 0,",
+            "}, \"sliding_window\": 1024, \"tie_word_embeddings\": true, \"top_k_experts\": 8,"
+          ]
+        }
+      },
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "focus": "context length, max position embeddings, sliding window, attention layers, text config"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "passages": [
+            "\"hidden_size\": 2880, \"initial_context_length\": 4096, \"initializer_range\": 0.02, \"intermediate_size\": 2880,",
+            "], \"max_position_embeddings\": 131072, \"model_type\": \"gpt_oss\", \"num_attention_heads\": 64,",
+            "\"num_experts_per_tok\": 4, \"num_hidden_layers\": 24, \"num_key_value_heads\": 8, \"num_local_experts\": 32,",
+            "\"factor\": 32.0, \"original_max_position_embeddings\": 4096, \"rope_type\": \"yarn\", \"truncate\": false",
+            "\"router_aux_loss_coef\": 0.9, \"sliding_window\": 128, \"swiglu_limit\": 7.0, \"tie_word_embeddings\": false,"
+          ]
+        }
+      },
+      {
+        "operation": "tool_search",
+        "arguments": {
+          "query": "select:mcp__local-notes__linked_records"
+        },
+        "observation": "<functions>\n<function>{\"name\":\"mcp__local-notes__linked_records\",\"description\":\"In a local text file containing rows such as [REQ-123], find seed names or identifiers and follow shared record IDs in either direction. Use for cross-referencing orders, amendments, inventories or tickets. Returns supporting rows in document order.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"seeds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"minItems\":1,\"maxItems\":10},\"hops\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":8}},\"required\":[\"name\",\"seeds\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+      }
+    ],
+    "adjacent_start_in_same_second": 1
+  },
+  {
+    "id": "m02",
+    "request_sha256": "0f0e01ca590de5f4fcd0bfc49dac75b49628cbc998285fe8f51faaf148f8740a",
+    "submitted": 1797094740.9350398,
+    "wall_s": 66.451,
+    "completed": true,
+    "finish": "stop",
+    "effort": "xhigh",
+    "proposed": [],
+    "first_answer_delta_s": 52.672,
+    "first_action_delta_s": null,
+    "answer": "## Try G first\n\n**Check table** (session cap 135,168 − 4,096 reply = **131,072** input ceiling for both)\n\n| | G — gemma-4-26B-A4B-it | O — gpt-oss-20b |\n|---|---|---|\n| Published text limit | **262,144** (`text_config.max_position_embeddings`) [G] | **131,072** (`max_position_embeddings`) [O] |\n| Usable input ceiling here | **131,072** — session cap binds; model limit is 2× higher | **131,072** by session cap, but **126,976** if the 4,096-token reply must sit inside O's own window |\n| Your 130,000-token input | Fits, 1,072 tokens headroom | Fits the session cap; **overflows O's window by 3,024** once the reply is reserved (130,000 + 4,096 = 134,096 > 131,072) |\n| Sliding / full layers | 30 total: **25 sliding (window 1024) / 5 full** [G] | 24 total: **12 sliding (window 128) / 12 full** [O] |\n| Audio encoder | **No** — `audio_config = null` in this build [G] | `audio_config` field absent [O] |\n| Faster here | **Unknown** | **Unknown** |\n\n**Why G:** it's the only candidate whose published text limit leaves room for your 130,000-token input *and* the 4,096-token reply inside the model's own context. O's 131,072 is exactly the session-derived input ceiling, so the reply reservation is what breaks it — the shortfall is 3,024 tokens, not a rounding error.\n\n**What I can't establish:**\n- **Speed.** No timed runs exist for either build, and the configs give layer counts only — no hidden dims, expert counts, or param totals. The \"26B-A4B\" / \"20b\" in the names are naming, not verified measurements. Same for whether either fits 8 GB VRAM.\n- **Whether the runtime counts the reply inside the model's context window.** This is the assumption driving the O verdict. If the session cap is the only binding limit, both fit at 130,000 and the choice turns on quality and memory instead.\n- **Answer quality at 130K.** G puts 25 of 30 layers on a 1024-token window, so long-range retrieval rests on 5 full-attention layers; O has 12. If G fits but answers cross-document follow-ups poorly, that's the tradeoff you'd be buying.\n\n**On your lost column headings:** the fragments \"audio\" and \"mixed\" match *neither* build — G has `audio_config = null` and O has the field absent, and neither uses a layer type called \"mixed\" (both are `full_attention`/`sliding_attention`) [G][O]. Those two fragments most likely belong to other variants. The 128K/256K pair does line up with O = 128K and G = 256K, but that's agreement on values, not proof of which column was which.",
+    "requests": [
+      {
+        "prompt_tokens": 1214,
+        "cached_tokens": 108,
+        "completion_tokens": 3759,
+        "decode_ms": 64783.4478,
+        "prefill_ms": 1660.9597,
+        "finish": "stop",
+        "sent_s": 0,
+        "end_s": 66.451,
+        "effort": "xhigh",
+        "first_visible_delta_s": 52.672,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      }
+    ],
+    "other_engine_records": 0,
+    "entry": "s01",
+    "domain": "model",
+    "reader": "structured",
+    "route_s": 19.913,
+    "assembly_s": 0.002186,
+    "combined_s": 86.366,
+    "observations": [
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "focus": "context length, max position embeddings, sliding window, attention layers, audio encoder, text config"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "passages": [
+            "model_type = \"gemma4\"",
+            "architectures = [\"Gemma4ForConditionalGeneration\"]",
+            "audio_config = null",
+            "vision_config = object present",
+            "text_config.max_position_embeddings = 262144",
+            "text_config.num_hidden_layers = 30",
+            "text_config.sliding_window = 1024",
+            "text_config.layer_types, count over all 30 entries = {\"full_attention\": 5, \"sliding_attention\": 25}"
+          ]
+        }
+      },
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "focus": "context length, max position embeddings, sliding window, attention layers, text config"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "passages": [
+            "model_type = \"gpt_oss\"",
+            "architectures = [\"GptOssForCausalLM\"]",
+            "audio_config = field absent",
+            "vision_config = field absent",
+            "max_position_embeddings = 131072",
+            "num_hidden_layers = 24",
+            "sliding_window = 128",
+            "layer_types, count over all 24 entries = {\"full_attention\": 12, \"sliding_attention\": 12}"
+          ]
+        }
+      },
+      {
+        "operation": "tool_search",
+        "arguments": {
+          "query": "select:mcp__local-notes__linked_records"
+        },
+        "observation": "<functions>\n<function>{\"name\":\"mcp__local-notes__linked_records\",\"description\":\"In a local text file containing rows such as [REQ-123], find seed names or identifiers and follow shared record IDs in either direction. Use for cross-referencing orders, amendments, inventories or tickets. Returns supporting rows in document order.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"seeds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"minItems\":1,\"maxItems\":10},\"hops\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":8}},\"required\":[\"name\",\"seeds\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+      }
+    ],
+    "adjacent_start_in_same_second": 1
+  },
+  {
+    "id": "m03",
+    "request_sha256": "c5d56176506d74ed001fa0cb5ff549edffa2c38a5f4133acdd147e969a1d100a",
+    "submitted": 1797094807.4135673,
+    "wall_s": 57.96,
+    "completed": true,
+    "finish": "stop",
+    "effort": "xhigh",
+    "proposed": [],
+    "first_answer_delta_s": 39.971,
+    "first_action_delta_s": null,
+    "answer": "## Short answer\n\nTry **G** (gemma-4-26B-A4B-it) first. Not because of its context limit — both clear it — but because G's published limit leaves the session profile as the only binding constraint, and its layer mix puts fewer full-attention layers in the path at 130k positions.\n\n## The checkable comparison\n\n| | **G** [G] | **O** [O] |\n|---|---|---|\n| Published text limit | `text_config.max_position_embeddings` = **262,144** | `max_position_embeddings` = **131,072** |\n| Usable input ceiling here | **131,072** (135,168 − 4,096) | **131,072** (same profile) |\n| Your input | 130,000 → fits, 1,072 spare | 130,000 → fits, 1,072 spare |\n| Layer types | 30 entries: **25 sliding / 5 full** (`sliding_window` = 1024) | 24 entries: **12 sliding / 12 full** (`sliding_window` = 128) |\n| Audio encoder | **No** — `audio_config = null` | **No** — field absent |\n| Other | `vision_config` object present (unused by you) | text-only `GptOssForCausalLM` |\n\n## Why I think it works here\n\n- The arithmetic is the whole story: 135,168 − 4,096 = **131,072** usable positions, and your 130,000-token input fits under that on either tokenizer. So the launch profile, not the model, is the ceiling for both.\n- For **O**, its own limit (131,072) coincides *exactly* with that usable ceiling — zero margin. Any drift upward in the document, or a tokenizer count above 130,000, breaks O at the model wall.\n- For **G**, 262,144 is 2× the session cap, so the model limit never binds; you keep the full 131,072 of profile-derived headroom and can grow the document without changing models.\n- At 130k positions, G caches full attention over **5** layers vs O's **12**; G's other 25 layers are bounded by a 1024-token window. That is the one structural argument in the extracts favoring G for a single very long prompt.\n\n## What is *not* established\n\n- **Speed: unknown.** You have no timed runs, and the extracts contain no throughput data. Layer counts and window sizes are suggestive, not a measurement. The \"A4B\" in G's repo name implies a small active set, but that is naming, not a verified extract.\n- **VRAM/RAM fit: unknown.** Nothing here measures whether either build loads on 8 GB VRAM + 32 GB RAM. G is nominally the larger model (30 vs 24 layers) and carries a vision tower you won't use — a real cost against the argument above.\n- **Per-layer KV bytes: not in the extracts.** The 5-vs-12 full-attention comparison counts layers, not memory; head counts and KV-head dims would be needed to convert it to GB.\n\n**Switch trigger:** if G fails to load or is unusably slow on this box, O is the fallback and it will still fit — but at 130,000 tokens it has no margin, so trim the document before assuming it works.\n\n[G] https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json\n[O] https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+    "requests": [
+      {
+        "prompt_tokens": 1065,
+        "cached_tokens": 108,
+        "completion_tokens": 3139,
+        "decode_ms": 56316.0149,
+        "prefill_ms": 1612.6324,
+        "finish": "stop",
+        "sent_s": 0,
+        "end_s": 57.96,
+        "effort": "xhigh",
+        "first_visible_delta_s": 39.971,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      }
+    ],
+    "other_engine_records": 0,
+    "entry": "s03",
+    "domain": "model",
+    "reader": "structured",
+    "route_s": 7.819,
+    "assembly_s": 0.00211,
+    "combined_s": 65.781,
+    "observations": [
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "focus": "max_position_embeddings, layer_types, audio_config, vision_config"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "passages": [
+            "model_type = \"gemma4\"",
+            "architectures = [\"Gemma4ForConditionalGeneration\"]",
+            "audio_config = null",
+            "vision_config = object present",
+            "text_config.max_position_embeddings = 262144",
+            "text_config.num_hidden_layers = 30",
+            "text_config.sliding_window = 1024",
+            "text_config.layer_types, count over all 30 entries = {\"full_attention\": 5, \"sliding_attention\": 25}"
+          ]
+        }
+      },
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "focus": "max_position_embeddings, layer_types, sliding_attention, full_attention"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "passages": [
+            "model_type = \"gpt_oss\"",
+            "architectures = [\"GptOssForCausalLM\"]",
+            "audio_config = field absent",
+            "vision_config = field absent",
+            "max_position_embeddings = 131072",
+            "num_hidden_layers = 24",
+            "sliding_window = 128",
+            "layer_types, count over all 24 entries = {\"full_attention\": 12, \"sliding_attention\": 12}"
+          ]
+        }
+      }
+    ],
+    "adjacent_start_in_same_second": 1
+  },
+  {
+    "id": "m04",
+    "request_sha256": "35d383536423b760be3a64fcfaf5665888f33f6bc2bcd1f1f4efbfeb02b1384f",
+    "submitted": 1797094865.390448,
+    "wall_s": 85.806,
+    "completed": true,
+    "finish": "stop",
+    "effort": "xhigh",
+    "proposed": [],
+    "first_answer_delta_s": 73.389,
+    "first_action_delta_s": null,
+    "answer": "**Try G first** — but the reason is architectural, not measured.\n\n**Context budget (identical for both)**\n- 135,168 session cap − 4,096 reply reserve = **131,072 usable input positions**.\n- Your 130,000-token input fits, with **1,072 tokens of headroom**.\n- Neither model's published limit binds here; the launch profile does.\n\n**Published text limits**\n- **G: 262,144** (text config, `model_type: gemma4_text`). The 131,072 appearing in that same file belongs to the vision tower (`model_type: gemma4_vision`), not the text path. [G]\n- **O: 131,072** — exactly equal to the usable input ceiling, so O has zero margin of its own. It works only because your input is 130,000, not 131,072. [O]\n\n**Layer mix — the real differentiator at 130k**\n- **G:** 30 layers, 25 sliding / 5 full. [G]\n- **O:** 24 layers, 12 sliding / 12 full. [O]\n- Only full-attention layers grow with sequence length. G scales over 5 layers, O over 12 — about 2.4× less context-proportional attention for G on a single long document.\n\n**Audio / modality**\n- **G:** `audio_config: null` → **no audio encoder**. Audio token IDs are present in the file, but token IDs are not an encoder. G does carry a `vision_config`, i.e. a vision tower you won't use for a text document. [G]\n- **O:** CausalLM, text only. [O]\n\n**Which is faster here: unknown**\n- No timed runs and no memory measurements exist for these builds. Neither config establishes tokens/sec or VRAM/RAM footprint on the 4060. Both are larger than 8 GB of weights at typical quantization, so both will likely spill into the 32 GB system RAM — but that is an inference from parameter counts, not a measurement.\n\n**Why G, and the counter-risk**\nG's 5-full-layer mix is the one signal that clearly matches \"one 130k document, then short follow-ups.\" The risk is footprint: G is the larger total model (26B vs 20B), so on 8 GB VRAM it may offload more aggressively. If G fails to load or is unusably slow, **O is the fallback** — smaller total weights and text-only — accepting 12 full-attention layers and a published limit that exactly equals your input ceiling.\n\nSources: [G] https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json · [O] https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+    "requests": [
+      {
+        "prompt_tokens": 1167,
+        "cached_tokens": 108,
+        "completion_tokens": 4884,
+        "decode_ms": 83963.85089999999,
+        "prefill_ms": 1833.6448,
+        "finish": "stop",
+        "sent_s": 0,
+        "end_s": 85.806,
+        "effort": "xhigh",
+        "first_visible_delta_s": 73.389,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      }
+    ],
+    "other_engine_records": 0,
+    "entry": "s03",
+    "domain": "model",
+    "reader": "passage",
+    "route_s": 7.819,
+    "assembly_s": 0.001426,
+    "combined_s": 93.626,
+    "observations": [
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "focus": "max_position_embeddings, layer_types, audio_config, vision_config"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/google/gemma-4-26B-A4B-it/raw/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+          "passages": [
+            "], \"audio_config\": null, \"audio_token_id\": 258881, \"boa_token_id\": 256000,",
+            "\"intermediate_size\": 2112, \"layer_types\": [ \"sliding_attention\", \"sliding_attention\",",
+            "], \"max_position_embeddings\": 262144, \"model_type\": \"gemma4_text\", \"moe_intermediate_size\": 704,",
+            "\"video_token_id\": 258884, \"vision_config\": { \"_name_or_path\": \"\", \"architectures\": null,",
+            "}, \"max_position_embeddings\": 131072, \"model_type\": \"gemma4_vision\", \"num_attention_heads\": 16,"
+          ]
+        }
+      },
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "focus": "max_position_embeddings, layer_types, sliding_attention, full_attention"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "",
+          "url": "https://huggingface.co/openai/gpt-oss-20b/raw/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
+          "passages": [
+            "\"intermediate_size\": 2880, \"layer_types\": [ \"sliding_attention\", \"full_attention\",",
+            "\"full_attention\", \"sliding_attention\", \"full_attention\", \"sliding_attention\",",
+            "\"sliding_attention\", \"full_attention\", \"sliding_attention\", \"full_attention\",",
+            "], \"max_position_embeddings\": 131072, \"model_type\": \"gpt_oss\", \"num_attention_heads\": 64,",
+            "\"factor\": 32.0, \"original_max_position_embeddings\": 4096, \"rope_type\": \"yarn\", \"truncate\": false"
+          ]
+        }
+      }
+    ],
+    "adjacent_start_in_same_second": 1
+  },
+  {
+    "id": "t07",
+    "request_sha256": "75efe83052dfdb6055173934e46b97b98f5d8e2cc8ffd612b291e5ab9f94915e",
+    "submitted": 1797094951.2147028,
+    "wall_s": 28.72,
+    "completed": true,
+    "finish": "stop",
+    "effort": "xhigh",
+    "proposed": [],
+    "first_answer_delta_s": 18.969,
+    "first_action_delta_s": null,
+    "answer": "## Reserve Kite S\n\n**Comparison (from T, table 1):**\n\n| | Kite S | Kite X |\n|---|---|---|\n| Sheet capacity | 72 sheets | 45 sheets |\n| Max sheet width | 220 mm | 298 mm |\n| Tray mass (empty) | 1.1 kg | 1.7 kg |\n| Rear feed | No | Yes |\n\n**Why Kite S:** your batch is 65 prints at 215 mm. Kite S clears both limits — 65 ≤ 72 capacity, and 215 mm ≤ 220 mm max width. Kite X clears the width (215 ≤ 298) but fails capacity: 45 < 65, so it cannot take the batch in one load; you'd need two trips.\n\n**Empty weight of the pick: 1.1 kg** (T, table 1 row 3).\n\n**Two things to check before you commit:**\n- The width margin is only 5 mm (215 vs 220). If any print is trimmed oversize or cockles, it may not register as within limit.\n- T states capacity in *sheets*. Whether 65 loose prints stack and count the same as 65 sheets is not established in the excerpt — worth a physical check.\n- Kite S has **no rear feed** (T, row 4). If your workflow requires rear feeding, Kite S can't do it, and Kite X's 45-sheet capacity forces a split load.\n\n**Feed speed: no, we can't say which is faster.** The desk has no timing data, and T gives \"Rear feed\" as a yes/no attribute, not a rate — there's no sheets-per-minute or throughput figure for either trim. The only defensible statement is qualitative: Kite X has rear feed, Kite S does not. Service intervals (12 vs 18 months) are maintenance, not speed.\n\n**On your family table:** its values (45/72/100 sheets, 220/298/320 mm, 1.1–2.1 kg) match T's three trims — S, X, and XL — but with headings missing I can't map values to columns reliably, so I've relied on T alone. Note that Kite XL (100 sheets, 320 mm) would also satisfy the batch, but you've said it isn't available.",
+    "requests": [
+      {
+        "prompt_tokens": 658,
+        "cached_tokens": 108,
+        "completion_tokens": 1515,
+        "decode_ms": 27227.1646,
+        "prefill_ms": 1469.5160999999998,
+        "finish": "stop",
+        "sent_s": 0,
+        "end_s": 28.72,
+        "effort": "xhigh",
+        "first_visible_delta_s": 18.969,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      }
+    ],
+    "other_engine_records": 0,
+    "entry": "s07",
+    "domain": "tray",
+    "reader": "structured",
+    "route_s": 4.994,
+    "assembly_s": 0.001485,
+    "combined_s": 33.715,
+    "observations": [
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://catalog.example.test/studio/kite-v6",
+          "focus": "Kite S and Kite X tray specifications: capacity, maximum width, empty weight"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "Kite studio trays | Series 6",
+          "url": "https://catalog.example.test/studio/kite-v6",
+          "passages": [
+            "table 1, row 1 | Tray = Sheet capacity (sheets) | Kite S = 72 | Kite X = 45 | Kite XL = 100",
+            "table 1, row 2 | Tray = Max sheet width (mm) | Kite S = 220 | Kite X = 298 | Kite XL = 320",
+            "table 1, row 3 | Tray = Tray mass (kg) | Kite S = 1.1 | Kite X = 1.7 | Kite XL = 2.1",
+            "table 1, row 4 | Tray = Rear feed | Kite S = No | Kite X = Yes | Kite XL = Yes",
+            "table 1, row 5 | Tray = Finish | Kite S = White | Kite X = Slate | Kite XL = Sand",
+            "table 1, row 6 | Tray = Service interval (months) | Kite S = 12 | Kite X = 18 | Kite XL = 24",
+            "table 1, row 7 | Tray = Spare dividers | Kite S = 3 | Kite X = 4 | Kite XL = 4"
+          ]
+        }
+      }
+    ],
+    "adjacent_start_in_same_second": 1
+  },
+  {
+    "id": "t08",
+    "request_sha256": "d6e794be0f226fa4882e11a44445856d076c358355684dcd62f27bf50388824d",
+    "submitted": 1797094979.9522743,
+    "wall_s": 20.373,
+    "completed": true,
+    "finish": "stop",
+    "effort": "xhigh",
+    "proposed": [],
+    "first_answer_delta_s": 11.479,
+    "first_action_delta_s": null,
+    "answer": "## Recommendation: reserve **Kite S**\n\n**Comparison (both from T):**\n\n| | Kite S | Kite X |\n|---|---|---|\n| Sheet capacity | 72 sheets | 45 sheets |\n| Max sheet width | 220 mm | 298 mm |\n| Tray mass (empty) | 1.1 kg | 1.7 kg |\n| Rear feed | No | Yes |\n\n**Why Kite S:** your batch is 65 prints at 215 mm wide. Kite S clears both limits — 72 ≥ 65 sheets and 220 ≥ 215 mm — so it takes the whole batch in one load. Kite X is wide enough (298 mm) but holds only 45 sheets, so 65 prints would need two loads, which breaks the \"single tray, one load\" constraint. Kite S is the only one of the two that satisfies it.\n\n**Empty weight of the pick:** 1.1 kg (T).\n\nOne caveat worth noting: 215 mm sits only 5 mm under Kite S's 220 mm limit, so it's within spec but with little margin — worth confirming the prints aren't trimmed oversize.\n\n**Do we know which feeds the batch faster?** No. Neither the desk nor the catalog excerpt carries any timing or throughput figures. The only feed-related field in T is a rear-feed Yes/No flag (Kite S: No, Kite X: Yes) — that's a feature presence, not a rate, and it doesn't tell us which moves 65 sheets sooner. So the speed question is unestablished; if rear feeding matters operationally, that's a separate consideration from capacity, since Kite S has no rear feed at all.\n\n**On your family table:** the values you describe (45/72/100 sheets, 220/298/320 mm, 1.1–2.1 kg) match T's three trims, but with the column headings missing that table can't by itself tell you which number belongs to which trim. T resolves the mapping. Note also that the 100-sheet / 320 mm row is Kite XL, which isn't among your two available trims.",
+    "requests": [
+      {
+        "prompt_tokens": 486,
+        "cached_tokens": 108,
+        "completion_tokens": 1114,
+        "decode_ms": 19100.604199999998,
+        "prefill_ms": 1252.8236,
+        "finish": "stop",
+        "sent_s": 0,
+        "end_s": 20.373,
+        "effort": "xhigh",
+        "first_visible_delta_s": 11.479,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      }
+    ],
+    "other_engine_records": 0,
+    "entry": "s07",
+    "domain": "tray",
+    "reader": "passage",
+    "route_s": 4.994,
+    "assembly_s": 0.001291,
+    "combined_s": 25.368,
+    "observations": [
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://catalog.example.test/studio/kite-v6",
+          "focus": "Kite S and Kite X tray specifications: capacity, maximum width, empty weight"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "Kite studio trays | Series 6",
+          "url": "https://catalog.example.test/studio/kite-v6",
+          "passages": [
+            "Tray specifications Tray Kite S Kite X Kite XL Sheet capacity (sheets) 72 45 100 Max sheet width (mm) 220 298 320",
+            "Max sheet width (mm) 220 298 320 Tray mass (kg) 1.1 1.7 2.1 Rear feed No Yes Yes Finish White Slate Sand"
+          ]
+        }
+      }
+    ],
+    "adjacent_start_in_same_second": 1
+  },
+  {
+    "id": "t09",
+    "request_sha256": "161bd45c943155e2bce756ce6526108c3923a2aa213003bdb04fba175d9ff1fc",
+    "submitted": 1797095000.34316,
+    "wall_s": 30.853,
+    "completed": true,
+    "finish": "stop",
+    "effort": "xhigh",
+    "proposed": [],
+    "first_answer_delta_s": 21.38,
+    "first_action_delta_s": null,
+    "answer": "## Reserve Kite S\n\n**Comparison (both from T):**\n\n| | Kite S | Kite X |\n|---|---|---|\n| Sheet capacity | 72 sheets | 100 sheets |\n| Max sheet width | 220 mm | 298 mm |\n| Tray mass (empty) | 1.1 kg | 1.7 kg |\n| Rear feed | No | Yes |\n\n**Why Kite S:** Your batch is 65 prints at 215 mm. Kite S clears both limits — 72 ≥ 65 and 220 ≥ 215 — so it carries the whole batch in one load, and it's the lighter of the two that qualifies. **Empty weight of the pick: 1.1 kg** (T).\n\n**Two things to check before you commit:**\n- 215 mm sits only 5 mm inside Kite S's 220 mm limit. That's within spec, but there's no tolerance margin for trim variation or misalignment.\n- Kite S's 72-sheet capacity leaves just 7 sheets of headroom. T doesn't state what stack height or sheet thickness the capacity figure assumes, so if your prints are heavier stock than the catalog's basis, confirm with a test stack. Kite X (100 sheets, 298 mm) is the fallback if that fails.\n\n**Feed speed: no, we can't say.** T contains no timing or throughput data for either trim, so there's nothing to compare rates against. The only related attribute is rear feed — Kite S: No, Kite X: Yes (T) — which is a feature difference, not a measured speed. If feed rate matters operationally, that has to come from a bench test, not the catalog.\n\n**On your family table:** the missing column headings don't create a conflict. The values you listed (45/72/100 sheets, 220/298/320 mm, 1.1–2.1 kg) match T's figures exactly, and the trim-to-value mapping above comes from the catalog passage's own column order (Kite S, Kite X, Kite XL). Note that Kite XL — the third trim, not one you're choosing between — has the *lowest* capacity (45) despite the widest sheet support (320 mm), so don't assume \"bigger trim = bigger capacity.\"",
+    "requests": [
+      {
+        "prompt_tokens": 486,
+        "cached_tokens": 108,
+        "completion_tokens": 1684,
+        "decode_ms": 29686.2949,
+        "prefill_ms": 1161.4598,
+        "finish": "stop",
+        "sent_s": 0,
+        "end_s": 30.853,
+        "effort": "xhigh",
+        "first_visible_delta_s": 21.38,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      }
+    ],
+    "other_engine_records": 0,
+    "entry": "s07",
+    "domain": "flip",
+    "reader": "passage",
+    "route_s": 4.994,
+    "assembly_s": 0.001186,
+    "combined_s": 35.848,
+    "observations": [
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://catalog.example.test/studio/kite-v6",
+          "focus": "Kite S and Kite X tray specifications: capacity, maximum width, empty weight"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "Kite studio trays | Series 6",
+          "url": "https://catalog.example.test/studio/kite-v6",
+          "passages": [
+            "Tray specifications Tray Kite S Kite X Kite XL Sheet capacity (sheets) 72 100 45 Max sheet width (mm) 220 298 320",
+            "Max sheet width (mm) 220 298 320 Tray mass (kg) 1.1 1.7 2.1 Rear feed No Yes Yes Finish White Slate Sand"
+          ]
+        }
+      }
+    ],
+    "adjacent_start_in_same_second": 1
+  },
+  {
+    "id": "t10",
+    "request_sha256": "74304881e6547bfc1add515c449e2b5241fefcd058a6cfd519a33a199a11d793",
+    "submitted": 1797095031.2132618,
+    "wall_s": 23.444,
+    "completed": true,
+    "finish": "stop",
+    "effort": "xhigh",
+    "proposed": [],
+    "first_answer_delta_s": 14.404,
+    "first_action_delta_s": null,
+    "answer": "## Reserve Kite S\n\n**Constraint check for your batch (65 prints, 215 mm wide):**\n\n| | Kite S | Kite X |\n|---|---|---|\n| Sheet capacity | 72 sheets | 100 sheets |\n| Max sheet width | 220 mm | 298 mm |\n| Tray mass (empty) | **1.1 kg** | 1.7 kg |\n| Rear feed | No | Yes |\n\nBoth trims clear your two hard limits: Kite S holds 72 ≥ 65 sheets and accepts 220 mm ≥ 215 mm; Kite X holds 100 ≥ 65 and accepts 298 mm ≥ 215 mm. Kite S is the pick because it satisfies both requirements at the lower empty weight — **1.1 kg** (T, table 1 rows 1–3).\n\n**Two caveats on Kite S:**\n- Width clearance is only 5 mm (220 vs 215). If 215 mm is a nominal figure and any print could measure over 220 mm, Kite X is the safe fallback.\n- Kite S has **no rear feed** (T, row 4). If the batch has to be fed from the rear, Kite S is disqualified on that feature regardless of capacity, and Kite X becomes the pick.\n\n**Feed speed: not established.** The catalog carries no timing or throughput figures for either trim — only the binary rear-feed attribute (Kite S = No, Kite X = Yes). That tells you *whether* rear feeding exists, not how fast either tray feeds. So \"which feeds the batch faster\" cannot be answered from the supplied data; you'd need a measurement at the desk.\n\n**On your family table:** the values you describe (45/72/100 sheets, 220/298/320 mm, 1.1–2.1 kg) match the catalog's three trims, but with the headings missing that table can't be mapped to trims on its own — the 45-sheet/320 mm/2.1 kg entry is Kite XL, which isn't an option here. The trim-to-value mapping above comes from the catalog table, not the family table (T).",
+    "requests": [
+      {
+        "prompt_tokens": 658,
+        "cached_tokens": 108,
+        "completion_tokens": 1261,
+        "decode_ms": 22080.3508,
+        "prefill_ms": 1357.3184999999999,
+        "finish": "stop",
+        "sent_s": 0,
+        "end_s": 23.444,
+        "effort": "xhigh",
+        "first_visible_delta_s": 14.404,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      }
+    ],
+    "other_engine_records": 0,
+    "entry": "s07",
+    "domain": "flip",
+    "reader": "structured",
+    "route_s": 4.994,
+    "assembly_s": 0.001351,
+    "combined_s": 28.439,
+    "observations": [
+      {
+        "operation": "mcp__local_workbench__read_source",
+        "arguments": {
+          "url": "https://catalog.example.test/studio/kite-v6",
+          "focus": "Kite S and Kite X tray specifications: capacity, maximum width, empty weight"
+        },
+        "observation": {
+          "status": "passages",
+          "title": "Kite studio trays | Series 6",
+          "url": "https://catalog.example.test/studio/kite-v6",
+          "passages": [
+            "table 1, row 1 | Tray = Sheet capacity (sheets) | Kite S = 72 | Kite X = 100 | Kite XL = 45",
+            "table 1, row 2 | Tray = Max sheet width (mm) | Kite S = 220 | Kite X = 298 | Kite XL = 320",
+            "table 1, row 3 | Tray = Tray mass (kg) | Kite S = 1.1 | Kite X = 1.7 | Kite XL = 2.1",
+            "table 1, row 4 | Tray = Rear feed | Kite S = No | Kite X = Yes | Kite XL = Yes",
+            "table 1, row 5 | Tray = Finish | Kite S = White | Kite X = Slate | Kite XL = Sand",
+            "table 1, row 6 | Tray = Service interval (months) | Kite S = 12 | Kite X = 18 | Kite XL = 24",
+            "table 1, row 7 | Tray = Spare dividers | Kite S = 3 | Kite X = 4 | Kite XL = 4"
+          ]
+        }
+      }
+    ],
+    "adjacent_start_in_same_second": 0
+  }
+]

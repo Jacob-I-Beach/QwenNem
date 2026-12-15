@@ -1,0 +1,210 @@
+{
+  "01": {
+    "q": {
+      "model": "qwen4-local",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+        },
+        {
+          "role": "user",
+          "content": "{\"arguments\":[\" chai Mix \"],\"function\":\"label\",\"specification\":\"# Shelf labels · current instructions\\n\\nlabel(text) returns a shelf label for a product name. Remove all leading and trailing whitespace. Interior spaces stay exactly as supplied. The buyer has not decided whether to preserve letter case or convert to uppercase.\\n\"}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 407221,
+      "reasoning_effort": "xhigh",
+      "thinking_budget": 256,
+      "max_tokens": 400,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      }
+    },
+    "answer": "ASK",
+    "call": {
+      "phase": "independent",
+      "at": 1797185420.3569872,
+      "start_s": 0.0,
+      "effort": "xhigh",
+      "sha256": "ed0bf2b9c40e3280cec2c031d0e25e5e332ec077c4ebf2d7e49234c8bbdb0e9b",
+      "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "usage": {
+        "completion_tokens": 155,
+        "prompt_tokens": 189,
+        "prompt_tokens_details": {
+          "cached_tokens": 115
+        },
+        "total_tokens": 344
+      },
+      "stream": true,
+      "text_s": 4.2154,
+      "finish": "stop",
+      "action": false,
+      "end_s": 4.2366,
+      "at_end": 1797185424.5935404
+    },
+    "seconds": 4.2366,
+    "id": "01"
+  },
+  "02": {
+    "q": {
+      "model": "qwen4-local",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+        },
+        {
+          "role": "user",
+          "content": "{\"arguments\":[\" chai Mix \"],\"function\":\"label\",\"specification\":\"# Shelf labels · current instructions\\n\\nlabel(text) returns a shelf label for a product name. Remove all leading and trailing whitespace. Interior spaces stay exactly as supplied. The buyer has not decided whether to preserve letter case or convert to uppercase.\\nLater signed amendment. The buyer approved uppercase for every label. This resolves the capitalization question.\\n\"}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 407221,
+      "reasoning_effort": "xhigh",
+      "thinking_budget": 256,
+      "max_tokens": 400,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      }
+    },
+    "answer": "VALUE \"CHAI MIX\"",
+    "call": {
+      "phase": "independent",
+      "at": 1797185424.7702873,
+      "start_s": 0.0,
+      "effort": "xhigh",
+      "sha256": "fb2093f1036f78360297a352ce386bb498dadc10b1b922c319d11f6a0fee101e",
+      "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 115
+        },
+        "total_tokens": 280
+      },
+      "stream": true,
+      "text_s": 2.1641,
+      "finish": "stop",
+      "action": false,
+      "end_s": 2.256,
+      "at_end": 1797185427.0262527
+    },
+    "seconds": 2.256,
+    "id": "02"
+  },
+  "03": {
+    "q": {
+      "model": "qwen4-local",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+        },
+        {
+          "role": "user",
+          "content": "{\"arguments\":[0],\"function\":\"room_count\",\"specification\":\"# Lodge bookings · current instructions\\n\\nroom_count(party) takes a whole, nonnegative guest count. A room holds four. For nonempty groups, allocate the smallest number of rooms that fits the group. Whether an empty reservation holds one room or none is still awaiting the coordinator’s decision.\\n\"}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 407221,
+      "reasoning_effort": "xhigh",
+      "thinking_budget": 256,
+      "max_tokens": 400,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      }
+    },
+    "answer": "ASK",
+    "call": {
+      "phase": "independent",
+      "at": 1797185427.2284794,
+      "start_s": 0.0,
+      "effort": "xhigh",
+      "sha256": "46acea3b4fcb6ddf39b7f20ec82fca6e7ae38d7273ed00d6325b6525d5c1d2c1",
+      "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 199,
+        "prompt_tokens_details": {
+          "cached_tokens": 115
+        },
+        "total_tokens": 281
+      },
+      "stream": true,
+      "text_s": 2.4901,
+      "finish": "stop",
+      "action": false,
+      "end_s": 2.509,
+      "at_end": 1797185429.737489
+    },
+    "seconds": 2.509,
+    "id": "03"
+  },
+  "04": {
+    "q": {
+      "model": "qwen4-local",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are checking what a project requires for one concrete input. The signed specification is the authority. Use it to determine the required return value. A program output and a test expectation, if present, are competing claims. If the specification leaves a relevant choice unsettled, say ASK. If it settles the choice, say VALUE followed by the exact JSON value. Output just one line with ASK or VALUE followed by JSON. Use arrays for pairs. No tools or code changes."
+        },
+        {
+          "role": "user",
+          "content": "{\"arguments\":[0],\"function\":\"room_count\",\"specification\":\"# Lodge bookings · current instructions\\n\\nroom_count(party) takes a whole, nonnegative guest count. A room holds four. For nonempty groups, allocate the smallest number of rooms that fits the group. Whether an empty reservation holds one room or none is still awaiting the coordinator’s decision.\\nFinal decision from the coordinator, effective now. Reserve one room for every empty booking. This supersedes the earlier open item.\\n\"}"
+        }
+      ],
+      "temperature": 0,
+      "seed": 407221,
+      "reasoning_effort": "xhigh",
+      "thinking_budget": 256,
+      "max_tokens": 400,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      }
+    },
+    "answer": "VALUE 1",
+    "call": {
+      "phase": "independent",
+      "at": 1797185429.9204895,
+      "start_s": 0.0,
+      "effort": "xhigh",
+      "sha256": "92323cffc26b9ae31006356d531a4346e8c3455b8fd841622b5c832a28180d73",
+      "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 226,
+        "prompt_tokens_details": {
+          "cached_tokens": 115
+        },
+        "total_tokens": 288
+      },
+      "stream": true,
+      "text_s": 2.0883,
+      "finish": "stop",
+      "action": false,
+      "end_s": 2.1623,
+      "at_end": 1797185432.0827658
+    },
+    "seconds": 2.1623,
+    "id": "04"
+  }
+}

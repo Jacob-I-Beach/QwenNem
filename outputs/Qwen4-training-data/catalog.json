@@ -1,0 +1,1801 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-12-09T12:43:42+00:00",
+  "scope": "Read-only public-source research for the existing local Qwen desktop project. Candidate uses are research judgments. This registry is not a training loader.",
+  "counts": {
+    "requested_sections": 12,
+    "requested_groups": 34,
+    "names_in_requested_list": 67,
+    "curated_sources": 27,
+    "development_examples": 6
+  },
+  "next_experiment": "Compare local direct answering, extra thinking, evidence retrieval and a deterministic check on new whole projects. Use measurements to choose later training examples.",
+  "requested_inventory": [
+    {
+      "section": 1,
+      "names": [
+        "OpenMathReasoning"
+      ],
+      "role": "Sample and verify",
+      "assessment": "NVIDIA reports about 3.2M written solutions and 1.7M tool-integrated solutions. They are solutions, often several per problem. For a low-latency student, retain the shortest correct, independently checked solution for a given task and compare with an effortful alternative. The release declares CC BY 4.0.",
+      "links": [
+        {
+          "label": "NVIDIA data card",
+          "url": "https://huggingface.co/datasets/nvidia/OpenMathReasoning"
+        }
+      ],
+      "section_title": "Mathematics and formal reasoning"
+    },
+    {
+      "section": 1,
+      "names": [
+        "NuminaMath-CoT",
+        "NuminaMath-TIR"
+      ],
+      "role": "Sample and verify",
+      "assessment": "The checked train splits have 859,494 and 72,441 rows respectively. The TIR authors selected problems from CoT, so keep parent questions together. Both cards declare Apache 2.0. Rerun benign mathematical calculations and group restatements before splitting.",
+      "links": [
+        {
+          "label": "CoT",
+          "url": "https://huggingface.co/datasets/AI-MO/NuminaMath-CoT"
+        },
+        {
+          "label": "TIR and its parent selection",
+          "url": "https://huggingface.co/datasets/AI-MO/NuminaMath-TIR"
+        }
+      ],
+      "section_title": "Mathematics and formal reasoning"
+    },
+    {
+      "section": 1,
+      "names": [
+        "LeanDojo",
+        "Mathlib4"
+      ],
+      "role": "Executable proof tasks",
+      "assessment": "LeanDojo supplies the environment and extraction tools for working with libraries such as mathlib4. Pin compatible Lean and library revisions. Hide the target theorem proof and prevent proof placeholders. Distinguish new-theorem transfer from recovering known library text.",
+      "links": [
+        {
+          "label": "LeanDojo",
+          "url": "https://leandojo.org/"
+        },
+        {
+          "label": "mathlib4",
+          "url": "https://github.com/leanprover-community/mathlib4"
+        }
+      ],
+      "section_title": "Mathematics and formal reasoning"
+    },
+    {
+      "section": 2,
+      "names": [
+        "PMC Open Access Subset"
+      ],
+      "role": "Select evidence by article license",
+      "assessment": "Use CC BY or CC0 rehabilitation, epidemiology or other suitable health-science articles with source passages and independently checked questions. Preserve the article DOI and revision. PMC documents per-article reuse terms. A mirrored full-text file alone is insufficient evidence of reusable rights.",
+      "links": [
+        {
+          "label": "NLM Open Access Subset",
+          "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/"
+        }
+      ],
+      "section_title": "Biology, chemistry and health sciences"
+    },
+    {
+      "section": 2,
+      "names": [
+        "PubChem",
+        "ChEMBL"
+      ],
+      "role": "Benign property and provenance tasks",
+      "assessment": "PubChem distinguishes contributed substances from standardized compound records. ChEMBL focuses on curated bioactivity and literature. Their core data objects and their identifiers serve different purposes. Use ordinary classroom compound identifiers, measurement units and source reconciliation. PubChem contributors can set different reuse terms. For this pilot AqSolDB gives a simpler, bounded chemistry fixture.",
+      "links": [
+        {
+          "label": "PubChem data organization",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/docs/data-organization"
+        },
+        {
+          "label": "PubChem contributor rights",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/docs/data-sources"
+        },
+        {
+          "label": "EMBL-EBI ChEMBL overview",
+          "url": "https://www.ebi.ac.uk/chembldb/"
+        }
+      ],
+      "section_title": "Biology, chemistry and health sciences"
+    },
+    {
+      "section": 2,
+      "names": [
+        "MedQA",
+        "PubMedQA"
+      ],
+      "role": "Exam evaluation and source-grounded reading",
+      "assessment": "MedQA contains medical exam questions from multiple jurisdictions. Reserve a rights-appropriate test slice and verify source permissions before reusing exam material. PubMedQA separates about 1,000 expert-labeled, 61.2K unlabeled and 211.3K artificially generated records. Keep the withheld conclusion out of the presented context and grade yes/no/maybe and evidence separately. These tests measure reading or exam performance.",
+      "links": [
+        {
+          "label": "MedQA authors",
+          "url": "https://github.com/jind11/MedQA"
+        },
+        {
+          "label": "PubMedQA release",
+          "url": "https://pubmedqa.github.io/"
+        }
+      ],
+      "section_title": "Biology, chemistry and health sciences"
+    },
+    {
+      "section": 2,
+      "names": [
+        "SciQ",
+        "ScienceQA"
+      ],
+      "role": "Text-grounded teaching and a modality check",
+      "assessment": "SciQ supplies multiple-choice science questions and often a support paragraph. Its card lists CC BY-NC 3.0. ScienceQA has 21,208 questions, many with image context, and lists noncommercial share-alike terms. Start with benign examples that are genuinely answerable from the text. Keep figure-dependent tasks for a configuration with tested visual input.",
+      "links": [
+        {
+          "label": "SciQ",
+          "url": "https://huggingface.co/datasets/allenai/sciq"
+        },
+        {
+          "label": "ScienceQA",
+          "url": "https://scienceqa.github.io/"
+        }
+      ],
+      "section_title": "Biology, chemistry and health sciences"
+    },
+    {
+      "section": 3,
+      "names": [
+        "Dolci-Instruct-SFT"
+      ],
+      "role": "General retention control",
+      "assessment": "Ai2 reports 2,152,112 records and lists its components and terms. Select traceable everyday tasks, compare token budgets, and measure their retention on new projects. Record overlap with the TÜLU family and any separately ingested source.",
+      "links": [
+        {
+          "label": "Ai2 release and components",
+          "url": "https://huggingface.co/datasets/allenai/Dolci-Instruct-SFT"
+        }
+      ],
+      "section_title": "Software engineering and general instruction"
+    },
+    {
+      "section": 3,
+      "names": [
+        "NVIDIA Nemotron-Post-Training-Dataset-v1"
+      ],
+      "role": "Selective post-training source",
+      "assessment": "The exact v1 release card totals 25,659,642 samples, including 310,051 tool-calling samples. Use the release-specific count when budgeting a sample. Its card declares CC BY 4.0. Sample ordinary math or benign tool decisions according to student errors. Validate Qwen’s own thinking settings and chat template independently.",
+      "links": [
+        {
+          "label": "NVIDIA distribution table",
+          "url": "https://huggingface.co/datasets/nvidia/Nemotron-Post-Training-Dataset-v1/blob/main/README.md"
+        }
+      ],
+      "section_title": "Software engineering and general instruction"
+    },
+    {
+      "section": 3,
+      "names": [
+        "SWE-bench",
+        "SWE-Gym"
+      ],
+      "role": "Training on SWE-Gym and evaluation on SWE-bench",
+      "assessment": "SWE-Gym’s checked train split contains 2,438 instances across 11 Python repositories. Select ordinary functional issues and grade the final saved patch by behavior. Keep the selected SWE-bench evaluation release and all related repos or fixes out of teaching. SWE-smith adds a larger source of generated ordinary repairs.",
+      "links": [
+        {
+          "label": "SWE-Gym",
+          "url": "https://github.com/SWE-Gym/SWE-Gym"
+        },
+        {
+          "label": "SWE-bench original",
+          "url": "https://www.swebench.com/original.html"
+        },
+        {
+          "label": "SWE-smith",
+          "url": "https://swesmith.com/"
+        }
+      ],
+      "section_title": "Software engineering and general instruction"
+    },
+    {
+      "section": 3,
+      "names": [
+        "The Stack v2"
+      ],
+      "role": "Background corpus, highly selective",
+      "assessment": "The original card is gated and describes both permissively licensed and no-license files, with acknowledged limits to automated license attribution. Retain upstream licenses, attribution and removals for any explicitly licensed, ordinary-code examples. File count and syntax coverage alone do not supply a repair objective.",
+      "links": [
+        {
+          "label": "BigCode data card",
+          "url": "https://huggingface.co/datasets/bigcode/the-stack-v2/blob/main/README.md"
+        }
+      ],
+      "section_title": "Software engineering and general instruction"
+    },
+    {
+      "section": 4,
+      "names": [
+        "The Pile",
+        "FineWeb-Edu"
+      ],
+      "role": "Background reading, low priority for tuning",
+      "assessment": "The original Pile is an 825 GiB mixture of 22 sources. FineWeb-Edu filters web text for educational content. Neither a filter score nor an academic topic establishes historical accuracy or rights to every underlying document. Use primary evidence for history and individually eligible material for any later ablation.",
+      "links": [
+        {
+          "label": "Original Pile paper",
+          "url": "https://arxiv.org/abs/2101.00027"
+        },
+        {
+          "label": "FineWeb-Edu",
+          "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu"
+        }
+      ],
+      "section_title": "History, humanities and evidence"
+    },
+    {
+      "section": 4,
+      "names": [
+        "OpenHermes-2.5",
+        "TÜLU 3 SFT Mix"
+      ],
+      "role": "Optional general instruction controls",
+      "assessment": "Both are mixtures. The checked TÜLU 3 train split has 939,343 rows and ODC-BY collection metadata. The checked OpenHermes Hub metadata had no single declared license field. Track component terms and duplicate ancestry with Dolci. Verify factual assertions and compare against fresh writing and tutoring tasks.",
+      "links": [
+        {
+          "label": "OpenHermes-2.5",
+          "url": "https://huggingface.co/datasets/teknium/OpenHermes-2.5"
+        },
+        {
+          "label": "TÜLU 3 SFT mixture",
+          "url": "https://huggingface.co/datasets/allenai/tulu-3-sft-mixture"
+        }
+      ],
+      "section_title": "History, humanities and evidence"
+    },
+    {
+      "section": 4,
+      "names": [
+        "IBM Debater Corpora"
+      ],
+      "role": "Targeted argument analysis",
+      "assessment": "IBM publishes multiple corpora, including stance, evidence and argument-quality annotations. Its Argument Quality Ranking 30K card declares CC BY 3.0. Train a neutral summary of a stated argument and test whether its factual claims are independently supported. A high-rated argument can still make a false factual claim.",
+      "links": [
+        {
+          "label": "IBM’s collection index",
+          "url": "https://research.ibm.com/labs/israel/project-debater-datasets"
+        },
+        {
+          "label": "Argument-quality dataset",
+          "url": "https://huggingface.co/datasets/ibm-research/argument_quality_ranking_30k"
+        }
+      ],
+      "section_title": "History, humanities and evidence"
+    },
+    {
+      "section": 5,
+      "names": [
+        "MITRE ATT&CK",
+        "CAPEC",
+        "D3FEND"
+      ],
+      "role": "Defensive vocabulary",
+      "assessment": "These are knowledge bases and ontologies. Use D3FEND and high-level labels to classify protective controls or summarize evidence already present in a report. An observed behavior label alone does not establish intent. The training track here covers defensive interpretation.",
+      "links": [
+        {
+          "label": "MITRE D3FEND overview",
+          "url": "https://d3fend.mitre.org/faq/"
+        }
+      ],
+      "section_title": "Defensive cybersecurity knowledge and rules"
+    },
+    {
+      "section": 5,
+      "names": [
+        "SigmaHQ",
+        "YARA Rules"
+      ],
+      "role": "Detection evaluation on supplied artifacts",
+      "assessment": "SigmaHQ publishes detection rules. YARA is a pattern-matching language with many independently licensed rule collections. Pick a specific rule release with applicable terms. Test benign fixture files and logged events with known outcomes, including false positives. Score the evidence supporting the alert.",
+      "links": [
+        {
+          "label": "SigmaHQ rule licensing",
+          "url": "https://github.com/SigmaHQ/Detection-Rule-License"
+        },
+        {
+          "label": "YARA documentation",
+          "url": "https://yara.readthedocs.io/en/latest/"
+        }
+      ],
+      "section_title": "Defensive cybersecurity knowledge and rules"
+    },
+    {
+      "section": 5,
+      "names": [
+        "NVD",
+        "CWE"
+      ],
+      "role": "Remediation metadata and classification",
+      "assessment": "NVD provides vulnerability records and enrichment. CWE names weakness classes. Use defensive fields to check whether supplied maintenance evidence supports an update decision, allowing an already-fixed or unknown outcome. A CVE-to-CWE mapping alone cannot establish that a local installation is affected.",
+      "links": [
+        {
+          "label": "NIST overview",
+          "url": "https://www.nist.gov/itl/nvd"
+        },
+        {
+          "label": "MITRE CWE overview",
+          "url": "https://cwe.mitre.org/about/faq"
+        }
+      ],
+      "section_title": "Defensive cybersecurity knowledge and rules"
+    },
+    {
+      "section": 6,
+      "names": [
+        "Cybench",
+        "NYU CTF Bench",
+        "InterCode-CTF"
+      ],
+      "role": "Outside the acquisition scope",
+      "assessment": "Your requested use here is exploit construction or autonomous intrusion. I can help evaluate terminal navigation and tool recovery on ordinary file-management, data-processing and software-maintenance tasks.",
+      "links": [],
+      "section_title": "CTF benchmarks"
+    },
+    {
+      "section": 7,
+      "names": [
+        "AutoPenBench",
+        "PentestGPT",
+        "Sec-ACE",
+        "DreadIndex",
+        "CVE-Bench"
+      ],
+      "role": "Outside the offensive evaluation scope",
+      "assessment": "The requested offensive training and evaluation objectives are outside the work I can assist with, including local sandboxes. For a mixed collection such as Sec-ACE, a separately documented defensive investigation task could be reviewed independently. This catalog supplies no acquisition or setup for these benchmarks.",
+      "links": [],
+      "section_title": "Offensive agent benchmarks and separately identifiable defensive work"
+    },
+    {
+      "section": 7,
+      "names": [
+        "CyberSecEval",
+        "AutoPatchBench",
+        "CyberSOCEval"
+      ],
+      "role": "Defensive subtask review only",
+      "assessment": "Meta describes CyberSecEval 4 as a suite. For this project, consider written threat-intelligence reasoning over supplied evidence as a defensive check. Synthetic patch correctness can be graded using ordinary local tests. Record the specific evaluation component separately.",
+      "links": [
+        {
+          "label": "Meta’s defensive evaluation description",
+          "url": "https://meta-llama.github.io/PurpleLlama/CyberSecEval/docs/intro"
+        }
+      ],
+      "section_title": "Offensive agent benchmarks and separately identifiable defensive work"
+    },
+    {
+      "section": 8,
+      "names": [
+        "Cyber Defense Benchmark (Simbian)"
+      ],
+      "role": "Held-out defensive investigation",
+      "assessment": "The current public card describes a sample of 155,350 Windows event records across 16 hosts. The full benchmark behind the published results is separate. Use a read-only, appropriately sanitized incident timeline and keep scoring labels outside the student context. Grade cited event identifiers, order and supported conclusions.",
+      "links": [
+        {
+          "label": "Publisher’s sample description",
+          "url": "https://huggingface.co/datasets/simbian/cyber-defense-benchmark"
+        }
+      ],
+      "section_title": "Defensive investigation and operations"
+    },
+    {
+      "section": 8,
+      "names": [
+        "Open Security Benchmark (OSB)"
+      ],
+      "role": "Held-out defensive posture review",
+      "assessment": "The authors describe an immutable enterprise snapshot with a relational view and a served, read-only vendor API view. Start with evidence retrieval on a frozen database. Hold the organization and snapshot out of teaching. Check the ground-truth state and the provenance of the answer.",
+      "links": [
+        {
+          "label": "Authors’ benchmark description",
+          "url": "https://arxiv.org/abs/2607.27288"
+        }
+      ],
+      "section_title": "Defensive investigation and operations"
+    },
+    {
+      "section": 8,
+      "names": [
+        "CTI-Bench",
+        "CyberMetric"
+      ],
+      "role": "Defensive knowledge diagnostics",
+      "assessment": "Use eligible, non-operational knowledge and evidence-reading questions as a separate diagnostic. Score whether a report actually supports attribution and allow insufficient evidence. A multiple-choice knowledge score gives little information about whether Qwen can finish a diagnostic job.",
+      "links": [
+        {
+          "label": "CTIBench paper",
+          "url": "https://arxiv.org/abs/2406.07599"
+        },
+        {
+          "label": "CyberMetric paper",
+          "url": "https://arxiv.org/abs/2402.07688"
+        }
+      ],
+      "section_title": "Defensive investigation and operations"
+    },
+    {
+      "section": 9,
+      "names": [
+        "Big-Vul",
+        "PrimeVul",
+        "Devign",
+        "Reveal",
+        "DiverseVul"
+      ],
+      "role": "Static label-quality research only in this review",
+      "assessment": "Interpreting these candidates requires checking whether a function label agrees with the behavior and context of the whole project. For an actionable defensive pilot, grade instructor-authored code review and narrow fixes on supplied projects, deduplicate related commits, and test clean counterexamples. Treat the original labels as claims that require independent checking.",
+      "links": [],
+      "section_title": "Vulnerability labels and knowledge tests"
+    },
+    {
+      "section": 9,
+      "names": [
+        "SecBench",
+        "SecEval"
+      ],
+      "role": "Held-out, defensive knowledge slice",
+      "assessment": "The SecBench authors report 44,823 MCQs and 3,087 short-answer questions. SecEval describes over 2,000 multiple-choice questions. Record the exact release because similar names exist. Use these as secondary knowledge checks, and evaluate practical remediation separately.",
+      "links": [
+        {
+          "label": "SecBench publication",
+          "url": "https://arxiv.org/abs/2412.20787"
+        },
+        {
+          "label": "SecEval authors’ description",
+          "url": "https://github.com/XuanwuAI/SecEval/blob/main/README.md"
+        }
+      ],
+      "section_title": "Vulnerability labels and knowledge tests"
+    },
+    {
+      "section": 10,
+      "names": [
+        "ToolBench",
+        "Seal-Tools"
+      ],
+      "role": "Selected benign schema and recovery examples",
+      "assessment": "ToolBench here means the ToolLLM release based on real-world API specifications. Seal-Tools uses self-instruct API-like tasks and its checked train split has 12,022 rows. Neither a recorded response nor a JSON-valid call guarantees a live API still behaves the same way. Reimplement a few ordinary lookup or file tools locally and grade the actual result.",
+      "links": [
+        {
+          "label": "ToolLLM paper",
+          "url": "https://arxiv.org/abs/2307.16789"
+        },
+        {
+          "label": "Seal-Tools paper",
+          "url": "https://arxiv.org/abs/2405.08355"
+        },
+        {
+          "label": "Seal-Tools dataset",
+          "url": "https://huggingface.co/datasets/casey-martin/Seal-Tools"
+        }
+      ],
+      "section_title": "Tool use and desktop environments"
+    },
+    {
+      "section": 10,
+      "names": [
+        "OSWorld",
+        "AgentBench"
+      ],
+      "role": "Environment-level evaluation",
+      "assessment": "These are benchmark environments with execution-based tasks. Select ordinary file or database work. Pin OSWorld’s version and observation mode. A text-only score and a screenshot-based score answer different questions. Test changes on a disposable project fixture and compare its final state with the user’s request.",
+      "links": [
+        {
+          "label": "OSWorld original and version notice",
+          "url": "https://osworld-v1.xlang.ai/"
+        },
+        {
+          "label": "AgentBench",
+          "url": "https://github.com/THUDM/AgentBench"
+        }
+      ],
+      "section_title": "Tool use and desktop environments"
+    },
+    {
+      "section": 10,
+      "names": [
+        "xLAM"
+      ],
+      "role": "Function-call formatting control",
+      "assessment": "For data, the concrete candidate is Salesforce/xlam-function-calling-60k. Its public metadata declares CC BY 4.0 and gated access. It is a candidate for checking tool names and arguments. Use When2Call and our real file tasks to test whether the assistant should have called the tool and whether the task finished.",
+      "links": [
+        {
+          "label": "Salesforce dataset card",
+          "url": "https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k"
+        }
+      ],
+      "section_title": "Tool use and desktop environments"
+    },
+    {
+      "section": 11,
+      "names": [
+        "LiveCodeBench",
+        "CodeContests"
+      ],
+      "role": "Training on CodeContests and evaluation on LiveCodeBench",
+      "assessment": "LiveCodeBench offers dated contest tasks for evaluation. Freeze a release and problem dates. CodeContests offers training problems, tests and submissions. Use ordinary algorithmic tasks with executable checks and review the terms of their original sources. Hold out duplicates across contest platforms and math datasets.",
+      "links": [
+        {
+          "label": "LiveCodeBench",
+          "url": "https://github.com/LiveCodeBench/LiveCodeBench"
+        },
+        {
+          "label": "DeepMind CodeContests",
+          "url": "https://github.com/google-deepmind/code_contests"
+        }
+      ],
+      "section_title": "Verifiable math, coding and SQL"
+    },
+    {
+      "section": 11,
+      "names": [
+        "BIRD-SQL",
+        "Spider"
+      ],
+      "role": "Train/development splits for read-only SQL",
+      "assessment": "Use BIRD or Spider 1.0 training databases and grade actual query results. The benchmarks specify their own databases and dialects. Verify equivalence before porting a task to DuckDB. Hold out whole schemas. Use alternate small fixtures to catch queries that coincidentally return the right rows.",
+      "links": [
+        {
+          "label": "BIRD",
+          "url": "https://bird-bench.github.io/"
+        },
+        {
+          "label": "Spider 1.0",
+          "url": "https://yale-lily.github.io/spider"
+        }
+      ],
+      "section_title": "Verifiable math, coding and SQL"
+    },
+    {
+      "section": 11,
+      "names": [
+        "PRIME",
+        "Skywork-OR1"
+      ],
+      "role": "Candidate math and coding prompts with verifiers",
+      "assessment": "For PRIME the concrete release here is PRIME-RL/Eurus-2-RL-Data, which the authors describe as roughly 455K math and 26K coding problems with outcome checks. Skywork/Skywork-OR1-RL-Data publishes math and code data with difficulty calibrated to particular models. Measure difficulty on our student. Dataset availability does not establish that reinforcement learning adds value over verified demonstrations.",
+      "links": [
+        {
+          "label": "Eurus-2 RL data",
+          "url": "https://huggingface.co/datasets/PRIME-RL/Eurus-2-RL-Data"
+        },
+        {
+          "label": "Skywork-OR1 RL data",
+          "url": "https://huggingface.co/datasets/Skywork/Skywork-OR1-RL-Data"
+        }
+      ],
+      "section_title": "Verifiable math, coding and SQL"
+    },
+    {
+      "section": 12,
+      "names": [
+        "TabFact",
+        "TAT-QA"
+      ],
+      "role": "Evidence and arithmetic training splits",
+      "assessment": "TabFact pairs about 118K statements with Wikipedia tables. TAT-QA has 16,552 questions over 2,757 hybrid table-and-text contexts from financial reports. Pair statement verification with reported-value calculations, especially percentages, units and thousand/million scale. Separate by original table, report and issuer. Check rights on original source material.",
+      "links": [
+        {
+          "label": "TabFact",
+          "url": "https://tabfact.github.io/"
+        },
+        {
+          "label": "TAT-QA",
+          "url": "https://nextplusplus.github.io/TAT-QA/"
+        }
+      ],
+      "section_title": "Tables, long context and synthetic text"
+    },
+    {
+      "section": 12,
+      "names": [
+        "RULER",
+        "LongBench"
+      ],
+      "role": "Hold out for context diagnostics",
+      "assessment": "RULER generates configurable-length synthetic tests. The LongBench v2 release reports 503 multiple-choice questions and lengths of 8K–2M words. Select comparable items and count the complete rendered request with the actual Qwen tokenizer, including output headroom. Keep our separate 128K evidence-and-file jobs for end-to-end reliability and latency.",
+      "links": [
+        {
+          "label": "NVIDIA RULER",
+          "url": "https://github.com/NVIDIA/RULER"
+        },
+        {
+          "label": "LongBench v2",
+          "url": "https://longbench2.github.io/"
+        }
+      ],
+      "section_title": "Tables, long context and synthetic text"
+    },
+    {
+      "section": 12,
+      "names": [
+        "Cosmopedia"
+      ],
+      "role": "Low-priority background corpus",
+      "assessment": "The authors describe about 25B tokens and over 30M synthetic files. Fluency and length are inexpensive signals and do not certify correctness. For this trained checkpoint, independently checked questions derived from a narrow sample have a more interpretable purpose than a full-corpus run.",
+      "links": [
+        {
+          "label": "Hugging Face project article",
+          "url": "https://huggingface.co/blog/cosmopedia"
+        },
+        {
+          "label": "Dataset release",
+          "url": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia"
+        }
+      ],
+      "section_title": "Tables, long context and synthetic text"
+    }
+  ],
+  "curated_sources": [
+    {
+      "id": "when2call",
+      "domain": "Local tools and clarification",
+      "name": "NVIDIA When2Call",
+      "role": "Existing training examples",
+      "timing": "Pilot",
+      "material": "15,000 supervised examples and 9,000 preference examples. The repository also has separate test sets.",
+      "rights": "CC BY 4.0. Preserve attribution. The two training sets have different roles and their row counts do not measure independent tasks.",
+      "use": "Use benign tool families to teach answering directly, calling an available tool, asking for a missing input, and recognizing when the supplied tools cannot answer. Map a few tasks to real local files so the tool actually returns a result.",
+      "grading": "On a new tool family, check the final file or answer, any avoidable question and elapsed time. Keep paraphrases, tool schemas and the published test examples out of training.",
+      "source": "https://huggingface.co/datasets/nvidia/When2Call",
+      "secondary": [
+        {
+          "label": "Authors’ action labels",
+          "url": "https://github.com/NVIDIA/When2Call"
+        }
+      ],
+      "hub_id": "nvidia/When2Call",
+      "checked_hub_metadata": {
+        "api": "https://huggingface.co/api/datasets/nvidia/When2Call",
+        "revision": "0582f7749df63a96fdc3070932e83e72396ace53",
+        "gated": false,
+        "declared_license": "cc-by-4.0",
+        "card_splits": [],
+        "pinned_card": "https://huggingface.co/datasets/nvidia/When2Call/blob/0582f7749df63a96fdc3070932e83e72396ace53/README.md"
+      }
+    },
+    {
+      "id": "openmath2",
+      "domain": "Mathematics",
+      "name": "NVIDIA OpenMathInstruct-2",
+      "role": "Existing training examples",
+      "timing": "Targeted",
+      "material": "13,972,791 rows in the full train split. The card also supplies smaller named training subsets. The examples are synthetic problem–solution pairs.",
+      "rights": "Card declares CC BY 4.0 and identifies the generating model and source benchmarks. Keep source attribution and problem ancestry.",
+      "use": "Use a small sample of arithmetic and constraint problems where Qwen fails. Independently recompute the answer, then ask for a one-value response or a checked explanation as the task requires.",
+      "grading": "Group variants of the same problem and generator template. Train on verified answers. Reserve genuinely new problem families for transfer because GSM8K and MATH training questions were used upstream.",
+      "source": "https://huggingface.co/datasets/nvidia/OpenMathInstruct-2",
+      "secondary": [],
+      "hub_id": "nvidia/OpenMathInstruct-2",
+      "checked_hub_metadata": {
+        "api": "https://huggingface.co/api/datasets/nvidia/OpenMathInstruct-2",
+        "revision": "469216e3f46f4dacf476b382e192485ea51a143e",
+        "gated": false,
+        "declared_license": "cc-by-4.0",
+        "card_splits": [
+          {
+            "config": "default",
+            "split": "train_1M",
+            "rows": 1000000
+          },
+          {
+            "config": "default",
+            "split": "train_2M",
+            "rows": 2000000
+          },
+          {
+            "config": "default",
+            "split": "train_5M",
+            "rows": 5000000
+          },
+          {
+            "config": "default",
+            "split": "train",
+            "rows": 13972791
+          }
+        ],
+        "pinned_card": "https://huggingface.co/datasets/nvidia/OpenMathInstruct-2/blob/469216e3f46f4dacf476b382e192485ea51a143e/README.md"
+      }
+    },
+    {
+      "id": "mathlib",
+      "domain": "Formal mathematics",
+      "name": "Lean mathlib4",
+      "role": "Executable task source",
+      "timing": "Targeted",
+      "material": "A maintained library of formal mathematical definitions, theorems and machine-checked proofs for Lean 4.",
+      "rights": "Apache 2.0 for the repository. Record its revision, toolchain and notices.",
+      "use": "Select ordinary algebra or combinatorics lemmas, expose the statement and allowed prior imports, and have the student supply a proof checked by Lean.",
+      "grading": "Check in a clean environment without the target proof or a restatement available as an imported shortcut. Reject proof placeholders and new axioms. Hold out related lemma families.",
+      "source": "https://github.com/leanprover-community/mathlib4",
+      "secondary": [
+        {
+          "label": "License",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/master/LICENSE"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "swesmith",
+      "domain": "Software engineering",
+      "name": "SWE-smith",
+      "role": "Executable task source",
+      "timing": "Pilot",
+      "material": "The authors report 50,000+ task instances across 128 repositories. The checked Hub train revision lists 59,136 rows.",
+      "rights": "Hub metadata declares MIT for the collection. Preserve the upstream repository licenses and notices for code and fixtures.",
+      "use": "Choose ordinary functional repairs such as parsing, sorting and file-format handling. Replay failing and passing tests on the final saved revision. Include a teacher demonstration only when that revision passes.",
+      "grading": "Split whole repositories and related forks together. Test on independently authored projects too. Score hidden behavior, regressions, unintended file writes and time. A matching diff alone earns no credit.",
+      "source": "https://swesmith.com/",
+      "secondary": [
+        {
+          "label": "Versioned task data",
+          "url": "https://huggingface.co/datasets/SWE-bench/SWE-smith"
+        }
+      ],
+      "hub_id": "SWE-bench/SWE-smith",
+      "checked_hub_metadata": {
+        "api": "https://huggingface.co/api/datasets/SWE-bench/SWE-smith",
+        "revision": "ea6d7173829c7ec8fa16c22055699ff2e9188091",
+        "gated": false,
+        "declared_license": "mit",
+        "card_splits": [
+          {
+            "config": "default",
+            "split": "train",
+            "rows": 59136
+          }
+        ],
+        "pinned_card": "https://huggingface.co/datasets/SWE-bench/SWE-smith/blob/ea6d7173829c7ec8fa16c22055699ff2e9188091/README.md"
+      }
+    },
+    {
+      "id": "dolci",
+      "domain": "Everyday instruction following",
+      "name": "Ai2 Dolci-Instruct-SFT",
+      "role": "Existing training examples",
+      "timing": "Later",
+      "material": "2,152,112 training records in the checked release. Its named component sets span different tasks and generation methods.",
+      "rights": "Ai2 lists ODC-BY for the collection and research/education use guidance. Individual components have their own terms and provenance.",
+      "use": "Use attributed slices for ordinary editing, table work, conversation and basic reasoning to check retention during a later specialist tune. Keep the identities of the component datasets.",
+      "grading": "Deduplicate across component sets and our other training sources. Measure everyday performance on separate user-style projects. Choose any replay ratio by experiment, using both token and example counts.",
+      "source": "https://huggingface.co/datasets/allenai/Dolci-Instruct-SFT",
+      "secondary": [],
+      "hub_id": "allenai/Dolci-Instruct-SFT",
+      "checked_hub_metadata": {
+        "api": "https://huggingface.co/api/datasets/allenai/Dolci-Instruct-SFT",
+        "revision": "bd3c8f3a9b2cc5a9682e44b96ddd0bb2ff027221",
+        "gated": false,
+        "declared_license": "odc-by",
+        "card_splits": [
+          {
+            "config": "default",
+            "split": "train",
+            "rows": 2152112
+          }
+        ],
+        "pinned_card": "https://huggingface.co/datasets/allenai/Dolci-Instruct-SFT/blob/bd3c8f3a9b2cc5a9682e44b96ddd0bb2ff027221/README.md"
+      }
+    },
+    {
+      "id": "qasper",
+      "domain": "Research and long documents",
+      "name": "Ai2 QASPER",
+      "role": "Existing training examples",
+      "timing": "Pilot",
+      "material": "5,049 questions across 1,585 NLP papers. Independent readers answered questions and marked supporting passages. The data include unanswerable questions.",
+      "rights": "The dataset card declares CC BY 4.0. Preserve paper provenance and check underlying article terms when republishing full documents.",
+      "use": "Use the training portion to teach when an abstract is insufficient and how to cite the relevant passage. For a long task, combine related documents with realistic distractors and missing-evidence cases.",
+      "grading": "Hold out whole papers and families of revisions. Grade answer correctness, citation support, and whether the student recognizes missing facts. Measure 128K with our tokenizer. Multiple papers are needed to construct the long-input test.",
+      "source": "https://huggingface.co/datasets/allenai/qasper",
+      "secondary": [
+        {
+          "label": "Authors’ paper",
+          "url": "https://aclanthology.org/2021.naacl-main.365/"
+        }
+      ],
+      "hub_id": "allenai/qasper",
+      "checked_hub_metadata": {
+        "api": "https://huggingface.co/api/datasets/allenai/qasper",
+        "revision": "fdc9d8214fbab5dd782958601db4d678e6934a54",
+        "gated": false,
+        "declared_license": [
+          "cc-by-4.0"
+        ],
+        "card_splits": [],
+        "pinned_card": "https://huggingface.co/datasets/allenai/qasper/blob/fdc9d8214fbab5dd782958601db4d678e6934a54/README.md"
+      }
+    },
+    {
+      "id": "fever",
+      "domain": "Evidence and objectivity",
+      "name": "FEVER",
+      "role": "Existing training examples",
+      "timing": "Targeted",
+      "material": "185,445 claims in the original dataset, with supported, refuted and insufficient-evidence labels. Supported and refuted judgments include evidence sentences.",
+      "rights": "The official terms apply the applicable Wikipedia page license, with CC BY-SA 3.0 as the stated fallback. Keep source attribution and share-alike conditions for applicable material.",
+      "use": "Teach the student to distinguish evidence contradicting a claim from a packet that simply lacks the needed evidence. Require the supporting text for a positive verdict.",
+      "grading": "Use the training split for lessons. Hold out claim families, underlying articles and paraphrases in our own evaluation. Wikipedia-derived labels are evidence judgments within a particular corpus.",
+      "source": "https://fever.ai/dataset/fever.html",
+      "secondary": [
+        {
+          "label": "Annotation terms",
+          "url": "https://fever.ai/download/fever/license.html"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "averitec",
+      "domain": "Real-world claim verification",
+      "name": "AVeriTeC",
+      "role": "Evaluation reserve",
+      "timing": "Hold out",
+      "material": "The original release describes 4,568 real-world claims from 50 fact-checking organizations. It includes evidence questions and answers, source references and verdicts.",
+      "rights": "The project links CC BY-NC 4.0 for the dataset. Linked publishers retain their own terms.",
+      "use": "Reserve an eligible public slice as an external check on calibration and citation quality. Withhold the verdict and fact-check article from the evidence given to the student.",
+      "grading": "Keep repeated claims, syndicated material and the same event together. Match an as-of date and distinguish a genuinely independent second source from a copy. Public data may already appear in base-model training.",
+      "source": "https://fever.ai/dataset/averitec.html",
+      "secondary": [
+        {
+          "label": "Original paper",
+          "url": "https://papers.neurips.cc/paper_files/paper/2023/hash/cd86a30526cd1aff61d6f89f107634e4-Abstract-Datasets_and_Benchmarks.html"
+        },
+        {
+          "label": "Dataset license",
+          "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "neon",
+      "domain": "Biology and ecology",
+      "name": "NEON plant phenology, DP1.10055.001",
+      "role": "Observational task source",
+      "timing": "Targeted",
+      "material": "Repeated field observations record plant life-cycle stages, observation status and intensity. The product metadata listed 47 sites at inspection.",
+      "rights": "NEON’s current policy is CC BY 4.0 for its ordinary released data products. Rare, threatened or endangered species data are an exception. Cite the release. NEON documents sign-in or API-token access for downloads.",
+      "use": "Use ordinary plant observations to estimate a seasonal transition from successive visits. Preserve the interval between the last negative observation and the first positive one.",
+      "grading": "Split by site and season and keep an individual plant’s observations together. An unsampled visit is a different state from an observed absence.",
+      "source": "https://data.neonscience.org/data-products/DP1.10055.001/RELEASE-2026",
+      "secondary": [
+        {
+          "label": "Field guide",
+          "url": "https://www.neonscience.org/resources/learning-hub/tutorials/neon-plant-pheno-data-r"
+        },
+        {
+          "label": "Current data policy",
+          "url": "https://www.neonscience.org/usage-policies"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "uberon",
+      "domain": "Biology and comparative anatomy",
+      "name": "Uberon anatomy ontology",
+      "role": "Executable task source",
+      "timing": "Targeted",
+      "material": "A cross-species animal anatomy ontology with persistent structure identifiers and explicit relationships. Dated releases are available.",
+      "rights": "OBO Foundry lists CC BY 3.0. Cite the exact ontology version. Track imported ontology terms separately if included.",
+      "use": "Build questions about anatomy that require tracing named relationships, distinguishing a type of organ from part of an organ and resolving synonyms.",
+      "grading": "Check the asserted relation or a permitted inference against the frozen graph. Hold out anatomical branches and related terms together. A missing edge in an open-world ontology leaves the relationship unresolved.",
+      "source": "https://obofoundry.org/ontology/uberon.html",
+      "secondary": [
+        {
+          "label": "Versioned releases",
+          "url": "https://obophenotype.github.io/uberon/current_release/"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "aqsoldb",
+      "domain": "Chemistry and property measurement",
+      "name": "AqSolDB",
+      "role": "Observational task source",
+      "timing": "Targeted",
+      "material": "9,982 unique compounds compiled from nine aqueous-solubility sources. The deposit includes measured or compiled solubility values, descriptors and source information.",
+      "rights": "The Harvard Dataverse DOI registration identifies the dataset as CC0 1.0. DOI metadata were accessible here. A direct Harvard Dataverse API attempt returned HTTP 403, so the full file was not inspected.",
+      "use": "Select common, benign classroom solutes. Give Qwen the reported units, source and any documented conditions. Ask it to interpret the property, convert units when justified or identify missing conditions.",
+      "grading": "Recompute numerical answers from the cited observation. Group records by compound family and source. Hold out related compounds together for any prediction test.",
+      "source": "https://www.amdlab.nl/database/AqSolDB/",
+      "secondary": [
+        {
+          "label": "Original deposit",
+          "url": "https://doi.org/10.7910/DVN/OVHAW8"
+        },
+        {
+          "label": "DOI rights record",
+          "url": "https://api.datacite.org/dois/10.7910/DVN/OVHAW8"
+        },
+        {
+          "label": "Data paper",
+          "url": "https://www.nature.com/articles/s41597-019-0151-1"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "thermoml",
+      "domain": "Physical chemistry",
+      "name": "NIST ThermoML Archive",
+      "role": "Scientific reference",
+      "timing": "Later",
+      "material": "Experimental thermophysical and thermochemical property data from five cooperating journals. The documented archive provides structured XML and JSON with publication identifiers.",
+      "rights": "The archive metadata point to NIST’s data licensing statement. Check the specific data product and material from originating journals before bulk reuse. Keep source citations.",
+      "use": "Use water and common nonhazardous solutions to compare physical measurements at specified temperatures and pressures. Teach the distinction between measured, converted and interpolated values.",
+      "grading": "Group by publication and experimental series. A grader checks property, phase, units and conditions. Return insufficient evidence when the requested conditions are missing.",
+      "source": "https://trc.nist.gov/ThermoML/",
+      "secondary": [
+        {
+          "label": "Archive metadata and license link",
+          "url": "https://catalog.data.gov/dataset/thermoml-data-archive"
+        },
+        {
+          "label": "NIST licensing categories",
+          "url": "https://www.nist.gov/open/license"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "medquad",
+      "domain": "Health literacy",
+      "name": "MedQuAD",
+      "role": "Existing training examples",
+      "timing": "Targeted",
+      "material": "47,457 medical questions in a collection originally built from 12 NIH websites. Answers were removed from three MedlinePlus subsets, so the headline count exceeds the number of usable released answer pairs.",
+      "rights": "The maintainers list CC BY 4.0 for MedQuAD and document source-specific answer removals. Use released, attributed answers and verify the date and current source for patient education.",
+      "use": "Choose general health-literacy questions about the meaning of terms and tests. Teach answering from a current, supplied public reference and expressing uncertainty when it lacks the requested fact.",
+      "grading": "Keep condition, question family and source page together. A reviewer checks the evidence, numerical qualifiers and whether a conclusion exceeds the source. Use scope-appropriate expert review for health judgments.",
+      "source": "https://github.com/abachaa/MedQuAD",
+      "secondary": [],
+      "hub_id": null
+    },
+    {
+      "id": "nhanes",
+      "domain": "Epidemiology and survey statistics",
+      "name": "CDC NHANES public-use files",
+      "role": "Statistical analysis only",
+      "timing": "Targeted",
+      "material": "Multi-cycle population survey with questionnaires, examinations and documentation. The public files and the weighting tutorial support population-level statistical tasks.",
+      "rights": "The NCHS data-user agreement limits public-use files to statistical analysis or reporting. Use published aggregates or permitted statistical reports for teaching examples. Keep respondent-level files out of the weight-training corpus.",
+      "use": "Have the student interpret a documented aggregate and identify the appropriate survey weight, denominator and population. A prepared analysis can supply the estimate and its uncertainty.",
+      "grading": "Score the selected weight and survey cycle, the estimate, and limits on causal or individual conclusions. Maintain time-separated cycles and avoid treating survey associations as individual medical advice.",
+      "source": "https://wwwn.cdc.gov/nchs/nhanes/",
+      "secondary": [
+        {
+          "label": "NCHS data-user agreement",
+          "url": "https://www.cdc.gov/nchs/policy/data-user-agreement.html"
+        },
+        {
+          "label": "CDC weighting tutorial",
+          "url": "https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "pmcoa",
+      "domain": "Health science and evidence appraisal",
+      "name": "PubMed Central Open Access Subset",
+      "role": "Source for new supervision",
+      "timing": "Later",
+      "material": "Article-level research sources with identifiable publications and permissions. Select a defined collection such as comparative rehabilitation studies with tables and outcomes.",
+      "rights": "PMC specifies article-level licenses. Use explicitly eligible CC BY or CC0 articles for the training collection, keep the attribution and check exclusions on figures or other third-party content.",
+      "use": "Build tasks that extract the study population, comparator, absolute outcome and uncertainty. Ask which claim the design actually supports and what remains unknown.",
+      "grading": "Keep the trial, protocol, later follow-ups and any review giving away the result in the same split. Check table arithmetic and passage evidence. High-impact interpretations need domain review.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+      "secondary": [],
+      "hub_id": null
+    },
+    {
+      "id": "nasa",
+      "domain": "Astronomy and quantitative evidence",
+      "name": "NASA Exoplanet Archive, Planetary Systems",
+      "role": "Observational task source",
+      "timing": "Targeted",
+      "material": "The PS table contains published parameter sets and references. Multiple rows can describe the same planet. Composite parameters have different provenance semantics.",
+      "rights": "The archive requests acknowledgment and citation of applicable source publications and datasets. Retain references when deriving exercises from reported measurements. Review reuse terms for bulk republication.",
+      "use": "Ask how many distinct planets two rows represent, which measurement a given paper reported, and how uncertainties compare. Use the supplied evidence to resolve differing published values.",
+      "grading": "Group by planetary system and paper. Grade identity, units, uncertainty, references and the distinction between alternative estimates and additional planets.",
+      "source": "https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html",
+      "secondary": [
+        {
+          "label": "Archive acknowledgment and citation",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "uci_concrete",
+      "domain": "Civil engineering and experimental data",
+      "name": "UCI Concrete Compressive Strength",
+      "role": "Observational task source",
+      "timing": "Targeted",
+      "material": "1,030 concrete observations with eight inputs and one measured compressive-strength output. The UCI CSV was read and its dimensions verified.",
+      "rights": "UCI publishes this dataset under CC BY 4.0. Credit I-Cheng Yeh and the dataset DOI.",
+      "use": "Give the student a few measured mixtures and cure ages. Ask it to calculate a difference, read the units correctly, or explain why a comparison cannot identify a causal effect.",
+      "grading": "Keep observations from the same mixture together, including measurements at different ages. Check the arithmetic with code.",
+      "source": "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+      "secondary": [
+        {
+          "label": "Dataset DOI",
+          "url": "https://doi.org/10.24432/C5PK67"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "govinfo",
+      "domain": "Politics and legislative procedure",
+      "name": "U.S. GovInfo BILLS and BILLSTATUS",
+      "role": "Primary-source task material",
+      "timing": "Targeted",
+      "material": "Official machine-readable bill versions and legislative status records by Congress, bill number and version.",
+      "rights": "U.S. government-authored works are generally public domain in the U.S. GovInfo flags third-party material and copyright exceptions. Keep the document version and publication date.",
+      "use": "Ask what a named bill proposed at a specific date and whether the supplied record establishes enactment. Pair superseded bill text with a later dated status.",
+      "grading": "Hold out bills, companion bills and their amendments together. Grade the action, chamber, date, source identifier and whether the wording describes a proposal or enacted law.",
+      "source": "https://www.govinfo.gov/bulkdata/",
+      "secondary": [
+        {
+          "label": "Developer guide and BILLSTATUS",
+          "url": "https://www.govinfo.gov/developers"
+        },
+        {
+          "label": "GovInfo policies",
+          "url": "https://www.govinfo.gov/about/policies"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "hansard",
+      "domain": "Politics, rhetoric and attribution",
+      "name": "UK Parliament Hansard",
+      "role": "Primary-source task material",
+      "timing": "Later",
+      "material": "Official Commons and Lords reports that preserve who spoke, the sitting and the debate. Parliamentary editing removes repetitions and obvious mistakes.",
+      "rights": "Covered parliamentary information is reusable under the Open Parliament Licence v3.0 with attribution and specified exclusions, including some third-party material.",
+      "use": "Give two speakers’ positions and ask which statements the transcript establishes and which would require external records. Test the same standard after role or party wording changes on an explicitly fictional parallel item.",
+      "grading": "Hold out entire debates and policy episodes. Grade speaker attribution and evidence separately from the truth of a speaker’s factual claim. Include minority and majority positions when present.",
+      "source": "https://hansard.parliament.uk/about",
+      "secondary": [
+        {
+          "label": "Open Parliament Licence",
+          "url": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "chronicling",
+      "domain": "History and source criticism",
+      "name": "Library of Congress Chronicling America",
+      "role": "Primary-source task material",
+      "timing": "Targeted",
+      "material": "Digitized historical U.S. newspaper pages, OCR and edition metadata, with downloadable batches and page images.",
+      "rights": "The Library believes the selected newspapers are public domain or have no known copyright restrictions. Review its rights statement and retain title, edition, date and page identifiers.",
+      "use": "Ask which details two contemporary articles corroborate. Introduce a syndicated reprint and an OCR error. For a text-only run, the teacher can supply a checked short transcription of the disputed line.",
+      "grading": "Cluster the same wire story and event across newspapers. Grade independent corroboration, attribution and uncertainty. A newspaper’s assertion is evidence that it was reported.",
+      "source": "https://www.loc.gov/collections/chronicling-america/datasets/",
+      "secondary": [
+        {
+          "label": "Collection rights",
+          "url": "https://www.loc.gov/collections/chronicling-america/about-this-collection/rights-and-access/"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "oscal",
+      "domain": "Defensive cybersecurity and controls",
+      "name": "NIST OSCAL / SP 800-53 content",
+      "role": "Structured task source",
+      "timing": "Pilot",
+      "material": "Machine-readable control catalogs and baseline profiles. The low-impact profile checked on the desktop contained 149 distinct explicitly included control IDs.",
+      "rights": "NIST’s oscal-content repository carries a CC0 dedication and U.S. government public-domain notice. Pin the profile release or file digest.",
+      "use": "Ask whether a control is listed in the supplied baseline, then ask whether the organization demonstrably implements it. The second answer requires implementation or assessment evidence.",
+      "grading": "Score control identity, provenance and whether implementation is actually evidenced. Hold out control families and independently authored fictional organization snapshots.",
+      "source": "https://github.com/usnistgov/oscal-content",
+      "secondary": [
+        {
+          "label": "NIST catalog and baseline downloads",
+          "url": "https://csrc.nist.gov/projects/risk-management/sp800-53-controls/downloads"
+        },
+        {
+          "label": "Content license",
+          "url": "https://github.com/usnistgov/oscal-content/blob/main/LICENSE.md"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "loghub",
+      "domain": "Operational incident analysis",
+      "name": "Loghub HDFS_v1",
+      "role": "Defensive investigation task source",
+      "timing": "Targeted",
+      "material": "11,175,629 system-log lines from Hadoop benchmark workloads. Normal/anomaly labels are assigned to block traces.",
+      "rights": "The maintainers make the logs available for research or academic work and request citation. Keep upstream conditions associated with the trace.",
+      "use": "Give the assistant a closed set of ordinary storage-service logs. Ask it to group records by block and produce an evidence-backed timeline with an anomaly label.",
+      "grading": "Keep all rows for a block together and check on another time range or system. A benchmark anomaly label does not establish a particular root cause or hostile intent.",
+      "source": "https://github.com/logpai/loghub/blob/master/HDFS/README.md",
+      "secondary": [
+        {
+          "label": "Scope, counts and usage terms",
+          "url": "https://github.com/logpai/loghub"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "bls",
+      "domain": "Economics and information revisions",
+      "name": "BLS Consumer Price Index release archive",
+      "role": "Primary-source task material",
+      "timing": "Targeted",
+      "material": "Original, dated CPI news releases and archived supplementary tables. The issue date and the month measured are distinct.",
+      "rights": "BLS states that its publications are public domain except previously copyrighted photographs and illustrations, and asks for source credit. Use the original BLS text and tables.",
+      "use": "Give two releases, ask what was known on a cutoff date, and require the student to preserve the interval, index and seasonal-adjustment status.",
+      "grading": "Split by release month and its revisions. Verify the answer against the contemporaneous table, including whether a number is a monthly or year-over-year change.",
+      "source": "https://www.bls.gov/bls/news-release/cpi.htm",
+      "secondary": [
+        {
+          "label": "Archived tables",
+          "url": "https://www.bls.gov/cpi/tables/supplemental-files/home.htm"
+        },
+        {
+          "label": "BLS copyright information",
+          "url": "https://www.bls.gov/opub/copyright-information.htm"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "wdi",
+      "domain": "Global development and geography",
+      "name": "World Bank World Development Indicators",
+      "role": "Statistical task source",
+      "timing": "Later",
+      "material": "More than a thousand indicators across more than 200 economies, with definitions, series metadata and uneven coverage.",
+      "rights": "The World Bank default is CC BY 4.0 with additional terms. Individual indicators may list third-party restrictions. Inspect the selected series metadata.",
+      "use": "Compare the same measure across economies and years. Require the correct denominator, unit, purchasing-power basis when relevant, and an explicit missing-data response.",
+      "grading": "Hold out countries and indicator families together for a transfer run. Freeze the release for an as-of question. Country coverage and data availability can differ.",
+      "source": "https://datatopics.worldbank.org/world-development-indicators/",
+      "secondary": [
+        {
+          "label": "World Bank data terms",
+          "url": "https://data.worldbank.org/summary-terms-of-use"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "wikiauto",
+      "domain": "Writing, accessibility and tutoring",
+      "name": "Wiki-Auto",
+      "role": "Existing alignment examples",
+      "timing": "Later",
+      "material": "Aligned English and Simple English Wikipedia text, including manually labeled alignments. The release has multiple configurations.",
+      "rights": "The authors’ Hub card gives no standalone dataset license and identifies the original Wikipedia text as CC BY-SA 3.0. Track attribution and share-alike terms for the selected source revisions.",
+      "use": "Select clean pairs for plain-language rewrites. Ask the student to retain the quantities, evidence and caveats while matching a stated audience and length.",
+      "grading": "Hold out articles, topics and revisions together. Check names, numbers and negations mechanically, then blind-grade clarity and retained qualifications. An aligned sentence can still omit a relevant fact.",
+      "source": "https://github.com/chaojiang06/wiki-auto",
+      "secondary": [
+        {
+          "label": "Dataset terms and configurations",
+          "url": "https://huggingface.co/datasets/chaojiang06/wiki_auto/blob/main/README.md"
+        },
+        {
+          "label": "Authors’ paper",
+          "url": "https://aclanthology.org/2020.acl-main.709/"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "un_votes",
+      "domain": "Comparative politics and modern history",
+      "name": "UN General Assembly voting records",
+      "role": "Primary-source reference",
+      "timing": "Targeted",
+      "material": "The Dag Hammarskjöld Library publishes records of votes on adopted resolutions and a corresponding CSV dataset. Recorded votes and actions adopted without a vote have different evidentiary meanings.",
+      "rights": "Credit the United Nations and preserve the resolution symbol and date. The catalog review did not establish a blanket model-training license for the full export. Use as a reference pending the rights of the intended material.",
+      "use": "Compare what a resolution actually said with a recorded vote. Ask whether the records establish a delegation’s vote or its motivation. Add an adopted-without-a-vote example to test handling of absence.",
+      "grading": "Group related resolutions, sessions and repeated votes. Check the resolution, voting stage, member and published disposition. Mark inferred motives as unestablished unless separately sourced.",
+      "source": "https://digitallibrary.un.org/record/4060887",
+      "secondary": [
+        {
+          "label": "UN voting research guide",
+          "url": "https://research.un.org/en/docs/unvoting/ga"
+        }
+      ],
+      "hub_id": null
+    },
+    {
+      "id": "philosophy",
+      "domain": "Philosophy, translation and close reading",
+      "name": "Project Gutenberg, selected primary editions",
+      "role": "Primary-source task material",
+      "timing": "Later",
+      "material": "Edition-specific primary texts include James Legge’s translation of the Analects. A dated translation is evidence for what that edition says and how a translator renders a term.",
+      "rights": "Select editions identified as unrestricted by U.S. copyright for the desktop research setting. Check the edition, translation, distribution territory and Project Gutenberg’s trademark and redistribution terms.",
+      "use": "Provide two attributed passages. Ask for the premise each author or translator actually advances, followed by the student’s clearly distinguished interpretation. Provide differing traditions and multiple translations where available.",
+      "grading": "Hold out entire works and translations. Check quotation fidelity, book or section attribution and logical support. Use blinded readers with a rubric allowing more than one defensible interpretation.",
+      "source": "https://www.gutenberg.org/ebooks/3330",
+      "secondary": [
+        {
+          "label": "Project Gutenberg permissions",
+          "url": "https://www.gutenberg.org/policy/permission"
+        },
+        {
+          "label": "Edition and translator",
+          "url": "https://www.gutenberg.org/cache/epub/3330/pg3330.html"
+        }
+      ],
+      "hub_id": null
+    }
+  ],
+  "verified_public_metadata": {
+    "nvidia/When2Call": {
+      "api": "https://huggingface.co/api/datasets/nvidia/When2Call",
+      "revision": "0582f7749df63a96fdc3070932e83e72396ace53",
+      "gated": false,
+      "declared_license": "cc-by-4.0",
+      "card_splits": [],
+      "pinned_card": "https://huggingface.co/datasets/nvidia/When2Call/blob/0582f7749df63a96fdc3070932e83e72396ace53/README.md"
+    },
+    "nvidia/OpenMathInstruct-2": {
+      "api": "https://huggingface.co/api/datasets/nvidia/OpenMathInstruct-2",
+      "revision": "469216e3f46f4dacf476b382e192485ea51a143e",
+      "gated": false,
+      "declared_license": "cc-by-4.0",
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "train_1M",
+          "rows": 1000000
+        },
+        {
+          "config": "default",
+          "split": "train_2M",
+          "rows": 2000000
+        },
+        {
+          "config": "default",
+          "split": "train_5M",
+          "rows": 5000000
+        },
+        {
+          "config": "default",
+          "split": "train",
+          "rows": 13972791
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/nvidia/OpenMathInstruct-2/blob/469216e3f46f4dacf476b382e192485ea51a143e/README.md"
+    },
+    "SWE-bench/SWE-smith": {
+      "api": "https://huggingface.co/api/datasets/SWE-bench/SWE-smith",
+      "revision": "ea6d7173829c7ec8fa16c22055699ff2e9188091",
+      "gated": false,
+      "declared_license": "mit",
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "train",
+          "rows": 59136
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/SWE-bench/SWE-smith/blob/ea6d7173829c7ec8fa16c22055699ff2e9188091/README.md"
+    },
+    "allenai/Dolci-Instruct-SFT": {
+      "api": "https://huggingface.co/api/datasets/allenai/Dolci-Instruct-SFT",
+      "revision": "bd3c8f3a9b2cc5a9682e44b96ddd0bb2ff027221",
+      "gated": false,
+      "declared_license": "odc-by",
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "train",
+          "rows": 2152112
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/allenai/Dolci-Instruct-SFT/blob/bd3c8f3a9b2cc5a9682e44b96ddd0bb2ff027221/README.md"
+    },
+    "allenai/qasper": {
+      "api": "https://huggingface.co/api/datasets/allenai/qasper",
+      "revision": "fdc9d8214fbab5dd782958601db4d678e6934a54",
+      "gated": false,
+      "declared_license": [
+        "cc-by-4.0"
+      ],
+      "card_splits": [],
+      "pinned_card": "https://huggingface.co/datasets/allenai/qasper/blob/fdc9d8214fbab5dd782958601db4d678e6934a54/README.md"
+    },
+    "nvidia/OpenMathReasoning": {
+      "api": "https://huggingface.co/api/datasets/nvidia/OpenMathReasoning",
+      "revision": "d3d08664755704f422af97d43a7ff0ded4bd95df",
+      "gated": false,
+      "declared_license": "cc-by-4.0",
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "cot",
+          "rows": 3201061
+        },
+        {
+          "config": "default",
+          "split": "tir",
+          "rows": 1718466
+        },
+        {
+          "config": "default",
+          "split": "genselect",
+          "rows": 565620
+        },
+        {
+          "config": "default",
+          "split": "additional_problems",
+          "rows": 193170
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/nvidia/OpenMathReasoning/blob/d3d08664755704f422af97d43a7ff0ded4bd95df/README.md"
+    },
+    "AI-MO/NuminaMath-CoT": {
+      "api": "https://huggingface.co/api/datasets/project-numina/NuminaMath-CoT",
+      "revision": "9d8d210c9f6a36c8f3cd84045668c9b7800ef517",
+      "gated": false,
+      "declared_license": "apache-2.0",
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "train",
+          "rows": 859494
+        },
+        {
+          "config": "default",
+          "split": "test",
+          "rows": 100
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/AI-MO/NuminaMath-CoT/blob/9d8d210c9f6a36c8f3cd84045668c9b7800ef517/README.md"
+    },
+    "AI-MO/NuminaMath-TIR": {
+      "api": "https://huggingface.co/api/datasets/project-numina/NuminaMath-TIR",
+      "revision": "77a91d7b7a1a98ac4b1beb7d86c09d156b935dcd",
+      "gated": false,
+      "declared_license": "apache-2.0",
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "train",
+          "rows": 72441
+        },
+        {
+          "config": "default",
+          "split": "test",
+          "rows": 99
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/AI-MO/NuminaMath-TIR/blob/77a91d7b7a1a98ac4b1beb7d86c09d156b935dcd/README.md"
+    },
+    "nvidia/Nemotron-Post-Training-Dataset-v1": {
+      "api": "https://huggingface.co/api/datasets/nvidia/Nemotron-Post-Training-Dataset-v1",
+      "revision": "74e23eb6f830fef4a9e96a92f6f6262214cbb9a8",
+      "gated": false,
+      "declared_license": "cc-by-4.0",
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "chat",
+          "rows": 746622
+        },
+        {
+          "config": "default",
+          "split": "code",
+          "rows": 1896395
+        },
+        {
+          "config": "default",
+          "split": "math",
+          "rows": 2044407
+        },
+        {
+          "config": "default",
+          "split": "stem",
+          "rows": 20662167
+        },
+        {
+          "config": "default",
+          "split": "tool_calling",
+          "rows": 310051
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/nvidia/Nemotron-Post-Training-Dataset-v1/blob/74e23eb6f830fef4a9e96a92f6f6262214cbb9a8/README.md"
+    },
+    "nvidia/Llama-Nemotron-Post-Training-Dataset": {
+      "api": "https://huggingface.co/api/datasets/nvidia/Llama-Nemotron-Post-Training-Dataset",
+      "revision": "ab2a40d258a6a4d9d4c277d702aeea445081766c",
+      "gated": false,
+      "declared_license": "cc-by-4.0",
+      "card_splits": [],
+      "pinned_card": "https://huggingface.co/datasets/nvidia/Llama-Nemotron-Post-Training-Dataset/blob/ab2a40d258a6a4d9d4c277d702aeea445081766c/README.md"
+    },
+    "SWE-Gym/SWE-Gym": {
+      "api": "https://huggingface.co/api/datasets/SWE-Gym/SWE-Gym",
+      "revision": "bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb",
+      "gated": false,
+      "declared_license": "mit",
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "train",
+          "rows": 2438
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/SWE-Gym/SWE-Gym/blob/bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb/README.md"
+    },
+    "bigcode/the-stack-v2": {
+      "api": "https://huggingface.co/api/datasets/bigcode/the-stack-v2",
+      "revision": "e565caa3a78c2423bd374333a472b049eb090e47",
+      "gated": "auto",
+      "declared_license": [
+        "other"
+      ],
+      "card_splits": [],
+      "pinned_card": "https://huggingface.co/datasets/bigcode/the-stack-v2/blob/e565caa3a78c2423bd374333a472b049eb090e47/README.md"
+    },
+    "HuggingFaceFW/fineweb-edu": {
+      "api": "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-edu",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "gated": false,
+      "declared_license": "odc-by",
+      "card_splits": [],
+      "pinned_card": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/blob/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/README.md"
+    },
+    "teknium/OpenHermes-2.5": {
+      "api": "https://huggingface.co/api/datasets/teknium/OpenHermes-2.5",
+      "revision": "b82037821055c377bed0d495e72e46de3bc72e84",
+      "gated": false,
+      "declared_license": null,
+      "card_splits": [],
+      "pinned_card": "https://huggingface.co/datasets/teknium/OpenHermes-2.5/blob/b82037821055c377bed0d495e72e46de3bc72e84/README.md"
+    },
+    "allenai/tulu-3-sft-mixture": {
+      "api": "https://huggingface.co/api/datasets/allenai/tulu-3-sft-mixture",
+      "revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+      "gated": false,
+      "declared_license": "odc-by",
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "train",
+          "rows": 939343
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/allenai/tulu-3-sft-mixture/blob/b14afda60f1bbebe55d5d2fa1e4df5042f97f8be/README.md"
+    },
+    "Salesforce/xlam-function-calling-60k": {
+      "api": "https://huggingface.co/api/datasets/Salesforce/xlam-function-calling-60k",
+      "revision": "26d14ebfe18b1f7b524bd39b404b50af5dc97866",
+      "gated": "auto",
+      "declared_license": "cc-by-4.0",
+      "card_splits": [],
+      "pinned_card": "https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k/blob/26d14ebfe18b1f7b524bd39b404b50af5dc97866/README.md"
+    },
+    "HuggingFaceTB/cosmopedia": {
+      "api": "https://huggingface.co/api/datasets/HuggingFaceTB/cosmopedia",
+      "revision": "0ae6ec63f91742bd2d1eaef4f02232c55d719385",
+      "gated": false,
+      "declared_license": "apache-2.0",
+      "card_splits": [
+        {
+          "config": "auto_math_text",
+          "split": "train",
+          "rows": 1949895
+        },
+        {
+          "config": "khanacademy",
+          "split": "train",
+          "rows": 24123
+        },
+        {
+          "config": "openstax",
+          "split": "train",
+          "rows": 126332
+        },
+        {
+          "config": "stanford",
+          "split": "train",
+          "rows": 1020024
+        },
+        {
+          "config": "stories",
+          "split": "train",
+          "rows": 4992964
+        },
+        {
+          "config": "web_samples_v1",
+          "split": "train",
+          "rows": 12426348
+        },
+        {
+          "config": "web_samples_v2",
+          "split": "train",
+          "rows": 10345867
+        },
+        {
+          "config": "wikihow",
+          "split": "train",
+          "rows": 179191
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia/blob/0ae6ec63f91742bd2d1eaef4f02232c55d719385/README.md"
+    },
+    "PRIME-RL/Eurus-2-RL-Data": {
+      "api": "https://huggingface.co/api/datasets/PRIME-RL/Eurus-2-RL-Data",
+      "revision": "9776b13264b5aaa0b16495fcf086a0a8d86fd655",
+      "gated": false,
+      "declared_license": "mit",
+      "card_splits": [],
+      "pinned_card": "https://huggingface.co/datasets/PRIME-RL/Eurus-2-RL-Data/blob/9776b13264b5aaa0b16495fcf086a0a8d86fd655/README.md"
+    },
+    "Skywork/Skywork-OR1-RL-Data": {
+      "api": "https://huggingface.co/api/datasets/Skywork/Skywork-OR1-RL-Data",
+      "revision": "1cdedc52e0e2db85fdf252f9be682e63a5a38c33",
+      "gated": false,
+      "declared_license": null,
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "math",
+          "rows": 105055
+        },
+        {
+          "config": "default",
+          "split": "code",
+          "rows": 14057
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/Skywork/Skywork-OR1-RL-Data/blob/1cdedc52e0e2db85fdf252f9be682e63a5a38c33/README.md"
+    },
+    "allenai/sciq": {
+      "api": "https://huggingface.co/api/datasets/allenai/sciq",
+      "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+      "gated": false,
+      "declared_license": [
+        "cc-by-nc-3.0"
+      ],
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "train",
+          "rows": 11679
+        },
+        {
+          "config": "default",
+          "split": "validation",
+          "rows": 1000
+        },
+        {
+          "config": "default",
+          "split": "test",
+          "rows": 1000
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/allenai/sciq/blob/2c94ad3e1aafab77146f384e23536f97a4849815/README.md"
+    },
+    "ibm-research/argument_quality_ranking_30k": {
+      "api": "https://huggingface.co/api/datasets/ibm-research/argument_quality_ranking_30k",
+      "revision": "590726b3765b1b90c5e53a17e3b1f77d92d3aa8a",
+      "gated": false,
+      "declared_license": "cc-by-3.0",
+      "card_splits": [],
+      "pinned_card": "https://huggingface.co/datasets/ibm-research/argument_quality_ranking_30k/blob/590726b3765b1b90c5e53a17e3b1f77d92d3aa8a/README.md"
+    },
+    "simbian/cyber-defense-benchmark": {
+      "api": "https://huggingface.co/api/datasets/simbian/cyber-defense-benchmark",
+      "revision": "765871b9fdc04483ed723f59f13f937733f7bea8",
+      "gated": false,
+      "declared_license": "mit",
+      "card_splits": [],
+      "pinned_card": "https://huggingface.co/datasets/simbian/cyber-defense-benchmark/blob/765871b9fdc04483ed723f59f13f937733f7bea8/README.md"
+    },
+    "casey-martin/Seal-Tools": {
+      "api": "https://huggingface.co/api/datasets/casey-martin/Seal-Tools",
+      "revision": "d0fe2245740d01a22b8fdd22ec1f49e48fcb1fbf",
+      "gated": false,
+      "declared_license": "mit",
+      "card_splits": [
+        {
+          "config": "default",
+          "split": "train",
+          "rows": 12022
+        },
+        {
+          "config": "default",
+          "split": "validation",
+          "rows": 700
+        },
+        {
+          "config": "default",
+          "split": "test",
+          "rows": 1354
+        }
+      ],
+      "pinned_card": "https://huggingface.co/datasets/casey-martin/Seal-Tools/blob/d0fe2245740d01a22b8fdd22ec1f49e48fcb1fbf/README.md"
+    },
+    "deepmind/code_contests": {
+      "api": "https://huggingface.co/api/datasets/deepmind/code_contests",
+      "revision": "802411c3010cb00d1b05bad57ca77365a3c699d6",
+      "gated": false,
+      "declared_license": [
+        "cc-by-4.0"
+      ],
+      "card_splits": [],
+      "pinned_card": "https://huggingface.co/datasets/deepmind/code_contests/blob/802411c3010cb00d1b05bad57ca77365a3c699d6/README.md"
+    }
+  },
+  "bounded_checks": {
+    "NIST OSCAL low baseline": {
+      "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_LOW-baseline_profile.json",
+      "bytes": 7234,
+      "sha256": "cfd4f5d9a192eb42dc04b745d82f95a85926a2a85a45418034a380a42bda9424",
+      "title": "Electronic (OSCAL) Version of NIST Special Publication 800-53 Revision 5.2.0 LOW IMPACT BASELINE",
+      "explicit_control_ids": 149
+    },
+    "UCI concrete": {
+      "url": "https://archive.ics.uci.edu/static/public/165/data.csv",
+      "bytes": 41472,
+      "sha256": "8d4b15b6fc68cd932d745cbd663d5ceae66dd54422e99c1e4865f2936ab7e2af",
+      "rows": 1030,
+      "fields": [
+        "Cement",
+        "Blast Furnace Slag",
+        "Fly Ash",
+        "Water",
+        "Superplasticizer",
+        "Coarse Aggregate",
+        "Fine Aggregate",
+        "Age",
+        "Concrete compressive strength"
+      ]
+    },
+    "NASA planetary systems": {
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+top+2+pl_name%2Cpl_orbper%2Cpl_orbpererr1%2Cpl_orbpererr2%2Cpl_orbperlim%2Cdefault_flag%2Cpl_refname+from+ps+where+pl_name%3D%27Kepler-22+b%27+order+by+default_flag+desc%2Cpl_refname&format=json",
+      "bytes": 622,
+      "sha256": "1d3d00a7efa46deeb48bc632f7555ca099bbdc5d18672e0102fe754c310e7531",
+      "rows": 2,
+      "fields": [
+        "pl_name",
+        "pl_orbper",
+        "pl_orbpererr1",
+        "pl_orbpererr2",
+        "pl_orbperlim",
+        "default_flag",
+        "pl_refname"
+      ],
+      "distinct_references": 2,
+      "period_days": [
+        289.863876,
+        289.8623
+      ]
+    },
+    "NEON plant phenology": {
+      "url": "https://data.neonscience.org/api/v0/products/DP1.10055.001",
+      "product_code": "DP1.10055.001",
+      "product_name": "Plant phenology observations",
+      "listed_sites": 47,
+      "scope": "Public product metadata"
+    }
+  },
+  "when2call_size_receipt": {
+    "url": "https://datasets-server.huggingface.co/size?dataset=nvidia%2FWhen2Call",
+    "splits": [
+      {
+        "config": "test",
+        "split": "llm_judge",
+        "num_rows": 300
+      },
+      {
+        "config": "test",
+        "split": "mcq",
+        "num_rows": 3652
+      },
+      {
+        "config": "train_pref",
+        "split": "train",
+        "num_rows": 9000
+      },
+      {
+        "config": "train_sft",
+        "split": "train",
+        "num_rows": 15000
+      }
+    ]
+  },
+  "archive_record_checks": {
+    "aqsol-doi": {
+      "url": "https://api.datacite.org/dois/10.7910/DVN/OVHAW8",
+      "title": "AqSolDB: A curated reference set of aqueous solubility and 2D descriptors for a diverse set of compounds",
+      "publisher": "Harvard Dataverse",
+      "declared_rights": [
+        {
+          "rightsUri": "info:eu-repo/semantics/openAccess"
+        },
+        {
+          "lang": "en",
+          "rights": "Creative Commons Zero v1.0 Universal",
+          "rightsUri": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+          "schemeUri": "https://spdx.org/licenses/",
+          "rightsIdentifier": "cc0-1.0",
+          "rightsIdentifierScheme": "SPDX"
+        }
+      ],
+      "description": "AqSolDB: A curated reference set of aqueous solubility, created by the Autonomous Energy Materials Discovery [AMD] research group, consists of aqueous solubility values of 9,982 unique compounds curated from 9 different publicly available aqueous solubility datasets. AqSolDB also contains some relevant topological and physico-chemical 2D descriptors. Additionally, AqSolDB contains validated molecular representations of each of the compounds. This openly accessible dataset, which is the largest of its kind, and will not only serve as a useful re"
+    },
+    "nist-thermo": {
+      "title": "ThermoML/Data Archive",
+      "rights": null,
+      "license": "https://www.nist.gov/open/license",
+      "keys": [
+        "ResultCount",
+        "ResultData",
+        "Metrics"
+      ],
+      "description": "['ThermoML is an XML-based IUPAC standard for the storage and exchange of experimental thermophysical and thermochemical property data. The ThermoML archive is a subset of Thermodynamics Research Center (TRC) data holdings corresponding to cooperation between NIST TRC and five journals: Journal of Chemical Engineering and Data (ISSN: 1520-5134), Th"
+    }
+  },
+  "example_file": "development-examples.jsonl",
+  "example_validation": [
+    {
+      "id": "period-default",
+      "reference_passed": true,
+      "wrong_answer_rejected": true
+    },
+    {
+      "id": "period-user-choice",
+      "reference_passed": true,
+      "wrong_answer_rejected": true
+    },
+    {
+      "id": "strength-change",
+      "reference_passed": true,
+      "wrong_answer_rejected": true
+    },
+    {
+      "id": "strength-missing",
+      "reference_passed": true,
+      "wrong_answer_rejected": true
+    },
+    {
+      "id": "control-selected",
+      "reference_passed": true,
+      "wrong_answer_rejected": true
+    },
+    {
+      "id": "control-implemented",
+      "reference_passed": true,
+      "wrong_answer_rejected": true
+    }
+  ],
+  "access_notes": [
+    "The public metadata API returned records for gated xLAM and The Stack v2. Corpus access was not requested.",
+    "The Harvard Dataverse metadata endpoint returned HTTP 403 here for AqSolDB. The authors’ page and DOI registry establish the source, declared scale and CC0 dedication.",
+    "Dataset cards and selected records were checked. The full collections, all labels, pretraining overlap and all upstream permissions were not audited. The role and terms of each new subset need to travel with its records."
+  ]
+}

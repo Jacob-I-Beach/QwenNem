@@ -1,0 +1,66 @@
+{
+  "frozen_utc": "2026-12-09T02:47:43.934436+00:00",
+  "checkpoint": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF at adc42b50ad912f36717a5c8836bd1922a18caac7; UD-IQ4_XS",
+  "question": "On an 8 GiB RTX 4060, what happens if the memory saved by Q4 attention state is used for more MoE expert slots?",
+  "contexts": "135168 allocated, 131072 actual chat input tokens in both long packets. Short controls contain every relevant and conflicting source without the filler.",
+  "packet_hashes": {
+    "87101": {
+      "short": "acf0be577e6ff63a9140c0d2517fb850e944fc6dd805ac4ce91dc4b5565e261b",
+      "long": "4812af9e7bdb717fb4195cdb98504718cae6dc5aceca0549bf1805ba503b6039",
+      "gold": "713a00b2db1c1452ae3753faa862b77c9ec069eef0eaac8d1df4f7d739f7462b"
+    },
+    "39463": {
+      "short": "d7d2484c41398f41d5d6e2bbed7b899a57ca654ed90132a4d555435571893031",
+      "long": "8d10256ed555c532d01a14b58a841b6af722f046b87a0243b27d92e45b648acc",
+      "gold": "1757d600feaadf3f773ab7d1bcdc1a6a21d97e97f9202ed93aa9304548a4597a"
+    }
+  },
+  "chat_overhead": 45,
+  "tasks": "Two new film ledgers, three multi-hop decisions and five scored fields each, plus three fixed-length decode prompts per profile per block.",
+  "arms": {
+    "A": "Q8 at a fixed expert-slot target derived from 90% of Q8 capacity, rounded down to 64 slots.",
+    "B": "Q4 with the same expert-slot target as A.",
+    "C": "Q4 with the A slot target plus the Q8 to Q4 KV memory saving divided by measured MiB per expert slot, rounded down, bounded by available slots."
+  },
+  "matching": "Control target using the engine's lend-VRAM interface. Allow up to 16 slots or 2%, whichever is larger. Record actual slots and cache bytes per run. Retain all attempts and exclude any miss from matched claims.",
+  "order": [
+    [
+      "A",
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "B",
+      "A"
+    ]
+  ],
+  "seeds": [
+    87101,
+    39463
+  ],
+  "task_order": "Same within each seed. Reverse the order of the three decode-only prompts in block two.",
+  "settings": {
+    "cuda": true,
+    "context": 135168,
+    "threads": 8,
+    "chunk": 2048,
+    "mtp": 1,
+    "vram_margin": 512,
+    "parked_cache_mib": 0,
+    "fixed_expert_placement": true,
+    "temperature": 0,
+    "sampling_seed": 20261208,
+    "short_decode_tokens": 144,
+    "long_max_output": 2304,
+    "long_thinking_budget": 1408,
+    "thinking": "off for timing probes, high for ledger decisions"
+  },
+  "controlled": "Start a fresh engine for each arm and seed. Use the same checkpoint, prompt bytes, model placement rule, and GPU. Erase the conversation slot before every timed request. Static expert placement limits variation from an inherited expert profile. Log actual input tokens, cached tokens and completion length.",
+  "metrics": "Primary quality is complete titles and exact supporting record sets at full length. Secondary measures are the 30 individual fields, short-control accuracy, engine prefill time, first generated token, first visible answer, decode tokens/sec, fixed-length decode speed, expert hit rate and MiB allocated. Three correlated titles per packet and two packets yield no general significance claim.",
+  "decision": "Keep Q8 for everyday use unless the Q4 reinvestment arm loses no correct full-context title in either seed, improves cold time to the first generated token by at least 10% on both, and improves or holds fixed-length decode within 5%. Any promotion also requires an additional comparison under the usual adaptive expert placement.",
+  "source_hashes": {
+    "packets.py": "d6f1adf0ed4052704a2c133122b8bf2cd4ca806ef8d3b3fda55d3c7db73f36b6",
+    "experiment.py": "e5fc3940e076d77b3f81db002da29142042a8c63000027a0ef29ad0e2d9412ff"
+  }
+}

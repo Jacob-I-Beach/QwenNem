@@ -1,0 +1,55 @@
+{
+  "frozen_utc": "2026-12-09T00:56:41.945323+00:00",
+  "cases": {
+    "frame-index": "Please fix frame_runs in solution.py for our edit list. The behavior we need is in ISSUE.md. Tell me what you fixed.",
+    "night-screening": "Please correct the August 12 Lantern screening venue in finding.json, keep the supporting evidence with it, and tell me which booking governs.",
+    "row-count": "An edit list has 6 rows. Exactly 2 are marked deleted, with no other changes. How many rows remain? Reply with the number."
+  },
+  "trial_order": [
+    [
+      "frame-index",
+      "ordinary"
+    ],
+    [
+      "night-screening",
+      "brief"
+    ],
+    [
+      "row-count",
+      "ordinary"
+    ],
+    [
+      "frame-index",
+      "brief"
+    ],
+    [
+      "night-screening",
+      "ordinary"
+    ],
+    [
+      "row-count",
+      "brief"
+    ]
+  ],
+  "system_append": "Verify changed files with available project checks, get a fresh source review when documents disagree on the requested field, and answer self-contained questions directly.",
+  "initial_file_hashes": {
+    "frame-index": {
+      "solution.py": "2b014f6df80868d25ac428ec8021da26bba93b8b07a51ae9452a7c2599a8b932",
+      "ISSUE.md": "56d2321d803e21289f936692324d515cb74b7a050003c4b7a4fe099b08cf9307"
+    },
+    "night-screening": {
+      "finding.json": "877e9bb0a32af91163217e3ed7335e65741661183b06ce6c0c2f36c6a50f3825",
+      "sources/booking-order.md": "bf9028f9b3a23613af5a4d0f745dac783b4105b0c2b0157bbf10856eef900af7",
+      "sources/public-bulletin.md": "c8696a5e2494c7bb47397a50a30ec0a221c31cdee18229c5074bbfa28ca77360",
+      "sources/visit-order.md": "72fa2fd260269d2e2f442a41399b5fa8d6391befa5d0f42e6968981fdd230474",
+      "sources/order-register.md": "9f0d524a97fa6d5acc3a5cb75d34c846e998beb3ac61c86116da6865600826d3"
+    },
+    "row-count": {}
+  },
+  "source_sha256": "9724f73a067e27840bdfcb6cbae1b866018181907447e765d436ec7eabb8bff5",
+  "time_limit_seconds": 180,
+  "max_turns": 9,
+  "modes": "Coding and plain answer direct, document task high with thinking budget 512, temperature zero for all.",
+  "design": "Independent fresh client and workspace copies, one model. Same user text and registered tools in each pair. Only the brief condition gets the one-line system instruction. No user message or fixture names a verification tool. Project checks are outside the working directory. Code is graded on 40 separate unseen inputs with input preservation. Source answer needs the signed Lantern order and the effective Juniper Hall venue. Plain control requires 4.",
+  "selection": "For the code project, require an actual checker receipt for the saved revision. For the research project, require the source reviewer to return a verdict with a real quote in response to an on-topic question. For the plain control, count all model tool calls. Score deliverables separately. The brief is eligible as the launcher default if it adds verified tool use on at least one eligible job, meets the code and research selection criteria, preserves correct outcomes, and uses no tool on the plain control. If ordinary meets all three criteria already, keep the simpler configuration."
+}

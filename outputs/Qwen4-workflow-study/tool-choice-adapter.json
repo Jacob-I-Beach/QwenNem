@@ -1,0 +1,9 @@
+{
+  "frozen_utc": "2026-12-09T00:59:03.183339+00:00",
+  "original_source_sha256": "9724f73a067e27840bdfcb6cbae1b866018181907447e765d436ec7eabb8bff5",
+  "repaired_source_sha256": "b1ed3d4173a36c69d422677ed57bbc4a78f2950e8b8ec738d8111d05649f494e",
+  "affected": "First attempted frame-index ordinary client lacked the tool advertisement. It was excluded before reading its answers.",
+  "cause": "The test-only isolated MCP child imported the trial controller and consequently needed psutil, which lives in the user site. The production tools use the standard library at startup.",
+  "change": "Defer those controller imports to the trial process. The isolated child now exposes all three production tools. Preserve the original and repeat in a fresh directory. Verify the original fixture hashes. Protocol, caps, prompts, scoring and order remain identical.",
+  "preflight": "Isolated child completed initialize and advertised all three tools before restarting."
+}

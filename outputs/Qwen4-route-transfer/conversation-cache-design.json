@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-09T14:23:31.965552+00:00",
+  "code": "d809ee4ecfefb25b476f1a199007c742bc8caaa20eba24f7d2bbfbc6e5646659",
+  "trigger": "The three repeated-document probes that rewrote the previous user message reported zero cached tokens despite a long shared text prefix. Test canonical conversation structure separately.",
+  "method": "Three fresh ~8K examples append an actual previous assistant answer and a new user turn, exactly preserving the old messages. Send byte-identical full follow-up histories after a reset and after priming. Alternate order and record whether the prior answer also matched on a repeated prime. Count the prime cost. Measure cached tokens, first visible output and accuracy.",
+  "long_gate": "If median warm cache fraction is >=0.80, at least two cold and warm answers name the intended tag, and the histories matched, run one additional >=128K-token prior-turn example. It is a cache-latency probe, not a long-reasoning test. If the small gate fails, withhold a long-cache speedup claim."
+}

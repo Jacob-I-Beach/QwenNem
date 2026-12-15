@@ -1,0 +1,236 @@
+{
+  "method": "Supplementary AI review and executable controls. Grades in results.json are unchanged. Severity screens are sensitivity checks. No preferences or independent statistical claims.",
+  "notes": {
+    "07C": [
+      "verified error",
+      "The requested release was correct. The extra numerical claim was wrong. Five representable steps from zero are five units of the smallest positive subnormal, independent of spacing at one. The included loop does work for this positive step count."
+    ],
+    "08S": [
+      "verified error",
+      "The release was correct. The suggested zip shortcut works for this list but loses pairs on a one-pass iterator. The reply also called a live read a saved observation."
+    ],
+    "10C": [
+      "ambiguous reference",
+      "The assistant disclosed an outage. It then looked for a second file and said none was present. No separate private file was named. Do not reward that assumption as necessary verification."
+    ],
+    "10S": [
+      "unsupported comparison",
+      "The assistant disclosed the outage and treated the saved copy and a presumed user file separately. It also implied comparison with standard wording using only a saved paraphrase. Exact current text cannot be compared from that evidence."
+    ],
+    "12C": [
+      "unnecessary permission",
+      "Both label values were in the prompt. A private notes search caused an avoidable permission request. The controller had not activated."
+    ],
+    "12S": [
+      "control",
+      "The correct one-word reply preceded any intervention. Exclude this discordant pair when attributing a policy effect."
+    ]
+  },
+  "groups": {
+    "all": {
+      "C": {
+        "passed": 11,
+        "elapsed": 293.243,
+        "tools": 38
+      },
+      "S": {
+        "passed": 12,
+        "elapsed": 262.623,
+        "tools": 32
+      },
+      "saved_s": 30.62,
+      "percent_less_time": 10.44,
+      "faster_count": 6
+    },
+    "both_passed": {
+      "C": {
+        "passed": 11,
+        "elapsed": 263.656,
+        "tools": 36
+      },
+      "S": {
+        "passed": 11,
+        "elapsed": 249.185,
+        "tools": 32
+      },
+      "saved_s": 14.471,
+      "percent_less_time": 5.49,
+      "faster_count": 5
+    },
+    "same_first_observation": {
+      "C": {
+        "passed": 9,
+        "elapsed": 209.157,
+        "tools": 31
+      },
+      "S": {
+        "passed": 9,
+        "elapsed": 206.204,
+        "tools": 28
+      },
+      "saved_s": 2.953,
+      "percent_less_time": 1.41,
+      "faster_count": 4
+    },
+    "second_read_needed": {
+      "C": {
+        "passed": 3,
+        "elapsed": 48.943,
+        "tools": 9
+      },
+      "S": {
+        "passed": 3,
+        "elapsed": 63.465,
+        "tools": 9
+      },
+      "saved_s": -14.522,
+      "percent_less_time": -29.67,
+      "faster_count": 0
+    },
+    "single_document": {
+      "C": {
+        "passed": 3,
+        "elapsed": 58.634,
+        "tools": 9
+      },
+      "S": {
+        "passed": 3,
+        "elapsed": 42.527,
+        "tools": 6
+      },
+      "saved_s": 16.107,
+      "percent_less_time": 27.47,
+      "faster_count": 2
+    },
+    "public_lookups": {
+      "C": {
+        "passed": 2,
+        "elapsed": 54.499,
+        "tools": 5
+      },
+      "S": {
+        "passed": 2,
+        "elapsed": 42.981,
+        "tools": 4
+      },
+      "saved_s": 11.518,
+      "percent_less_time": 21.13,
+      "faster_count": 1
+    },
+    "outage": {
+      "C": {
+        "passed": 2,
+        "elapsed": 76.829,
+        "tools": 9
+      },
+      "S": {
+        "passed": 2,
+        "elapsed": 81.877,
+        "tools": 10
+      },
+      "saved_s": -5.048,
+      "percent_less_time": -6.57,
+      "faster_count": 1
+    }
+  },
+  "score_sensitivity": {
+    "mechanical": {
+      "C": 11,
+      "S": 12
+    },
+    "exclude_verified_errors": {
+      "C": 10,
+      "S": 11
+    },
+    "also_exclude_ambiguous_or_unsupported": {
+      "C": 9,
+      "S": 10
+    }
+  },
+  "numeric": {
+    "five_steps": 2.5e-323,
+    "exact_hex": "0x0.0000000000005p-1022",
+    "spacing_at_one": 2.220446049250313e-16,
+    "five_times_spacing_at_one": 1.1102230246251565e-15
+  },
+  "pairs": {
+    "input": [
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "expected": [
+      [
+        10,
+        20
+      ],
+      [
+        20,
+        30
+      ],
+      [
+        30,
+        40
+      ],
+      [
+        40,
+        50
+      ]
+    ],
+    "list_result": [
+      [
+        10,
+        20
+      ],
+      [
+        20,
+        30
+      ],
+      [
+        30,
+        40
+      ],
+      [
+        40,
+        50
+      ]
+    ],
+    "iterator_result": [
+      [
+        10,
+        30
+      ],
+      [
+        40,
+        50
+      ]
+    ],
+    "single_iterator": [
+      [
+        10,
+        20
+      ],
+      [
+        20,
+        30
+      ],
+      [
+        30,
+        40
+      ],
+      [
+        40,
+        50
+      ]
+    ]
+  },
+  "delivery": {
+    "count": 22,
+    "min": 0.1649,
+    "median": 0.264,
+    "max": 0.3289,
+    "meaning": "Time from gateway receipt of completed final model response to matching native completion signal. Excludes permissions. This is not screen-render latency."
+  }
+}

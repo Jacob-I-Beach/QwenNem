@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-09T10:47:21.599978+00:00",
+  "reason": "The hosted full-archive references often returned JSON followed by commentary. The single-object formatter scored such outputs zero, obscuring which facts they actually recovered. This secondary scoring was fixed after inspecting reference formatting and before inspecting local archive answers.",
+  "rule": "Preserve original literal scores. Independently grade the last complete JSON object keyed by both exact collection titles. Never combine fields across objects. Normalize casing/spacing for human-readable values, retain integer and null types, and require all five source IDs. Count conflicting repeated objects.",
+  "controls": "Correct object plus commentary credited. Later complete wrong object overrides an earlier correct answer. Wrong source IDs invalidate the title.",
+  "sha256": "29e1d913e3792131480c536d5228a3efb8eaba63af48d2b1090d016e92d5286d"
+}

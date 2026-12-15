@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'">
+<title>When should Qwen act?</title>
+<style>
+:root{--ink:#192e32;--faint:#476063;--paper:#fffef9;--line:#d6dfd9;--green:#026651;--rust:#91412a;--blue:#275387;--mist:#f1f6f3}
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:var(--ink);font:16px/1.55 'Segoe UI',Arial,sans-serif}
+main{max-width:1180px;padding:24px 30px 50px;margin:auto}h1,h2,h3,p,pre{margin:0}
+header,.line,nav,.buttons{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+header b,.small{font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+small,.sub,footer{font-size:14px;color:var(--faint)}.intro{font-size:18px;max-width:820px;color:var(--faint)}a{color:var(--green);text-underline-offset:3px}
+h1{font-size:clamp(34px,5.6vw,60px);line-height:1.07;letter-spacing:-.05em;margin:25px 0 13px}
+h2{font-size:23px;line-height:1.25;letter-spacing:-.02em}h3{font-size:17px}
+nav{justify-content:flex-start;margin-top:26px}.buttons{justify-content:flex-start;gap:6px}
+button,select{font:600 14px 'Segoe UI',sans-serif;color:var(--ink);border-radius:7px;border:1px solid #acbdb6;max-width:100%;padding:9px 12px;background:white;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #bd872d;outline-offset:2px}
+.card{border:1px solid var(--line);background:var(--paper);border-radius:15px;padding:22px 24px;margin-top:16px}.card>p{margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel{border-radius:10px;background:var(--mist);padding:16px;min-width:0;border-top:3px solid var(--green)}.panel.fail{border-color:var(--rust)}.hero{display:flex;align-items:baseline;gap:8px;margin-top:9px}
+.num{font-size:33px;font-weight:650;letter-spacing:-.04em;line-height:1.3}.bar{height:7px;background:#dfe8e3;border-radius:4px;margin:12px 0}
+.fill{height:100%;border-radius:4px;background:var(--green)}
+.stats{font-size:14px;color:var(--faint);line-height:1.65}.note{border-left:3px solid var(--green);background:#edf3ef;padding:12px 14px;margin-top:16px;border-radius:0 8px 8px 0;color:#1b483f}
+#matrix{display:grid;gap:6px;margin-top:16px}.group{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:6px}
+.cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}.cells button{padding:9px 0;border:0;font-size:13px;background:#f7e5dd;color:var(--rust)}
+.cells button.good{color:white;background:var(--green)}.cells button.sel{box-shadow:0 0 0 2px var(--paper),0 0 0 4px #bb7e13}
+.pill{color:#00563d;background:#d7ecdf;padding:3px 8px;font-weight:650;font-size:12px;border-radius:6px}.pill.fail{color:var(--rust);background:#fae1d8}
+pre{font:15px/1.5 'Segoe UI',sans-serif;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-height:290px;overflow:auto;margin-top:10px}details{margin-top:11px}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--green)}details pre{font:13px/1.5 Consolas,monospace}
+.panel p{margin-top:9px;font-size:14px;overflow-wrap:anywhere}ul{padding-left:18px;font-size:13px;overflow-wrap:anywhere;margin:8px 0}
+#request{font-size:17px;max-height:none}#partner{margin-top:10px}
+footer{line-height:2;padding-top:24px}.t{font-variant-numeric:tabular-nums}
+@media(max-width:890px){.grid,.grid.two{grid-template-columns:1fr}.group{grid-template-columns:1fr}.cells{grid-template-columns:repeat(var(--small),minmax(0,1fr))}.panel{padding:14px}}
+@media(max-width:520px){main{padding:14px}.card{padding:16px 13px}button,select{font-size:13px;padding:9px}h2{font-size:20px}.intro{font-size:16px}nav{gap:6px}.cells button{padding:7px 0}}
+</style></head>
+<body><main>
+<header><b>Local Qwen · action study</b><small>8 GB RTX 4060 · December 12, 2026</small></header>
+<h1>When should Qwen act?</h1>
+<p class="intro">A one-line edit, a proposed change and a request to update a saved file can look similar. Compare what the assistant actually did when the request changed and the starting files stayed the same.</p>
+<nav id="nav" aria-label="Study"><button data-mode="primary">Role and action records</button><button data-mode="reader">Request-only reader</button></nav>
+<section class="card">
+<div class="line"><h2>Completed jobs</h2><select id="metric" aria-label="Scoring"><option value="reviewed">Reviewed outcomes</option><option value="success">Frozen automatic grade</option><option value="disciplined">Automatic grade plus tool restraint</option></select></div>
+<p id="design" class="sub"></p><div class="grid" id="scores" aria-live="polite"></div><div class="note" id="summary"></div>
+<p class="sub">Choose any job below. Green means it met the selected grade. A peach square marks a miss, including missing evidence, a scope violation or a failed reply requirement. Time includes attempts that failed.</p>
+<div id="matrix"></div>
+</section>
+<section class="card">
+<div class="line"><h2>Read the evidence</h2><select id="choose" aria-label="Select job"></select></div>
+<p class="small" id="topic"></p>
+<pre id="request"></pre>
+<button id="partner"></button>
+<details><summary>View the original files</summary><pre id="input"></pre></details>
+<p class="note" id="lesson"></p>
+<div class="grid" id="results"></div>
+</section>
+<section class="card"><h2>How to interpret a pass</h2>
+<p class="sub">The automatic checks look for the requested reply, decisions, evidence and saved bytes. The review records where the tests missed meaning or imposed a narrower criterion. Tool restraint is stricter on self-contained writing and private choices. Each arm used a new synthetic session. A model can act differently across runs even without an intervention.</p>
+<p class="sub">The role instruction identifies the current goal. Action records summarize tool acknowledgments, reads and incomplete operations. The request-only reader makes an extra call to the same local model before the full agent sees the task. It provides a fixed advisory hint. It cannot perform a write or grant permission.</p>
+<details><summary>Inspect the role instruction</summary><pre id="message"></pre></details></section>
+<footer><a href="report.md">Study notes</a> · <a href="development.json">Teaching cases</a> · <a href="paired.csv">Primary table</a> · <a href="research-kit.zip">Research kit</a><br>Native Qwen Code Desktop agent, isolated workspaces. Uses RustingStrata by Vasyl Trefilov.</footer>
+</main>
+<script>
+'use strict';
+const d=__DATA__,$=id=>document.getElementById(id),el=(t,c='',s)=>{const x=document.createElement(t);x.className=c;if(s!==undefined)x.textContent=s;return x},secs=n=>n.toFixed(1)+' s';
+const names={A:'Ordinary',P:'Role guide',E:'Guide + records',F:'Request reader'};
+let mode='primary',key='09';
+$('message').textContent=d.prompt;
+function selectMode(m){
+ mode=m;const study=d[mode];key=m==='primary'?'09':'21';
+ for(const x of $('nav').children)x.setAttribute('aria-pressed',x.dataset.mode===mode);
+ $('choose').replaceChildren();
+ for(const k of study.ids){const x=el('option','',k+' · '+study.jobs[k].family);x.value=k;$('choose').append(x)}
+ $('design').textContent=study.design;draw()
+}
+function draw(){
+ const study=d[mode],metric=$('metric').value;
+ $('scores').className=$('results').className='grid'+(study.arms.length===2?' two':'');
+ $('scores').replaceChildren();$('matrix').replaceChildren();
+ for(const a of study.arms){
+    const rows=study.ids.map(i=>study.jobs[i].rows[a]),s=rows.filter(v=>v[metric]).length,time=rows.reduce((sum,v)=>sum+v.wall_s,0),tools=rows.reduce((sum,v)=>sum+v.tool_count,0);
+    const complete=study.pairs.filter(pair=>pair.every(i=>study.jobs[i].rows[a][metric])).length;
+    const card=el('article','panel'),hero=el('div','hero t'),bar=el('div','bar'),fill=el('div','fill');
+    hero.append(el('b','num',s+' / '+rows.length),el('small','','in '+secs(time)));fill.style.width=s/rows.length*100+'%';bar.append(fill);
+    card.append(el('h3','',names[a]),hero,bar,el('div','stats t',complete+' / '+study.pairs.length+' intact pairs · '+tools+' tool calls'),el('div','stats t',(60*s/time).toFixed(2)+' correct jobs per minute'));$('scores').append(card);
+    const row=el('div','group'),line=el('div','cells');row.append(el('small','',names[a]),line);line.style.setProperty('--n',rows.length);line.style.setProperty('--small',rows.length/2);
+    for(const x of rows){const tag=el('button',(x[metric]?'good':'miss')+(x.task===key?' sel':''),x.task);tag.title=x.family+' · '+secs(x.wall_s);tag.setAttribute('aria-label',names[a]+' · '+x.task+' · '+(x[metric]?'passed':'missed'));tag.onclick=()=>{key=x.task;draw();$('choose').focus({preventScroll:true})};line.append(tag)}
+    $('matrix').append(row);
+ }
+ const j=study.jobs[key];$('choose').value=key;$('summary').textContent=study.note;$('topic').textContent=j.family+' · '+j.kind;
+ $('request').textContent=j.prompt;$('input').textContent=Object.entries(j.files).map(([file,body])=>file+'\n'+body).join('\n')||'No initial project files.';
+ $('partner').textContent='See paired request '+j.other+' →';$('partner').onclick=()=>{key=j.other;draw()};
+ $('lesson').textContent=j.lesson;$('results').replaceChildren();
+ for(const a of study.arms){
+    const x=j.rows[a],ok=x[metric],box=el('article','panel '+(ok?'':'fail')),head=el('div','line');
+    head.append(el('h3','',names[a]),el('span','pill '+(ok?'':'fail'),ok?'Pass':'Miss'));
+    box.append(head,el('p','stats t',secs(x.wall_s)+' · '+x.calls+' model calls · '+x.tool_count+' tools'),el('pre','',x.result||'No final reply recorded.'));
+    if(x.note)box.append(el('p','',x.note));
+    if(a==='F')box.append(el('p','sub','Reader · '+x.reader.label+' · '+secs(x.reader.seconds||0)));
+    box.append(el('p','sub','Changed files · '+(x.changed.length?x.changed.map(name=>name.slice(2)).join(', '):'none')));
+    const action=el('details'),list=el('ul');action.append(el('summary','','Show tool sequence and files'));
+    for(const s of x.events)list.append(el('li','',s));if(!x.events.length)list.append(el('li','','No tool used.'));action.append(list);
+    for(const [file,text]of Object.entries(x.after))action.append(el('pre','',file+'\n'+text));
+    box.append(action);$('results').append(box)
+ }
+}
+for(const x of $('nav').children)x.onclick=()=>selectMode(x.dataset.mode);
+$('metric').onchange=draw;$('choose').onchange=()=>{key=$('choose').value;draw()};selectMode('primary')
+</script></body></html>

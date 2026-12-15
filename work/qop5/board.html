@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';object-src 'none';connect-src 'none'">
+<title>When should Qwen constrain its answer?</title>
+<style>
+:root{--bg:#f7f6f1;--sheet:#fffefa;--ink:#132f32;--soft:#496263;--line:#d4dfda;--teal:#006756;--blue:#2d5188;--red:#943820}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif}main{max-width:1170px;margin:auto;padding:28px}
+h1,h2,h3,p{margin:0}a{color:var(--teal);text-underline-offset:3px}header,h2,.row,.minor{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}header b,.eyebrow{color:var(--teal);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+small,footer,.meta{color:var(--soft);font-size:14px}h1{font-size:clamp(34px,4.5vw,55px);line-height:1.05;letter-spacing:-.045em;max-width:950px;margin:26px 0 14px}h2{font-size:22px;letter-spacing:-.02em;line-height:1.2}h3{font-size:16px}.intro{font-size:18px;max-width:840px;color:var(--soft)}
+section{background:var(--sheet);border:1px solid var(--line);border-radius:16px;margin-top:22px;padding:22px}section>p,.panel>p{margin-top:9px}
+button,select{max-width:100%;border:1px solid #abbeb9;background:white;border-radius:8px;padding:9px 12px;color:var(--ink);font:600 14px "Segoe UI",sans-serif;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}:focus-visible{outline:3px solid #be8526;outline-offset:2px}button:hover{border-color:var(--teal)}
+.controls{display:flex;gap:6px;flex-wrap:wrap}
+#matrix{display:grid;gap:12px;margin:20px 0 12px}.strip{display:grid;grid-template-columns:159px minmax(0,1fr) 74px 100px;align-items:center;gap:13px}.strip b{font-size:15px}.num{font-variant-numeric:tabular-nums;text-align:right;font-size:15px}.squares{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px}
+.square{padding:0;min-width:0;border:0;color:#4a5754;background:#e9ece6;border-radius:5px;min-height:34px;font-size:12px}.pass{background:var(--teal);color:white}.pending{background:#fbebd5;color:#72491b}.late{background:#f6d5cc;color:#662712}.selected{box-shadow:0 0 0 2px #fff,0 0 0 4px #c07d1e}
+.guide{color:var(--soft);font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:16px}.panel{min-width:0;padding:16px;background:#f2f5f2;border-radius:12px;border-top:3px solid var(--teal)}
+.panel.miss{border-color:#ad715a}.pill{display:inline-block;background:#dceddf;color:#005139;padding:3px 8px;font-weight:600;font-size:12px;border-radius:6px}.fail{background:#f9e2db;color:var(--red)}
+pre{overflow-wrap:anywhere;white-space:pre-wrap;font:15px/1.48 "Segoe UI",sans-serif;max-height:340px;overflow:auto;margin:10px 0}
+details{margin-top:11px}summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px}details pre{font:13px/1.5 Consolas,monospace}#prompt,#lateprompt{max-height:none;font-size:16px;margin:16px 0}
+.note{background:#edf5f1;padding:13px;border-radius:10px;font-size:15px;margin-top:16px}.twos{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+ul{font-size:14px;padding-left:18px;overflow-wrap:anywhere}.mini{font-size:13px;font-weight:600;color:var(--soft)}.tag{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+footer{margin-top:22px;line-height:2}#current,#probe{font-size:14px}#probe{margin-top:10px}
+@media(max-width:900px){.strip{grid-template-columns:1fr auto auto;gap:7px}.squares{grid-column:1/-1;grid-row:2}.cards{grid-template-columns:1fr}.square{min-height:27px}.controls{margin-top:5px}}
+@media(max-width:585px){main{padding:12px}section{padding:16px 13px}.twos{grid-template-columns:1fr}.squares{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}.square{font-size:13px}.strip{gap:6px}.strip b{font-size:14px}button{padding:9px 10px}h2{font-size:19px}pre{font-size:14px}.intro{font-size:16px}}
+</style></head>
+<body><main><header><b>Qwen · native agent study</b><span class="meta">RTX 4060 · 8 GB · December 12, 2026</span></header>
+<h1>When should Qwen constrain its answer?</h1>
+<p class="intro">Follow a task from the request through tool use to the final reply. Each numbered square opens the evidence from three fresh sessions of the Windows Desktop agent.</p>
+<section><div class="row"><h2>Finished correctly by the deadline</h2><div class="controls" id="limits" role="group" aria-label="Seconds allowed"></div></div>
+<p><select id="rubric" aria-label="Scoring rule"><option value="reviewed">Reviewed · exclude two unsupported guesses</option><option value="success">Original automatic grade</option></select></p>
+<p class="guide">Teal passed. Gray missed. Amber finished correctly after the selected cutoff. Pink ran out of time at 90 seconds. The last column counts the seconds charged across all tasks.</p>
+<div id="matrix" aria-live="polite"></div>
+<p class="guide">Ordinary keeps tools and prose available. Automatic uses a local rule to choose a format. Supplied uses a reviewer’s requested type. The two typed approaches share a check that can delay formatting for file work. Times include model calls and tool waits after submission. A timeout is charged up to the selected limit.</p>
+<div class="note" id="detail"></div>
+</section>
+<section><div class="row"><h2>Inspect one request</h2><select id="current" aria-label="Primary project"></select></div>
+<pre id="prompt"></pre><details id="files"><summary>View the supplied project files</summary><pre id="sources"></pre></details>
+<p class="guide" id="req"></p><div id="panel" class="cards"></div>
+<div id="probe" class="note"></div>
+</section>
+<section><div class="row"><h2>Wait until the reply is complete</h2><select id="transfer" aria-label="Late project"></select></div>
+<p class="guide">A separate follow-up used ten new jobs. Compare the raw answer with what the same session received after the formatting step. Each pair shares exactly one model trajectory and the same file effects.</p>
+<div class="note" id="change"></div>
+<pre id="lateprompt"></pre><div id="pair" class="twos"></div>
+<p class="guide" id="latecheck"></p></section>
+<footer><a href="report.md">Findings</a> · <a href="paired.csv">Task table</a> · <a href="student-probe.json">Separate student choices</a> · <a href="development.json">Teaching candidates</a> · <a href="research-kit.zip">Research kit</a><br>Local synthetic fixtures only. Experimental comparisons. Uses RustingStrata by Vasyl Trefilov.</footer></main>
+<script>
+'use strict';
+const d=__DATA__, $=k=>document.getElementById(k),node=(name,css='',text)=>{const e=document.createElement(name);e.className=css;if(text!==undefined)e.textContent=text;return e};
+const labels={A:'Ordinary',S:'Automatic',M:'Supplied'},keys=Object.keys(d.tasks).sort(),sec=t=>t.toFixed(1)+' s';
+let cap=90,key='06';
+function badge(ok,tag){return node('span','pill '+(ok?'':'fail'),tag||(ok?'Pass':'Miss'))}
+function cards(){const t=d.tasks[key];$('current').value=key;$('prompt').textContent=t.prompt;$('req').textContent='Checked against · '+t.target;$('files').hidden=!Object.keys(t.files).length;$('files').open=false;
+$('sources').textContent=Object.keys(t.files).map(f=>f+'\n'+t.files[f]).join('\n');
+$('panel').replaceChildren();
+for(const [a,label]of Object.entries(labels)){const v=t.views[a],valid=v[$('rubric').value],ok=valid&&v.seconds<=cap,card=node('div','panel '+(ok?'':'miss')),top=node('div','row');
+top.append(node('h3','',label),badge(ok,valid&&!ok?'Late':undefined));card.append(top,node('p','mini',sec(v.seconds)+' · '+v.model_calls+' model calls · '+v.tool_calls+' tools'),node('pre','',v.response||'No final response by the deadline.'),node('div','tag','Format by call · '+v.decisions.join(' → ')));
+if(v.note)card.append(node('p','tag',v.note));
+const box=node('details'),list=node('ul');box.append(node('summary','','Tool and file evidence'));for(const text of v.actions)list.append(node('li','',text));if(!v.actions.length)list.append(node('li','','No tool call.'));box.append(list,node('p','tag','Changed files · '+(v.changed.length?v.changed.join(', '):'none')),node('p','tag','Scope check '+(v.scope?'passed':'failed')+' · Required evidence '+(v.evidence?'satisfied':'missing')));card.append(box);$('panel').append(card)}
+$('probe').textContent='Requested format · '+t.expected+'    /    Local rule · '+t.auto+'    /    Qwen’s separate choice · '+t.model+'. The extra classification call took '+sec(t.probeTime)+'. It did not control the three sessions.';
+}
+function draw(){
+for(const btn of $('limits').children)btn.setAttribute('aria-pressed',Number(btn.dataset.n)===cap);
+$('matrix').replaceChildren();let vals={};
+for(const [a,title]of Object.entries(labels)){
+const row=node('div','strip'),track=node('div','squares');let ok=0,time=0;
+for(const i of keys){const v=d.tasks[i].views[a],valid=v[$('rubric').value],passed=valid&&v.seconds<=cap,style=passed?'pass':valid?'pending':!v.timely?'late':'';
+if(passed)ok++;time+=Math.min(cap,v.seconds);const button=node('button','square '+style+(key===i?' selected':''),i);button.title=d.tasks[i].family;button.setAttribute('aria-label',title+' · '+i+' '+d.tasks[i].family+' · '+(passed?'passed':'missed'));button.onclick=()=>{key=i;draw();$('current').focus({preventScroll:true})};track.append(button)}
+row.append(node('b','',title),track,node('b','num',ok+' / 18'),node('div','num',sec(time)));$('matrix').append(row);vals[a]=ok}
+$('detail').textContent='At '+cap+' seconds the automatic rule completed '+vals.S+' jobs and ordinary Qwen completed '+vals.A+'. Different session paths, tool choices and one-off delays can affect a pair. Inspect the replies before crediting the rule.';
+cards()}
+for(const n of [15,30,60,90]){const b=node('button','',n+' s');b.dataset.n=n;b.onclick=()=>{cap=n;draw()};$('limits').append(b)}
+for(const i of keys){const opt=node('option','',i+' · '+d.tasks[i].family);opt.value=i;$('current').append(opt)}
+$('current').onchange=()=>{key=$('current').value;draw()};$('rubric').onchange=draw;draw();
+const t=d.late;
+for(const r of t.records){const o=node('option','',r.id+' · '+r.family);o.value=r.id;$('transfer').append(o)}
+$('change').textContent=t.before+' of 10 raw replies passed. '+t.after+' of 10 delivered replies passed. The renderer changed '+t.transformed.length+' replies in total.';
+function show(){const r=t.records.find(x=>x.id===$('transfer').value);$('lateprompt').textContent=r.prompt;$('pair').replaceChildren();
+for(const [a,b,n]of [['before','raw','Original reply'],['after','final','Delivered reply']]){const card=node('div','panel '+(r[a].passed?'':'miss')),top=node('div','row');top.append(node('h3','',n),badge(r[a].passed));card.append(top,node('pre','',r[b]||'No final response.'));$('pair').append(card)}
+$('latecheck').textContent='Decision · '+r.reason+'    /    Total time · '+sec(r.seconds)+'    /    Tools · '+(r.tools.join(', ')||'none')}
+$('transfer').onchange=show;$('transfer').value=t.gains[0]||t.records[0].id;show();
+</script></body></html>

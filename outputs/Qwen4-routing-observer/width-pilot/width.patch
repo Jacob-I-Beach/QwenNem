@@ -1,0 +1,317 @@
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -402,6 +402,12 @@
+         let n_swa = opt("attention.sliding_window");
+         anyhow::ensure!(!swa.contains(&true) || n_swa > 0, "sliding-window layers without attention.sliding_window");
+         let emb = g.tensors.get("token_embd.weight").context("missing tensor token_embd.weight")?;
++        let mut research_width=opt("expert_used_count");
++        if let Ok(chosen)=std::env::var("LOCAL_RESEARCH_WIDTH") {
++            let count=chosen.parse::<usize>()?;
++            anyhow::ensure!(matches!(count,8|12|16) && n_layer==40 && n_expert==256 && n_embd==2048 && research_width==8 && f("expert_weights_scale").unwrap_or(0.0)==0.0, "experimental width outside tested shape");
++            research_width=count;
++        }
+         let c = ModelConfig {
+             n_layer,
+             n_nextn,
+@@ -421,7 +427,7 @@
+             n_vocab: emb.dims[1] as usize,
+             n_ff: opt("feed_forward_length"),
+             n_expert,
+-            n_expert_used: opt("expert_used_count"),
++            n_expert_used: research_width,
+             n_ff_exp: opt("expert_feed_forward_length"),
+             n_ff_shexp: opt("expert_shared_feed_forward_length"),
+             n_dense,
+--- /dev/null
++++ b/src/observer.rs
+@@ -0,0 +1,108 @@
++//! Read-only, opt-in, single-GPU observation of synthetic greedy decode.
++//! Never changes token choices, routing, sampling parameters, or model state.
++//! No conversation strings or vocabulary token IDs are saved.
++use anyhow::{Result,ensure};
++use serde_json::json;
++use std::cell::RefCell;
++use std::path::{Path,PathBuf};
++use std::io::{BufWriter,Write};
++use std::fs::{File,OpenOptions};
++
++struct Probe {
++    out: PathBuf,
++    start: usize,
++    hashes: BufWriter<File>,
++    routes: BufWriter<File>,
++    raw: Option<BufWriter<File>>,
++    group: Option<(usize,usize,usize)>,
++}
++thread_local!{static PROBE: RefCell<Option<Probe>> = const {RefCell::new(None)};}
++fn open(p:&Path,n:&str)->Result<File> {
++    Ok(OpenOptions::new().create_new(true).write(true).open(p.join(n))?)
++}
++pub fn enabled()->bool {PROBE.with(|x|x.borrow().is_some())}
++fn fp(vals:&[f32])->u64 {
++    vals.iter().fold(14695981039346656037u64,|a,v|(a^v.to_bits() as u64).wrapping_mul(1099511628211))
++}
++fn tag(seq:&[u32])->u64 {
++    seq.iter().fold(14695981039346656037u64,|a,v|(a^*v as u64).wrapping_mul(1099511628211))
++}
++pub fn begin(pos:usize,logits:&[f32],mtp:bool,placement:&[Vec<usize>],shadow:bool,sigmoid:bool,scale:f32)->Result<()>{
++    PROBE.with(|x|*x.borrow_mut()=None);
++    let Some(p)=std::env::var_os("LOCAL_ROUTER_OBSERVE") else{return Ok(())};
++    let dir=PathBuf::from(p);
++    let value=std::fs::read_to_string(dir.join("active.txt"))?;
++    let label=value.trim();
++    if label=="off" {return Ok(())}
++    ensure!(!label.is_empty() && label.len()<64 && label.bytes().all(|v|v.is_ascii_alphanumeric()||v==b'-'),"invalid case tag");
++    let out=dir.join(label);std::fs::create_dir(&out)?;
++    serde_json::to_writer(open(&out,"header.json")?,&json!({"prompt":pos,"vocab":logits.len(),"prefill_fp":format!("{:016x}",fp(logits)),
++          "mtp":mtp,"sigmoid":sigmoid,
++          "k":std::env::var("LOCAL_RESEARCH_WIDTH")?.parse::<usize>()?,
++          "native_reference":std::env::var_os("LOCAL_RESEARCH_NATIVE_NORM").is_some(),"scale":scale,"shadow":shadow,"placement":placement}))?;
++    let mut pre=BufWriter::new(open(&out,"prefill.f32")?);
++    for v in logits {pre.write_all(&v.to_le_bytes())?}
++    pre.flush()?;
++    let s=Probe{start:pos,hashes:BufWriter::new(open(&out,"logits.bin")?),
++        routes:BufWriter::new(open(&out,"routes.bin")?),
++        raw:if shadow {Some(BufWriter::new(open(&out,"scores.bin")?))} else {None},
++        out,group:None};
++    PROBE.with(|x|*x.borrow_mut()=Some(s));Ok(())
++}
++pub fn verified(pos:usize,nt:usize,last:usize,scores:&[f32],vocab:usize,raw:Option<&[f32]>)->Result<()>{
++    PROBE.with(|x|->Result<()>{
++        let mut borrow=x.borrow_mut();let Some(s)=borrow.as_mut() else{return Ok(())};
++        ensure!(last<nt && pos>=s.start,"invalid step");
++        for r in 0..=last {
++            let i=(pos+r+1-s.start) as u32;
++            s.hashes.write_all(&i.to_le_bytes())?;
++            s.hashes.write_all(&(nt as u16).to_le_bytes())?;s.hashes.write_all(&(r as u16).to_le_bytes())?;
++            s.hashes.write_all(&fp(&scores[r*vocab..(r+1)*vocab]).to_le_bytes())?;
++        }
++        if let Some(w)=s.raw.as_mut(){
++            let a=raw.ok_or_else(||anyhow::anyhow!("missing score buffer"))?;
++            ensure!(a.len()==40*nt*256,"bad gate dimensions");
++            for r in 0..=last {
++                let i=(pos+r+1-s.start) as u32;
++                w.write_all(&i.to_le_bytes())?;
++                for il in 0..40 {
++                    let base=(il*nt+r)*256;
++                    for v in &a[base..base+256] {
++                        ensure!(v.is_finite(),"nonfinite gate");
++                        w.write_all(&v.to_le_bytes())?;
++                    }
++                }
++            }
++        }
++        s.group=Some((pos,nt,last));
++        Ok(())
++    })
++}
++pub fn observe_layer(pos:usize,nt:usize,layer:usize,k:usize,items:&[(i32,f32,i32)])->Result<()>{
++    PROBE.with(|x|->Result<()>{
++        let mut borrow=x.borrow_mut();let Some(s)=borrow.as_mut() else{return Ok(())};
++        let Some((start,width,last))=s.group else{return Ok(())};
++        ensure!(pos==start && width==nt && layer<40 && matches!(k,8|12|16) && items.len()==k*nt,"mismatched row");
++        for r in 0..=last{
++            s.routes.write_all(&((pos+r+1-s.start) as u32).to_le_bytes())?;
++            s.routes.write_all(&(layer as u16).to_le_bytes())?;s.routes.write_all(&(k as u16).to_le_bytes())?;
++            for &(id,w,slot) in &items[r*k..r*k+k]{
++                ensure!((0..256).contains(&id) && w.is_finite(),"invalid selection");
++                s.routes.write_all(&(id as u16).to_le_bytes())?;
++                s.routes.write_all(&[u8::from(slot>=0),0])?;
++                s.routes.write_all(&w.to_le_bytes())?;
++            }
++        }
++        Ok(())
++    })
++}
++pub fn clear(){PROBE.with(|x|if let Some(s)=x.borrow_mut().as_mut(){s.group=None})}
++pub fn end(seq:&[u32])->Result<()> {
++    PROBE.with(|x|->Result<()>{
++        if let Some(mut s)=x.borrow_mut().take(){
++            s.hashes.flush()?;s.routes.flush()?;
++            if let Some(w)=s.raw.as_mut(){w.flush()?}
++            serde_json::to_writer(open(&s.out,"commit.json")?, &json!({"count":seq.len(),"sequence_fp":format!("{:016x}",tag(seq))}))?;
++        }Ok(())
++    })
++}
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -49,3 +49,5 @@
+ /// Fixtures shared by the unit tests (a tiny GGUF built in a temp file).
+ #[cfg(test)]
+ mod testutil;
++
++pub mod observer;
+--- a/src/gpu_model.rs
++++ b/src/gpu_model.rs
+@@ -595,6 +595,8 @@
+     ctx: usize,
+     pub pos: usize,
+     pub cache: Option<ExpertCache>,
++    // Separate storage for single-device research only. The router still runs at native k.
++    observer_scores: Option<Buf>,
+     /// Swap experts every this many tokens (0 = fixed placement).
+     pub adapt_every: usize,
+     /// Experts one `adapt` may swap per pool (default 64; `STRATA_ADAPT_SWAPS`).
+@@ -1440,7 +1442,11 @@
+         let keep_decode_set = std::env::var_os("STRATA_RESET_COUNTS").is_some();
+         let _ = &mut ext_draft;
+         crate::weights::trim_working_set();
+-        Ok(GpuModel { m, gpu, layers, output_norm, output_hc, output, ple_ring, qsa, ple_prev: [-1, -1], saved_ple_prev: [-1, -1], ple_undo: ([-1, -1], vec![]), bufs, x, worker, logits, amax, ids, slots, step_buf, rope_buf, rope_offset: 0, hada, mrope: false, mrope_buf: gpu_mrope, pf_mrope: None, pf_mrope_buf: None, ctx, pos: 0, saved, saved_pos: 0, saved_ids: vec![], reply_base: vec![], reply_mark: 0, sys: None, parked: vec![], owner: 0, saved_owner: 0, sys_owner: 0, cache_ram: 0, cache, adapt_every, adapt_swaps, keep_decode_set, hits: 0, misses: 0, tokens: 0, mailbox_writes: Default::default(), mailbox_reads: Default::default(), pids, host_exp, hc_defer: Default::default(), hc_pend: Default::default(), hc_cnt, cpu_time: Duration::ZERO, resumed: Default::default(), lora_applied: Default::default(), lora_down, lora_tmp, lora_host, lora_host_deltas: lora_host || std::env::var_os("STRATA_LORA_HOST").is_some(), drafts: (0, 0), split_time: Default::default(), k, nsnap, short: 32, pf, prompt_cache_path: None, bt, mtp, dflash, ext_draft, ext_draft_pend: Vec::new(), drafts_off: None, mhc_ones, graph_tag: 0, ngram: None, first: range.start, next: None, vram_margin,
++        let observer_scores=if std::env::var_os("LOCAL_ROUTER_SHADOW").is_some() {
++            anyhow::ensure!(c.n_expert==256 && matches!(c.n_expert_used,8|12|16) && c.n_layer==40,"Unexpected research model");
++            Some(gpu.alloc(4*TMAX*256*40)?)
++        } else {None};
++        Ok(GpuModel { observer_scores, m, gpu, layers, output_norm, output_hc, output, ple_ring, qsa, ple_prev: [-1, -1], saved_ple_prev: [-1, -1], ple_undo: ([-1, -1], vec![]), bufs, x, worker, logits, amax, ids, slots, step_buf, rope_buf, rope_offset: 0, hada, mrope: false, mrope_buf: gpu_mrope, pf_mrope: None, pf_mrope_buf: None, ctx, pos: 0, saved, saved_pos: 0, saved_ids: vec![], reply_base: vec![], reply_mark: 0, sys: None, parked: vec![], owner: 0, saved_owner: 0, sys_owner: 0, cache_ram: 0, cache, adapt_every, adapt_swaps, keep_decode_set, hits: 0, misses: 0, tokens: 0, mailbox_writes: Default::default(), mailbox_reads: Default::default(), pids, host_exp, hc_defer: Default::default(), hc_pend: Default::default(), hc_cnt, cpu_time: Duration::ZERO, resumed: Default::default(), lora_applied: Default::default(), lora_down, lora_tmp, lora_host, lora_host_deltas: lora_host || std::env::var_os("STRATA_LORA_HOST").is_some(), drafts: (0, 0), split_time: Default::default(), k, nsnap, short: 32, pf, prompt_cache_path: None, bt, mtp, dflash, ext_draft, ext_draft_pend: Vec::new(), drafts_off: None, mhc_ones, graph_tag: 0, ngram: None, first: range.start, next: None, vram_margin,
+                       cur: 0, seqs, kv_cap: if grow { vec![kv0; ns] } else { vec![] }, kv0,
+                       kv_win: if grow { vec![0; ns] } else { vec![] }, kv_drop: if grow { vec![0; ns] } else { vec![] },
+                       kv_window_on: std::env::var_os("STRATA_KV_WINDOW").is_some_and(|v| v != "0"), rows: vec![], row_keys: HashMap::new(), row_tokens: 0, cpu_frac: 0.5, cpu_unsampled: 0, kv_stage, hand: Vec::new() })
+@@ -2149,6 +2155,18 @@
+     }
+ 
+     /// `verify` for greedy speculation: `keep` gets the argmax of every row; returns its row n and that row's argmax.
++    pub fn observer_begin(&self,logits:&[f32],mtp:bool)->anyhow::Result<()> {
++        if std::env::var_os("LOCAL_ROUTER_OBSERVE").is_none(){return Ok(())}
++        let c=&self.m.cfg;
++        let cache=self.cache.as_ref().ok_or_else(||anyhow::anyhow!("No expert cache"))?;
++        anyhow::ensure!(c.n_expert==256 && matches!(c.n_expert_used,8|12|16) && c.n_layer==40 && self.first==0 && self.next.is_none() && !cache.fully_resident(),"Unsupported observation geometry");
++        let placement:Vec<Vec<usize>>=(0..=c.n_layer).map(|i|{
++            if cache.layer(i).is_none(){return Vec::new()}
++            (0..c.n_expert).filter(|&e| cache.resident(i,e)).collect()
++        }).collect();
++        crate::observer::begin(self.pos,logits,mtp,&placement,self.observer_scores.is_some(),c.router_sigmoid,c.expert_weights_scale)
++    }
++
+     fn verify_greedy(&mut self, tokens: &[u32], keep: impl FnOnce(&[u32]) -> usize) -> anyhow::Result<(usize, u32)> {
+         // A growing K/V grows here too (a long greedy decode passes the cap the prompt reserved).
+         let (nt, nvoc) = (tokens.len(), self.m.cfg.n_vocab);
+@@ -2175,8 +2193,16 @@
+             am = g.get::<i32>(&t.amax, 0, nt)?.into_iter().map(|x| x as u32).collect();
+         }
+         let n = keep(&am);
++        if crate::observer::enabled(){
++            let scores=g.get::<f32>(&t.logits,0,(n+1)*nvoc)?;
++            let gates=if let Some(b)=&self.observer_scores {
++                Some(g.get::<f32>(b,0,40*256*nt)?)
++            }else{None};
++            crate::observer::verified(self.pos,nt,n,&scores,nvoc,gates.as_deref())?;
++        }
+         let t3 = prof.then(std::time::Instant::now);
+         self.after_forward(nt)?;
++        crate::observer::clear();
+         if let (Some(t0), Some(t1), Some(t2), Some(t3)) = (t0, t1, t2, t3) {
+             let t4 = std::time::Instant::now();
+             crate::say!("greedy_prof pos={}: embed_htod={:.1}us pass_submit={:.1}us gpu_wait_dtoh={:.1}us after_experts={:.1}us total={:.1}us",
+@@ -4405,6 +4431,11 @@
+                     // ponytail: a launch of its own; it fits the router's batch if it shows in the decode profile.
+                     if let Some((s, r)) = rot { g.hadamard(p("h"), 0, s[0].addr(), 0, hx, ne, r.block, nt)?; }
+                     if fast { route()?; }
++                    // Copy on the same stream only after the native route consumed its input.
++                    if il<c.n_layer && let Some(dst)=&self.observer_scores {
++                        let span=4*nt*c.n_expert;
++                        g.dtod(&self.bufs["rl"],0,dst,il*span,span)?;
++                    }
+                     // A backend whose batch runs in order (HIP) does the routed and the shared SwiGLU in one launch.
+                     let sw2 = !sh_gemm && rot.is_none() && !g.batch_overlaps() && !md.ty.float_x() && c.n_ff_exp % 32 == 0 && c.n_ff_shexp % 32 == 0
+                         && shared.as_ref().is_some_and(|s| !s.down.ty.float_x());
+@@ -4623,6 +4654,7 @@
+                 // hits and the mailbox is not touched. Reading it back to learn that would cost what R2 removes.
+                 if fast { self.hits += k * nt; continue; }
+                 let r = w.routing(il);
++                if crate::observer::enabled(){crate::observer::observe_layer(count-nt,nt,il,k,&r)?;}
+                 self.mailbox_reads.set(self.mailbox_reads.get() + 1);
+                 let (hits, misses) = tally(&r);
+                 self.hits += hits;
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -4415,6 +4415,7 @@
+ fn decode(r: &mut Runner, tok: &Tokenizer, mtp: bool, smp: &mut Sampler, mut logits: Vec<f32>, n: usize,
+           think_cap: Option<(bool, usize)>,
+           emit: &mut dyn FnMut(&str) -> anyhow::Result<bool>) -> anyhow::Result<(Vec<u32>, bool)> {
++    if let Runner::Gpu(g)=r {g.observer_begin(&logits,mtp)?;}
+     let eos = tok.eos_ids();
+     // `ahead`: the next token when `spec_step` or `step_greedy` already picked it.
+     // `start`: the first token whose text is not emitted yet (the text before it ends on a whole character).
+@@ -4552,6 +4553,7 @@
+         }
+         g.keep_reply(&fed, row, fed.len() - keep)?;
+     }
++    rusting_strata::observer::end(&out)?;
+     Ok((out, stopped))
+ }
+ 
+--- a/src/cuda/mod.rs
++++ b/src/cuda/mod.rs
+@@ -2316,13 +2316,19 @@
+ 
+     fn router_topk(&self, p: u64, n: usize, k: usize, extra_scale: f32, ids: u64, wts: u64, t: usize, sigmoid: bool) -> anyhow::Result<()> {
+         anyhow::ensure!(n <= 512 && k <= 32, "router_topk: {n} experts, top {k}");
+-        launch!(self, "router_topk", cfg((t as u32, 1), 32, 0), p, n as i32, k as i32, extra_scale, ids, wts, sigmoid as i32);
++        // Both the prefill and decode CUDA routes use the same denominator policy.
++        let denominator = if std::env::var_os("LOCAL_RESEARCH_NATIVE_NORM").is_some(){8i32}else{k as i32};
++        anyhow::ensure!(denominator>0 && denominator <= k as i32 && n==256 && matches!(k,8|12|16) && !sigmoid,"unsupported width");
++        launch!(self, "router_topk", cfg((t as u32, 1), 32, 0), p, n as i32, k as i32, extra_scale, ids, wts, sigmoid as i32, denominator);
+         Ok(())
+     }
+ 
+     fn moe_route(&self, p: u64, n: usize, k: usize, extra_scale: f32, table: u64, ids: u64, wts: u64, slots: u64, wh: u64, h: u64, mb: u64, nh: usize, h_off: usize, step: u64, t: usize, pid: u64, sigmoid: bool, hid: u64, hmin: i32) -> anyhow::Result<()> {
+         anyhow::ensure!(n <= 512 && k <= 32, "moe_route: {n} experts, top {k}");
+-        launch!(self, "moe_route", cfg((1, 1), 256, 0), p, n as i32, k as i32, extra_scale, table, ids, wts, slots, wh, h, mb, nh as i32, h_off as i32, step, t as i32, pid, sigmoid as i32, hid, hmin);
++        // Both the prefill and decode CUDA routes use the same denominator policy.
++        let denominator = if std::env::var_os("LOCAL_RESEARCH_NATIVE_NORM").is_some(){8i32}else{k as i32};
++        anyhow::ensure!(denominator>0 && denominator <= k as i32 && n==256 && matches!(k,8|12|16) && !sigmoid,"unsupported width");
++        launch!(self, "moe_route", cfg((1, 1), 256, 0), p, n as i32, k as i32, extra_scale, table, ids, wts, slots, wh, h, mb, nh as i32, h_off as i32, step, t as i32, pid, sigmoid as i32, hid, hmin, denominator);
+         Ok(())
+     }
+ 
+--- a/src/cuda/kernels.cu
++++ b/src/cuda/kernels.cu
+@@ -6201,7 +6201,7 @@
+ // j < k gets the j-th expert's id and weight. The n <= 32 * TOPK_R logits stay in registers (lane holds
+ // i = lane + 32 r).
+ #define TOPK_R 16
+-__device__ void topk_warp(const float* p, int n, int k, float extra_scale, int lane, int& id, float& w, int sigmoid) {
++__device__ void topk_warp(const float* p, int n, int k, float extra_scale, int lane, int& id, float& w, int sigmoid, int denominator) {
+     float v[TOPK_R];
+ #pragma unroll
+     for (int r = 0; r < TOPK_R; r++) { int i = lane + 32 * r; v[r] = i < n ? p[i] : -INFINITY; }
+@@ -6241,7 +6241,8 @@
+         float bv = __uint_as_float(mk - 1);
+         if ((bi & 31) == lane) taken |= 1u << (bi >> 5);
+         if (lane == j) { id = bi; mine = bv; }
+-        sum += bv;
++        // Keep the top-k identities. Use either the selected sum or the training-time top-8 sum.
++        if (j < denominator) sum += bv;
+     }
+     float scale = 1.0f / fmaxf(sum, 6.103515625e-5f);
+     if (extra_scale != 0.0f) scale *= extra_scale;
+@@ -6249,10 +6250,10 @@
+ }
+ 
+ // One warp per token (grid = tokens).
+-extern "C" __global__ void router_topk(const float* p, int n, int k, float extra_scale, int* ids, float* wts, int sigmoid) {
++extern "C" __global__ void router_topk(const float* p, int n, int k, float extra_scale, int* ids, float* wts, int sigmoid, int denominator) {
+     int id, o = blockIdx.x * k + threadIdx.x;
+     float w;
+-    topk_warp(p + (size_t)blockIdx.x * n, n, k, extra_scale, threadIdx.x, id, w, sigmoid);
++    topk_warp(p + (size_t)blockIdx.x * n, n, k, extra_scale, threadIdx.x, id, w, sigmoid, denominator);
+     if (threadIdx.x < k) { ids[o] = id; wts[o] = w; }
+ }
+ 
+@@ -6268,7 +6269,7 @@
+ // >= 2 leaves the CPU at least one expert, so the request and the combine's wait stay as they are.
+ extern "C" __global__ void moe_route(const float* p, int n, int k, float extra_scale, const int* table, int* ids,
+                                      float* wts, int* slots, float* wh, const float* h, unsigned int* mb, int nh,
+-                                     int h_off, const int* step, int T, int* pid, int sigmoid, int* hid, int hmin) {
++                                     int h_off, const int* step, int T, int* pid, int sigmoid, int* hid, int hmin, int denominator) {
+     __shared__ int miss;
+     int lane = threadIdx.x & 31, kt = k * T;
+     unsigned int seq = step[1];
+@@ -6277,7 +6278,7 @@
+     for (int t = threadIdx.x >> 5; t < T; t += blockDim.x >> 5) {
+         int id;
+         float w;
+-        topk_warp(p + (size_t)t * n, n, k, extra_scale, lane, id, w, sigmoid);
++        topk_warp(p + (size_t)t * n, n, k, extra_scale, lane, id, w, sigmoid, denominator);
+         int s = lane < k ? table[id] : 0;
+         unsigned missed = __ballot_sync(0xffffffffu, lane < k && s < 0);
+         int host = hid && hmin > 0 && __popc(missed) >= hmin ? 31 - __clz(missed) : -1;

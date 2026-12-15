@@ -1,0 +1,9 @@
+# Local Qwen experiments on the RTX 4060
+
+Open outputs/Qwen4-adaptive-verification/explorer.html in an ordinary browser to inspect the results, including the visible responses to 16 tasks. Read report.md in the same folder for the decisions and limitations.
+
+From the extracted directory run **python -B -S -X utf8 work/qop14/evidence14.py** to verify the stored analysis. Use Python 3.11 or later and leave assertions enabled. This check uses the standard library and requires no model or network access. It verifies packaged hashes, evidence and scoring against the collected measurements. It cannot independently attest that the measurements ran on particular hardware. The digest manifest is unsigned.
+
+The memory conditions use a temporary single-slot text server. The real tools use bounded arithmetic, read-only text fixtures and two pairs of predefined functions. The release process, previous modified process and research build all use the same language weight files for the control runs. Recreating the live calls requires the separate local Windows project, Rust toolchain, GPU libraries, runtime, upstream archive and weight shards. There are no executables, weight files, service tokens, private conversations or emitted reasoning transcripts in the kit. Automated scoring and analysis comments are separately recorded.
+
+Uses RustingStrata by Vasyl Trefilov. Copyright (c) 2026 Vasyl Trefilov. Original author Vasyl Trefilov. The modified RustingStrata code is supplied under the same RustingStrata License 1.0 included in LICENSE.md. The full delta.patch applies to the pinned version 1.8.0 source, with the previous patch included for reference only. Changes add adaptive prefill allocation, host refill of missing experts, GPU-to-GPU copying of retained expert slots, identity and optional byte checks, graph invalidation and research telemetry. No upstream endorsement is implied.

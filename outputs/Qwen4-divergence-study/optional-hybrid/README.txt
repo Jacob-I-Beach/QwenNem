@@ -1,0 +1,7 @@
+Optional local mixer-output hybrid for Qwen4-35B-A3B
+
+On this desktop, open Try Mixer Hybrid.cmd and enter a question. The one-turn research launcher uses the normal installed edited weights plus the checked tensor data in this folder. It temporarily releases the everyday server's GPU, asks the question on loopback, then warms the ordinary server again. The default allocation is 135,168 tokens with Q8 attention memory. Add --short-profile for the separate 12,288-token setup used in the tensor-family comparison. The everyday assistant has its own launcher.
+
+Use python ask_candidate.py --prompt "your question" for a scripted run, or --prompt-file followed by a local UTF-8 text file for a document. Add --thinking for high thinking. The output budget defaults to 512. The long experiment used --thinking --max-tokens 2304 --thinking-budget 1408. The optional model has no project tool calls in this research profile. Input and output share the context allocation.
+
+Base text model: Qwen/Qwen4-35B-A3B. Installed edited quant: SC117/Qwen4-35B-A3B-abliterated-UD-GGUF. Original tensor data: unsloth/Qwen4-35B-A3B-GGUF, revision 252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c. The included data is a repack of the selected original tensor regions, with new file offsets. See selected-hybrid-recipe.json beside the folder for the named regions and SHA-256 values. The model material uses the accompanying Apache License 2.0. The code and launcher use the research runtime provided beside this folder. Uses RustingStrata by Vasyl Trefilov.

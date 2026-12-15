@@ -1,0 +1,73 @@
+{
+  "date_utc": "2026-12-10T16:48:34.359170+00:00",
+  "source": "SC117 UD-IQ4_XS as installed; no R1 residual in the initial weights",
+  "training_rows_each": 59,
+  "validation_rows_each": 10,
+  "same_training_rows": 27,
+  "origins": {
+    "prior observed correction": 6,
+    "shared successful student action": 5,
+    "shared public replay": 12,
+    "verified new development contrast": 36
+  },
+  "training_protocol": {
+    "target": "output_hc_up.weight",
+    "rank": 4,
+    "dimensions": [
+      256,
+      8192
+    ],
+    "parameters": 33792,
+    "seed": 410623,
+    "epochs": 6,
+    "batch_positions": 24,
+    "sampled_positions_per_case": "min(8, available native positions in both arms); include first and final token",
+    "loss": "R1 top-32-plus-target surrogate with unchanged tail mass and 30% base-distribution anchor; equal per case then per family",
+    "learning_rates": [
+      0.0015,
+      0.003
+    ],
+    "clip": 0.75,
+    "scale": 0.5,
+    "checkpoint_selection": "fixed a priori; no per-arm selection",
+    "native_scoring": "both quantized exports and unchanged checkpoint on same union of development validation contexts; report by target view"
+  },
+  "evaluation": {
+    "arms": [
+      "unchanged",
+      "final",
+      "decision"
+    ],
+    "heldout_families": 4,
+    "heldout_cases": 8,
+    "case_order": "stable SHA-256 rank within each branch; reverse branch order across arm blocks, rotate arm order between branches",
+    "primary": "completed user's requested result with required evidence, applicable artifact exactness, no unauthorized edits, within 150 seconds",
+    "secondary": [
+      "substantive correctness",
+      "authorized scope",
+      "need for intervention",
+      "elapsed time",
+      "correct jobs per minute"
+    ],
+    "native": "same native Desktop session service with fresh per-case profile and workspace, High reasoning, greedy seed 324877, no teacher messages, rubric excluded",
+    "controls": "Four previously exposed hard reasoning tasks with prior substantive and bare-JSON grades; eight unchanged public replay probes to measure final-tensor drift; cold 131072-token three-code retention for all three arms.",
+    "promotion": "Pilot only. Consider another independent replication, never automatic promotion, if decision beats both competitors on complete projects, causes no extra unauthorized file change, preserves all three long-context codes and does not reduce the number of correct hard controls. Ties or tradeoffs keep daily baseline.",
+    "reserve": "Do not open previous reserved archive until both actual Q8 weight digests are frozen. Future replication archive stays unopened to the student and instructors during this comparison."
+  },
+  "data_sha256": {
+    "capture.jsonl": "3aabc73e0cf8de84189228b3b24d0e24932e7a4cbfba3d22e642bf8cfd6c3dce",
+    "common-validation.jsonl": "971f675df9bd81bd1715d6a7793dcb9c649b66a19acfefba8e422974f147fa68",
+    "decision.jsonl": "db710783f4229f0e57001ed96dc74fc30877f4b73f764a4cf64de969efde722c",
+    "final.jsonl": "1266f49e66acf0a13a0579b5dde575d81fb1d1018c65e1d147bd3b942e353672",
+    "map.json": "fe438d7bf50f4168ae7ecac565544f197f3031a3f328569a3b80325300e23a28",
+    "pairs.jsonl": "3b2957a53fee5862010604c547dd722788fe0eefde0f8203293bdd91456294f8"
+  },
+  "previous_reserve_sha256": "d3e146853b628f675d8bc1300f11b01eb0d65c2705b0014e02a6dae5baf5212b",
+  "future_reserve_sha256": "f1c83ec284dbf018efc11e3752a5ce16e77d2b643f399f1c89871f0208df9e0d",
+  "native_prompt_sha256": "5d5ce25da49dd78065758fc0bc06110833a5c4f60d611c62d616ea0008894c8a",
+  "previous_teaching_sha256": "9ea498dffe84c662af575fb4dc56892a2e76b86eca088e01dff9b6248fc3af5a",
+  "base_lineage": {
+    "Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00001-of-00002.gguf": "7cfc30e5159a67346061c2084cf4e65f068b2b0ad17c12f255903767acdf317f",
+    "Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00002-of-00002.gguf": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "code": "d615d03ec8309836e2e79019e407d8a9ebfdbab9afbcfdfee56bf0276f8c0d86",
+  "builder": "44e36938c0d78b94450c9258e26ce0471265a8a0c064caafb61c9acc4d8311b1",
+  "previous": "338669361435f28f3427741f2e44ff6d94869f2f7945c0efc4a2d0083883085d",
+  "cases": "6cceb4cc5cc38c4f84f83083b7e238bc9e7315dad9272aefe79da441170f1073",
+  "studied": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "trigger": "On 32 older quantity prompts the full interchange at 32 changed the mean correct-over-foil margin by 0.80, at 36 by 4.52. Block 35 is an attention layer. This follow-up was designed after inspecting those cases. The 48 new prompts from the main protocol were generated already. Their outcomes have not been used to select the fine-grained sweep.",
+  "prediction": "For quantities, the increase at 35 relative to 34 will exceed the one-block increases at 33, 34 and 36. Report all successive signed-margin differences and separate decisions. The causal intervention is at the last prompt token only. Distinguish the donor contribution as a whole from the immediate mixer output and from the combined FFN contribution. Swap a previous donor state with its own next mixer as a consistency check against a full next-state swap, then hold the recipient mixer constant. Also combine state 24 with either mixer at 35. Do not treat activation changes as an accuracy fix. No timing inference from this build.",
+  "created": "2026-12-14T14:40:05.088907+00:00"
+}

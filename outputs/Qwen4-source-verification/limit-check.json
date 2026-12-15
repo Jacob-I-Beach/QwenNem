@@ -1,0 +1,50 @@
+{
+  "provenance": "s02, intermediate code only. Cancelled before a final answer. The missing skill is a separate environment fault. The tool ran arithmetic accurately. Neither the code nor the result establishes hardware memory fit.",
+  "code_as_written": "session_cap = 135168\nreply_reserve = 4096\ninput_ceiling = session_cap - reply_reserve\ninput_tokens = 130000\ng_published = 262144\no_published = 131072\nprint(\"input_ceiling =\", input_ceiling)\nprint(\"headroom for G =\", min(g_published, input_ceiling) - input_tokens)\nprint(\"headroom for O =\", min(o_published, input_ceiling) - input_tokens)\nprint(\"G fits:\", input_tokens <= min(g_published, input_ceiling))\nprint(\"O fits:\", input_tokens <= min(o_published, input_ceiling))",
+  "returned": "input_ceiling = 131072\nheadroom for G = 1072\nheadroom for O = 1072\nG fits: True\nO fits: True\n",
+  "first_observable_issue": "The program subtracted the reserve from the profile only. It then compared the available input against an unadjusted total-position limit. A total position limit must also accommodate the reply.",
+  "invariant": "For a proposed input n, check n + reply <= profile AND n + reply <= model. The maximum feasible n passes both, and n+1 fails at least one.",
+  "cases": [
+    {
+      "candidate": "G",
+      "meaning": "total positions",
+      "input": 130000,
+      "maximum_input": 131072,
+      "spare": 1072,
+      "can_fit": true,
+      "maximality_check": true
+    },
+    {
+      "candidate": "G",
+      "meaning": "input-only cap (counterfactual)",
+      "input": 130000,
+      "maximum_input": 131072,
+      "spare": 1072,
+      "can_fit": true,
+      "maximality_check": true
+    },
+    {
+      "candidate": "O",
+      "meaning": "total positions",
+      "input": 130000,
+      "maximum_input": 126976,
+      "spare": -3024,
+      "can_fit": false,
+      "maximality_check": true
+    },
+    {
+      "candidate": "O",
+      "meaning": "input-only cap (counterfactual)",
+      "input": 130000,
+      "maximum_input": 131072,
+      "spare": 1072,
+      "can_fit": true,
+      "maximality_check": true
+    }
+  ],
+  "enumerated_cases": 10368,
+  "equations_disagree": 2152,
+  "compared_parameter_triples": 5184,
+  "errors": 0,
+  "limitation": "Exhaustive over the small integer grid only. The fraction of different ceilings is not a failure-rate estimate. Input-only labels are counterfactual controls."
+}

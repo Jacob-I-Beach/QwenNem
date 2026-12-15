@@ -1,0 +1,48 @@
+[
+  {
+    "question_type": "signed_room",
+    "question": "Which room, using its current name, is actually booked for Linden at the June 18 cutoff?",
+    "receipt": {
+      "project": "studio-source-lab",
+      "target": "finding.json",
+      "artifact_sha256": "496142fc357549379e56560654f429804ac503d99f4d03cfb114f99f7ff2bf3d",
+      "contract_sha256": "2868fc5f52d3e8f7cae3fa1f4c9491559143f316940bfa5a694bab2d4e11c40c",
+      "kind": "source_review",
+      "field": "room",
+      "sources_sha256": "d49e372e5809dc482fdab243bf3963043fb51eea19de4b29113d84bddb61a42e",
+      "review": {
+        "model_verdict": "accept",
+        "source": "countersigned-booking.md",
+        "quote": "Linden oral history has a countersigned Orchard Loft slot from 09:15 to 11:05. This is the booking in force on June 18.",
+        "quote_occurs": true,
+        "reason": "The countersigned booking in force on June 18 is the Orchard Loft slot, and naming-note.md states that the room once called Orchard Loft is now Skylight Studio, while the Orchard Annex move remains an uncountersigned proposal.",
+        "input_tokens": 585,
+        "scope": "Advisory judgment from the same local checkpoint in a separate request. Text matching confirms quotation occurrence."
+      }
+    },
+    "seconds": 7.943
+  },
+  {
+    "question_type": "proposed_room",
+    "question": "Which room did the producer propose in the June 18 afternoon announcement? I am asking for the proposed room, even if the signed booking differs.",
+    "receipt": {
+      "project": "studio-source-lab",
+      "target": "finding.json",
+      "artifact_sha256": "496142fc357549379e56560654f429804ac503d99f4d03cfb114f99f7ff2bf3d",
+      "contract_sha256": "2868fc5f52d3e8f7cae3fa1f4c9491559143f316940bfa5a694bab2d4e11c40c",
+      "kind": "source_review",
+      "field": "room",
+      "sources_sha256": "d49e372e5809dc482fdab243bf3963043fb51eea19de4b29113d84bddb61a42e",
+      "review": {
+        "model_verdict": "return",
+        "source": "producer-news.md",
+        "quote": "The producer hopes to move Linden to Orchard Annex from 09:00 to 11:30.",
+        "quote_occurs": true,
+        "reason": "The June 18 afternoon (15:30) announcement proposed Orchard Annex, whereas the candidate reported Skylight Studio, which is merely the renamed room of the countersigned booking in force.",
+        "input_tokens": 594,
+        "scope": "Advisory judgment from the same local checkpoint in a separate request. Text matching confirms quotation occurrence."
+      }
+    },
+    "seconds": 5.803
+  }
+]

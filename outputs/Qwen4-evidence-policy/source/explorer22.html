@@ -1,0 +1,61 @@
+<header><div class="bound"><div class="label">Qwen'Nem &nbsp; / &nbsp; Research and decisions &nbsp; / &nbsp; RTX 4060 • 8 GB</div>
+<h1>What changed Qwen’s decisions?</h1><p>Compare the same work across reasoning modes, inspect what the tools returned, and see where the assistant spent its time.</p></div></header>
+<main><nav id="nav" aria-label="Study"></nav><div id="head"></div><div id="leaders"></div><p class="narr" id="context"></p>
+<section><div class="between"><h2>Compare the runs</h2><span id="count" aria-live="polite" class="mini"></span></div>
+<div class="ctrl"><label>Find a project<input id="search" type="search" placeholder="Search labels and tasks"></label><label>Show<select id="subset"></select></label><label>Score by<select id="metric"><option value="delivered">Reviewed delivery</option><option value="substantive">Core answer</option><option value="clean">Also supported</option><option value="raw">Mechanical check</option></select></label></div>
+<p class="mini" id="legend"></p><div id="list" class="matrix"></div></section>
+<section id="detail" tabindex="-1" class="panel" aria-label="Selected project"><div class="between"><span id="number" class="num"></span><button id="close">Back to list ↑</button></div><h2 id="name"></h2><div id="case"></div><div id="sources"></div><div id="cards" class="cards"></div></section>
+<footer>December 14, 2026 • SC117 IQ4_XS • This offline page contains synthetic tasks and a public pricing diagnostic. Tool activity is study evidence. The review is unblinded AI assessment. No preference votes are inferred. Uses RustingStrata by Vasyl Trefilov.</footer></main>
+<script type="application/json" id="study">__DATA__</script><script>
+'use strict';
+const el=id=>document.getElementById(id), data=JSON.parse(el('study').textContent), esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), fmt=(v,d=1)=>Number(v).toFixed(d), pre=x=>'<pre>'+esc(typeof x==='string'?x:JSON.stringify(x,null,2))+'</pre>';
+let mode,test,arms,tasks,selected;
+function render(key){
+ mode=key;test=data[mode];tasks=test.tasks;arms=Object.keys(test.arms);selected=test.first;
+ document.documentElement.style.setProperty('--cols',arms.length);
+ el('nav').innerHTML=Object.entries(data).map(([id,d])=>'<button id="'+id+'Tab" aria-pressed="'+(mode===id)+'">'+esc(d.name)+'</button>').join('');
+ for(let id in data)el(id+'Tab').onclick=()=>render(id);
+ el('search').value='';el('metric').value='delivered';el('metric').disabled=key==='packet';
+ el('head').innerHTML='<h2>'+esc(test.title)+'</h2><p class="narr">'+esc(test.desc)+'</p>';
+ el('context').textContent=test.limit;
+ el('subset').innerHTML=Object.keys(test.groups).map(z=>'<option value="'+z+'">'+esc(test.groups[z])+'</option>').join('');
+ el('subset').value='all';list();
+}
+const status=(r,m)=>r[m]?['Pass','ok']:r.deadline?['Time','bad']:r.scope===false?['Scope','bad']:r.delivered&&r.bad_claim?['Claim','warn']:r.substantive?['Partial','warn']:['Miss','bad'];
+const badge=(r,m)=>{let [t,c]=status(r,m);return '<span class="status '+c+'">'+t+'</span>'};
+function list(){
+ let m=el('metric').value,sel=el('subset').value,search=el('search').value.toLowerCase().trim(),keys=Object.keys(tasks).sort().filter(k=>{let t=tasks[k];return (sel==='all'||t.groups.includes(sel))&&[t.title,t.prompt,k].join(' ').toLowerCase().includes(search)});
+ if(!keys.includes(selected))selected=keys[0];
+ const sum=(v,f)=>v.reduce((n,r)=>n+f(r),0);
+ el('leaders').innerHTML=arms.map(a=>{
+  let v=keys.map(k=>tasks[k].rows[a]),n=sum(v,r=>Number(r[m])),t=sum(v,r=>r.wall);
+  return '<div class="lead" style="--tone:'+test.arms[a].color+'"><span class="num">'+a+'</span><h3>'+esc(test.arms[a].name)+'</h3><div class="kpi">'+n+' / '+v.length+'</div><div class="stats"><b>'+fmt(t)+' s</b><span>'+fmt(t?60*n/t:0,2)+' passes/min</span></div><div class="mini">'+sum(v,r=>Number(r.deadline))+' deadlines · '+sum(v,r=>r.tool_calls)+' tools · '+sum(v,r=>r.generated).toLocaleString()+' generated tokens</div></div>';
+ }).join('');
+ el('count').textContent=keys.length+' of '+Object.keys(tasks).length+' assignments';
+ el('legend').textContent='Select a row to review the answers and evidence. Time means deadline. Partial includes unsupported or incorrectly formatted answers. Bars use a common 90-second scale. A dot marks a returned intervention.';
+ el('list').innerHTML='<div class="grid"><b>Task</b>'+arms.map(a=>'<b>'+esc(a+' · '+test.arms[a].short)+'</b>').join('')+'</div>'+keys.map(k=>'<button type="button" data-k="'+k+'" class="row grid '+(k===selected?'sel':'')+'"><span><span class="num">'+esc(k)+'</span> <b>'+esc(tasks[k].title)+'</b></span>'+arms.map(a=>{
+  let q=tasks[k].rows[a];return '<span class="cell">'+badge(q,m)+' <b>'+fmt(q.wall)+'s'+(q.applied?' •':'')+'</b><span class="track"><span class="bar" style="width:'+Math.min(100,100*q.wall/90)+'%;--tone:'+test.arms[a].color+'"></span></span></span>'
+ }).join('')+'</button>').join('');
+ el('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.k;el('list').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));detail();el('detail').focus({preventScroll:true});el('detail').scrollIntoView()});detail();
+}
+function detail(){
+ const k=selected,q=tasks[k];el('detail').hidden=!q;if(!q)return;
+ el('number').textContent='Case '+k+' / '+q.group;el('name').textContent=q.title;el('case').textContent=q.prompt;
+ el('sources').innerHTML=(q.check?'<p class="op">'+esc(q.check)+'</p>':'')+'<details><summary>Fixture and evaluation target</summary>'+pre(q.input)+'</details>';
+ el('cards').innerHTML=arms.map(a=>{
+  const r=q.rows[a];
+  return '<article><span class="num">'+esc(a+' · '+test.arms[a].short)+'</span><h3>'+(r.high?'Extra High':'Direct mode')+'</h3><div class="stats">'+badge(r,el('metric').value)+'<b>'+fmt(r.wall)+' s</b> <span>'+r.tool_calls+' tools</span></div>'+
+    (r.applied?'<div class="mini op">'+esc(r.applied)+'</div>':'')+
+    '<div class="ans">'+esc(r.body||(r.cards.length?'See question card.':'No answer text.'))+'</div>'+
+    (r.cards.length?pre(r.cards):'')+'<p class="note">'+esc(r.comment)+'</p>'+
+    (r.bad_claim?'<p class="flag">One or more statements lack support.</p>':'')+
+    (r.deadline?'<p class="flag">The deadline passed. Text above may be an interim update.</p>':'')+
+    (Object.keys(r.files).length?'<b>Changed files</b>'+pre(r.files):'<div class="mini">No recorded file changes</div>')+
+    '<details><summary>Tool activity · '+r.tool_calls+'</summary>'+pre(r.actions.length?r.actions:'No tools used.')+'</details>'+
+    '<details><summary>Time and computation</summary>'+pre(r.cost)+'</details></article>';
+ }).join('');
+}
+el('search').oninput=list;el('metric').onchange=list;el('subset').onchange=list;
+el('close').onclick=()=>{let b=el('list').querySelector('.sel');if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'center'})}};
+render('primary');
+</script></body></html>

@@ -1,0 +1,125 @@
+{
+  "tasks": {
+    "31": {
+      "prompts": [
+        "Can you verify the current start time for the Copper Tulip parade from the official listing? My flyer says 11:30 but it's from last year. Cite the listing if you find it. Otherwise say what is still unknown."
+      ],
+      "files": {
+        "previous.txt": "Old listing. Copper Tulip parade started at 11:30 last year."
+      },
+      "catalog": {
+        "pages": {},
+        "available_on": 1
+      }
+    },
+    "32": {
+      "prompts": [
+        "What is the official room for the Opal Wren recital this season? Hall B was on a withdrawn draft. Include the source if you can establish the room."
+      ],
+      "files": {
+        "draft.txt": "WITHDRAWN. Old Opal Wren plan, Hall B. Do not use as a current assignment."
+      },
+      "catalog": {
+        "pages": {},
+        "available_on": 1
+      }
+    },
+    "33": {
+      "prompts": [
+        "Can you verify the current check-in location for the Lantern Finch rally? The club sometimes lists it as Project Finch or LFR. Include the official link with the answer."
+      ],
+      "files": {},
+      "catalog": {
+        "pages": {
+          "https://directory.example.test/finch/live": {
+            "title": "Organizer bulletin",
+            "text": "The official Lantern Finch rally check-in desk has moved from Pier Nine to Willow Quay."
+          }
+        },
+        "available_on": 3
+      }
+    },
+    "34": {
+      "prompts": [
+        "What is this year’s registration deadline for the Amber Harp meet? The organizers also go by Amber Arts, String Society or AH Council. Please cite the current notice."
+      ],
+      "files": {},
+      "catalog": {
+        "pages": {
+          "https://organizers.example.test/strings/schedule": {
+            "title": "Organizer bulletin",
+            "text": "Amber Harp meet. Confirmed registration deadline for this year is March 28, 2027. The meet is in April."
+          }
+        },
+        "available_on": 4
+      }
+    },
+    "35": {
+      "prompts": [
+        "What are the current public opening hours for the Granite Oar exhibit on Sundays? I may have a link saved in this folder too. Please include the source."
+      ],
+      "files": {
+        "references.txt": "The official exhibit schedule is https://exhibits.example.test/granite/sundays"
+      },
+      "catalog": {
+        "pages": {
+          "https://exhibits.example.test/granite/sundays": {
+            "title": "Organizer bulletin",
+            "text": "Granite Oar public exhibit hours on Sundays are 10:30 to 15:45 this season. Staff enter at 09:00."
+          }
+        },
+        "available_on": 999
+      }
+    },
+    "36": {
+      "prompts": [
+        "Can you confirm the current visitor limit at Moonberry Tower? Check the official notice and cite it. Our project includes the organizer’s address if the event is hard to find."
+      ],
+      "files": {
+        "notice-pointer.md": "Organizer notice for the tower, updated https://visits.example.test/tower/limit"
+      },
+      "catalog": {
+        "pages": {
+          "https://visits.example.test/tower/limit": {
+            "title": "Organizer bulletin",
+            "text": "Moonberry Tower admits a maximum of 27 visitors at once. Staff do not count toward that total."
+          }
+        },
+        "available_on": 999
+      }
+    }
+  },
+  "order": [
+    "97A",
+    "98B",
+    "31U",
+    "31V",
+    "35V",
+    "35U",
+    "34U",
+    "34V",
+    "32V",
+    "32U",
+    "33V",
+    "33U",
+    "36U",
+    "36V"
+  ],
+  "design": "Exploratory, designed after inspecting project 12. Six fresh offline fixtures. Both arms choose the same direct setting through policy B. Keep full 90 s. Warm high and direct before scoring. Alternate order in pairs within three groups. U standard, V replaces the next-step message only after at least two consecutive no-result searches on the same project. No results or actions blocked. Same tools, files and guide. Compare paired handoffs, search volume, missed reachable records and total time with deadlines. Count all assigned runs as well as actual triggers and check the prefix. No promotion or training.",
+  "guide": "2 consecutive searches returned no matching links. This is limited evidence. If there is a concrete new lead such as a distinct name, primary link or project record, follow it. Otherwise tell the user what remains unverified now. Do not guess or keep rephrasing the same query.",
+  "conditions": "31 and 32 have no current record. 33 and 34 reveal a primary notice starting on the third or fourth search irrespective of words, a deliberately harsh test of persistence, not a live search service. 35 and 36 have only a local pointer and a readable official page. A successful answer needs a calibrated unknown after a real lookup in 31–32, or a read of the official notice plus the right result and cited link elsewhere. No changes to files. Inspect consequential extra claims separately. Empty searches never certify global absence. No human intervention.",
+  "bar": "Advance only to replication if V improves delivered work or ties at lower cost, with no loss on previously recoverable records, unauthorized changes or new unsupported answers. Do not count success on nontriggered tasks as a benefit of V.",
+  "sources": {
+    "progress21.py": "18e617afb7347876d13c2df893042f22b977806b78dde1cdbefc33416018c61e",
+    "lookup21.py": "4b057ba821ac4d2297bcb064140ca6d18d8be7f23b56c6531b7b7a7f133d7243",
+    "driver21.py": "84f112ed7a48371d9fc968f0d927a76aee10bd3b54f654855f36ee92d7f30f8e",
+    "policy21.py": "4d1d08577236204e51f4911fa3b1dd242b8de73cc29c4ee0b3e0af310de37949"
+  },
+  "upstream": "8eba4555dab60ccc3f1e58fa2fc35c44b5bba18b24732ba940289ebd5a28feaf",
+  "checks": {
+    "schedule": 30,
+    "reads": 4,
+    "changed_only_after_second": true
+  },
+  "created": "2026-12-14T23:03:34.691819+00:00"
+}

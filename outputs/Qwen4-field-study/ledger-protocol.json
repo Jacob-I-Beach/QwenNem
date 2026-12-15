@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-09T11:05:06.149372+00:00",
+  "status": "Diagnostic follow-up after seeing failures and the known archive grammar. Titles, identifiers and numeric records are fresh random draws using the same generator. No unseen domain or free-form transfer is claimed.",
+  "code": {
+    "ledger_trial.py": "162d2d9f4bb8128d60e8ba243a18e45623ba90ba438fd5798fdfd5af5c4b6c34",
+    "verify_archive.py": "bc032a8d5b9721e6cfca9c0cf4f9661fa9ff54ffe00c164e1fc394f105fe0b3a"
+  },
+  "packets": {
+    "428673": "a65f727e63bb521284b0a7e5c3ff1bb7e9b4aeb4311da8e65d95a7941ad3c346",
+    "609142": "1cb8fb75b468969d3bc679e7d9c890341f01fd1cc98e3eb1238f70a06edecaa8",
+    "724839": "b5aa0654309a2508fd0a5735f713ed06a4d86b94e134b81453544a27ad325b37",
+    "857103": "7e71b554ae9c8c5ea1f729c2264f7aa32b6e30ed3d0c353e369f9762930eb312"
+  },
+  "hypothesis": "An explicit interpreter of the published ledger types, with date comparisons, identifier and alias joins, integer arithmetic and provenance, can recover every requested field locally. A compressed Qwen-only read may omit a link or arithmetic step even when retrieval has collected the sources.",
+  "arms": "Give both routes the same byte-identical original archive and titles. Baseline uses the existing neutral, high-thinking local Qwen after ID-and-alias retrieval. CPU route scans all source lines, returns values and the five original record IDs, and fails the query if required records are missing or ambiguous. The interpreter is specialized to this synthetic schema and receives no answer key. No LLM is involved in that route.",
+  "controls": {
+    "positive_reordering_future_instruction_and_explicit_unnamed": 1,
+    "abstention": [
+      "missing_personnel",
+      "missing_dictionary",
+      "tied_signed_dispatch",
+      "duplicate_id",
+      "unknown_inventory_units",
+      "invalid_divisor",
+      "wrong_authorization"
+    ]
+  },
+  "metrics": "Match final whole object, every source ID, each all-correct collection and individual fields. Treat unsupported text format as an abstention. Report processing times on the desktop excluding generation of the fixture, and compare specialized and general work separately."
+}

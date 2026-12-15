@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Qwen on 8 GB · Reading and writing</title>
+<style>
+:root{--paper:#f5f6f2;--ink:#152c34;--mute:#54666d;--line:#ccd5d3;--green:#086b59;--light:#e5f3eb;--blue:#39668a;--clay:#a14920;--slate:#6c7287}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+main,footer{max-width:1190px;margin:auto;padding:0 32px}header{background:var(--ink);color:#fff;padding:17px 0}header div{max-width:1190px;display:flex;flex-wrap:wrap;justify-content:space-between;margin:auto;padding:0 32px;gap:5px 20px;color:#d4e7e3;font-size:14px}header b{color:#fff}
+h1{font-size:clamp(31px,4.9vw,57px);line-height:1.05;letter-spacing:-.04em;margin:15px 0 18px;font-weight:650}h2{font-size:24px;letter-spacing:-.025em;margin:0 0 8px}h3{font-size:17px;margin:0 0 4px}p{margin:0 0 14px}a{color:var(--green)}button,select{color:inherit;font:inherit;cursor:pointer;line-height:1.3;border:1px solid var(--line);border-radius:7px;background:white;padding:10px 15px;font-weight:600;min-height:42px}
+button:hover{background:var(--light)}[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}[aria-pressed=true]:hover{background:#23454d}button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d17420;outline-offset:3px}
+.title{max-width:855px;padding:33px 0 10px}.title p{font-size:18px;color:#384e55}.cap{font-size:12px;color:var(--green);letter-spacing:.11em;font-weight:bold;text-transform:uppercase}
+nav,.flex{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.flex{justify-content:space-between;gap:10px}.muted,small,.note{color:var(--mute);font-size:14px}
+nav{border-bottom:1px solid var(--line);padding:0 0 17px;margin-bottom:20px}.panel{background:white;padding:23px;border:1px solid var(--line);border-radius:12px;margin:15px 0}
+#summary{padding-top:4px}.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}.grid .panel{margin:0;min-width:0}
+.row{display:grid;grid-template-columns:94px minmax(32px,1fr) 82px;align-items:center;gap:11px;font-size:14px;padding:9px 0}.track{background:#eef1f0;border-radius:3px;overflow:hidden;height:19px}.bar{height:100%;border-radius:3px}.num{text-align:right}
+.static2{--tone:var(--blue)}.static4{--tone:var(--slate)}.compact{--tone:var(--green);font-weight:700}.early{--tone:var(--clay)}.dynamic{--tone:#735589}.bar,.dot{background:var(--tone)}
+.dot{height:10px;width:10px;display:inline-block;margin-right:7px;border-radius:2px}
+figcaption{font-size:13px;color:var(--mute);margin:7px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:right;border-bottom:1px solid #e1e6e6;padding:11px 8px;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-size:13px;font-weight:600}tr.compact{background:var(--light)}.scroll{overflow:auto;margin:5px 0 10px}.bad{color:#983900}.good{color:var(--green)}
+.note{border-left:3px solid var(--green);padding:7px 13px;margin:13px 0;color:var(--ink);max-width:92ch}.check{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:11px 0}.check div{padding:13px 17px;background:white}.check b{display:block;color:var(--green);font-size:19px}.check .bad{color:#993f12}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;padding:16px;border-radius:7px;background:#f3f5f3;color:var(--ink);font:14px/1.55 ui-monospace,"Cascadia Mono",monospace}summary{font-weight:600;cursor:pointer}details{border-bottom:1px solid var(--line);padding:12px 0}footer{margin:28px auto 36px;color:var(--mute);font-size:13px}footer a{margin-right:12px}label{font-weight:600}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.check{grid-template-columns:repeat(2,1fr)}.title{padding-top:22px}.panel{padding:15px}.row{grid-template-columns:91px 1fr 74px;gap:5px}main,footer,header div{padding-left:16px;padding-right:16px}.check div{padding:10px}.title p{font-size:16px}nav button{font-size:14px;padding:8px 10px}.flex h2{font-size:21px}td,th{font-size:13px}select{max-width:100%}}
+</style></head>
+<body><header><div><b>QWEN &nbsp;/&nbsp; EXPERIMENT 90</b><span>RTX 4060 · 8 GB &nbsp; / &nbsp; 13 December 2026</span></div></header>
+<main>
+<section class="title"><div class="cap">Local inference &nbsp; / &nbsp; Memory allocation</div><h1>Read wide, then make room to write.</h1><p id="intro"></p></section>
+<nav aria-label="Choose evidence"><button data-view="A">128K · Clearances</button><button data-view="B">128K · Depot</button><button data-view="screen">32K selection</button><button data-view="size">Shorter reads</button><button data-view="follow">Corrections &amp; replays</button></nav>
+<div id="summary" aria-live="polite"></div>
+<div id="content"></div>
+</main>
+<footer><p><a href="report.md">Study notes</a> <a href="comparison.csv">Main requests</a> <a href="threshold-results.json">Size measurements</a> <a href="long-design.json">Original criteria</a></p>
+Private synthetic inputs · SC117 UD-IQ4_XS · Q8 cache · 135,168 positions · 8 CPU workers · MTP 1 · No model training. Uses RustingStrata by Vasyl Trefilov.</footer>
+<script id="dataset" type="application/json">@@DATA@@</script><script>
+'use strict';
+const data=JSON.parse(document.getElementById('dataset').textContent), $=s=>document.getElementById(s);
+const n=(v,d=1)=>Number(v).toFixed(d), fmt=v=>Number(v).toLocaleString('en-US'), names={static2:'2,048',static4:'4,096',dynamic:'4,096 → 2,048',compact:'4,096 → 512',early:'Switch at 1,024'}, keys=['static2','static4','compact'];
+const tag=k=>'<span class="'+k+'"><i class="dot"></i>'+names[k]+'</span>';
+const tab=(h,r)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(x=>'<tr class="'+x[0]+'">'+x.slice(1).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const box=(title,body,caption='')=>'<section class="panel"><h2>'+title+'</h2>'+body+(caption?'<div class="muted">'+caption+'</div>':'')+'</section>';
+const bars=(p,k,title,sub,suffix)=>{const max=Math.max(...keys.map(a=>p[a][k]))*1.05;return box(title,'<p class="muted">'+sub+'</p>'+keys.map(a=>'<div class="row '+a+'"><div>'+names[a]+'</div><div class="track"><div class="bar" style="width:'+100*p[a][k]/max+'%"></div></div><div class="num">'+n(p[a][k],2)+suffix+'</div></div>').join(''))};
+const result=(ok,label,value)=>'<div><small>'+label+'</small><b class="'+(ok?'good':'bad')+'">'+(ok?'✓ ':'× ')+value+'</b></div>';
+const abs=v=>n(Math.abs(v));
+$('intro').textContent=data.intro;
+function archive(a){
+const reg=data.long.results[a],p=reg.measurements,t=reg.tests,x=reg.effect,c=p.compact,m=data.details[a];
+$('summary').innerHTML='<div class="flex"><h2>'+ (a==='A'?'Three signed clearances':'A replacement and two drafts')+'</h2><strong class="'+(reg.passed?'good':'bad')+'">'+(reg.passed?'All six criteria met':'At least one criterion missed')+'</strong></div><p class="muted">One cold read per setting · 131,072 input tokens · Both switches count toward first text</p>';
+const top='<div class="grid">'+bars(p,'cold_s','First visible text','Less time is better. Each bar starts at zero.',' s')+bars(p,'prose_tps','Writing speed','Generated tokens per second across two prose samples.','')+'</div>';
+const checks='<p>'+ (a==='A'?'Qwen had to recover three codes, identify the bridge record and add the numeric suffixes.':'Qwen had to identify three current records, then recover the superseded value and replacement.')+'</p><div class="check">'+
+result(t.close_to_wide,'Within 5% of 4,096',abs(x.first_over_wide_pct)+'% '+(x.first_over_wide_pct>0?'later':'earlier'))+
+result(t.improved_over_small,'At least 10% sooner than 2,048',n(x.first_pct_saved)+'% sooner')+
+result(t.kept_speed,'At least 95% of 2,048 writing speed',n(x.output_retained_pct)+'% retained')+
+result(t.retention,'Match checks either control passed',c.verified+' / '+c.fields.length+' correct')+
+result(t.prefix,'Keep prefix on every follow-up',c.reuse?'Retained':'Lost')+
+result(t.slots,'Regain 250+ expert slots','+'+fmt(c.additional_slots)+' slots')+'</div><div class="note">'+data.findings[a]+'</div>';
+const tbl=tab(['Batch','Read tok/s','First reply ends','Next text','Tokens reused','Expert hits','Fact checks'],keys.map(k=>{let v=p[k];return [k,tag(k),n(v.prefill,0),n(v.cold_finish_s,2)+' s',n(v.follow_first_s,3)+' s',fmt(v.cached),n(v.hit_pct)+'%',v.verified+' / '+v.fields.length]}));
+const flow=tab(['Allocation','Reading','Writing'],[
+['','Temporary workspace',n(m.scratch0)+' MiB',n(m.scratch)+' MiB'],['','Expert storage',n(m.pool0)+' MiB',n(m.pool)+' MiB'],['','Resident slots',fmt(c.slots_in),fmt(c.slots_out)]]);
+$('content').innerHTML=top+box('What counted as a pass',checks,'A relative fact check can pass even when everyone misses a question. Truncated writing samples only measure speed.')+box('What the server recorded',tbl,'The first follow-up continues the same slot. Hit rates cover the same two prose requests as writing speed. A hit means that a selected expert was served by the GPU.')+box('Where the space went',flow,'Switching into the large read took '+n(m.enter)+' ms. Shrinking afterward took '+n(m.leave)+' ms. The native router still selected eight experts per layer. Pool size also depends on available VRAM and allocator rounding.')+box('Inspect the replies','<div class="flex"><label for="arm">Measured setting</label><select id="arm">'+keys.map(k=>'<option '+(k==='compact'?'selected':'')+' value="'+k+'">'+names[k]+'</option>').join('')+'</select></div><div id="replies"></div>');
+$('arm').onchange=()=>showReplies(a,$('arm').value);$('arm').onchange();
+}
+function showReplies(a,k){
+let node=$('replies');node.replaceChildren();
+for(const r of data.replies[a+'-'+k]){
+const det=document.createElement('details'),title=document.createElement('summary'),s=document.createElement('p'),txt=document.createElement('pre');
+title.textContent=r.label+' · '+(r.pass===null?'speed sample':r.pass?'passed':'missed')+(r.cap?' · capped':'');
+s.className='muted';s.textContent=fmt(r.cached)+' cached + '+fmt(r.input)+' new · '+r.out+' generated · '+n(r.s,2)+' seconds total';
+txt.textContent=r.text;det.append(title,s,txt);node.appendChild(det);
+}
+}
+function screen(){
+const d=data.screen.table, modes=['static2','static4','dynamic','compact'];
+$('summary').innerHTML='<h2>Choosing the narrow workspace</h2><p>Both dynamic candidates passed the memory and record checks. We advanced the lower estimated time to the two 128K trials.</p>';
+$('content').innerHTML=box('Two 32,768-token reads per setting',tab(['Batch','First text','Read tok/s','Write tok/s','Estimated time','Checks'],modes.map(k=>{let v=d[k];return [k,tag(k),n(v.median_first,2)+' s',n(v.median_read,0),n(v.median_write),n(v.score_s,2)+' s',v.npass+' / '+v.n]})),'Estimated time adds the median read time to the estimated time for 1,024 generated tokens at the measured median rate. Each actual initial reply was capped at 160 tokens. Checks include shorter reads and a correction.')+box('Moving memory after reading',tab(['Switch','Smallest recovery','Median round trip'],['dynamic','compact'].map(k=>[k,tag(k),fmt(d[k].min_recovered)+' slots',n(d[k].median_switch_ms)+' ms'])),'The original build fell back twice. These results use a revised VRAM check and include all five planned round trips per dynamic setting.');
+}
+function sizes(){
+const d=data.sizes.table, modes=['static2','static4','compact','early'];
+$('summary').innerHTML='<h2>When is it worth switching?</h2><p>'+data.findings.size+'</p>';
+$('content').innerHTML=box('First visible text in seconds',tab(['New tokens','Static 2,048','Static 4,096','Switch at 3,072','Switch at 1,024'],Object.keys(d.static2.by_n).map(j=>[j==='3071'||j==='3072'?'compact':'',fmt(j),...modes.map(k=>n(d[k].by_n[j],3))])),'Two inputs per length. The two highlighted rows differ by one neutral token within each pair. Both switch settings shrink to 512 for generation.')+box('The cost of medium inputs',tab(['Setting','Mean first text','Mean full time','Right code','Exact reply'],modes.map(k=>[k,k==='compact'?'Switch at 3,072':tag(k),n(d[k].mid_s,2)+' s',n(d[k].mid_wall_s,2)+' s',d[k].correct+' / 16',d[k].exact+' / 16'])),'Means cover the ten inputs from 1,024 through 3,071 tokens. The accuracy columns include all 16 messages, including shorter and longer cases.');
+}
+function follow(){
+const c=data.carry.result,f=data.fork,titles={'frozen-full':'Original conversation','frozen-small':'Same history on 4K','control-small':'Alternate history on 4K','source-lines':'Three signed lines only'};
+const mark=(a,b)=>a&&b?'<strong class="good">Both correct</strong>':a?'Sum only':b?'Site only':'<strong class="bad">Both missed</strong>';
+$('summary').innerHTML='<h2>Did the answer survive a change?</h2><p>'+data.findings.carry+'</p>';
+const tb=tab(['Initial read','Reused','Added','Peak tokens','Both switches','Records','New arithmetic'],['repeat131072','repeat4096'].map((k,i)=>{let r=c[k];return [k,i?'4,096':'131,072',fmt(r.update.cached),fmt(r.update.n),fmt(r.peak),r.switches===2?'Yes':'No',Object.values(r.facts).filter(Boolean).length+' / 4',mark(r.amended.sum,r.amended.largest)]}));
+const mark2=v=>mark(v.sum_ok,v.site_ok);
+const mat=tab(['Cold replay','Input tokens','4,096 → 512','Static 4,096'],Object.entries(titles).map(([k,label])=>[k,label,fmt(f[k].compact.tokens),mark2(f[k].compact),mark2(f[k].static4)]));
+$('content').innerHTML=box('A second large read in the same chat',tb,'The amendment replaces TULIP-528 with FROST-982 at Linden Ridge. The revised total is 2,659. Both prefixes receive the same extension. The four record checks cover original codes, bridge identity, new codes and history.')+
+box('Replaying the original arithmetic request','<p>'+data.findings.fork+'</p>'+mat+'<div id="forkAnswers"></div>','The answer is 2,205 and Hawthorn Pier. Each replay reads a complete conversation from an empty slot. The original study generated its own earlier answers and reused the cached prefix. These checks have separate scores.');
+for(const [k,label] of Object.entries(titles)){
+  const det=document.createElement('details'),title=document.createElement('summary');title.textContent=label;det.appendChild(title);
+  for(const a of ['compact','static4']){let h=document.createElement('strong'),txt=document.createElement('pre');h.textContent=names[a];txt.textContent=f[k][a].text;det.append(h,txt)}
+  $('forkAnswers').appendChild(det);
+}
+}
+function select(key){
+document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===key)));
+if(key==='screen')screen();else if(key==='size')sizes();else if(key==='follow')follow();else archive(key);
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>select(b.dataset.view));select('A');
+</script></body></html>

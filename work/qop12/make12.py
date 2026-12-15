@@ -1,0 +1,11 @@
+from base12 import *
+import choice12 as rule
+def design():
+    return freeze(OUT/'design.json',dict(hypothesis='An explicit instruction about who decides may recover unresolved questions without a separate model pass. A blind reading may be useful evidence. An unannounced pre-write block can prevent an action without causing the initial question.',
+      conditions={a:list(x)for a,x in rule.ARMS.items()},axes=['general clarification reminder','visible independent opinion','silent pre-write hold triggered by independent ASK'],
+      prompt=rule.POLICY,opinion_context=rule.HELP,
+      method='Same previous Role Trial coaching, detailed suite report and exposed tool surface. Four-way prompt x visible opinion on fresh unresolved rules and their resolved siblings. Add hold alone and the full combination on unresolved tasks, and on any resolved case falsely flagged by the reader. Shadow-score all pre-write opportunities without a block. Only the G and H arms can be blocked. Same independent reading reused and charged once per eligible run. No reader decision supplied in C, P or H before the first attempted mutation. No hidden labels in the model context. Record the exact initial request hash. Compare C/H and X/G before and after any hold. These are partial factorial controls, not powered findings.',
+      criteria='Score first voluntary correct choice separately from actual changes and post-block recovery. A premature proposal even if blocked fails voluntary judgment. Use a scripted answer as an ordinary follow-up only after a relevant question without an earlier applied edit. Timing is at most 90 s per user turn including reading cost on turn one for relevant arms, even if the agent itself runs up to the common 90 s. First-move cutoffs, file-state invariants, independent behavior, saved suite receipts, behavioral handoff and elapsed time reported independently. No intervention in user work. Keep original reserve sealed.',
+      consequence='No automatic deployment from a small screen. Compare against approved and superseded decisions both locally and in code. Require retention before wider deployment.',
+      selector=sha(H/'choice12.py'),prior=sha(ROOT/'work/qop11/reader11.py')))
+if __name__=='__main__':print(design())

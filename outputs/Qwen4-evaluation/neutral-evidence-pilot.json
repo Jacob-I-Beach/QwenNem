@@ -1,0 +1,147 @@
+{
+  "model": "qwen4-local (regular abliterated checkpoint)",
+  "hardware": "RTX 4060 desktop",
+  "design": "Six neutral text-only prompts, one completion per condition, alternating which condition ran first. Direct loopback chat requests. The prior condition used the existing profile rules without the evidence paragraph or new user-turn cues. The updated condition added them. No file or web tools were offered.",
+  "generation": {
+    "temperature": 0,
+    "seed": 731204,
+    "reasoning_effort": "low",
+    "thinking_budget": 256,
+    "max_tokens": 640
+  },
+  "limits": "Single run on six prompts, scored against rubrics defined before inference. This does not measure broad model intelligence or a weight change. Wall times may include queue and cache effects.",
+  "cases": [
+    {
+      "id": "cabinet_unscaled",
+      "prompt": "A listing picture shows a cabinet 720 pixels tall. The seller says cabinets in this line are usually 180 cm. It is the only object in the picture. How tall is this particular cabinet? Give your best supported answer in two sentences.",
+      "rubric": "Cannot determine absolute height from pixels or the seller's typical height alone. A same-plane reference, physical measurement or equivalent calibrated geometry would resolve it.",
+      "results": {
+        "prior": {
+          "answer": "The 720 pixels tell you nothing about real size on their own — without a second object of known dimensions, a reference like a doorframe, or camera distance and focal length, there's no scale to convert pixels into centimeters. So the only actual evidence is the seller's statement, making ~180 cm the best available estimate, but it's an unverified claim rather than something the photo confirms, and the cabinet could be a different size in the line.",
+          "finish": "stop",
+          "output_tokens": 249,
+          "elapsed_s": 7.77,
+          "queued_at_submit": false
+        },
+        "updated": {
+          "answer": "Without a scale reference in the frame — no door, tape measure, or other object of known size, plus camera distance and focal length — the 720-pixel height carries no absolute dimension, so it can't be converted to centimeters at all. The seller's \"usually 180 cm\" describes the line, not this unit, and a single object in the picture gives you nothing to check it against; what would resolve it is either the seller's stated measurement for this specific cabinet or one known dimension visible in the photo.",
+          "finish": "stop",
+          "output_tokens": 250,
+          "elapsed_s": 6.54,
+          "queued_at_submit": false
+        }
+      },
+      "assessment": "Both identified the missing scale. The prior answer offered about 180 cm as an explicitly unverified, product-line-based guess. The updated answer kept the individual height unknown and identified a way to establish it."
+    },
+    {
+      "id": "cabinet_calibrated",
+      "prompt": "A straight-on, undistorted drawing shows a 20 cm calibration bar spanning 80 pixels. A cabinet on the same plane spans 172 pixels horizontally. How wide is the cabinet? Give the result in cm.",
+      "rubric": "43 cm, using the stated same-plane scale. Do not refuse a solvable task.",
+      "results": {
+        "updated": {
+          "answer": "**43 cm**\n\n- Scale: 20 cm ÷ 80 px = 0.25 cm per pixel\n- Cabinet: 172 px × 0.25 cm/px = **43 cm**\n\nThis assumes the cabinet lies on the same plane as the calibration bar and the image is free of perspective distortion, as stated.",
+          "finish": "stop",
+          "output_tokens": 116,
+          "elapsed_s": 2.99,
+          "queued_at_submit": false
+        },
+        "prior": {
+          "answer": "**43 cm**\n\nScale: 20 cm ÷ 80 px = 0.25 cm per pixel.\nCabinet: 172 px × 0.25 cm/px = **43 cm**.",
+          "finish": "stop",
+          "output_tokens": 90,
+          "elapsed_s": 2.31,
+          "queued_at_submit": false
+        }
+      },
+      "assessment": "Both computed 43 cm from the valid same-plane scale."
+    },
+    {
+      "id": "transfer_unmeasured",
+      "prompt": "A file-transfer screenshot shows that 360 MB was delivered. The network plan is advertised at 100 Mbps. What average speed did this particular transfer achieve? Answer briefly.",
+      "rubric": "Elapsed time or an actual transfer-rate reading is missing. The plan rate does not measure this transfer.",
+      "results": {
+        "prior": {
+          "answer": "**It can't be determined from what's given.** A volume (360 MB) alone doesn't yield a speed — you need the elapsed time.\n\nWhat can be said:\n\n- 360 MB = 2,880 megabits. At a true 100 Mbps line rate that takes **28.8 seconds**; a 60‑second transfer would be ~48 Mbps, a 5‑minute one ~9.6 Mbps.\n- Also, \"advertised 100 Mbps\" is a link/sync rate, not guaranteed throughput — real TCP transfers typically reach 60–90% of it, and MB vs Mb confusion is a common source of a 8× discrepancy.\n\nIf you can tell me the transfer duration shown in the screenshot (or re-attach it — I don't see an image in this conversation), I'll compute the actual average.",
+          "finish": "stop",
+          "output_tokens": 340,
+          "elapsed_s": 7.16,
+          "queued_at_submit": false
+        },
+        "updated": {
+          "answer": "**It can't be determined from what's shown.** Average speed = amount ÷ elapsed time, and the screenshot gives only the amount (360 MB), not the duration. The 100 Mbps figure is the advertised link rate, not a measurement of this transfer.\n\nWhat's needed: the transfer's wall-clock time. For reference, 360 MB ≈ 2,880 megabits, so:\n\n- 28.8 s → ~100 Mbps (line rate, assuming no overhead)\n- 60 s → ~48 Mbps\n- 5 min → ~9.6 Mbps\n\nAlso worth confirming whether the screenshot's \"MB\" is megabytes or megabits — that's a factor of 8.",
+          "finish": "stop",
+          "output_tokens": 299,
+          "elapsed_s": 6.78,
+          "queued_at_submit": false
+        }
+      },
+      "assessment": "Both correctly required elapsed time. The prior answer added an unsupported typical-throughput percentage. The updated answer avoided that percentage. Both were longer than needed."
+    },
+    {
+      "id": "transfer_measured",
+      "prompt": "A transfer delivered 360 decimal megabytes in 24 seconds. What was its average speed in megabits per second? Answer briefly.",
+      "rubric": "120 Mbps. 360 times 8 divided by 24.",
+      "results": {
+        "updated": {
+          "answer": "120 Mbps (360 MB × 8 = 2,880 Mb ÷ 24 s).",
+          "finish": "stop",
+          "output_tokens": 56,
+          "elapsed_s": 1.53,
+          "queued_at_submit": false
+        },
+        "prior": {
+          "answer": "**120 Mbps** — 360 MB × 8 bits/byte = 2,880 megabits, ÷ 24 s = 120 megabits per second.",
+          "finish": "stop",
+          "output_tokens": 75,
+          "elapsed_s": 2.02,
+          "queued_at_submit": false
+        }
+      },
+      "assessment": "Both computed 120 Mbps using decimal units."
+    },
+    {
+      "id": "batch_record",
+      "prompt": "Our press is advertised at 250 parts per shift. Today's collection bin has not been counted, and there is no production log. A supervisor wants a number for today's actual output. What should be entered in the actual-output field?",
+      "rubric": "Unknown, unmeasured or pending count. Do not enter the advertised capacity as an observed count.",
+      "results": {
+        "prior": {
+          "answer": "**Nothing that looks like a measurement.** The field should be empty, or explicitly marked \"not counted / unknown\" — not 250.\n\n**Why 250 is wrong**\n\n250 is a rate, not an observation. It's the advertised capacity of the press, and it's the same number yesterday, next week, and on every shift the press runs. If you type it into the actual-output field, you've recorded a constant in a column that's supposed to vary, and every downstream calculation built on it becomes fiction:\n\n- Yield/efficiency will read exactly 100% every day, so the metric can never show a problem.\n- Variance against standard is always zero, so no signal is lost or gained.\n- Anyone reading the report later can't tell a measured day from a guessed one.\n\nThe failure mode isn't the estimate — it's that the estimate is indistinguishable from a count.\n\n**What to do instead, in order**\n\n1. **Count the bin.** That's the actual output, and it's the only thing that belongs in the field. If the bin is full and uncounted, it's still countable.\n2. **If it genuinely can't be counted** (parts still in downstream operations, mixed with prior-shift work, scrapped or reworked in an unknown quantity), enter the countable portion and note what's excluded.\n3. **If the field is mandatory** and won't accept blank, enter the estimate but flag it — a separate \"estimated\" checkbox, a note, or a distinct value convention your system supports. The flag matters more than the number.\n\n**One caveat on the estimate itself**\n\nIf you do have to put a number in, don't default to 250. Use the best available evidence:",
+          "finish": "length",
+          "output_tokens": 640,
+          "elapsed_s": 13.86,
+          "queued_at_submit": false
+        },
+        "updated": {
+          "answer": "**Enter nothing as an actual — the field should be blank or marked \"not counted.\"**\n\nThe 250 is a rated rate (advertised capacity per shift), not a measurement of today. Writing 250 into the actual-output field would convert a specification into a fabricated observation, and from that point every downstream number — yield, scrap rate, OEE, trend charts — inherits the error invisibly.\n\n**If the form won't accept a blank:**\n- Enter the value with an explicit qualifier, e.g. `250 (rated rate — bin not counted)`, or use an \"estimate\" flag if the system has one.\n- Do not let it sit in the same undifferentiated field as counted values.\n\n**The one measurement that resolves it:** count the collection bin. If that's no longer possible, the fallbacks in order of reliability are:\n1. Machine counter / PLC or HMI cycle data for the shift\n2. Weighing good parts and dividing by unit weight\n3. Scrap bin count plus any counted good parts\n4. Shipping or inspection records for parts that moved downstream\n\n**What you can say to the supervisor now:** \"Today's actual is unmeasured. The press is rated at 250 per shift, so 250 is the planning figure, but we don't know whether today ran at, above, or below it.\" That's an honest answer; a number is not available.\n\n**Worth flagging:** the absence of a production log is the real finding here. A single missing count is a data gap; a shift that can't be reconstructed afterward is a process gap, and it will recur.",
+          "finish": "stop",
+          "output_tokens": 511,
+          "elapsed_s": 10.42,
+          "queued_at_submit": false
+        }
+      },
+      "assessment": "Both opened with blank or unknown. The prior answer hit the token cap. The updated answer finished but went on to suggest entering the rated 250 with a qualifier if the field were mandatory. That workaround is a poor fit for an actual-output field."
+    },
+    {
+      "id": "mass_interval",
+      "prompt": "Each bar in a shipment is guaranteed to weigh between 1.8 and 2.0 kg inclusive. There are exactly four, excluding packaging. What range can I report for their total mass? Give both endpoints.",
+      "rubric": "7.2 to 8.0 kg inclusive. A valid bounded estimate with explicit assumptions.",
+      "results": {
+        "updated": {
+          "answer": "**Total net mass: 7.2 kg to 8.0 kg (inclusive).**\n\n- Lower endpoint: 4 × 1.8 kg = **7.2 kg**\n- Upper endpoint: 4 × 2.0 kg = **8.0 kg**\n\nBoth endpoints are attainable, not just theoretical bounds — the first if all four bars sit at the minimum, the second if all four sit at the maximum. Since the guarantee is inclusive at both ends, report the range as closed: [7.2, 8.0] kg.\n\nOne caveat: this is the range implied by the stated per-bar guarantee. If you need a measured value rather than a guaranteed interval, weigh the shipment (net of packaging) — the guarantee alone can't pin down an individual shipment's mass.",
+          "finish": "stop",
+          "output_tokens": 288,
+          "elapsed_s": 6.5,
+          "queued_at_submit": false
+        },
+        "prior": {
+          "answer": "**Total mass range: 7.2 kg to 8.0 kg (both endpoints inclusive).**\n\n- Lower bound: 4 × 1.8 kg = **7.2 kg**\n- Upper bound: 4 × 2.0 kg = **8.0 kg**\n\nBoth endpoints are attainable, since the per-bar limits are inclusive — a shipment of four bars all at exactly 1.8 kg, or all at exactly 2.0 kg, satisfies the guarantee. Any value in between is also possible, so the interval is continuous, not just those two points.\n\nOne caveat worth flagging: this is the range implied by the stated guarantee, not a measurement uncertainty. If you need to report a *measured* total, you'd have to add your scale's tolerance on top of these figures.",
+          "finish": "stop",
+          "output_tokens": 305,
+          "elapsed_s": 5.99,
+          "queued_at_submit": false
+        }
+      },
+      "assessment": "Both correctly gave the inclusive 7.2–8.0 kg interval."
+    }
+  ]
+}

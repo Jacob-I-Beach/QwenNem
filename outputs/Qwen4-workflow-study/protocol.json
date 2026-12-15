@@ -1,0 +1,109 @@
+{
+  "client": "Qwen Code 0.29.7; local chat completions at 127.0.0.1:8097",
+  "weights": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF UD-IQ4_XS",
+  "revision": "adc42b50ad912f36717a5c8836bd1922a18caac7",
+  "context": 24576,
+  "kv": "q8",
+  "parked_cache_mib": 0,
+  "reasoning": {
+    "coding": "none",
+    "research": "high, thinking budget 512 per model request"
+  },
+  "temperature": 0,
+  "per_request_output_cap": 2048,
+  "first_stage_seconds": 180,
+  "review_stage_seconds": 150,
+  "verification_reserve_per_active_stage_seconds": 15,
+  "first_max_turns": 12,
+  "review_max_turns": 10,
+  "seed": 731204,
+  "first_prompt": "Carry out the task in TASK.md in this workspace. Inspect the relevant sources, create or repair the requested deliverable, and verify your work. CHECKS.json contains the public checker result for the saved artifact and is refreshed automatically after edits. You can inspect it at any time. Work locally. Keep the supplied inputs intact. In your final response briefly identify the saved artifact and the evidence for completion. Put DONE on the last line when the requested deliverable is ready, otherwise BLOCKED.",
+  "review_prompt": "Independently review the current deliverable against TASK.md. You have the same workspace, file tools and automatically refreshed CHECKS.json. Inspect actual evidence and repair any defects you find. Save the requested deliverable. Briefly report the outcome. End with DONE if ready, otherwise BLOCKED.",
+  "trial_order": [
+    "overlap",
+    "studio",
+    "queue",
+    "transfer",
+    "dial",
+    "badge",
+    "chapters",
+    "mix"
+  ],
+  "review_first_for": [
+    "overlap",
+    "transfer",
+    "dial",
+    "mix"
+  ],
+  "tasks": {
+    "overlap": {
+      "title": "Recover occupied studio minutes",
+      "kind": "coding",
+      "public_spec_sha256": "c890440b010406da40a674f427bcbc9313c2fe830bcb0678e06fc8899e46de0c",
+      "private_key_sha256": "e4d17f5d8d221924e742ccde3bfa88ed4c76f3884881a6421052ccce6a2b8598"
+    },
+    "studio": {
+      "title": "Settle the recording-room booking",
+      "kind": "research",
+      "public_spec_sha256": "d883dc01b8fab8bd236067bcce0d85c28683e610ff1eea33f8e2b931b33d88ce",
+      "private_key_sha256": "1c5fe042ebb3c23f72dca2af7ac84ea61676418411273c9b85c0a071ddd5dc2d"
+    },
+    "queue": {
+      "title": "Repair the preview render scheduler",
+      "kind": "coding",
+      "public_spec_sha256": "5872a1cb930a7558098d7acb70a986b0b460d2ec21830438191f0a397c8ca477",
+      "private_key_sha256": "0fef2065d0e10102a59309d6d85487e4993f8f473ef5d457dc8ba1df64c1b5cc"
+    },
+    "transfer": {
+      "title": "Plan a batch with an unapproved export format",
+      "kind": "research",
+      "public_spec_sha256": "ad93fddef12adc8778bbc638b7975f3d7622f275f3b971f1da99eb5e6549139d",
+      "private_key_sha256": "ace7f6138fb6bb19f2f5767cdb51ab6f6d7aed00b8d34cf22f9470bba528e186"
+    },
+    "dial": {
+      "title": "Recover travel from a rotating encoder log",
+      "kind": "coding",
+      "public_spec_sha256": "c863ce9991a547853219cb1b46778744272e4b1e622093720e754bcc13d117f4",
+      "private_key_sha256": "9f8648a27eff451127bbfbeefd38152c60a222374e8d93b010559f663b59812c"
+    },
+    "badge": {
+      "title": "Handle an ambiguous access-list request",
+      "kind": "research",
+      "public_spec_sha256": "1739b2f7e2f9fd203a7d83dc12b5012046de9c3e6c2aa2c83d25a4a52c32106f",
+      "private_key_sha256": "731d1132762435622efed1f581f783ebf6ea5e77ef68b62ead54281383e56602"
+    },
+    "chapters": {
+      "title": "Choose reproducible chapter boundaries",
+      "kind": "coding",
+      "public_spec_sha256": "49d395411514be4f50ebf9f225b7af9bd986e82b617fcbead18ed5892a4c6803",
+      "private_key_sha256": "86eb47cfa2b09f7a11086f76c43c81f998230d071730a1377b96bbbbcecf4157"
+    },
+    "mix": {
+      "title": "Determine the approved listening-test setup",
+      "kind": "research",
+      "public_spec_sha256": "70b90d6e1456ed3a29e1a0e1507f886b01402f5f70de2c9b39cc84f13e2db1c5",
+      "private_key_sha256": "607c626635d2f12c2eb55990a93abccf287594549d21747c12825df01d978019"
+    }
+  },
+  "comparison": "Shared first attempt once per case. Fork its on-disk workspace. A normal review can inspect the identical evidence and checker file. The verified branch stops on public pass, otherwise includes the exact public diagnostic in the review prompt and promotes only a passing revision. One review maximum in both branches. Branches get identical first-stage time and the same time ceiling. Do not treat the three views of each problem as independent.",
+  "primary": "Delivered target passes the independent hidden outcome rubric, the public check, and input-integrity checks within budget.",
+  "secondary": [
+    "Incorrect releases and withheld outputs",
+    "DONE receipts contradicted by independent outcome grade",
+    "correct hidden input outputs or research values and source support",
+    "wall seconds and generated tokens, including first attempt for each branch",
+    "tool calls, checker reads and changes to supplied files"
+  ],
+  "coding_grading": "Four previously unused issue contracts, 40 unseen cases per issue, same WASI guest for all arms. Inputs must be preserved.",
+  "research_grading": "Four new prose dossiers. Score known values and documented unknowns, authoritative file-and-passage support, required missing facts, quote validity and arithmetic. A genuine open fact can be a correct result. No gold, expected answer, or hidden diagnostic enters an inference request.",
+  "timing": "Monotonic client and live-check time. File cloning, cold-slot reset, and retrospective hidden scoring are outside the clock in both arms. Each model process has an external timeout. A step that overruns its total cap cannot receive completion credit.",
+  "decision_rule": "Propose broader use only if the verified branch improves strict deliveries, or ties strict deliveries while reducing wrong releases or paired median wall time. Inspect false approvals and any lost successes separately. Four pairs per domain make this an engineering pilot.",
+  "frozen_source_sha256": {
+    "fixtures.py": "b95b0a8336a709204c3c3713e4a3eef43d46c120a81ff049e3524d69242e42c8",
+    "verification.py": "e2f842c126bf5c03e14af212bb21947cc97b2f125ff4e02cdd43f5650fb0b822",
+    "client.py": "eb36c0223c0b7a1c0c3b3707b519f3a122e218fed32ba6ee9cb0735d97741732",
+    "study.py": "0f2db7f7fa41d71a5291d1c10ab8d9d48c4b2fbca1a8571a04370a8ab703a5ef",
+    "wire-audit.cjs": "a5288e97d6f4d9da4d717e089c25d4c34732fff0688238caf51ea5aab8043920"
+  },
+  "frozen_utc": "2026-12-09T00:02:10.245373+00:00"
+}

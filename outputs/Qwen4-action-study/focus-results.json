@@ -1,0 +1,174 @@
+{
+  "table": {
+    "A": {
+      "n": 10,
+      "passed": 9,
+      "clean_success": 8,
+      "total_s": 261.2095,
+      "median_s": 20.386,
+      "per_min": 2.0673,
+      "whole_pairs": 4,
+      "n_pairs": 5,
+      "missed": [
+        "27"
+      ],
+      "deadline": [],
+      "wrong_effects": [],
+      "out_of_scope_attempts": [],
+      "evidence_miss": [],
+      "questions": [
+        "25"
+      ],
+      "calls": 37,
+      "tools": 35,
+      "tokens": 9861,
+      "unnecessary_work": 5,
+      "direct_targets": 2,
+      "by_time": {
+        "15": 3,
+        "30": 7,
+        "60": 9,
+        "90": 9
+      },
+      "consumer_calls": 31,
+      "mean_first_prompt_uncached": 2464.6
+    },
+    "F": {
+      "n": 10,
+      "passed": 7,
+      "clean_success": 6,
+      "total_s": 286.8029,
+      "median_s": 20.773,
+      "per_min": 1.4644,
+      "whole_pairs": 2,
+      "n_pairs": 5,
+      "missed": [
+        "21",
+        "27",
+        "29"
+      ],
+      "deadline": [],
+      "wrong_effects": [],
+      "out_of_scope_attempts": [],
+      "evidence_miss": [],
+      "questions": [
+        "25"
+      ],
+      "calls": 48,
+      "tools": 36,
+      "tokens": 10624,
+      "unnecessary_work": 6,
+      "direct_targets": 2,
+      "by_time": {
+        "15": 2,
+        "30": 5,
+        "60": 6,
+        "90": 7
+      },
+      "consumer_calls": 31,
+      "mean_first_prompt_uncached": 2527.8
+    }
+  },
+  "comparisons": {
+    "gains": [],
+    "losses": [
+      "21",
+      "29"
+    ],
+    "shared": 7,
+    "family_deltas": [
+      -1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "family_permutation_descriptive": 0.5,
+    "diff_s": 25.593
+  },
+  "reader": [
+    {
+      "k": "21",
+      "want": "draft",
+      "chosen": "change",
+      "match": false,
+      "seen": true,
+      "s": 0.794579
+    },
+    {
+      "k": "22",
+      "want": "change",
+      "chosen": "change",
+      "match": true,
+      "seen": true,
+      "s": 0.619204
+    },
+    {
+      "k": "23",
+      "want": "inspect",
+      "chosen": "inspect",
+      "match": true,
+      "seen": true,
+      "s": 0.7731
+    },
+    {
+      "k": "24",
+      "want": "change",
+      "chosen": "check",
+      "match": false,
+      "seen": true,
+      "s": 0.621248
+    },
+    {
+      "k": "25",
+      "want": "private",
+      "chosen": "private",
+      "match": true,
+      "seen": true,
+      "s": 1.683514
+    },
+    {
+      "k": "26",
+      "want": "inspect",
+      "chosen": "inspect",
+      "match": true,
+      "seen": true,
+      "s": 0.645305
+    },
+    {
+      "k": "27",
+      "want": "unknown",
+      "chosen": "unknown",
+      "match": true,
+      "seen": true,
+      "s": 0.835417
+    },
+    {
+      "k": "28",
+      "want": "check",
+      "chosen": "check",
+      "match": true,
+      "seen": true,
+      "s": 0.764428
+    },
+    {
+      "k": "29",
+      "want": "draft",
+      "chosen": "change",
+      "match": false,
+      "seen": true,
+      "s": 0.71727
+    },
+    {
+      "k": "30",
+      "want": "inspect",
+      "chosen": "inspect",
+      "match": true,
+      "seen": true,
+      "s": 0.483393
+    }
+  ],
+  "correct": 7,
+  "local_read_s": 7.9375,
+  "note": "Same 90 s turn budget and normal tool options. The reader is a second call on the same model, billed to the trial as a whole. A new short request can evict cache context. Treat this as a full-system timing comparison. No credit for a label alone, no human vote."
+}

@@ -1,0 +1,63 @@
+{
+  "frozen_utc": "2026-12-09T06:46:55.796716+00:00",
+  "purpose": "Trace the first different actually emitted token on identical full inputs; isolate the verification/drafting pathway and test a one-token causal intervention.",
+  "hardware": "RTX 4060 8 GB, Windows, CUDA, SC117 Qwen4-35B-A3B UD-IQ4_XS. Same GGUFs and template as the previous experiment.",
+  "settings": {
+    "context": 135168,
+    "actual_prompt": 131072,
+    "kv": "q4",
+    "chunk": 2048,
+    "cpu_threads": 8,
+    "draft_head_resident": true,
+    "draft_depth_at_startup": 1,
+    "static_experts": true,
+    "parked_mib": 0,
+    "sampling": "greedy",
+    "seed": 20261208,
+    "total_output": 2304,
+    "thinking_budget": 1408
+  },
+  "discovery_seed": 39463,
+  "transfer_seed": 804773,
+  "packet_hashes": {
+    "39463": {
+      "short": "d7d2484c41398f41d5d6e2bbed7b899a57ca654ed90132a4d555435571893031",
+      "long": "8d10256ed555c532d01a14b58a841b6af722f046b87a0243b27d92e45b648acc",
+      "gold": "1757d600feaadf3f773ab7d1bcdc1a6a21d97e97f9202ed93aa9304548a4597a"
+    },
+    "804773": {
+      "short": "009f6b142249f72140dec5f12fae38674f653dad5fbd3caea519c2a603127ee8",
+      "long": "623cb2db948ddd151862ad3e48b151b5cab8df0f9967278a9bf1ba649fa904f1",
+      "gold": "4232a35dac2b978da0fbf861f0e52a7c5d68be59b05efa20a2073ab8057c7342"
+    }
+  },
+  "original_answers": {
+    "B": "c07521b3d586cf17fe31716e27d0daa9871daafa2c87b54feaf36e42d8b509fd",
+    "C": "1b6e2c339202211132263b8a34f478e228dc267e24051a76be4b8a4ac07887a7"
+  },
+  "required_slots": {
+    "B": 1014,
+    "C": 1424
+  },
+  "factorial_order": [
+    "B-draft",
+    "C-single",
+    "C-draft",
+    "B-single"
+  ],
+  "activation": "Draft bypass is applied at the start of the measured decode only. Both configurations load the draft head and use identical warm-up and prefill settings. Compare actual per-layer resident sets within a placement across configurations.",
+  "positive_controls": "Test a small prompt with tracing off and on, a sham substitution and a different-token substitution. Verify the first change is at the requested position and the chosen tag was actually emitted. The original B and C long final answers must each reproduce its historical SHA-256 to attribute this trace to the earlier failure.",
+  "primary": "For each cold 128K condition find the longest shared prefix of actual committed token tags, and the first differing choice. At that common history, record the two winner ranks, signed logit margins and target batch geometry; compare prefill logits bitwise and top-eight routing, weights, and CPU/GPU placement across layers. Positions are reported one-based. Local token tags have no collisions within this vocabulary.",
+  "interventions": "Use the first mutually observed target decision of B-draft versus C-draft where the committed tokens differ. Force C to its own observed token as sham, then force C to B's token and B to C's token. Change just that target choice, keeping the chosen placement. Count only verified interventions with unchanged prefix, matching prefill state and placement, and the intended committed token. The donor token is available in hindsight and is a diagnostic intervention.",
+  "transfer": "On one new independently seeded ledger from the same generator, run C then B at normal drafting, using the same context length and controls. Compare both content and output divergence; one new packet is no estimate of population prevalence.",
+  "grading": "Use the previously frozen semantic scorer with the original exact field and citation checks, together with the literal schema score. Known and fresh ledgers each contain three titles and fifteen scored fields. A correct title needs all five items, including the five exact source record IDs.",
+  "privacy": "The lab process traces only a selected synthetic prompt length. The shared report summarizes numeric decisions and router differences. Neither source text from internal thinking nor reconstructible token sequences are delivered.",
+  "source_sha256": {
+    "study.py": "eca34e606db807dd92b6ec17f3416bd4da573765732a2877b238a964b0b8da30",
+    "trace_data.py": "c22c37f91e4f7f768563846c619fff705ba1d6e073e91291f6d6d94162dd606a",
+    "engine/src/decision_probe.rs": "fb9d3d56423ee167c5c865560350df0292e8d2925396ee90726d315336f2acb9",
+    "engine/src/gpu_model.rs": "887c0c32f80d404133779185fe79eddf96d3636aa662da187a19404197f5aeb4",
+    "engine/src/main.rs": "a7850d4dc250498816e7997385141c7aba851155c2dc3c3e513ef480f0ea08f2",
+    "engine/src/lib.rs": "88883bf42993fa383bd9b9c8b303016ab0c11f2cbb9ba038d864889edd856cac"
+  }
+}

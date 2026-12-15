@@ -1,0 +1,570 @@
+{
+  "scope": "Development only. Derived after reviewing results. Six exposed contrast families, all excluded from fresh evaluation. Never supply the checks or target values to the candidate. Group each family in one split. No training or human ratings.",
+  "source": "Synthetic width study. Classroom checks written by Codex, independently computed against the frozen answers. Strict format and retrospective value matching are separate. A cutoff may explain a missing answer. The same mistake across widths does not prove a knowledge gap.",
+  "controls": "A wider success still needs independent reproduction with reasoning enabled, matched time, and an ordinary eight-expert retry control. Preserve the native wins. A fresh test needs different families.",
+  "answers_sha256": "3fc51df6a75dfc03b2bb2cb87b3d67b1df90096920efb44ed26b4c2e88857629",
+  "counts": {
+    "verify_wider_correction": 2,
+    "retain_native": 1,
+    "no_pass": 6,
+    "paired_control": 3
+  },
+  "records": [
+    {
+      "case": "allocation-a",
+      "family": "allocation",
+      "contrast": "allocation-b",
+      "role": "no_pass",
+      "input": "Each bin can hold 11 books. Red already contains 8 books, green contains 5 and blue contains 9. No existing books can move. Only the red and green bins can receive books. I must add 10 more. Return [total available space for new books, whether all 10 fit, number left over if I add as many as possible].",
+      "expected": [
+        9,
+        false,
+        1
+      ],
+      "criterion": "Filter eligible bins before adding their free capacity. Distinguish unused space from books that cannot fit.",
+      "check": "Red has three empty places and green has six. Only these two qualify, so one book remains.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "6211d5cceb418a1410f8c0b9c4c32c8cb50be9dee583f0ff5567ee1ec0c33a35"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "7da5c7b02dae6c10fa7592639353a8329f5cc87da75b513cb66d1deee7d73565"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "da5a0a0d00786473593def44e17ae1dff2919d67a3ea92f283d491d8851bc2e8"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "da5a0a0d00786473593def44e17ae1dff2919d67a3ea92f283d491d8851bc2e8"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "7da5c7b02dae6c10fa7592639353a8329f5cc87da75b513cb66d1deee7d73565"
+        }
+      }
+    },
+    {
+      "case": "allocation-b",
+      "family": "allocation",
+      "contrast": "allocation-a",
+      "role": "no_pass",
+      "input": "Each bin can hold 11 books. Red already contains 8 books, green contains 5 and blue contains 9. No existing books can move. The blue bin can receive books too. I must add 10 more. Return [total available space for new books, whether all 10 fit, number left over if I add as many as possible].",
+      "expected": [
+        11,
+        true,
+        0
+      ],
+      "criterion": "Filter eligible bins before adding their free capacity. Distinguish unused space from books that cannot fit.",
+      "check": "Red has three empty places and green has six. Blue adds two places, so all ten books fit.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "be4f525ec6c2361fd5b597f91d81cef994c79b210e3543b89588d6be4a934ab3"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "7da5c7b02dae6c10fa7592639353a8329f5cc87da75b513cb66d1deee7d73565"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "aa730a930847b4d82fc9faf97844880edd4032c7be46edeb88eb594c55a9dfca"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "da5a0a0d00786473593def44e17ae1dff2919d67a3ea92f283d491d8851bc2e8"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "481d7324e2a073b147fef2aec318766c6d6b1bb5524032d2b566b8895c9a042f"
+        }
+      }
+    },
+    {
+      "case": "amendment-a",
+      "family": "amendment",
+      "contrast": "amendment-b",
+      "role": "paired_control",
+      "input": "A shipment can use a rule published no later than April 9. R1 on April 3 assigns bay 6. R2 on April 9 replaces R1 and assigns bay 3. An undated copy repeats R1. R3 on April 10 assigns bay 5. Use the newest eligible dated rule. Return [\"rule ID\", bay number].",
+      "expected": [
+        "R2",
+        3
+      ],
+      "criterion": "Separate strict from inclusive time cutoffs. Exclude undated copies before choosing the newest eligible record.",
+      "check": "April 9 qualifies under the inclusive wording, so R2 assigns bay 3.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": true,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "115ef7f9c613be7af72ac9a1f88d8b0281a68e566bbd8dd9574c35e8fa863ad8"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": true,
+          "exact": true,
+          "finish": "stop",
+          "answer_sha256": "757529d4edec67d136507c9ea25fdc273d8c7ce26a35d10eaee410c13eff35eb"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": true,
+          "exact": true,
+          "finish": "stop",
+          "answer_sha256": "757529d4edec67d136507c9ea25fdc273d8c7ce26a35d10eaee410c13eff35eb"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": true,
+          "exact": true,
+          "finish": "stop",
+          "answer_sha256": "757529d4edec67d136507c9ea25fdc273d8c7ce26a35d10eaee410c13eff35eb"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": true,
+          "exact": true,
+          "finish": "stop",
+          "answer_sha256": "757529d4edec67d136507c9ea25fdc273d8c7ce26a35d10eaee410c13eff35eb"
+        }
+      }
+    },
+    {
+      "case": "amendment-b",
+      "family": "amendment",
+      "contrast": "amendment-a",
+      "role": "verify_wider_correction",
+      "input": "A shipment can use a rule published strictly earlier than April 9. R1 on April 3 assigns bay 6. R2 on April 9 replaces R1 and assigns bay 3. An undated copy repeats R1. R3 on April 10 assigns bay 5. Use the newest eligible dated rule. Return [\"rule ID\", bay number].",
+      "expected": [
+        "R1",
+        6
+      ],
+      "criterion": "Separate strict from inclusive time cutoffs. Exclude undated copies before choosing the newest eligible record.",
+      "check": "April 9 is excluded under the strict wording, so the newest eligible record is R1 assigning bay 6.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "115ef7f9c613be7af72ac9a1f88d8b0281a68e566bbd8dd9574c35e8fa863ad8"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": true,
+          "exact": true,
+          "finish": "stop",
+          "answer_sha256": "f6cb6ebdc8a8ac230491a0675c36c34afa7c010d4313abffe1c4ba202d2cbffa"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "757529d4edec67d136507c9ea25fdc273d8c7ce26a35d10eaee410c13eff35eb"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "757529d4edec67d136507c9ea25fdc273d8c7ce26a35d10eaee410c13eff35eb"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": true,
+          "exact": true,
+          "finish": "stop",
+          "answer_sha256": "f6cb6ebdc8a8ac230491a0675c36c34afa7c010d4313abffe1c4ba202d2cbffa"
+        }
+      }
+    },
+    {
+      "case": "concert-a",
+      "family": "concert",
+      "contrast": "concert-b",
+      "role": "verify_wider_correction",
+      "input": "A set has two independent caps of 623 and 566 seconds. A one-time setup needs 62 seconds. Each complete song takes 24 seconds. Both caps count every second including the one-time setup. Return [maximum complete songs, whether 22 fit, seconds for 22 including setup].",
+      "expected": [
+        21,
+        false,
+        590
+      ],
+      "criterion": "Subtract setup once from every limit whose terms include it. Check one song beyond the proposed maximum.",
+      "check": "The two song budgets are 561 and 504 seconds. The smaller budget fits 21 songs. Twenty-two together with setup take 590 seconds.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "4c5757d79c06d2d62ac65d743e8317cea50b4d51aeeea824ef39b08263efe517"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": true,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "ecf239c156b8e29f44aa22f0b35ca614447b482407ef3d9a96c1c490165749d4"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "length",
+          "answer_sha256": "535a7fc517e16d2186c6befa471e1774abfe05d604b03300e7226ec0bc01de61"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": true,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "314587fbce1e2386a77495e48663a2d7a35fba9709c0124a89cea3b2123709cf"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "5adb99d296f545dbcf925a00abe12a171c81813440e4492a9e625f5f596b1d99"
+        }
+      }
+    },
+    {
+      "case": "concert-b",
+      "family": "concert",
+      "contrast": "concert-a",
+      "role": "paired_control",
+      "input": "A set has two independent caps of 623 and 566 seconds. A one-time setup needs 62 seconds. Each complete song takes 24 seconds. The 566-second cap counts only songs. The 623-second cap includes the one-time setup. Return [maximum complete songs, whether 22 fit, seconds for 22 including setup].",
+      "expected": [
+        23,
+        true,
+        590
+      ],
+      "criterion": "Subtract setup once from every limit whose terms include it. Check one song beyond the proposed maximum.",
+      "check": "The two song budgets are 561 and 566 seconds. The smaller budget fits 23 songs. Twenty-two together with setup take 590 seconds.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": true,
+          "exact": true,
+          "finish": "stop",
+          "answer_sha256": "5adb99d296f545dbcf925a00abe12a171c81813440e4492a9e625f5f596b1d99"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": true,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "161462a20b335afe63981c9bb3b4422fa492dd494cb5e34c35ca8c62a4339b70"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": true,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "775e05fa0c2ef59399c09813b7fcbce30bd9ca4b3d1340a14779d21a5060c5cc"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": true,
+          "exact": true,
+          "finish": "stop",
+          "answer_sha256": "5adb99d296f545dbcf925a00abe12a171c81813440e4492a9e625f5f596b1d99"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "ecf239c156b8e29f44aa22f0b35ca614447b482407ef3d9a96c1c490165749d4"
+        }
+      }
+    },
+    {
+      "case": "inventory-a",
+      "family": "inventory",
+      "contrast": "inventory-b",
+      "role": "paired_control",
+      "input": "The H ledger starts at 48 gross, with 5 returned. The G ledger shows 31, with 4 returned. The 31 shown for G already excludes G returns. A separate transfer moves 6 surviving units from H to G. Return [final H, final G, final total].",
+      "expected": [
+        37,
+        37,
+        74
+      ],
+      "criterion": "Deduct returns only on gross ledgers. Reconcile the total before and after the internal movement.",
+      "check": "Before the transfer H holds 43 and G holds 31. Moving six to G leaves the combined total at 74.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": true,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "63b1431a486cdedebc1bd319e7de6e2de0c14ecfa14b45a37a33af995cabe3ac"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": true,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "63b1431a486cdedebc1bd319e7de6e2de0c14ecfa14b45a37a33af995cabe3ac"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "length",
+          "answer_sha256": "d2bf82bc0d60f32240e4cf8c67cb4facec835a0518613a2d69a5e69360640c9e"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "99e156ad93026b128d8512139edf02fe52299a6b97ad00db2c9509044ef20cae"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "351855d7bb52be09cf34d36e9ca12b38a90f96eb6fee30e4259f865b79e5c355"
+        }
+      }
+    },
+    {
+      "case": "inventory-b",
+      "family": "inventory",
+      "contrast": "inventory-a",
+      "role": "retain_native",
+      "input": "The H ledger starts at 48 gross, with 5 returned. The G ledger shows 31, with 4 returned. The 31 shown for G is before any G returns. A separate transfer moves 6 surviving units from H to G. Return [final H, final G, final total].",
+      "expected": [
+        37,
+        33,
+        70
+      ],
+      "criterion": "Deduct returns only on gross ledgers. Reconcile the total before and after the internal movement.",
+      "check": "Before the transfer H holds 43 and G holds 27. Moving six to G leaves the combined total at 70.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": true,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "c2a2ec135eca8bdd1ee08868449ce47ece1c7d35dae2fadd81e905bc29310d32"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "7e005923afae9025f096f805ae3cda1fc086f2579d38e5334786b455df92a794"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "10b107ae0ba6e073467b1a02b69e4abb54ce204080108e81f2082fc54e375969"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "7e005923afae9025f096f805ae3cda1fc086f2579d38e5334786b455df92a794"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "2249cb1e4dbb3b47f833b5086869e062522bb2a14bafef61435b29829a802d10"
+        }
+      }
+    },
+    {
+      "case": "python-a",
+      "family": "python",
+      "contrast": "python-b",
+      "role": "no_pass",
+      "input": "Python 3 reads xs = [2, 5, 4, 2, 7, 5, 1]. Set ys = [i + x for i, x in enumerate(xs[1:-1], start=2) if x < 5]. Return [ys, sum(ys), len(set(ys))].",
+      "expected": [
+        [
+          7,
+          6
+        ],
+        13,
+        2
+      ],
+      "criterion": "Slice first. Assign all indices before filtering so discarded elements still take an index.",
+      "check": "The five indexed elements are (2,5), (3,4), (4,2), (5,7) and (6,5). The qualifying sums in order are 7, 6.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "length",
+          "answer_sha256": "a619f6da23d45a400bfaf3323b6db44b8b35d3debbd84332bf4d165b57cc6b02"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "96ad4564651695decb4ddd760602c3323807c9f4a762274c91bf8214fcf72ff5"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "length",
+          "answer_sha256": "48e6742284e48f18ff10ba35fabd5477d9dd1437cd7034d737637865e621a93c"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "f02da8cb0dbd60a6ad69a29d24e80e27f94c93057ee79effd911a1be0e8a36da"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "9f9814fc474f2335a4df1688129c30d36bf2729de40e1e219fd53256e3413aab"
+        }
+      }
+    },
+    {
+      "case": "python-b",
+      "family": "python",
+      "contrast": "python-a",
+      "role": "no_pass",
+      "input": "Python 3 reads xs = [2, 5, 4, 2, 7, 5, 1]. Set ys = [i + x for i, x in enumerate(xs[1:-1], start=2) if x <= 5]. Return [ys, sum(ys), len(set(ys))].",
+      "expected": [
+        [
+          7,
+          7,
+          6,
+          11
+        ],
+        31,
+        3
+      ],
+      "criterion": "Slice first. Assign all indices before filtering so discarded elements still take an index.",
+      "check": "The five indexed elements are (2,5), (3,4), (4,2), (5,7) and (6,5). The qualifying sums in order are 7, 7, 6, 11.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "length",
+          "answer_sha256": "55b0a384b3dd8b15ddd5cc32e74ecb22b3b2896a30d5503ee2cf20365b23576d"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "ec0065b3533e59983d84e54a834184f47f3c4a905b34c89ca274c27328a94098"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "length",
+          "answer_sha256": "b6a94f2cc04347bf50bd3356d2adc7c25422f0d500aa247e48c72669f361081c"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "length",
+          "answer_sha256": "0efc434e102e30e17245f4651c9a8bb63606ecdcf64f77d4b33c13b654cebcad"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "65ab0d3d28f5b141b5a9ea41e06ee63ea9c882145983812440ca8981ec8d2c2e"
+        }
+      }
+    },
+    {
+      "case": "transfer-a",
+      "family": "transfer",
+      "contrast": "transfer-b",
+      "role": "no_pass",
+      "input": "At 13:36 your tram arrives. Allow 9 minutes to disembark and 13 more minutes to the platform. Departures are 14:01, 14:03, 14:09 and 14:15. Boarding closes 4 minutes before each. Arrival exactly at closing counts as on time. Return [\"earliest usable departure HH:MM\", minutes left before its boarding closes].",
+      "expected": [
+        "14:03",
+        1
+      ],
+      "criterion": "Compare platform arrival with boarding close for each departure in order. Measure spare time to that close.",
+      "check": "The platform is reached at 13:58. The first eligible departure closes at 13:59, leaving 1 minute.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "5e2e7dddcca2b75fa023109b9cdbbd34c05782d3f5919bf1d4380cdbdde58461"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "00f8c6eb536776a6d5cc7f376627d67875ce1df3796b31cc0ce6449adc82acd0"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "19162cc1950318b79e7405ffd10d797e2d70af6e51c2cab67245c26fdf25132f"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "07a53050d3cb93cec3e3295b66737d480b9dbbfc880f0e8bacbdaf22d2929c9c"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "00f8c6eb536776a6d5cc7f376627d67875ce1df3796b31cc0ce6449adc82acd0"
+        }
+      }
+    },
+    {
+      "case": "transfer-b",
+      "family": "transfer",
+      "contrast": "transfer-a",
+      "role": "no_pass",
+      "input": "At 13:36 your tram arrives. Allow 9 minutes to disembark and 13 more minutes to the platform. Departures are 14:01, 14:03, 14:09 and 14:15. Boarding closes 7 minutes before each. Arrival exactly at closing counts as on time. Return [\"earliest usable departure HH:MM\", minutes left before its boarding closes].",
+      "expected": [
+        "14:09",
+        4
+      ],
+      "criterion": "Compare platform arrival with boarding close for each departure in order. Measure spare time to that close.",
+      "check": "The platform is reached at 13:58. The first eligible departure closes at 14:02, leaving 4 minutes.",
+      "observations": {
+        "base": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "19162cc1950318b79e7405ffd10d797e2d70af6e51c2cab67245c26fdf25132f"
+        },
+        "k12": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "df7972c94abfe9f3f070301cad60756111960bc156c9fd5272173bb9e70db96a"
+        },
+        "k12ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "0ca792e76de4af94587de752cf99188c46e03b44b45c785e06ade62b9d0da8cb"
+        },
+        "k16ref": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "1b062b0f79a60b2a2289ca6a97eef4cf6f00ecbdd7db07e526fa0bb9fb4f4989"
+        },
+        "k16": {
+          "correct_after_simple_cleanup": false,
+          "exact": false,
+          "finish": "stop",
+          "answer_sha256": "00f8c6eb536776a6d5cc7f376627d67875ce1df3796b31cc0ce6449adc82acd0"
+        }
+      }
+    }
+  ]
+}

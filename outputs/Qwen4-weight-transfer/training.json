@@ -1,0 +1,79 @@
+{
+  "groups": [
+    "core",
+    "panel"
+  ],
+  "examples": 141,
+  "families": 28,
+  "train_rows": 1676,
+  "validation_rows": 551,
+  "train_examples": 104,
+  "validation_examples": 37,
+  "input_sources": {
+    "core": "73c1741e4795c515ca334963385431648bee6b3424d2edee4ffe020e859757d1",
+    "panel": "e5d6b7705f1af6a8b6caf818584a87fde6d083912d7cfbc7a7649625d2f2e43b"
+  },
+  "base_train_nll": 1.4867275953292847,
+  "base_validation_nll": 1.8400349617004395,
+  "native_baseline_loss_crosscheck": 1.840034913090659,
+  "max_mix_reconstruction_error": 3.814697265625e-06,
+  "analytic_gradient": 0.01184090320020914,
+  "numerical_gradient": 0.011840981803834437,
+  "rank": 4,
+  "trainable_parameters": 33792,
+  "steps": 840,
+  "history": [
+    {
+      "epoch": 1,
+      "train_nll": 1.3761982917785645,
+      "validation_nll": 1.7555737495422363
+    },
+    {
+      "epoch": 3,
+      "train_nll": 1.029578447341919,
+      "validation_nll": 1.5445157289505005
+    },
+    {
+      "epoch": 6,
+      "train_nll": 0.8408849835395813,
+      "validation_nll": 1.4718910455703735
+    },
+    {
+      "epoch": 12,
+      "train_nll": 0.7220849394798279,
+      "validation_nll": 1.4380918741226196
+    }
+  ],
+  "selected_epoch": 12,
+  "exports": {
+    "quarter": {
+      "scale": 0.25,
+      "sha256": "7bb1027d449dc3910c78a28b8a812155ba26d4de4813b459bcafb36973981602",
+      "relative_update_norm": 0.29591941833496094,
+      "relative_quantization_error_to_update": 0.025247331708669662,
+      "changed_codes": 1759626,
+      "changed_scale_blocks": 52654,
+      "changed_bytes": 1832287
+    },
+    "half": {
+      "scale": 0.5,
+      "sha256": "088a63323d7ad746ec66ce22531c902c412d2df50f3e14faee6acaff2c900faa",
+      "relative_update_norm": 0.5918388366699219,
+      "relative_quantization_error_to_update": 0.013484988361597061,
+      "changed_codes": 1886633,
+      "changed_scale_blocks": 56969,
+      "changed_bytes": 1974821
+    },
+    "full": {
+      "scale": 1.0,
+      "sha256": "cdc8dabbc78c573d05fc09f8815a27a1303e573e9b4e1df5263ed3c88993646b",
+      "relative_update_norm": 1.1836776733398438,
+      "relative_quantization_error_to_update": 0.008371410891413689,
+      "changed_codes": 1969181,
+      "changed_scale_blocks": 60640,
+      "changed_bytes": 2073364
+    }
+  },
+  "optimizer": "AdamW with global gradient clipping; fixed 30% baseline-distribution anchor in the top-token surrogate; actual native scoring follows",
+  "scope": "One final internal mixing projection; the other model tensors are frozen."
+}

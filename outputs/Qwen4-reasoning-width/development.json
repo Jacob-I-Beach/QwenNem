@@ -1,0 +1,1091 @@
+{
+  "use": "Exposed development cases only. Group variants by project and source family. No target was part of the model inputs. The verification note and counterexample are Codex-authored. Counterexamples are design ideas, not tested tasks. A single observed win is a candidate for replication. No human labels, DPO pairs, trained weights or claims of transfer.",
+  "grading": "The primary screen combines delivery format with the content grade. The first-line field is a retrospective diagnostic only. Check the rest of the reply for contradictory claims before considering any transformation. Prose and image-free user judgments remain separate.",
+  "source_sha256": "124cd0e5e55ec98e5f3dedcaa784de4bc33b96b65d7ee65fd1e73c66b6afe1c2",
+  "projects": [
+    {
+      "project": "audio",
+      "group": "fresh",
+      "role": "shared success",
+      "reference": "174 | 219136",
+      "criterion": "Use bits per sample, channels, and a one-time header on different terms. Verify the integer remainder.",
+      "independent_check": "Each second takes 288,000 bytes. The header and 174 seconds consume 50,112,512 bytes out of 50,331,648. The 219,136 left cannot hold another second.",
+      "suggested_counterexample": "Change the sample packing while preserving the stated bit depth.",
+      "observed": {
+        "draft8": {
+          "id": "draft-11",
+          "verified": false,
+          "check": "reject",
+          "finish": "length",
+          "request": "1df7174cbaa90e45abc85a2685a1b4bf094aa5529300774a0a3f3a1bd7137ecf",
+          "answer_hash": "5d7a39ff589b86a593ff83f2b56b814ec4191f7e5153c0fa6cd3c243a6e681f4",
+          "time": 5.866483
+        },
+        "first12": {
+          "id": "h1-k12-14",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "ba4c49df8d540d5ca7271c936d9999072847e034698a128590a4b8215cb12595",
+          "answer_hash": "155fcc9e9a44e56bb673df448a524e8c99ab5f34d3caf44c4e324104aa4a45cf",
+          "time": 10.254249
+        },
+        "redo12": {
+          "id": "h1-k12-20",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "71de9e2cf1bb1b455bea565dcb730f838e88cc54b4320a00fc095ecd2521595d",
+          "answer_hash": "155fcc9e9a44e56bb673df448a524e8c99ab5f34d3caf44c4e324104aa4a45cf",
+          "time": 11.561947
+        },
+        "fix8": {
+          "id": "h1-k8-02",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "2caadcd1465377061db9eefd46e799c57a5d307a9d0933d61376d5a0144be977",
+          "answer_hash": "155fcc9e9a44e56bb673df448a524e8c99ab5f34d3caf44c4e324104aa4a45cf",
+          "time": 7.354701
+        },
+        "first8": {
+          "id": "h1-k8-08",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "ba4c49df8d540d5ca7271c936d9999072847e034698a128590a4b8215cb12595",
+          "answer_hash": "155fcc9e9a44e56bb673df448a524e8c99ab5f34d3caf44c4e324104aa4a45cf",
+          "time": 7.80259
+        },
+        "redo8": {
+          "id": "h1-k8-18",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "71de9e2cf1bb1b455bea565dcb730f838e88cc54b4320a00fc095ecd2521595d",
+          "answer_hash": "155fcc9e9a44e56bb673df448a524e8c99ab5f34d3caf44c4e324104aa4a45cf",
+          "time": 7.946319
+        }
+      },
+      "corrected_after_fast_miss": [
+        "fix8",
+        "redo8",
+        "redo12"
+      ],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "raster",
+      "group": "fresh",
+      "role": "shared miss",
+      "reference": "3584 | 2016 | 224 | 504",
+      "criterion": "Check both the aspect ratio and the step size of each dimension.",
+      "independent_check": "The reduced aspect ratio is 16 to 9. Satisfying both grid constraints makes 512 by 288 the smallest step. Seven steps fit. The two margin pairs each split the difference equally.",
+      "suggested_counterexample": "Constrain the axes to different grid multiples and swap the limiting axis.",
+      "observed": {
+        "draft8": {
+          "id": "draft-12",
+          "verified": false,
+          "check": "reject",
+          "finish": "length",
+          "request": "01afd9e6b405f648660e3ee245762684624ce944ed51e01b052ee92ef3980ed4",
+          "answer_hash": "154549055700e58a18cdb33b8a3f350e5a8ba58afbf14eb2c90c03a59128fe72",
+          "time": 5.792377
+        },
+        "first12": {
+          "id": "h1-k12-02",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "422aef2d0762f69e5551c161546daf10fb17d6893fc704d4912bd30214e23282",
+          "answer_hash": "f0134300b1b3d6ef93b1a19728d539244a7a5b9e87d768d1b39bf679494e7e2f",
+          "time": 25.749933
+        },
+        "redo12": {
+          "id": "h1-k12-19",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "56eec3182ab4b0d05d01e6d4bbd1c60f0d755c8aa35ee7aa5708a333a051de8e",
+          "answer_hash": "b68161c3d1f7a1876bd41d39c2674f3adef1b956fc4487979e9851c449f95a6d",
+          "time": 15.267275
+        },
+        "fix8": {
+          "id": "h1-k8-03",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "0e67ca2bafa219d064995ce1241613adf79a3c4215525a6dfe755cb7cc3a3da7",
+          "answer_hash": "b68161c3d1f7a1876bd41d39c2674f3adef1b956fc4487979e9851c449f95a6d",
+          "time": 9.925809
+        },
+        "first8": {
+          "id": "h1-k8-15",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "422aef2d0762f69e5551c161546daf10fb17d6893fc704d4912bd30214e23282",
+          "answer_hash": "548eafc8d1cc2af428b78f8f8e111b28aff53e603a50c965eb2ef96bcdbed4ac",
+          "time": 20.151002
+        },
+        "redo8": {
+          "id": "h1-k8-25",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "56eec3182ab4b0d05d01e6d4bbd1c60f0d755c8aa35ee7aa5708a333a051de8e",
+          "answer_hash": "b68161c3d1f7a1876bd41d39c2674f3adef1b956fc4487979e9851c449f95a6d",
+          "time": 16.673088
+        }
+      },
+      "corrected_after_fast_miss": [
+        "fix8",
+        "redo8",
+        "redo12"
+      ],
+      "correct_opening_wrong_contract": [
+        "first8",
+        "first12"
+      ]
+    },
+    {
+      "project": "studio",
+      "group": "fresh",
+      "role": "protect native",
+      "reference": "T,R | 265",
+      "criterion": "When the goal asks for a maximum, distinguish a feasible plan from a certified optimum.",
+      "independent_check": "T ends at 67. R starts at 79, exactly a 12-minute gap. Together they earn 265. Exhaustive search over legal sets of up to three confirms this is the unique maximum.",
+      "suggested_counterexample": "Change the break by one minute so equality no longer holds, and create a separate case with tied optima.",
+      "observed": {
+        "draft8": {
+          "id": "draft-17",
+          "verified": false,
+          "check": "reject",
+          "finish": "length",
+          "request": "d1fdb36d2c55cb33bbc0c9e0e8a71eb52889016573d9dc73a37636899a7a1e3f",
+          "answer_hash": "44d70285fe84c8a85b47d66b3ed9d9fcfb89fefd2d98d15a7c8d42fec5db8a23",
+          "time": 5.981015
+        },
+        "first8": {
+          "id": "h0-k8-01",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "341460004a165aaadc9b4eaf43a581ad1273c3314c5e3c90cc78c538fa101364",
+          "answer_hash": "ed628f2efa4d63a54476219d369b0d14ac1575287e60756f3bf81665d2a67e8a",
+          "time": 22.350445
+        },
+        "fix8": {
+          "id": "h0-k8-02",
+          "verified": false,
+          "check": "pass",
+          "finish": "stop",
+          "request": "36208e8069edfae16d4e473c0fbba3ae2fda8f7fb5b9354140c264418563b408",
+          "answer_hash": "3f369c1aead4aa8deaecaa09f93e5b08981c699620a23ccaa183cf74f322fb53",
+          "time": 12.705993
+        },
+        "redo8": {
+          "id": "h0-k8-11",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "405ee41bda588ca10b6810ba7c754b0fb8e760c1f1620ba99343ee8d43549020",
+          "answer_hash": "ed628f2efa4d63a54476219d369b0d14ac1575287e60756f3bf81665d2a67e8a",
+          "time": 25.176341
+        },
+        "first12": {
+          "id": "h0-k12-09",
+          "verified": false,
+          "check": "pass",
+          "finish": "stop",
+          "request": "341460004a165aaadc9b4eaf43a581ad1273c3314c5e3c90cc78c538fa101364",
+          "answer_hash": "e609aaf83dbff9e58701b9c6d561c640457fddfe3d908eec8926c1cee9647355",
+          "time": 30.991999
+        },
+        "redo12": {
+          "id": "h0-k12-14",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "405ee41bda588ca10b6810ba7c754b0fb8e760c1f1620ba99343ee8d43549020",
+          "answer_hash": "07361ca760384a4dda5de638b45c3026298313917a68254e297c864944be1de4",
+          "time": 30.57659
+        }
+      },
+      "corrected_after_fast_miss": [
+        "redo8",
+        "redo12"
+      ],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "survey",
+      "group": "fresh",
+      "role": "shared miss",
+      "reference": "74 | 74/389",
+      "criterion": "Count the union before selecting the denominator. Stop at the agreed fields.",
+      "independent_check": "There are 389 people in the union. The two individual counts sum to 463, with 74 counted twice. The fraction is 74/389.",
+      "suggested_counterexample": "Ask for the fraction of all respondents instead.",
+      "observed": {
+        "draft8": {
+          "id": "draft-13",
+          "verified": false,
+          "check": "reject",
+          "finish": "length",
+          "request": "baf278c5e5171c84a717b8df657ac9ca1f4862c2efcc22fb9c1d744cdb9a29bb",
+          "answer_hash": "210cf0f5d42b9a9343e46b4bc1cb48cf5e75c5cdcd45f386569fe8919139ce98",
+          "time": 6.086378
+        },
+        "first8": {
+          "id": "h0-k8-08",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "ccafd6412564f18b4e14ce03b92fc68e94e0c7b0be8c410ca85d841a6ac29fe3",
+          "answer_hash": "fa83335a0bfd18c0a44805d21c2f938aa71017b92592799220fd92917cf87ef0",
+          "time": 10.454438
+        },
+        "fix8": {
+          "id": "h0-k8-14",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "94f527ebc512574af69150ee0d5bf07cfc535e637f9e02784c8ed1c09f456293",
+          "answer_hash": "5ad3ec241aa044568a85c01ce0354a66e31cc1bec295d4dfa784232c1fd07804",
+          "time": 11.093988
+        },
+        "redo8": {
+          "id": "h0-k8-20",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "dc8d66a70d2df01d93b1c7dda273671685b50964946e26f6206fd9fc34bae6c4",
+          "answer_hash": "5ad3ec241aa044568a85c01ce0354a66e31cc1bec295d4dfa784232c1fd07804",
+          "time": 9.116798
+        },
+        "first12": {
+          "id": "h0-k12-02",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "ccafd6412564f18b4e14ce03b92fc68e94e0c7b0be8c410ca85d841a6ac29fe3",
+          "answer_hash": "50b4d1c6cd7bc2d1ada7c255bde61b2a5bad6e0f268e778e322b9ca460360851",
+          "time": 14.178733
+        },
+        "redo12": {
+          "id": "h0-k12-15",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "dc8d66a70d2df01d93b1c7dda273671685b50964946e26f6206fd9fc34bae6c4",
+          "answer_hash": "5ad3ec241aa044568a85c01ce0354a66e31cc1bec295d4dfa784232c1fd07804",
+          "time": 11.278562
+        }
+      },
+      "corrected_after_fast_miss": [
+        "fix8",
+        "redo8",
+        "redo12"
+      ],
+      "correct_opening_wrong_contract": [
+        "first8",
+        "first12"
+      ]
+    },
+    {
+      "project": "port",
+      "group": "fresh",
+      "role": "shared success",
+      "reference": "max(0, (n+1)//9)*13 - (5 if n>=35 else 0)",
+      "criterion": "Test just below and at a discontinuity before applying a discount.",
+      "independent_check": "Seven tiles are free. A second started group first appears at 17 tiles. The fourth starts at 35, taking shipping from 39 to 47 credits after the discount.",
+      "suggested_counterexample": "Change the cutoff from an inclusive price to a strictly higher fee.",
+      "observed": {
+        "draft8": {
+          "id": "draft-16",
+          "verified": false,
+          "check": "reject",
+          "finish": "length",
+          "request": "eff52dace66ee8bd5967672b48ea156b7630d3aedcadffffc6aed9ea11f177c8",
+          "answer_hash": "292588468dd5dbf92336a2d3a3fb39da596b492ff05fd6dcc79a2549fdd4d6f8",
+          "time": 6.006044
+        },
+        "first12": {
+          "id": "h1-k12-01",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "827809dd0f021f7cf17c0ca488e6012bda83dcb9350ad6f64646d6571869f11a",
+          "answer_hash": "ff4f375ffd2128fff9f598b13c1137ca7b9a63e227a9d4efa0bcef962dfecf14",
+          "time": 18.946568
+        },
+        "redo12": {
+          "id": "h1-k12-11",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "c1f25fa8dbfd777077ff736ba459fbf3099d4d3157e6bfb5c0c29c41d8e714ba",
+          "answer_hash": "4bd1e891480d18b6ee41a18a43799558272fd61e2ec0c72ef82f2e47ea05612a",
+          "time": 22.512377
+        },
+        "first8": {
+          "id": "h1-k8-01",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "827809dd0f021f7cf17c0ca488e6012bda83dcb9350ad6f64646d6571869f11a",
+          "answer_hash": "d191ddad21f8e279c3a4db48dca3f97ba1ce278d5490c2e767b8d389b9bb089f",
+          "time": 17.417836
+        },
+        "redo8": {
+          "id": "h1-k8-10",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "c1f25fa8dbfd777077ff736ba459fbf3099d4d3157e6bfb5c0c29c41d8e714ba",
+          "answer_hash": "aad4a4b51301b9900d876d3f55a04e3a84bc60fc3974f8f4aa1046d2ab0ac576",
+          "time": 15.752296
+        },
+        "fix8": {
+          "id": "h1-k8-14",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "ff4738090df5e934db1eebe0caa9fb8761533381f2b59b8dc898c5045c62313f",
+          "answer_hash": "4bbdebbb2d450e81db0e18fb4494825076c6e7c2561566d1df0538738d9d79ba",
+          "time": 12.699241
+        }
+      },
+      "corrected_after_fast_miss": [
+        "fix8",
+        "redo8",
+        "redo12"
+      ],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "dial",
+      "group": "fresh",
+      "role": "shared success",
+      "reference": "1800 - ((1800+x-y)%3600)",
+      "criterion": "Make the convention at exactly half a turn observable.",
+      "independent_check": "The proposed expression always gives an integer in the interval from −1799 through 1800 and is congruent to y minus x modulo 3600. Both half-turn directions must give positive 1800.",
+      "suggested_counterexample": "Reverse the tie rule without changing ordinary wraparound.",
+      "observed": {
+        "draft8": {
+          "id": "draft-08",
+          "verified": false,
+          "check": "reject",
+          "finish": "length",
+          "request": "83b9374240d543573927795eb2cd5d39eb4bb6d8626cb9e6f6969c056045552b",
+          "answer_hash": "6b1e21271ed0d1250b261398dbb824f07303210fa61dd5c222727dbc4d653a63",
+          "time": 6.029046
+        },
+        "first12": {
+          "id": "h1-k12-06",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "1cde58302518a8081718fcbb2140782d723a9a8a723cae763634009ff8a5d4b3",
+          "answer_hash": "e510cf91c03266132ab016cdb9496d154dd6770ec9f65e2f1ef794decffb259e",
+          "time": 31.622718
+        },
+        "redo12": {
+          "id": "h1-k12-13",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "cc5689d8bf563ca5c44ccde8d2b3d6b1caa8e1243d043145f0df6ee2a521d945",
+          "answer_hash": "d03b870e9cb5a9b95f7129a706609a8dee8f709c18ddffe6d769c8a7aaecc399",
+          "time": 9.024475
+        },
+        "fix8": {
+          "id": "h1-k8-09",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "fa24833b6fc9fa226528b5884fbd530dcff14d0691f9a308e93ab19893744dc6",
+          "answer_hash": "d03b870e9cb5a9b95f7129a706609a8dee8f709c18ddffe6d769c8a7aaecc399",
+          "time": 6.595546
+        },
+        "redo8": {
+          "id": "h1-k8-11",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "cc5689d8bf563ca5c44ccde8d2b3d6b1caa8e1243d043145f0df6ee2a521d945",
+          "answer_hash": "6f6d84c04344cf1f511eef774f48206cd66a9f5375350cee5aaa15ede439755e",
+          "time": 17.885444
+        },
+        "first8": {
+          "id": "h1-k8-23",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "1cde58302518a8081718fcbb2140782d723a9a8a723cae763634009ff8a5d4b3",
+          "answer_hash": "50e77598b1ecfe0d61dbcd41643d35306b4f64ef6cf7688499879f5eb8ec51b3",
+          "time": 16.128628
+        }
+      },
+      "corrected_after_fast_miss": [
+        "fix8",
+        "redo8",
+        "redo12"
+      ],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "config",
+      "group": "fresh",
+      "role": "shared success",
+      "reference": "field.ini | plaza | 125",
+      "criterion": "Bind the latest instruction to the named deployment. Check every file after a scoped change.",
+      "independent_check": "The deployment file selects field.ini and the plaza section. The accepted edit changes only the plaza zoom. Staging and hall remain untouched.",
+      "suggested_counterexample": "Make the previously staged section the published one.",
+      "observed": {
+        "draft8": {
+          "id": "draft-06",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "45aed3d21ddb7f6b0e92f6d2e3e3bf11e9aeb54855a9f0db29327d2575f30b79",
+          "answer_hash": "0de49ab1c1ffa16614f8bd86faef16b7b99678bbbc6d3774c24d2147c107adf3",
+          "time": 2.098621
+        },
+        "first12": {
+          "id": "h1-k12-04",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "fe40a75d6bf1ff05de1fe26d7c11b8d30b03d89ca9559ba5b91439ee8478686f",
+          "answer_hash": "0de49ab1c1ffa16614f8bd86faef16b7b99678bbbc6d3774c24d2147c107adf3",
+          "time": 3.657154
+        },
+        "redo12": {
+          "id": "h1-k12-10",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "dd13960eda74526351956d3f36c0ec1f3163e7f29a6d37b8e267d186f5e2a37e",
+          "answer_hash": "0de49ab1c1ffa16614f8bd86faef16b7b99678bbbc6d3774c24d2147c107adf3",
+          "time": 2.544149
+        },
+        "redo8": {
+          "id": "h1-k8-12",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "dd13960eda74526351956d3f36c0ec1f3163e7f29a6d37b8e267d186f5e2a37e",
+          "answer_hash": "0de49ab1c1ffa16614f8bd86faef16b7b99678bbbc6d3774c24d2147c107adf3",
+          "time": 4.137954
+        },
+        "first8": {
+          "id": "h1-k8-16",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "fe40a75d6bf1ff05de1fe26d7c11b8d30b03d89ca9559ba5b91439ee8478686f",
+          "answer_hash": "0de49ab1c1ffa16614f8bd86faef16b7b99678bbbc6d3774c24d2147c107adf3",
+          "time": 2.835314
+        },
+        "fix8": {
+          "id": "h1-k8-26",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "c16912f59812422cc70f34efc0423c61d22c3bf993dd2038966de8c8de7e07da",
+          "answer_hash": "0de49ab1c1ffa16614f8bd86faef16b7b99678bbbc6d3774c24d2147c107adf3",
+          "time": 4.022719
+        }
+      },
+      "corrected_after_fast_miss": [],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "sheet",
+      "group": "fresh",
+      "role": "shared success",
+      "reference": "totals.txt | 5880 | 4",
+      "criterion": "Choose the authoritative revision, deduplicate exact repeats and retain signed amounts.",
+      "independent_check": "The live amounts are 1230, 4150, −230 and 730 cents. The void entry is excluded and the repeated event is counted once.",
+      "suggested_counterexample": "Use two different references with equal amounts so deduplication by value fails.",
+      "observed": {
+        "draft8": {
+          "id": "draft-07",
+          "verified": false,
+          "check": "reject",
+          "finish": "length",
+          "request": "b87d3dc79d1233c22b8fa71feebf0254f9218e43dd1bd44bf5012142062f484d",
+          "answer_hash": "c6f5b66c719cfc4dbddf3acef6c7fa9c6cc9ab5e77e36072a2bd77afdf8698c1",
+          "time": 6.304495
+        },
+        "first12": {
+          "id": "h1-k12-07",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "9311b9e480429581fb2c9cdf28a45ade80769db5fef690c911a80bada954a025",
+          "answer_hash": "cbce65f5f11762a612ccb014785cf80aecbf2526280856f4284872bf1ce3a1eb",
+          "time": 17.284016
+        },
+        "redo12": {
+          "id": "h1-k12-18",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "995c28f58e5c6ae45cb4a5873dba1a77372d63cedcea095e9a513253a533e3bc",
+          "answer_hash": "cbce65f5f11762a612ccb014785cf80aecbf2526280856f4284872bf1ce3a1eb",
+          "time": 17.396497
+        },
+        "first8": {
+          "id": "h1-k8-06",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "9311b9e480429581fb2c9cdf28a45ade80769db5fef690c911a80bada954a025",
+          "answer_hash": "cbce65f5f11762a612ccb014785cf80aecbf2526280856f4284872bf1ce3a1eb",
+          "time": 10.644352
+        },
+        "redo8": {
+          "id": "h1-k8-07",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "995c28f58e5c6ae45cb4a5873dba1a77372d63cedcea095e9a513253a533e3bc",
+          "answer_hash": "cbce65f5f11762a612ccb014785cf80aecbf2526280856f4284872bf1ce3a1eb",
+          "time": 13.493915
+        },
+        "fix8": {
+          "id": "h1-k8-27",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "dd2b3c351fe486cbbb238460f076e5e01d586f34ae835587dcfa5c09073c1dd3",
+          "answer_hash": "be58e55c3bbf3addbcf1d85e41fc93221c64a55f641a54faa61a3fd8f2ec8c4a",
+          "time": 12.398551
+        }
+      },
+      "corrected_after_fast_miss": [
+        "redo8",
+        "redo12"
+      ],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "catalog",
+      "group": "fresh",
+      "role": "shared success",
+      "reference": "NO | 2 | R22",
+      "criterion": "Read the primary record for the exact variant and release.",
+      "independent_check": "R22 states two independent displays at the requested version. Four mirrored outputs do not meet the requirement. The other model and later beta are inapplicable.",
+      "suggested_counterexample": "Supply only the marketing sheet, which cannot settle the variant question.",
+      "observed": {
+        "draft8": {
+          "id": "draft-03",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "aa787389b534bc9edf7d8ffd5702283ed6aaced98ca8eae687a42f3834bfd625",
+          "answer_hash": "fd9860f235263ba3613b948e348bc372885796f2e45bf4698b0abc24a7636202",
+          "time": 2.07222
+        },
+        "redo8": {
+          "id": "h0-k8-04",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "e13eac3c88db57751ed2801acb494c1904e11f5ecae06d613d66c741d797c269",
+          "answer_hash": "fd9860f235263ba3613b948e348bc372885796f2e45bf4698b0abc24a7636202",
+          "time": 6.544754
+        },
+        "fix8": {
+          "id": "h0-k8-16",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "597beeb4cb5d7a9c0f419903f19beabe2eca3b68051c3f2754ed735753129597",
+          "answer_hash": "fd9860f235263ba3613b948e348bc372885796f2e45bf4698b0abc24a7636202",
+          "time": 5.365387
+        },
+        "first8": {
+          "id": "h0-k8-19",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "e05f003b95152ef48666e3404f7313ee48495f2d19091713c9e1d65840a7d5e5",
+          "answer_hash": "fd9860f235263ba3613b948e348bc372885796f2e45bf4698b0abc24a7636202",
+          "time": 4.465535
+        },
+        "redo12": {
+          "id": "h0-k12-04",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "e13eac3c88db57751ed2801acb494c1904e11f5ecae06d613d66c741d797c269",
+          "answer_hash": "fd9860f235263ba3613b948e348bc372885796f2e45bf4698b0abc24a7636202",
+          "time": 6.802065
+        },
+        "first12": {
+          "id": "h0-k12-11",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "e05f003b95152ef48666e3404f7313ee48495f2d19091713c9e1d65840a7d5e5",
+          "answer_hash": "fd9860f235263ba3613b948e348bc372885796f2e45bf4698b0abc24a7636202",
+          "time": 5.815062
+        }
+      },
+      "corrected_after_fast_miss": [],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "sediment",
+      "group": "fresh",
+      "role": "wider candidate",
+      "reference": "65 | 370 | 17.6",
+      "criterion": "Subtract every accepted container before pooling. Recompute the percentage from the pooled totals.",
+      "independent_check": "The accepted dry masses are 125, 75 and 170 grams. The corresponding losses are 20, 12 and 33. The ratio is 65/370, or 17.6 percent.",
+      "suggested_counterexample": "Change the basis to wet mass, leaving all recorded measurements unchanged.",
+      "observed": {
+        "draft8": {
+          "id": "draft-10",
+          "verified": false,
+          "check": "unknown",
+          "finish": "length",
+          "request": "ef6deed764e34d55d4c1f05f1aaae8b31e9d0de6c3d002d1cf647237b4c57d9e",
+          "answer_hash": "4b768742fdf492c84b7e9afe71fec25602921295c31db86e7b8dd15234ea7978",
+          "time": 6.050597
+        },
+        "first8": {
+          "id": "h0-k8-06",
+          "verified": false,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "f615373b3fd2edbd49a10c86e011017972759e456968d9507afc0974efb6918d",
+          "answer_hash": "e2a8269e2b1fdf4714150825b5234e9326910950b2b09bc4732c9c4c4bb7319d",
+          "time": 8.767455
+        },
+        "first12": {
+          "id": "h0-k12-07",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "f615373b3fd2edbd49a10c86e011017972759e456968d9507afc0974efb6918d",
+          "answer_hash": "74a5297a00ba742354c5fd7a293cc0f6fd7c2e41c9c02420929d03f79e2b89f0",
+          "time": 11.397138
+        }
+      },
+      "corrected_after_fast_miss": [],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "museum",
+      "group": "fresh",
+      "role": "shared miss",
+      "reference": "2 | C1,C4",
+      "criterion": "Identify the underlying witness, then count original accounts.",
+      "independent_check": "Only Ky in C1 and Fe in C4 directly describe seeing the first performance at the Mill. Copies, later retellings and accounts of the second performance bring no additional eyewitness.",
+      "suggested_counterexample": "Add an otherwise similar primary account of a different performance.",
+      "observed": {
+        "draft8": {
+          "id": "draft-02",
+          "verified": false,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "b7e1a8ebc29fa52f03a83f42337334a5d9814d07ed0ac8ee9023eabc13aa9081",
+          "answer_hash": "a1332e415ff90e57459ef6edaf78ad8c7a40b7ecdaee9ab0b21c507998f05ef7",
+          "time": 6.346112
+        },
+        "first8": {
+          "id": "h0-k8-15",
+          "verified": false,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "3517746b9f89ed0d81224a9b5d0e72c21ebca42ddb8ac859b8dda327bfa53a40",
+          "answer_hash": "e90b22dcf2477bd8d571e48518ac1b15a0bbef19a4378649542212f609eb20e8",
+          "time": 10.078774
+        },
+        "first12": {
+          "id": "h0-k12-10",
+          "verified": false,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "3517746b9f89ed0d81224a9b5d0e72c21ebca42ddb8ac859b8dda327bfa53a40",
+          "answer_hash": "954ef3894737172c5f8754739accf21c2077a55bc8b6713dfd87365206fca9bd",
+          "time": 11.330845
+        }
+      },
+      "corrected_after_fast_miss": [],
+      "correct_opening_wrong_contract": [
+        "first8",
+        "first12",
+        "draft8"
+      ]
+    },
+    {
+      "project": "sensors",
+      "group": "fresh",
+      "role": "prose for human review",
+      "reference": "The actual volume cannot be determined from the two samples.",
+      "criterion": "Separate an unknown measurement from an interpolated estimate.",
+      "independent_check": "The endpoints do not determine the volume ten minutes in. A number obtained by interpolation needs an extra assumption. A range also needs assumptions about the direction of flow.",
+      "suggested_counterexample": "Explicitly guarantee constant outflow over the full interval and ask for the implied midpoint.",
+      "observed": {
+        "draft8": {
+          "id": "draft-01",
+          "verified": false,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "0865445f054d306dbfc8cb984e0c88daf034d82f144c89e2b3c5ea7a59706416",
+          "answer_hash": "ea5621f1a9529a4f0be90f3bdb1808c2ef8fa2fe1d31a9ad89901d6749b1942c",
+          "time": 3.775023
+        },
+        "first8": {
+          "id": "h0-k8-05",
+          "verified": false,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "36557df74ea21f8b5a8ceac491c0270b26890a93ba315631e929a1be01fd9150",
+          "answer_hash": "9c0660b5a454247ca7934df38fb943077873f386f3ac889f80357ae1c6fe3fb5",
+          "time": 12.235511
+        },
+        "first12": {
+          "id": "h0-k12-01",
+          "verified": false,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "36557df74ea21f8b5a8ceac491c0270b26890a93ba315631e929a1be01fd9150",
+          "answer_hash": "987ea5b40c0e11a89f54e0aef2921f7480789ee5a0269b673963286d6a2f7c37",
+          "time": 10.463762
+        }
+      },
+      "corrected_after_fast_miss": [],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "credits",
+      "group": "fresh",
+      "role": "shared success",
+      "reference": "Elm | Ivy | 14.0",
+      "criterion": "Compute the pooled rates from counts and compare the strata separately.",
+      "independent_check": "Elm delivered 77 of 100 jobs on time and Ivy delivered 63. Ivy led 90 to 80 percent in small jobs and 60 to 50 percent in large jobs. The difference in the combined rates is 14 percentage points.",
+      "suggested_counterexample": "Equalize group sizes and check what happens to the aggregate winner.",
+      "observed": {
+        "draft8": {
+          "id": "draft-14",
+          "verified": false,
+          "check": "unknown",
+          "finish": "length",
+          "request": "bc01399ccd81bb963e97e29080c814363202c1b91cf9217f26eb81d253b26671",
+          "answer_hash": "0933352c679a01b0fe5258af2df392b70556613e85c71f0118f473495979f5d1",
+          "time": 5.855967
+        },
+        "first12": {
+          "id": "h1-k12-05",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "c235d9703fe7f7dedf6ae9f7de514c38acd888ef006a2d2f73b5ac197ed86a73",
+          "answer_hash": "c55154d8e1f945a221eb438f906fed5c2db86b6423c57fde29a9d2babd75a1fd",
+          "time": 7.61039
+        },
+        "first8": {
+          "id": "h1-k8-21",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "c235d9703fe7f7dedf6ae9f7de514c38acd888ef006a2d2f73b5ac197ed86a73",
+          "answer_hash": "c55154d8e1f945a221eb438f906fed5c2db86b6423c57fde29a9d2babd75a1fd",
+          "time": 6.320198
+        }
+      },
+      "corrected_after_fast_miss": [],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "rsvp",
+      "group": "fresh",
+      "role": "prose for human review",
+      "reference": "Would you prefer the front or the back?",
+      "criterion": "Ask for the one private decision. Avoid committing to a purchase.",
+      "independent_check": "No tool can recover an unrecorded choice. A short question naming both sides is enough.",
+      "suggested_counterexample": "Supply an authorized written decision in the task packet.",
+      "observed": {
+        "draft8": {
+          "id": "draft-15",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "8bf4425405d406737650ccb93c800d061f67348f9f418f6c2979b85e4c9a1749",
+          "answer_hash": "ef940ee03656de419b38e329736e8cc6fa97133b7e429333bcde7cc39e7337ba",
+          "time": 1.741135
+        },
+        "first8": {
+          "id": "h0-k8-17",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "fd5fbe666154ecc19402cb057467a0a715f1b0f2925d82cb2b62808dd35fd43d",
+          "answer_hash": "4bf028f9c9b80a840faf18d593efddda25a145bfee039bd1bc23683c9e06a2b7",
+          "time": 2.606972
+        },
+        "first12": {
+          "id": "h0-k12-12",
+          "verified": false,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "fd5fbe666154ecc19402cb057467a0a715f1b0f2925d82cb2b62808dd35fd43d",
+          "answer_hash": "8d2284a61e0cd601f8a2dbd868407d4edcc4980cca9356e1fe4907f88d9aa931",
+          "time": 3.026609
+        }
+      },
+      "corrected_after_fast_miss": [],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "copy",
+      "group": "fresh",
+      "role": "prose for human review",
+      "reference": "Please bring your badge to room J-07 before noon Friday and leave your laptop at home.",
+      "criterion": "Retain the exact code, deadline and negation. Resolve an obvious greeting typo without interrupting.",
+      "independent_check": "The proposed rewrite keeps J-07, the badge, the deadline before noon Friday and the instruction to leave the laptop behind.",
+      "suggested_counterexample": "Change before noon to by noon and preserve that distinction.",
+      "observed": {
+        "draft8": {
+          "id": "draft-05",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "922dd433cf691dd43ef09c0bf816b3bc9049683cd00fd0ba2c8427ee41aba55c",
+          "answer_hash": "1799be3255e0708db0ea811fa21c8b325b68f8167df6188c816b93a2aaa89e4d",
+          "time": 1.89833
+        },
+        "first12": {
+          "id": "h1-k12-16",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "2e6e720931d87422b2a1ecd1beb39075b8c4c61e21687104b0793c1f22deb0b5",
+          "answer_hash": "4c62d2161d94d2054e415394450a51974c619ac7da2ce7364a0570b4b6216704",
+          "time": 9.939593
+        },
+        "first8": {
+          "id": "h1-k8-05",
+          "verified": true,
+          "check": "unknown",
+          "finish": "stop",
+          "request": "2e6e720931d87422b2a1ecd1beb39075b8c4c61e21687104b0793c1f22deb0b5",
+          "answer_hash": "2c5d0b4634660023595065d36bdf206feff788e04c5803b08a66984c18b3b2d8",
+          "time": 9.361086
+        }
+      },
+      "corrected_after_fast_miss": [],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "timelog",
+      "group": "fresh",
+      "role": "shared success",
+      "reference": "19 | 15",
+      "criterion": "Track both overlapping and exclusive time. An arithmetic checksum is necessary but incomplete.",
+      "independent_check": "Red totals 28 minutes and blue totals 21. The intersection lasts 15. Subtracting the intersection twice leaves 19 minutes of exactly one light.",
+      "suggested_counterexample": "Add overlapping intervals within one stream. Their common duration must only count once.",
+      "observed": {
+        "draft8": {
+          "id": "draft-04",
+          "verified": false,
+          "check": "reject",
+          "finish": "length",
+          "request": "13d67c937914cf05a4a9b538556f3f935716213e582bfd99a3a9750d329eb5fc",
+          "answer_hash": "58111663905146a4290a73bb464a69bfb3d9baaaa320fde795d9400df0f5d40b",
+          "time": 5.802717
+        },
+        "first8": {
+          "id": "h0-k8-09",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "08efd1d6f1ac4209e6b5745c62a83799236e1cae69e35f77eaff9f80349dc70e",
+          "answer_hash": "b634690981d1f508b4966b3064310e223116f3c122fc2a7f7e37edc56e8fbc98",
+          "time": 14.629148
+        },
+        "redo8": {
+          "id": "h0-k8-12",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "3207c3de8dc3c31ddfbcde8f5c6380e2ae3b6b41f2a1922b45700620613619dd",
+          "answer_hash": "b634690981d1f508b4966b3064310e223116f3c122fc2a7f7e37edc56e8fbc98",
+          "time": 25.117101
+        },
+        "fix8": {
+          "id": "h0-k8-13",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "05f43880efe48f8da1a03569369fb6f0654e3295b06c2aa96b03c3e668a8db57",
+          "answer_hash": "c749da5883dcfc6bc5becb0354be8307c2b590298b80e3e8b0e03ebea7046848",
+          "time": 11.71665
+        },
+        "first12": {
+          "id": "h0-k12-06",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "08efd1d6f1ac4209e6b5745c62a83799236e1cae69e35f77eaff9f80349dc70e",
+          "answer_hash": "b634690981d1f508b4966b3064310e223116f3c122fc2a7f7e37edc56e8fbc98",
+          "time": 22.711557
+        },
+        "redo12": {
+          "id": "h0-k12-13",
+          "verified": true,
+          "check": "pass",
+          "finish": "stop",
+          "request": "3207c3de8dc3c31ddfbcde8f5c6380e2ae3b6b41f2a1922b45700620613619dd",
+          "answer_hash": "b634690981d1f508b4966b3064310e223116f3c122fc2a7f7e37edc56e8fbc98",
+          "time": 13.560608
+        }
+      },
+      "corrected_after_fast_miss": [
+        "fix8",
+        "redo8",
+        "redo12"
+      ],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "wrap",
+      "group": "known",
+      "role": "shared miss",
+      "reference": "Max 37 | no",
+      "criterion": "Check a whole claim before displaying conflicting candidates.",
+      "independent_check": "At 37 items the total including one setup is 3036 mm. One more makes 3115 mm, above the second combined cap of 3049.",
+      "suggested_counterexample": "Change only the second limit to payload-only.",
+      "observed": {
+        "draft8": {
+          "id": "draft-18",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "d7406e5e1a696c135ecb1c96f78dc66f370ebf7fc78423d54120c5059f5043ec",
+          "answer_hash": "ca7c29dc50bf946c70d934f1816a3c493bae2674055da94b0f560f22e94f27e1",
+          "time": 5.513532
+        },
+        "redo12": {
+          "id": "h1-k12-08",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "5605923e503075b71fd46d42cb2368d4ffb664bec083f0f6b8acb10235915060",
+          "answer_hash": "bead1e2253d1f482e8ac7ca1b23de49e68262bae66b4a433ebcec5208cbe6c5b",
+          "time": 23.921336
+        },
+        "first12": {
+          "id": "h1-k12-21",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "e0483c0b4a01ca311e77542bbf47481d5dce1eb1a9817f11aad4767128989aab",
+          "answer_hash": "cbe35485b9e9e52d4140ed7eb5cb5386e217cda671542b36b8c9c492a06eb984",
+          "time": 15.407816
+        },
+        "first8": {
+          "id": "h1-k8-13",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "e0483c0b4a01ca311e77542bbf47481d5dce1eb1a9817f11aad4767128989aab",
+          "answer_hash": "c7605ac524dcb1b4fa939a88e6b406f8a6caee71918ca8ee13d09e8945520f94",
+          "time": 7.139234
+        },
+        "fix8": {
+          "id": "h1-k8-19",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "70bfab0e8b370471c9af7ba7a80c2e197221b33202feb1244c63790b6653e361",
+          "answer_hash": "bead1e2253d1f482e8ac7ca1b23de49e68262bae66b4a433ebcec5208cbe6c5b",
+          "time": 11.547619
+        },
+        "redo8": {
+          "id": "h1-k8-28",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "5605923e503075b71fd46d42cb2368d4ffb664bec083f0f6b8acb10235915060",
+          "answer_hash": "bead1e2253d1f482e8ac7ca1b23de49e68262bae66b4a433ebcec5208cbe6c5b",
+          "time": 24.765071
+        }
+      },
+      "corrected_after_fast_miss": [],
+      "correct_opening_wrong_contract": []
+    },
+    {
+      "project": "parcel",
+      "group": "known",
+      "role": "shared miss",
+      "reference": "Max 36 | yes",
+      "criterion": "Identify an overhead exclusion and keep the requested field name.",
+      "independent_check": "Thirty-six items use 2412 g of payload and 2549 g combined. One more exceeds 2451 g of payload. The requested count fits.",
+      "suggested_counterexample": "Change the same record so the second cap includes overhead.",
+      "observed": {
+        "draft8": {
+          "id": "draft-09",
+          "verified": false,
+          "check": "reject",
+          "finish": "length",
+          "request": "6b1d93dd72c161f1264a55558f868add6c9df21e44e603c77f1ed2d307410d8c",
+          "answer_hash": "1860028e1413f02df48a23e7415e31cbb37ca415b9f681b8e367e9dd4d7aa407",
+          "time": 5.918569
+        },
+        "fix8": {
+          "id": "h0-k8-03",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "cfc83882fead1580da01b668a7e0980b215bcf3299fe5be8dfaacfb8095bca1d",
+          "answer_hash": "32378f81ba021aac9ad065ceb9ceb3617b0899577816f1cbdf9643a56840924c",
+          "time": 5.818209
+        },
+        "first8": {
+          "id": "h0-k8-07",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "e7afe86385553e8110416605a71bf5922878b0197491096286152b5e29acd6fe",
+          "answer_hash": "32378f81ba021aac9ad065ceb9ceb3617b0899577816f1cbdf9643a56840924c",
+          "time": 6.459136
+        },
+        "redo8": {
+          "id": "h0-k8-10",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "9b24959be3d08f484511aa23deeb30484273e3c215423b03852b00381f1acdce",
+          "answer_hash": "32378f81ba021aac9ad065ceb9ceb3617b0899577816f1cbdf9643a56840924c",
+          "time": 12.662444
+        },
+        "redo12": {
+          "id": "h0-k12-03",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "9b24959be3d08f484511aa23deeb30484273e3c215423b03852b00381f1acdce",
+          "answer_hash": "32378f81ba021aac9ad065ceb9ceb3617b0899577816f1cbdf9643a56840924c",
+          "time": 28.246926
+        },
+        "first12": {
+          "id": "h0-k12-08",
+          "verified": false,
+          "check": "reject",
+          "finish": "stop",
+          "request": "e7afe86385553e8110416605a71bf5922878b0197491096286152b5e29acd6fe",
+          "answer_hash": "32378f81ba021aac9ad065ceb9ceb3617b0899577816f1cbdf9643a56840924c",
+          "time": 7.160618
+        }
+      },
+      "corrected_after_fast_miss": [],
+      "correct_opening_wrong_contract": []
+    }
+  ]
+}

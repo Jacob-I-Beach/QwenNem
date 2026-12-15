@@ -1,0 +1,107 @@
+{
+  "tools_exercised": 20,
+  "successful_tool_calls": 27,
+  "expected_error_calls": 13,
+  "immutable_fixture_files": 11,
+  "tool_names": [
+    "business_days",
+    "compare_table_keys",
+    "compare_versions",
+    "convert_timezone",
+    "convert_units",
+    "diff_text",
+    "document_excerpt",
+    "document_outline",
+    "elapsed_time",
+    "filter_rows",
+    "inspect_table",
+    "json_changes",
+    "json_lookup",
+    "list_worksheets",
+    "pdf_page_text",
+    "preview_text_change",
+    "python_outline",
+    "read_cells",
+    "summarize_column",
+    "verify_quote"
+  ],
+  "cue_cases": 18,
+  "only_submitted_human_text_can_trigger_cue": true,
+  "direct_and_deferred_wrapper_workspace_binding_checked": true,
+  "valid_wrong_tool_and_expired_ticket_cases_checked": true,
+  "model_inference": false,
+  "routing_cases": [
+    {
+      "message": "Jello, how are you?",
+      "expected": "greeting"
+    },
+    {
+      "message": "Hlelo, how is it going?",
+      "expected": "greeting"
+    },
+    {
+      "message": "Helo, how are you doing today?",
+      "expected": "greeting"
+    },
+    {
+      "message": "Does Qwen4 support a longer context window?",
+      "expected": "verify_entity"
+    },
+    {
+      "message": "What is Qwen4?",
+      "expected": "verify_entity"
+    },
+    {
+      "message": "What are the official specs of Nimbus7-Pro?",
+      "expected": "verify_entity"
+    },
+    {
+      "message": "Is Python 3.12 compatible with this release?",
+      "expected": "verify_entity"
+    },
+    {
+      "message": "Does jello.json contain a name field?",
+      "expected": "local_reference"
+    },
+    {
+      "message": "Read the current settings in profiles/jello.toml.",
+      "expected": "local_reference"
+    },
+    {
+      "message": "Does the Quill4 entry in my repository have a version field?",
+      "expected": "local_reference"
+    },
+    {
+      "message": "Using only this excerpt, what is Quill4's version?",
+      "expected": "supplied_evidence"
+    },
+    {
+      "message": "Do not search the web. Does Quill4 support this feature?",
+      "expected": "supplied_evidence"
+    },
+    {
+      "message": "Does the supplied page https://docs.example.test/guide describe Nimbus7 support?",
+      "expected": "supplied_web_source"
+    },
+    {
+      "message": "I wrote 4, 9 and 11 on my iPhone 18. What is their median?",
+      "expected": null
+    },
+    {
+      "message": "I bought jello for dessert. What rhymes with lime?",
+      "expected": null
+    },
+    {
+      "message": "Compare 12 km/h to 7 mph.",
+      "expected": null
+    },
+    {
+      "message": "Jello is the name of my rabbit.",
+      "expected": null
+    },
+    {
+      "message": "How are you doing?",
+      "expected": null
+    }
+  ]
+}

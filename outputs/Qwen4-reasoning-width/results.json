@@ -1,0 +1,794 @@
+{
+  "fresh": {
+    "summary": {
+      "F8": {
+        "count": 16,
+        "success": 4,
+        "total_s": 77.7174,
+        "median_s": 5.861,
+        "successes_per_minute": 3.088,
+        "tokens": 1875,
+        "pass_by_s": {
+          "15": 4,
+          "30": 4,
+          "60": 4,
+          "90": 4
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [
+          "audio",
+          "raster",
+          "studio",
+          "survey",
+          "port",
+          "dial",
+          "sheet",
+          "sediment",
+          "museum",
+          "sensors",
+          "credits",
+          "timelog"
+        ],
+        "paths": {
+          "single": 16
+        }
+      },
+      "B8": {
+        "count": 16,
+        "success": 11,
+        "total_s": 176.2604,
+        "median_s": 10.267,
+        "successes_per_minute": 3.744,
+        "tokens": 5911,
+        "pass_by_s": {
+          "15": 8,
+          "30": 11,
+          "60": 11,
+          "90": 11
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [
+          "raster",
+          "survey",
+          "sediment",
+          "museum",
+          "sensors"
+        ],
+        "paths": {
+          "single": 16
+        }
+      },
+      "B12": {
+        "count": 16,
+        "success": 10,
+        "total_s": 234.9913,
+        "median_s": 11.364,
+        "successes_per_minute": 2.553,
+        "tokens": 6456,
+        "pass_by_s": {
+          "15": 6,
+          "30": 9,
+          "60": 10,
+          "90": 10
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [
+          "raster",
+          "studio",
+          "survey",
+          "museum",
+          "sensors",
+          "rsvp"
+        ],
+        "paths": {
+          "single": 16
+        }
+      },
+      "T8": {
+        "count": 16,
+        "success": 11,
+        "total_s": 188.3018,
+        "median_s": 12.43,
+        "successes_per_minute": 3.505,
+        "tokens": 5740,
+        "pass_by_s": {
+          "15": 7,
+          "30": 11,
+          "60": 11,
+          "90": 11
+        },
+        "spoiled_effects": [],
+        "withheld": [
+          "sheet"
+        ],
+        "missed": [
+          "studio",
+          "sheet",
+          "sediment",
+          "museum",
+          "sensors"
+        ],
+        "paths": {
+          "verify again": 7,
+          "accept fast": 1,
+          "withhold": 1,
+          "no check, reason directly": 7
+        }
+      },
+      "R8": {
+        "count": 16,
+        "success": 13,
+        "total_s": 234.9768,
+        "median_s": 13.024,
+        "successes_per_minute": 3.319,
+        "tokens": 7605,
+        "pass_by_s": {
+          "15": 6,
+          "30": 11,
+          "60": 13,
+          "90": 13
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [
+          "sediment",
+          "museum",
+          "sensors"
+        ],
+        "paths": {
+          "verify again": 8,
+          "accept fast": 1,
+          "no check, reason directly": 7
+        }
+      },
+      "R12": {
+        "count": 16,
+        "success": 13,
+        "total_s": 234.9941,
+        "median_s": 13.645,
+        "successes_per_minute": 3.319,
+        "tokens": 6629,
+        "pass_by_s": {
+          "15": 5,
+          "30": 12,
+          "60": 13,
+          "90": 13
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [
+          "sediment",
+          "museum",
+          "sensors"
+        ],
+        "paths": {
+          "verify again": 8,
+          "accept fast": 1,
+          "no check, reason directly": 7
+        }
+      }
+    },
+    "paired": {
+      "F8-to-B8": {
+        "n": 16,
+        "rescues": [
+          "audio",
+          "credits",
+          "dial",
+          "port",
+          "sheet",
+          "studio",
+          "timelog"
+        ],
+        "losses": [],
+        "net": 7,
+        "shared": 4,
+        "neither": 5,
+        "sign_probability": 0.01562,
+        "extra_seconds": 98.543
+      },
+      "B8-to-B12": {
+        "n": 16,
+        "rescues": [
+          "sediment"
+        ],
+        "losses": [
+          "rsvp",
+          "studio"
+        ],
+        "net": -1,
+        "shared": 9,
+        "neither": 4,
+        "sign_probability": 1,
+        "extra_seconds": 58.731
+      },
+      "B8-to-T8": {
+        "n": 16,
+        "rescues": [
+          "raster",
+          "survey"
+        ],
+        "losses": [
+          "sheet",
+          "studio"
+        ],
+        "net": 0,
+        "shared": 9,
+        "neither": 3,
+        "sign_probability": 1,
+        "extra_seconds": 12.041
+      },
+      "B8-to-R8": {
+        "n": 16,
+        "rescues": [
+          "raster",
+          "survey"
+        ],
+        "losses": [],
+        "net": 2,
+        "shared": 11,
+        "neither": 3,
+        "sign_probability": 0.5,
+        "extra_seconds": 58.716
+      },
+      "R8-to-R12": {
+        "n": 16,
+        "rescues": [],
+        "losses": [],
+        "net": 0,
+        "shared": 13,
+        "neither": 3,
+        "sign_probability": 1,
+        "extra_seconds": 0.017
+      },
+      "T8-to-R8": {
+        "n": 16,
+        "rescues": [
+          "sheet",
+          "studio"
+        ],
+        "losses": [],
+        "net": 2,
+        "shared": 11,
+        "neither": 3,
+        "sign_probability": 0.5,
+        "extra_seconds": 46.675
+      }
+    }
+  },
+  "known": {
+    "summary": {
+      "F8": {
+        "count": 2,
+        "success": 0,
+        "total_s": 11.4321,
+        "median_s": 5.716,
+        "successes_per_minute": 0.0,
+        "tokens": 311,
+        "pass_by_s": {
+          "15": 0,
+          "30": 0,
+          "60": 0,
+          "90": 0
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [
+          "wrap",
+          "parcel"
+        ],
+        "paths": {
+          "single": 2
+        }
+      },
+      "B8": {
+        "count": 2,
+        "success": 0,
+        "total_s": 13.5984,
+        "median_s": 6.799,
+        "successes_per_minute": 0.0,
+        "tokens": 424,
+        "pass_by_s": {
+          "15": 0,
+          "30": 0,
+          "60": 0,
+          "90": 0
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [
+          "wrap",
+          "parcel"
+        ],
+        "paths": {
+          "single": 2
+        }
+      },
+      "B12": {
+        "count": 2,
+        "success": 0,
+        "total_s": 22.5684,
+        "median_s": 11.284,
+        "successes_per_minute": 0.0,
+        "tokens": 609,
+        "pass_by_s": {
+          "15": 0,
+          "30": 0,
+          "60": 0,
+          "90": 0
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [
+          "wrap",
+          "parcel"
+        ],
+        "paths": {
+          "single": 2
+        }
+      },
+      "T8": {
+        "count": 2,
+        "success": 2,
+        "total_s": 28.799,
+        "median_s": 14.399,
+        "successes_per_minute": 4.167,
+        "tokens": 855,
+        "pass_by_s": {
+          "15": 1,
+          "30": 2,
+          "60": 2,
+          "90": 2
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [],
+        "paths": {
+          "verified ticket recovery": 2
+        }
+      },
+      "R8": {
+        "count": 2,
+        "success": 2,
+        "total_s": 48.8607,
+        "median_s": 24.43,
+        "successes_per_minute": 2.456,
+        "tokens": 1633,
+        "pass_by_s": {
+          "15": 0,
+          "30": 1,
+          "60": 2,
+          "90": 2
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [],
+        "paths": {
+          "verified ticket recovery": 2
+        }
+      },
+      "R12": {
+        "count": 2,
+        "success": 2,
+        "total_s": 63.6015,
+        "median_s": 31.801,
+        "successes_per_minute": 1.887,
+        "tokens": 1800,
+        "pass_by_s": {
+          "15": 0,
+          "30": 1,
+          "60": 2,
+          "90": 2
+        },
+        "spoiled_effects": [],
+        "withheld": [],
+        "missed": [],
+        "paths": {
+          "verified ticket recovery": 2
+        }
+      }
+    },
+    "paired": {
+      "F8-to-B8": {
+        "n": 2,
+        "rescues": [],
+        "losses": [],
+        "net": 0,
+        "shared": 0,
+        "neither": 2,
+        "sign_probability": 1,
+        "extra_seconds": 2.166
+      },
+      "B8-to-B12": {
+        "n": 2,
+        "rescues": [],
+        "losses": [],
+        "net": 0,
+        "shared": 0,
+        "neither": 2,
+        "sign_probability": 1,
+        "extra_seconds": 8.97
+      },
+      "B8-to-T8": {
+        "n": 2,
+        "rescues": [
+          "parcel",
+          "wrap"
+        ],
+        "losses": [],
+        "net": 2,
+        "shared": 0,
+        "neither": 0,
+        "sign_probability": 0.5,
+        "extra_seconds": 15.201
+      },
+      "B8-to-R8": {
+        "n": 2,
+        "rescues": [
+          "parcel",
+          "wrap"
+        ],
+        "losses": [],
+        "net": 2,
+        "shared": 0,
+        "neither": 0,
+        "sign_probability": 0.5,
+        "extra_seconds": 35.262
+      },
+      "R8-to-R12": {
+        "n": 2,
+        "rescues": [],
+        "losses": [],
+        "net": 0,
+        "shared": 2,
+        "neither": 0,
+        "sign_probability": 1,
+        "extra_seconds": 14.741
+      },
+      "T8-to-R8": {
+        "n": 2,
+        "rescues": [],
+        "losses": [],
+        "net": 0,
+        "shared": 2,
+        "neither": 0,
+        "sign_probability": 1,
+        "extra_seconds": 20.062
+      }
+    }
+  },
+  "direct_pairs": {
+    "first-8": {
+      "n": 16,
+      "correct": 11,
+      "at_cap": [],
+      "whole_tokens": 5911,
+      "reasoning_reencoded": 5253,
+      "decode_rate": 38.744,
+      "keys": {
+        "studio": true,
+        "sensors": false,
+        "sediment": false,
+        "survey": false,
+        "timelog": true,
+        "museum": false,
+        "rsvp": true,
+        "catalog": true,
+        "port": true,
+        "copy": true,
+        "sheet": true,
+        "audio": true,
+        "raster": false,
+        "config": true,
+        "credits": true,
+        "dial": true
+      }
+    },
+    "first-12": {
+      "n": 16,
+      "correct": 10,
+      "at_cap": [
+        "studio",
+        "dial"
+      ],
+      "whole_tokens": 6456,
+      "reasoning_reencoded": 5822,
+      "decode_rate": 31.22,
+      "keys": {
+        "sensors": false,
+        "survey": false,
+        "timelog": true,
+        "sediment": true,
+        "studio": false,
+        "museum": false,
+        "catalog": true,
+        "rsvp": false,
+        "port": true,
+        "raster": false,
+        "config": true,
+        "credits": true,
+        "dial": true,
+        "sheet": true,
+        "audio": true,
+        "copy": true
+      }
+    },
+    "sample-8": {
+      "n": 4,
+      "correct": 2,
+      "at_cap": [
+        "studio"
+      ],
+      "whole_tokens": 2379,
+      "reasoning_reencoded": 2064,
+      "decode_rate": 38.955,
+      "keys": {
+        "dial": true,
+        "studio": true,
+        "museum": false,
+        "raster": false
+      }
+    },
+    "sample-12": {
+      "n": 4,
+      "correct": 4,
+      "at_cap": [
+        "studio"
+      ],
+      "whole_tokens": 2321,
+      "reasoning_reencoded": 2258,
+      "decode_rate": 31.381,
+      "keys": {
+        "raster": true,
+        "dial": true,
+        "museum": true,
+        "studio": true
+      }
+    },
+    "long-8": {
+      "n": 1,
+      "correct": 1,
+      "at_cap": [],
+      "whole_tokens": 757,
+      "reasoning_reencoded": 750,
+      "decode_rate": 40.392,
+      "keys": {
+        "studio": true
+      }
+    },
+    "long-12": {
+      "n": 1,
+      "correct": 0,
+      "at_cap": [],
+      "whole_tokens": 1536,
+      "reasoning_reencoded": 1412,
+      "decode_rate": 31.685,
+      "keys": {
+        "studio": false
+      }
+    }
+  },
+  "branches": {
+    "reject": {
+      "draft8": {
+        "n": 8,
+        "keys": [
+          "audio",
+          "dial",
+          "port",
+          "raster",
+          "sheet",
+          "studio",
+          "survey",
+          "timelog"
+        ],
+        "successes": [],
+        "accepted_incorrect": [],
+        "rejected_correct": [],
+        "duration_increment": 47.8734829
+      },
+      "fix8": {
+        "n": 8,
+        "keys": [
+          "audio",
+          "dial",
+          "port",
+          "raster",
+          "sheet",
+          "studio",
+          "survey",
+          "timelog"
+        ],
+        "successes": [
+          "audio",
+          "dial",
+          "port",
+          "raster",
+          "survey",
+          "timelog"
+        ],
+        "accepted_incorrect": [
+          "studio"
+        ],
+        "rejected_correct": [],
+        "duration_increment": 84.4965872
+      },
+      "redo8": {
+        "n": 8,
+        "keys": [
+          "audio",
+          "dial",
+          "port",
+          "raster",
+          "sheet",
+          "studio",
+          "survey",
+          "timelog"
+        ],
+        "successes": [
+          "audio",
+          "dial",
+          "port",
+          "raster",
+          "sheet",
+          "studio",
+          "survey",
+          "timelog"
+        ],
+        "accepted_incorrect": [],
+        "rejected_correct": [],
+        "duration_increment": 131.1657736
+      },
+      "redo12": {
+        "n": 8,
+        "keys": [
+          "audio",
+          "dial",
+          "port",
+          "raster",
+          "sheet",
+          "studio",
+          "survey",
+          "timelog"
+        ],
+        "successes": [
+          "audio",
+          "dial",
+          "port",
+          "raster",
+          "sheet",
+          "studio",
+          "survey",
+          "timelog"
+        ],
+        "accepted_incorrect": [],
+        "rejected_correct": [],
+        "duration_increment": 131.1845618
+      }
+    },
+    "pass": {
+      "draft8": {
+        "n": 1,
+        "keys": [
+          "config"
+        ],
+        "successes": [
+          "config"
+        ],
+        "accepted_incorrect": [],
+        "rejected_correct": [],
+        "duration_increment": 2.1040157
+      },
+      "fix8": {
+        "n": 1,
+        "keys": [
+          "config"
+        ],
+        "successes": [
+          "config"
+        ],
+        "accepted_incorrect": [],
+        "rejected_correct": [],
+        "duration_increment": 4.0278035
+      },
+      "redo8": {
+        "n": 1,
+        "keys": [
+          "config"
+        ],
+        "successes": [
+          "config"
+        ],
+        "accepted_incorrect": [],
+        "rejected_correct": [],
+        "duration_increment": 4.1447385
+      },
+      "redo12": {
+        "n": 1,
+        "keys": [
+          "config"
+        ],
+        "successes": [
+          "config"
+        ],
+        "accepted_incorrect": [],
+        "rejected_correct": [],
+        "duration_increment": 2.5534057
+      }
+    },
+    "unknown": {
+      "draft8": {
+        "n": 1,
+        "keys": [
+          "catalog"
+        ],
+        "successes": [
+          "catalog"
+        ],
+        "accepted_incorrect": [],
+        "rejected_correct": [],
+        "duration_increment": 2.07222
+      },
+      "fix8": {
+        "n": 1,
+        "keys": [
+          "catalog"
+        ],
+        "successes": [
+          "catalog"
+        ],
+        "accepted_incorrect": [],
+        "rejected_correct": [],
+        "duration_increment": 5.365387
+      },
+      "redo8": {
+        "n": 1,
+        "keys": [
+          "catalog"
+        ],
+        "successes": [
+          "catalog"
+        ],
+        "accepted_incorrect": [],
+        "rejected_correct": [],
+        "duration_increment": 6.544754
+      },
+      "redo12": {
+        "n": 1,
+        "keys": [
+          "catalog"
+        ],
+        "successes": [
+          "catalog"
+        ],
+        "accepted_incorrect": [],
+        "rejected_correct": [],
+        "duration_increment": 6.802065
+      }
+    }
+  },
+  "failed_checks": [
+    {
+      "id": "h0-k8-02",
+      "mode": "fix",
+      "width": 8,
+      "key": "studio",
+      "decision": "pass",
+      "grade": false
+    },
+    {
+      "id": "h0-k12-09",
+      "mode": "first",
+      "width": 12,
+      "key": "studio",
+      "decision": "pass",
+      "grade": false
+    }
+  ],
+  "long_selection": [
+    "studio"
+  ]
+}

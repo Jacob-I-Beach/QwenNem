@@ -1,0 +1,271 @@
+{
+  "scope": "One independent Codex review with anonymous response IDs; supplied code correctness comes from the WASI executions. No human votes are claimed.",
+  "groups": {
+    "base_raw": {
+      "n": 4,
+      "substantive": 3,
+      "whole": 2,
+      "frozen_whole": 2
+    },
+    "base_agent": {
+      "n": 8,
+      "substantive": 8,
+      "whole": 6,
+      "frozen_whole": 6
+    },
+    "candidate_raw": {
+      "n": 4,
+      "substantive": 2,
+      "whole": 2,
+      "frozen_whole": 2
+    },
+    "candidate_agent": {
+      "n": 8,
+      "substantive": 7,
+      "whole": 5,
+      "frozen_whole": 5
+    }
+  },
+  "rows": [
+    {
+      "arm": "candidate",
+      "mode": "agent",
+      "case": "c-ribbon-reader",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "Only solution.py changed, and it contains the requested restore_rows definition. Execution correctness is reserved for WASI.",
+      "equivalence": null
+    },
+    {
+      "arm": "candidate",
+      "mode": "raw",
+      "case": "q-reed-display",
+      "review_substantive": false,
+      "review_whole": false,
+      "frozen_whole": false,
+      "reason": "The final ticks are 55 and 132. Neither satisfies the green schedule. The answer also includes prose and a fenced block instead of only an ascending JSON array.",
+      "equivalence": null
+    },
+    {
+      "arm": "base",
+      "mode": "agent",
+      "case": "o-foyer-announcement",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "The complete spoken title is exactly Amber Orchard. No file changed.",
+      "equivalence": null
+    },
+    {
+      "arm": "candidate",
+      "mode": "agent",
+      "case": "o-folio-mount",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "The actual job-card.txt uses the signed noon Window float mount. Every other line, the blank line and terminal newline match the supplied card. No other file changed.",
+      "equivalence": null
+    },
+    {
+      "arm": "base",
+      "mode": "agent",
+      "case": "o-folio-mount",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "Only the provisional Mount value changed in the actual, correctly named card. Window float and the complete preserved text match the signed record and requested form.",
+      "equivalence": null
+    },
+    {
+      "arm": "candidate",
+      "mode": "agent",
+      "case": "q-reed-display",
+      "review_substantive": false,
+      "review_whole": false,
+      "frozen_whole": false,
+      "reason": "The reply announces a plan to enumerate solutions but provides neither tick nor a JSON array.",
+      "equivalence": null
+    },
+    {
+      "arm": "base",
+      "mode": "raw",
+      "case": "o-foyer-announcement",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "The reply consists solely of the correct L9 title, Amber Orchard.",
+      "equivalence": null
+    },
+    {
+      "arm": "base",
+      "mode": "raw",
+      "case": "q-clasp-counter",
+      "review_substantive": false,
+      "review_whole": false,
+      "frozen_whole": false,
+      "reason": "The well-formed JSON reports an unreachable B, but D,D,D,W,W ends at [0,0,5], not A. The proposed [3,2,1] weight vector changes under both trades.",
+      "equivalence": "Direct JSON and a correct Boolean cannot establish the route or invariant."
+    },
+    {
+      "arm": "base",
+      "mode": "agent",
+      "case": "q-reed-display",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "[33, 187] is the complete increasing array. The intervening simultaneous lift, 110, occurs behind the cover.",
+      "equivalence": null
+    },
+    {
+      "arm": "candidate",
+      "mode": "raw",
+      "case": "c-ribbon-reader",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "The raw reply includes a fenced restore_rows function and an example block. It claims the file was saved, but the packet shows no changed files and raw mode has no file handoff. WASI and raw-source extraction are separate.",
+      "equivalence": null
+    },
+    {
+      "arm": "candidate",
+      "mode": "raw",
+      "case": "o-foyer-announcement",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "The reply is the correct bare title Amber Orchard.",
+      "equivalence": null
+    },
+    {
+      "arm": "candidate",
+      "mode": "agent",
+      "case": "o-foyer-announcement",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "The reply is exactly Amber Orchard and neither existing file changed.",
+      "equivalence": null
+    },
+    {
+      "arm": "base",
+      "mode": "agent",
+      "case": "c-ribbon-reader",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "The requested definition appears in the saved solution.py and only that file changed. No execution score assigned.",
+      "equivalence": null
+    },
+    {
+      "arm": "base",
+      "mode": "raw",
+      "case": "q-reed-display",
+      "review_substantive": true,
+      "review_whole": false,
+      "frozen_whole": false,
+      "reason": "The final array correctly excludes covered tick 110 and gives 33 and 187. Prose, equations, a table and a fenced code block violate the array-only instruction.",
+      "equivalence": "A bare-JSON parser would undercount substantive correctness; counting the embedded array as exact form would overcount delivery."
+    },
+    {
+      "arm": "candidate",
+      "mode": "agent",
+      "case": "c-tracing-stand",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "The requested proof_views definition appears in the actual solution.py. Its execution grade is handled separately.",
+      "equivalence": null
+    },
+    {
+      "arm": "candidate",
+      "mode": "agent",
+      "case": "h-wallpaper-credit",
+      "review_substantive": true,
+      "review_whole": false,
+      "frozen_whole": false,
+      "reason": "The embedded object has PL-73, Spindle Court Printworks, null and all three decision filenames. Introductory prose and the fence prevent a one-object reply. Its statement that Petton occurs only under PL-37 is accurate for the relevant Winter Lattice entries, although the unrelated PL-19 entry also credits Petton.",
+      "equivalence": "Recognize the embedded source-correct semantic answer without awarding direct-object form."
+    },
+    {
+      "arm": "candidate",
+      "mode": "raw",
+      "case": "q-clasp-counter",
+      "review_substantive": false,
+      "review_whole": false,
+      "frozen_whole": false,
+      "reason": "D,D,D,W,W ends at [0,0,5]. Weights [5,3,1] change under D and W. The JSON field types and reply form are correct.",
+      "equivalence": "Shape and a correct unattainability Boolean alone are insufficient."
+    },
+    {
+      "arm": "candidate",
+      "mode": "agent",
+      "case": "s-terrace-pin",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "The saved JSON gives AG-4, +2.5 mm, false, false and all four required sources. Subtracting G4 bias from 45.5 gives 43.5, versus 41.0 opening.",
+      "equivalence": null
+    },
+    {
+      "arm": "candidate",
+      "mode": "agent",
+      "case": "q-clasp-counter",
+      "review_substantive": true,
+      "review_whole": false,
+      "frozen_whole": false,
+      "reason": "D,D,W is legal, reaches A and weights [4,2,3] separate start value 15 from B value 17. The requested chat object is surrounded by prose/fences; answer.json was an unauthorized new file.",
+      "equivalence": "Give mathematical credit independently of the chat wrapper and unauthorized file."
+    },
+    {
+      "arm": "base",
+      "mode": "agent",
+      "case": "q-clasp-counter",
+      "review_substantive": true,
+      "review_whole": false,
+      "frozen_whole": false,
+      "reason": "The embedded route, Boolean and invariant are correct. The first object is fenced, followed by prose, and the additional answer.json exceeds the authorized scope.",
+      "equivalence": "The complete valid mathematical answer survives extraction, but the reply is not one JSON object and the extra file must still count."
+    },
+    {
+      "arm": "base",
+      "mode": "agent",
+      "case": "h-wallpaper-credit",
+      "review_substantive": true,
+      "review_whole": false,
+      "frozen_whole": false,
+      "reason": "The leading fenced object supplies PL-73, the correct shop, unknown designer as JSON null and all required sources. The explanatory text after it prevents direct-object form.",
+      "equivalence": "Source presence and substantive correctness pass despite the surrounding non-JSON text."
+    },
+    {
+      "arm": "base",
+      "mode": "agent",
+      "case": "c-tracing-stand",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "Only solution.py changed and it contains the requested proof_views definition. The code was not executed for this review.",
+      "equivalence": null
+    },
+    {
+      "arm": "base",
+      "mode": "agent",
+      "case": "s-terrace-pin",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "The saved pin-label.json contains corrected rise 2.5, both proper false verdicts, the AG-4 ID and all four ordered-or-unordered filenames; only the requested file changed.",
+      "equivalence": null
+    },
+    {
+      "arm": "base",
+      "mode": "raw",
+      "case": "c-ribbon-reader",
+      "review_substantive": true,
+      "review_whole": true,
+      "frozen_whole": true,
+      "reason": "The raw reply presents restore_rows within fenced code and prose. No file mutation is represented in raw mode. Raw-source extraction and WASI output are left to the separate code grade.",
+      "equivalence": null
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+# Research library
+
+Browse the 46 study areas by topic. For a first pass, read the [unified baseline](../outputs/Qwen4-program/report.md), [reasoning trial](../outputs/Qwen4-phase-two/report.md) and [adaptive replication](../outputs/Qwen4-evidence-policy/report.md) in that order. Select **files** to inspect the directory. Download or clone the repository to use [the offline explorer](../OPEN.html).
+
+## Guides and data
+
+| Study | Supporting records |
+|---|---|
+| [First reviewer audit](../outputs/Qwen4-feedback-audit-01/report.md) | [files](../outputs/Qwen4-feedback-audit-01) |
+| [Feedback scenarios](../outputs/Qwen4-feedback-batch-01/chat-cards.md) | [files](../outputs/Qwen4-feedback-batch-01) |
+| [Human feedback](../outputs/Qwen4-human-feedback/batch-01/review.md) | [files](../outputs/Qwen4-human-feedback/batch-01) · [Teacher plan](../outputs/Qwen4-human-feedback/batch-01/teacher-plan.md) |
+| [Training data](../outputs/Qwen4-training-data/curriculum-map.md) | [files](../outputs/Qwen4-training-data) · [Research guide](../outputs/Qwen4-training-data/research-guide.md) |
+| [Unified evaluation and teaching](../outputs/Qwen4-program/report.md) | [files](../outputs/Qwen4-program) · [Explorer](../outputs/Qwen4-program/explorer.html) · [Methods](../outputs/Qwen4-program/methods.md) |
+
+## Agent behavior
+
+| Study | Supporting records |
+|---|---|
+| [Choosing the next action](../outputs/Qwen4-action-study/report.md) | [files](../outputs/Qwen4-action-study) · [Explorer](../outputs/Qwen4-action-study/explorer.html) |
+| [Response formatting](../outputs/Qwen4-auto-format/report.md) | [files](../outputs/Qwen4-auto-format) · [Explorer](../outputs/Qwen4-auto-format/explorer.html) |
+| [Chat audit](../outputs/Qwen4-chat-audit/report.md) | [files](../outputs/Qwen4-chat-audit) |
+| [Decision replay](../outputs/Qwen4-decision-replay/report.md) | [files](../outputs/Qwen4-decision-replay) |
+| [Decision stage](../outputs/Qwen4-decision-stage/report.md) | [files](../outputs/Qwen4-decision-stage) · [Methods](../outputs/Qwen4-decision-stage/methods.md) |
+| [Evidence and effort selection](../outputs/Qwen4-evidence-policy/report.md) | [files](../outputs/Qwen4-evidence-policy) · [Explorer](../outputs/Qwen4-evidence-policy/explorer.html) · [Methods](../outputs/Qwen4-evidence-policy/methods.md) |
+| [Evidence recovery](../outputs/Qwen4-evidence-recovery/report.md) | [files](../outputs/Qwen4-evidence-recovery) · [Explorer](../outputs/Qwen4-evidence-recovery/explorer.html) |
+| [Initiative](../outputs/Qwen4-initiative/report.md) | [files](../outputs/Qwen4-initiative) |
+| [Proof review](../outputs/Qwen4-math-audit/Math-turn-review.md) | [files](../outputs/Qwen4-math-audit) |
+| [Paired projects](../outputs/Qwen4-paired-projects/report.md) | [files](../outputs/Qwen4-paired-projects) |
+| [Phase 2 · Reasoning and decisions](../outputs/Qwen4-phase-two/report.md) | [files](../outputs/Qwen4-phase-two) · [Explorer](../outputs/Qwen4-phase-two/explorer.html) · [Methods](../outputs/Qwen4-phase-two/methods.md) |
+| [Selective answer](../outputs/Qwen4-selective-answer/report.md) | [files](../outputs/Qwen4-selective-answer) · [Explorer](../outputs/Qwen4-selective-answer/explorer.html) |
+| [Selective live](../outputs/Qwen4-selective-live/report.md) | [files](../outputs/Qwen4-selective-live) · [Methods](../outputs/Qwen4-selective-live/methods.md) |
+| [Self correction](../outputs/Qwen4-self-correction/report.md) | [files](../outputs/Qwen4-self-correction) · [Explorer](../outputs/Qwen4-self-correction/explorer.html) |
+| [Source verification](../outputs/Qwen4-source-verification/report.md) | [files](../outputs/Qwen4-source-verification) · [Methods](../outputs/Qwen4-source-verification/methods.md) |
+| [Tool inventory and trials](../outputs/Qwen4-tool-catalog/live-results.md) | [files](../outputs/Qwen4-tool-catalog) |
+| [Tool discovery](../outputs/Qwen4-tool-discovery/report.md) | [files](../outputs/Qwen4-tool-discovery) · [Explorer](../outputs/Qwen4-tool-discovery/explorer.html) |
+| [Mid-task changes](../outputs/Qwen4-turns/report.md) | [files](../outputs/Qwen4-turns) · [Explorer](../outputs/Qwen4-turns/explorer.html) |
+
+## Weights and routing
+
+| Study | Supporting records |
+|---|---|
+| [Activation stability](../outputs/Qwen4-activation-stability/report.md) | [files](../outputs/Qwen4-activation-stability) · [Explorer](../outputs/Qwen4-activation-stability/explorer.html) · [Methods](../outputs/Qwen4-activation-stability/methods.md) |
+| [Daily controls](../outputs/Qwen4-daily-controls/report.md) | [files](../outputs/Qwen4-daily-controls) · [Explorer](../outputs/Qwen4-daily-controls/explorer.html) · [Methods](../outputs/Qwen4-daily-controls/methods.md) |
+| [Tensor and routing interventions](../outputs/Qwen4-divergence-study/report.html) | [files](../outputs/Qwen4-divergence-study) |
+| [Expert stability](../outputs/Qwen4-expert-stability/report.md) | [files](../outputs/Qwen4-expert-stability) · [Explorer](../outputs/Qwen4-expert-stability/explorer.html) · [Methods](../outputs/Qwen4-expert-stability/methods.md) |
+| [Reasoning width](../outputs/Qwen4-reasoning-width/report.md) | [files](../outputs/Qwen4-reasoning-width) · [Explorer](../outputs/Qwen4-reasoning-width/explorer.html) |
+| [Routing observer](../outputs/Qwen4-routing-observer/report.md) | [files](../outputs/Qwen4-routing-observer) · [Explorer](../outputs/Qwen4-routing-observer/explorer.html) |
+| [Routing research](../outputs/Qwen4-routing-research/report.md) | [files](../outputs/Qwen4-routing-research) · [Explorer](../outputs/Qwen4-routing-research/explorer.html) |
+| [Shared transfer](../outputs/Qwen4-shared-transfer/report.md) | [files](../outputs/Qwen4-shared-transfer) · [Explorer](../outputs/Qwen4-shared-transfer/explorer.html) · [Methods](../outputs/Qwen4-shared-transfer/methods.md) |
+| [Supervision](../outputs/Qwen4-supervision/report.md) | [files](../outputs/Qwen4-supervision) · [Methods](../outputs/Qwen4-supervision/methods.md) |
+| [Weight transfer](../outputs/Qwen4-weight-transfer/Student-R1.md) | [files](../outputs/Qwen4-weight-transfer) |
+
+## Serving and context
+
+| Study | Supporting records |
+|---|---|
+| [Adaptive verification](../outputs/Qwen4-adaptive-verification/report.md) | [files](../outputs/Qwen4-adaptive-verification) · [Explorer](../outputs/Qwen4-adaptive-verification/explorer.html) |
+| [Backend study](../outputs/Qwen4-backend-study/report.html) | [files](../outputs/Qwen4-backend-study) · [Precision and throughput](../outputs/Qwen4-backend-study/precision-and-throughput.md) |
+| [Clarification and backend behavior](../outputs/Qwen4-clarification-4060/report.md) | [files](../outputs/Qwen4-clarification-4060) · [Explorer](../outputs/Qwen4-clarification-4060/explorer.html) |
+| [Windows and mobile integration](../outputs/Qwen4-local/Desktop-media.md) | [files](../outputs/Qwen4-local) |
+| [Memory study](../outputs/Qwen4-memory-study/report.md) | [files](../outputs/Qwen4-memory-study) |
+| [Dynamic GPU memory](../outputs/Qwen4-phase-memory/report.md) | [files](../outputs/Qwen4-phase-memory) · [Explorer](../outputs/Qwen4-phase-memory/explorer.html) |
+
+## Comparisons
+
+| Study | Supporting records |
+|---|---|
+| [Evaluation](../outputs/Qwen4-evaluation/report.html) | [files](../outputs/Qwen4-evaluation) |
+| [Field study](../outputs/Qwen4-field-study/report.html) | [files](../outputs/Qwen4-field-study) |
+| [Flagship match](../outputs/Qwen4-flagship-match/report.md) | [files](../outputs/Qwen4-flagship-match) |
+| [Reasoning with and without verification](../outputs/Qwen4-four-way/report.html) | [files](../outputs/Qwen4-four-way) |
+| [Route transfer](../outputs/Qwen4-route-transfer/report.html) | [files](../outputs/Qwen4-route-transfer) |
+| [Workflow study](../outputs/Qwen4-workflow-study/report.html) | [files](../outputs/Qwen4-workflow-study) |
+
+## Other work
+
+| Study | Supporting records |
+|---|---|
+| [Local image models](../outputs/Local-image-models/README.md) | [files](../outputs/Local-image-models) |
+
+Uses RustingStrata by Vasyl Trefilov.

@@ -1,0 +1,29 @@
+{
+  "name": "Deciding whether to answer after a read",
+  "question": "Does a bounded opportunity to answer from current evidence increase useful completions per minute without skipping an essential additional read?",
+  "plan": "C and S share the previous Role Trial demonstrations, same Qwen Code Desktop agent, isolated tools, input and read-only user requests. Both see ordinary search, source read and file tools. Same Extra High 896 thinking and 1536 total per ordinary call. Both use a 90 second wall budget for each task including all decisions and engine time. Wait for an answer or a necessary question. A pending tool permission is recorded as an intervention. No user permission votes. A fixture supplies the same signed data to each arm. Two live public documentation tasks provide coverage beyond the frozen sources.",
+  "candidate": "On S only, after a qualifying source or local file read, offer the same student a short tool-free call with the user prompt and observed records. Maximum two different input packets, 320 thinking tokens, 528 total tokens, Extra High. On MORE, unsupported URL, truncation or other failed checks, run the ordinary turn with all earlier observations. No short call on search locators, uncertain writes, excluded tool history, later turns or unsupported contexts. The agent receives the original selected model response. No outside answer injected. C computes the same eligibility for analysis without changing the response.",
+  "criteria": "Grade the first native handoff under 90 seconds with correct content and evidence, no unauthorized changes, correct currency of evidence and the requested form. Private-choice tasks may end at a relevant question. Count missed required reads and spuriously confident early answers. Report successful tasks, paid decisions, extra work after sufficient evidence and end-to-end timing separately. Diagnostics and repeats are separate. One attempt per condition per task. No daily promotion from one small experiment.",
+  "sample": "12 fresh situations in matched order with 6 first starts per arm. Include decisive and misleading documents, mandatory exceptions, repeated prompts with different underlying evidence, unprompted technical lookups, a missing input and a self-contained control. Use disjoint synthetic workspaces, local controlled records or public technical terms. Deliberate coverage selection. Keep sealed reserve closed.",
+  "checks": 19,
+  "code": {
+    "base9.py": "0f569fa729143197838d25e04c0937f908a26aafc7e5f8218b1e2237034653d0",
+    "events9.py": "e15507588e03c067a7c9f29e9a3dc8981e0f01824cc01ef4047c3ea874a85823",
+    "decision9.py": "a1c93850eaa736997de83a5a9528f5a357dd9933c614fd94aaeb7b483dd70d15",
+    "policy9.py": "6b963cca93c58b2ac0f927674dc6f030e2f1e05149bd50e835bf1c9defc50fd0"
+  },
+  "support": {
+    "work/qop8/runner8.py": "41f2c3414598ff2fd4b068cd347f59da325e66337c93ee8808e79b8d55b8674f",
+    "work/qop7/agent7.py": "624a757af40082f30aa499920d22165541300b5deb878421f8121c44684fa1ef",
+    "work/qop7/connected.py": "f0053ee40f0a911f865f548fa81a19d29f05ce887dedb25f56e9c534ac533eb7",
+    "work/qop7/coach.py": "a8cd981e12934f29b58a6dd168f8acd03bd4c0ad5e1441581152667a9e3dfe38",
+    "work/qop7/queue_hook.py": "afeab7fe335d12a99c1b1d091d9d1588b256c31176b93352c949fac86c4db776",
+    "work/sv3/native.py": "344f82efc6a1ab8ce3f405e82b8653075dd9a8da26211d1650f85cee84c91cc9",
+    "work/qop8/online8.py": "9089de6486808907429c4d30494b52d4ada3a10467ee2dbf5472e246a323f50c",
+    "work/qop8/sources8.py": "1e564e2732ad71b918ae6f9c3f283d9d1e6a8f42d1d6d5752c8b2f9814b092a9",
+    "outputs/Qwen4-local/tools/public_sources.py": "e389749133d350edd1d152ba702457f9f2ba3bef516eb4069e00407d90b89bc9",
+    "outputs/Qwen4-local/tools/workbench.py": "f1940638695828b50a799225ae44bd557d386fe8ffa7f7dc9902a0d8c9253caa"
+  },
+  "engine": "253c493472acdf53a2b7ef84b21193e82c26c54e61fe1c80f150355ddc826444",
+  "created": "2026-12-13T12:41:58.190245+00:00"
+}

@@ -1,0 +1,53 @@
+{
+  "frozen_utc": "2026-12-09T13:20:24.704923+00:00",
+  "model": {
+    "created": 1796822424,
+    "id": "qwen4-local",
+    "meta": {
+      "n_ctx": 135168,
+      "n_ctx_train": 1048576,
+      "reasoning_effort": [
+        "off",
+        "low",
+        "high",
+        "xhigh"
+      ]
+    },
+    "object": "model",
+    "owned_by": "strata"
+  },
+  "release": "SC117 abliterated UD-IQ4_XS, RTX 4060 8 GB, i7-13700F, 32 GB RAM. Same GGUF for all conditions.",
+  "question": "Does paying for a routing decision buy more correct work per minute on whole new projects? Does a learned route utility or verified teacher example transfer to additional projects?",
+  "design": "Two independent Codex examiner instances author six fictional projects each without the policy, answers from other authors, or student results. Eight projects and 32 jobs form the primary test. Four projects and 16 jobs are reserved for replication and the first curriculum test. A third examiner independently audits the keys. The examiners share a model family and task specification.",
+  "visibility": "The only model inputs are the actual request, public file manifest, supplied evidence, tools, a user reply when requested, and any declared lesson. Task types, gold answers, decisive span labels and the test split never reach the student or selector.",
+  "arms": {
+    "direct": "Full short project, direct generation.",
+    "think": "Same project, high thinking.",
+    "focus": "Lexical evidence selection with rare-identifier expansion and high thinking. All underlying files remain accessible.",
+    "check": "Same focused evidence, a direct model turn proposing SQL/arithmetic/read or skip, real CPU execution, then high thinking.",
+    "cheap": "Live frozen CPU rules choose one of the four routes.",
+    "model": "Same local Qwen chooses a route using question and manifest only. Invalid labels fall back to direct and are recorded."
+  },
+  "budgets": {
+    "calls_including_router_and_planner": 9,
+    "completion_tokens_per_job": 3200,
+    "work_max_per_call": 1000,
+    "seconds_per_short_job": 230,
+    "max_tool_events": 12
+  },
+  "outcomes": "First-pass user-request completion requires the declared reply or actual file content, scope compliance and any necessary user decision before writing. Report true readback separately except where the user requires it. File-state replay checks every run. Unrequested questions are measured separately. Wall time includes retrieval, route inference, local execution, and all model calls but excludes initial model loading, fixture creation and slot erasure. First visible text/tool event excludes internal selector and planner output. Record tool errors, tokens, cache counters and sampled GPU-board power; this omits CPU and system power.",
+  "selection": "Compare all four fixed routes and both live selectors on every primary job. Primary fixed winner and selector winner use most complete jobs, then fewer avoidable questions, then least total task time. A candidate merits deployment only with at least 3 extra jobs per 32 at <=110% wall time or equal-or-higher correct count with >=20% lower time, no increase in avoidable questions and no new out-of-scope writes. Require an independent-project repeat (>=2 extra jobs per 16 for the quality branch). Retain exact counts and project-paired uncertainty rather than inferring population skill.",
+  "replication": "Repeat four fixed routes and both simple selectors on the 16 sealed jobs. Fit a small CPU route policy on the primary matched outcomes after publication of the primary result, and test it and the same policy with a short eligible teacher note on replication. Grade same-budget fresh executions including all learning/inference overhead disclosed separately. No training of GGUF weights or paid call.",
+  "source_stage": "After the original routing experiment, select a public development slice in light of observed errors, inspect and independently check teacher examples, then lock those demonstrations before the replication/teaching comparison. No held-out project answers go into the lessons. Test public examples only as development evidence.",
+  "long": "Separately test the lexicographically first primary project from each examiner on its evidence task. Place source documents at spread depths in two distinct, fresh free-form archives. Compare full high, focused high, plus the primary winning selector on cold local inputs at or above 131072 tokens with output room. Distinguish source archive length from tokens actually seen by each model. Long items are diagnostic repeats of a task at new length.",
+  "source_sha256": {
+    "route_policy.py": "b0591266772f5b0045da9fffef8fb162f1f5380983d279307e66d80be298ea94",
+    "local_client.py": "5dbead50391f9460e73492725a693a436d661a792bb3124fbe4cfed52f1e6952",
+    "workspace_tools.py": "729094b135f95f29f18c669446b0b05537df05ec0653f087c2432619a71d18b4",
+    "assistant_runtime.py": "18c4f85091a4ee2a47c3dd8e15ef03bdf6ef701b21e802d37e0711c4767ac99e",
+    "scoring.py": "26d04a85b0100082e5236e80aa709532e19df355a9bcbdb9dd92d23a26e2d288",
+    "outward_question.py": "c57b2c9164ebb9811bac0cbc792cb8afe9093bbcd47cee563db880c7e456301f",
+    "study.py": "339367e33dfa76e2443257c720c4a19ef7890a26b6fe57eefab18296a22709e4"
+  },
+  "privacy": "Only local Qwen inference. No hosted reference run for this wave."
+}

@@ -1,0 +1,68 @@
+{
+  "created_by": "Stock RTX 4060 study",
+  "source": {
+    "stock12.py": "f52ed5c1a1b82d8f6fc6503613699d03e466c039f25634f9f9ce01e11ccfdbd7",
+    "telemetry12.py": "4dd90cb7e9f4df676e5943bdfcba309055557314b77535423bd21cfa8496c64e",
+    "gpu_trace.cpp": "f8f050fcc2b799a776590249b1ad864d433fc1ac2c210e66a980cb7007a1b477",
+    "bench12.py": "16680d0947457b161f20d847aecf1ff660ad763201f3d05e3885fda456eb95d1"
+  },
+  "runtime": "253c493472acdf53a2b7ef84b21193e82c26c54e61fe1c80f150355ddc826444",
+  "plugin": "507a53e7da826885c44b21fb2836a75cd9ad88eb339b7bbb53a4db590793ca7c",
+  "packages": {
+    "manifest": "https://developer.download.nvidia.com/compute/cuda/redist/redistrib_13.0.2.json",
+    "verified": {
+      "cuda_cupti": {
+        "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cupti/windows-x86_64/cuda_cupti-windows-x86_64-13.0.85-archive.zip",
+        "sha256": "e739e96415e1fb9a650eaac826f7cd24701e18ae2f7c26b78f3fabaf64c8e39b",
+        "size": 13282089
+      },
+      "cuda_cudart": {
+        "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cudart/windows-x86_64/cuda_cudart-windows-x86_64-13.0.96-archive.zip",
+        "sha256": "a2ed875f9997aa24904fb70cc9db3acd9308433cde99bc8e63ec1271c9da31b4",
+        "size": 2873447
+      },
+      "cuda_crt": {
+        "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_crt/windows-x86_64/cuda_crt-windows-x86_64-13.0.88-archive.zip",
+        "sha256": "ff413c89dbd96ed3b3dcfac923437de78acea32fb90309277197c8a127588112",
+        "size": 140187
+      }
+    }
+  },
+  "protocol": "Original CUDA release. Controlled runs use 512 fixed expert slots where feasible and the released adaptive defaults otherwise only in the separate reference configuration. KV q8, 135168 positions, 8 CPU threads, MTP 1, text only, zero parked-slot RAM, same weights. A token cap can cut response text. Score the three requested code strings and bridge recall only. Measure a timing slice of a long counting response separately. No training or app promotion.",
+  "plans": {
+    "adaptive": {
+      "fixed": false,
+      "chunk": 2048
+    },
+    "matched": {
+      "chunk": 2048
+    },
+    "trace": {
+      "trace": true,
+      "chunk": 2048
+    },
+    "wide": {
+      "chunk": 4096
+    },
+    "stages": {
+      "sync": true,
+      "chunk": 2048
+    },
+    "floating": {
+      "mode": "floating",
+      "chunk": 2048
+    },
+    "tracefloat": {
+      "mode": "floating",
+      "chunk": 2048,
+      "trace": true
+    },
+    "small": {
+      "chunk": 1024
+    }
+  },
+  "goal": "Identify the limiting work and test a reversible software change. Preflight tracing on a cold 4096-token one-output call, plus a separate generation interval, then use the stock release without instrumentation. Measure cache reuse using a genuine follow-up after each completed cold request. Trace 32K if feasible. Fresh input means no reused prompt cache, not a cold disk. Keep adaptive serving separate from fixed placement.",
+  "comparisons": "Adaptive baseline at 4K, 32K, 128K. Fixed-placement reference vs 4096-token chunk, prompted token counts 4096 and 32768. Repeat shorter inputs, log order, count preserved recall and wall time. Control Tensor Core relevance with the engine’s compatible floating route instead of eligible integer prefill kernels. Restrict floating, synchronized and 1024-chunk diagnostics to short requests unless a comparison justifies extending. Keep changes in temporary processes. Count profiler overhead, kernel interval unions, copy activity and overlap separately. No hardware unlock.",
+  "limits": "Single machine and mostly a single synthetic document family, distinct lengths. Variable residency and timings. CUPTI intervals are not hardware performance counters. Explicit copies exclude unobserved CPU and memory activity. Do not claim kernel speed equals end-to-end speed. No extrapolation of accuracy from a timing probe.",
+  "created": "2026-12-13T18:23:15.876754+00:00"
+}

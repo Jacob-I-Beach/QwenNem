@@ -1,0 +1,185 @@
+{
+  "stage": "Exploratory after inspecting fast drafts and early eight-expert attempts. Freeze before any guided trial.",
+  "prediction": "A syntactic constraint can recover usable formats in both effort settings. I expect reasoning plus a grammar to retain the best substantive score. Forcing any answer may increase confident mistakes. Measure all lost and gained projects and the overlap in generated reasoning.",
+  "design": "Run the frozen first and direct draft requests from the same backend at eight experts, with one extra request field, a grammar in the engine. Explicit thinking remains enabled in first. Include three unmodified controls at both effort settings. Grammar decisions depend on the requested field types. Rules contain no model answers or private files. Use only the eleven fresh cases with explicit delimited fields. Keep two familiar tickets separate. Exclude prose and Python expressions.",
+  "interpretation": "The grammar can change engine sampling and computation, even when it accepts the same tokens. Compare reasoning hashes and paired outcomes. Primary study scores are unchanged. Rule selection is supplied by the experimenter. Discovery of the correct schema in real use remains untested. No post-hoc benefit counts as a held-out improvement.",
+  "protocol": "38f25375ffb190331b9250159c49cc505b0d0bc81ea9a460e144a48f7e5f902e",
+  "rules": {
+    "audio": "root ::= int sep int\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "raster": "root ::= int sep int sep int sep int\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "studio": "root ::= ids sep int\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "survey": "root ::= int sep int \"/\" nat\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "config": "root ::= path sep word sep int\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "sheet": "root ::= path sep int sep int\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "catalog": "root ::= flag sep int sep ident\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "sediment": "root ::= int sep int sep dec\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "museum": "root ::= int sep ids\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "credits": "root ::= word sep word sep dec\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "timelog": "root ::= int sep int\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "wrap": "root ::= \"Max \" int sep bool\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n",
+    "parcel": "root ::= \"Max \" int sep bool\nsep ::= \" \"? \"|\" \" \"?\nnat ::= [0-9]{1,12}\nint ::= \"-\"? nat\nword ::= [a-zA-Z]{1,32}\nident ::= [a-zA-Z0-9]{1,20}\npath ::= [a-zA-Z0-9._-]{1,45}\nflag ::= \"YES\" | \"NO\"\nbool ::= \"yes\" | \"no\"\ndec ::= int \".\" [0-9]\nids ::= ident (\",\" \" \"? ident)*\n"
+  },
+  "queue": [
+    [
+      "config",
+      "first",
+      "guide"
+    ],
+    [
+      "survey",
+      "draft",
+      "plain"
+    ],
+    [
+      "timelog",
+      "draft",
+      "guide"
+    ],
+    [
+      "studio",
+      "draft",
+      "plain"
+    ],
+    [
+      "sheet",
+      "first",
+      "guide"
+    ],
+    [
+      "credits",
+      "first",
+      "guide"
+    ],
+    [
+      "sediment",
+      "draft",
+      "guide"
+    ],
+    [
+      "raster",
+      "draft",
+      "guide"
+    ],
+    [
+      "raster",
+      "first",
+      "guide"
+    ],
+    [
+      "sheet",
+      "draft",
+      "guide"
+    ],
+    [
+      "studio",
+      "draft",
+      "guide"
+    ],
+    [
+      "studio",
+      "first",
+      "plain"
+    ],
+    [
+      "credits",
+      "draft",
+      "guide"
+    ],
+    [
+      "studio",
+      "first",
+      "guide"
+    ],
+    [
+      "catalog",
+      "draft",
+      "guide"
+    ],
+    [
+      "audio",
+      "first",
+      "guide"
+    ],
+    [
+      "survey",
+      "draft",
+      "guide"
+    ],
+    [
+      "timelog",
+      "first",
+      "guide"
+    ],
+    [
+      "museum",
+      "draft",
+      "guide"
+    ],
+    [
+      "config",
+      "draft",
+      "guide"
+    ],
+    [
+      "survey",
+      "first",
+      "plain"
+    ],
+    [
+      "wrap",
+      "first",
+      "guide"
+    ],
+    [
+      "config",
+      "draft",
+      "plain"
+    ],
+    [
+      "parcel",
+      "draft",
+      "guide"
+    ],
+    [
+      "config",
+      "first",
+      "plain"
+    ],
+    [
+      "museum",
+      "first",
+      "guide"
+    ],
+    [
+      "survey",
+      "first",
+      "guide"
+    ],
+    [
+      "audio",
+      "draft",
+      "guide"
+    ],
+    [
+      "catalog",
+      "first",
+      "guide"
+    ],
+    [
+      "parcel",
+      "first",
+      "guide"
+    ],
+    [
+      "wrap",
+      "draft",
+      "guide"
+    ],
+    [
+      "sediment",
+      "first",
+      "guide"
+    ]
+  ],
+  "sha256": "1fa4bab969e32634aa1814d1debb75049c6da6012b55636c5cc3154dfd0ffc7e"
+}

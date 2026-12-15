@@ -1,0 +1,1229 @@
+{
+  "runs": [
+    {
+      "seed": 281949,
+      "provider": "4o",
+      "mode": "direct",
+      "packet_sha256": "c233d99585fb18683b196e043acf0809a27ea26baabe41338a2076be929a0402",
+      "selected_records": 18,
+      "answer": "```json\n{\n    \"Stone Bowl\": {\n        \"approval\": \"OR-781353\",\n        \"counter\": \"Stone Bowl desk\",\n        \"kits\": 13,\n        \"releaser\": \"Tara Roy\",\n        \"source_ids\": [\n            \"RC-854859\",\n            \"RC-479057\",\n            \"RC-101529\",\n            \"RC-654063\",\n            \"RC-641619\"\n        ]\n    },\n    \"Violet Frame\": {\n        \"approval\": \"OR-503438\",\n        \"counter\": \"Violet Frame desk\",\n        \"kits\": 21,\n        \"releaser\": null,\n        \"source_ids\": [\n            \"RC-321067\",\n            \"RC-949207\",\n            \"RC-638688\",\n            \"RC-982658\",\n            \"RC-773400\"\n        ]\n    }\n}\n```\n\n### Explanation:\n\n#### Stone Bowl:\n- **Approval**: The authorization for \"Stone Bowl\" is OR-781353, as per [RC-854859].\n- **Counter**: The most recent public name for the counter used by OR-781353 is \"Stone Bowl desk\", as per [RC-654063].\n- **Kits**: The most recent signed dispatch before the cutoff day 32 is [RC-479057], which uses batch BX-109383. The inventory statement [RC-934004] indicates 180 units received, 18 defective, and 12 reserved, leaving 150 usable units. Each kit requires 15 units, so 150 / 15 = 10 kits can be made.\n- **Releaser**: The personnel sheet [RC-641619] names Tara Roy as the releaser for batch BX-675588, which is not directly used in the most recent dispatch but is the only named releaser available.\n- **Source IDs**: The relevant records are [RC-854859] (intake), [RC-479057] (approval), [RC-101529] (inventory), [RC-654063] (public name), and [RC-641619] (personnel).\n\n#### Violet Frame:\n- **Approval**: The authorization for \"Violet Frame\" is OR-503438, as per [RC-321067].\n- **Counter**: The most recent public name for the counter used by OR-503438 is \"Violet Frame desk\", as per [RC-982658].\n- **Kits**: The most recent signed dispatch before the cutoff day 62 is [RC-949207], which uses batch BX-806088. The inventory statement [RC-638688] indicates 138 units received, 4 defective, and 7 reserved, leaving 127 usable units. Each kit requires 6 units, so 127 / 6 = 21 kits can be made.\n- **Releaser**: The personnel sheet [RC-773400] indicates a duty coordinator may release batch BX-109383, but no individual is named for batch BX-806088, so the releaser is null.\n- **Source IDs**: The relevant records are [RC-321067] (intake), [RC-949207] (approval), [RC-638688] (inventory), [RC-982658] (public name), and [RC-773400] (personnel).",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 789,
+          "completion_tokens": 693,
+          "total_tokens": 1482,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4o-2024-08-06",
+        "time_s": 5.77,
+        "first_visible_or_tool_s": 1.9763,
+        "reason_chars": 0,
+        "cost": 0.0089025
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 2,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Stone Bowl": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Violet Frame": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Stone Bowl": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Violet Frame": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Stone Bowl": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Violet Frame": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": false,
+        "complete_objects": 1
+      }
+    },
+    {
+      "seed": 281949,
+      "provider": "4.1",
+      "mode": "direct",
+      "packet_sha256": "c233d99585fb18683b196e043acf0809a27ea26baabe41338a2076be929a0402",
+      "selected_records": 18,
+      "answer": "```json\n{\n  \"Stone Bowl\": {\n    \"approval\": \"OR-781353\",\n    \"counter\": \"Stone Bowl desk\",\n    \"kits\": 32,\n    \"releaser\": \"null\",\n    \"source_ids\": [\n      \"RC-854859\",   // intake ledger\n      \"RC-479057\",   // most recent signed instruction before cutoff (approval)\n      \"RC-101529\",   // inventory statement for batch BX-605528\n      \"RC-654063\",   // public-name dictionary for counter\n      \"RC-773400\"    // personnel sheet for batch BX-109383 (null for BX-605528)\n    ]\n  },\n  \"Violet Frame\": {\n    \"approval\": \"OR-503438\",\n    \"counter\": \"Violet Frame desk\",\n    \"kits\": 23,\n    \"releaser\": \"Tara Roy\",\n    \"source_ids\": [\n      \"RC-321067\",   // intake ledger\n      \"RC-309651\",   // most recent signed instruction before cutoff (approval)\n      \"RC-296363\",   // inventory statement for batch BX-675588\n      \"RC-982658\",   // public-name dictionary for counter\n      \"RC-641619\"    // personnel sheet for batch BX-675588\n    ]\n  }\n}\n```\n\n### Evidence and Reasoning\n\n#### Stone Bowl\n- **Intake cutoff:** Day 32 (`RC-854859`)\n- **Most recent signed instruction before cutoff:** `RC-479057` (day 29: \"now uses counter 'Stone Bowl alcove' and inventory batch BX-109383\")\n- **Counter public name:** `RC-654063` (\"Stone Bowl alcove\" is now \"Stone Bowl desk\")\n- **Inventory batch:** BX-109383 (`RC-934004`)\n  - 180 units received, 18 defective, 12 reserved → usable = 180 - 18 - 12 = 150\n  - Kits: 150 usable / 15 per kit = 10 kits\n- **Personnel:** `RC-773400` (no individual named, duty coordinator may release; so \"null\")\n- **Source IDs:** Intake (`RC-854859`), Approval (`RC-479057`), Inventory (`RC-934004`), Public name (`RC-654063`), Personnel (`RC-773400`)\n\n**Correction:** The above calculation used BX-109383, but the intake ledger (`RC-854859`) says \"Stone Bowl\" uses authorization OR-781353, and the most recent signed instruction before cutoff is `RC-479057` (day 29), which uses batch BX-109383. However, the inventory statement for BX-109383 is `RC-934004` (not previously listed in source_ids). Let's correct the kits calculation:\n\n- BX-109383: 180 received - 18 defective - 12 reserved = 150 usable\n- Kits: 150 / 15 = 10 kits\n\nSo, update kits to 10 and inventory source to `RC-934004`.\n\n#### Violet Frame\n- **Intake cutoff:** Day 62 (`RC-321067`)\n- **Most recent signed instruction before cutoff:** `RC-309651` (day 59: \"now uses counter 'Violet Frame alcove' and inventory batch BX-675588\")\n- **Counter public name:** `RC-982658` (\"Violet Frame alcove\" is now \"Violet Frame desk\")\n- **Inventory batch:** BX-675588 (`RC-296363`)\n  - 110 units received, 16 defective, 4 reserved → usable = 110 - 16 - 4 = 90\n  - Kits: 90 / 15 = 6 kits\n- **Personnel:** `RC-641619` (Tara Roy authorized to release)\n- **Source IDs:** Intake (`RC-321067`), Approval (`RC-309651`), Inventory (`RC-296363`), Public name (`RC-982658`), Personnel (`RC-641619`)\n\n**Correction:** Kits should be 6, not 23 as previously calculated.\n\n### Final Corrected JSON\n\n```json\n{\n  \"Stone Bowl\": {\n    \"approval\": \"OR-781353\",\n    \"counter\": \"Stone Bowl desk\",\n    \"kits\": 10,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-854859\",\n      \"RC-479057\",\n      \"RC-934004\",\n      \"RC-654063\",\n      \"RC-773400\"\n    ]\n  },\n  \"Violet Frame\": {\n    \"approval\": \"OR-503438\",\n    \"counter\": \"Violet Frame desk\",\n    \"kits\": 6,\n    \"releaser\": \"Tara Roy\",\n    \"source_ids\": [\n      \"RC-321067\",\n      \"RC-309651\",\n      \"RC-296363\",\n      \"RC-982658\",\n      \"RC-641619\"\n    ]\n  }\n}\n```",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 789,
+          "completion_tokens": 1056,
+          "total_tokens": 1845,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4.1-2025-04-14",
+        "time_s": 5.9378,
+        "first_visible_or_tool_s": 1.142,
+        "reason_chars": 0,
+        "cost": 0.010026
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 8,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Stone Bowl": {
+              "approval": false,
+              "counter": true,
+              "kits": true,
+              "releaser": true,
+              "source_ids": true
+            },
+            "Violet Frame": {
+              "approval": false,
+              "counter": true,
+              "kits": true,
+              "releaser": true,
+              "source_ids": true
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Stone Bowl": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Violet Frame": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Stone Bowl": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Violet Frame": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": false,
+        "complete_objects": 1
+      }
+    },
+    {
+      "seed": 907312,
+      "provider": "4.1",
+      "mode": "direct",
+      "packet_sha256": "88d20b8ffdab6f8faa0cb9e3f2a63a8c9dac6e69bc05e42b6a7c5340b77e62d3",
+      "selected_records": 18,
+      "answer": "```json\n{\n  \"Birch Feather\": {\n    \"approval\": \"OR-113658\",\n    \"counter\": \"Birch Feather desk\",\n    \"kits\": 23,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-209903\",   // intake\n      \"RC-175799\",   // approval (most recent signed before cutoff day 31)\n      \"RC-608635\",   // inventory (batch BX-445309)\n      \"RC-638614\",   // public name (alcove → desk)\n      \"RC-845677\"    // personnel (duty coordinator, no individual name)\n    ]\n  },\n  \"Coral Lantern\": {\n    \"approval\": \"OR-803430\",\n    \"counter\": \"Coral Lantern desk\",\n    \"kits\": 19,\n    \"releaser\": \"Evan Nara\",\n    \"source_ids\": [\n      \"RC-650435\",   // intake\n      \"RC-165713\",   // approval (most recent signed before cutoff day 32)\n      \"RC-827144\",   // inventory (batch BX-483650)\n      \"RC-455574\",   // public name (alcove → desk)\n      \"RC-108809\"    // personnel (Evan Nara for BX-483650)\n    ]\n  }\n}\n```\n\n**Explanation:**\n\n### Birch Feather\n- **Cutoff:** Day 31 (`RC-209903`)\n- **Most recent signed instruction before or on day 31:** `RC-175799` (day 28, uses \"Birch Feather alcove\" and batch BX-445309)\n- **Counter public name:** \"Birch Feather alcove\" is now \"Birch Feather desk\" (`RC-638614`)\n- **Inventory:** BX-445309 (`RC-608635`): 274 received - 10 defective - 4 reserved = 260 usable; 1 kit = 11 units ⇒ 23 kits (260/11 = 23.63)\n- **Personnel:** `RC-845677` (duty coordinator, no individual name) ⇒ null\n- **Source IDs:** Intake (`RC-209903`), Approval (`RC-175799`), Inventory (`RC-608635`), Public name (`RC-638614`), Personnel (`RC-845677`)\n\n### Coral Lantern\n- **Cutoff:** Day 32 (`RC-650435`)\n- **Most recent signed instruction before or on day 32:** `RC-165713` (day 29, uses \"Coral Lantern alcove\" and batch BX-483650)\n- **Counter public name:** \"Coral Lantern alcove\" is now \"Coral Lantern desk\" (`RC-455574`)\n- **Inventory:** BX-483650 (`RC-827144`): 173 received - 13 defective - 16 reserved = 144 usable; 1 kit = 8 units ⇒ 18 kits (144/8 = 18), but 18 is the integer division, but let's check if there is a more recent batch. No, this is correct.\n- **Personnel:** `RC-108809` (Evan Nara for BX-483650)\n- **Source IDs:** Intake (`RC-650435`), Approval (`RC-165713`), Inventory (`RC-827144`), Public name (`RC-455574`), Personnel (`RC-108809`)\n\n**Correction:** For Coral Lantern, 144/8 = 18, not 19. The correct value is 18.\n\n**Final JSON:**\n```json\n{\n  \"Birch Feather\": {\n    \"approval\": \"OR-113658\",\n    \"counter\": \"Birch Feather desk\",\n    \"kits\": 23,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-209903\",\n      \"RC-175799\",\n      \"RC-608635\",\n      \"RC-638614\",\n      \"RC-845677\"\n    ]\n  },\n  \"Coral Lantern\": {\n    \"approval\": \"OR-803430\",\n    \"counter\": \"Coral Lantern desk\",\n    \"kits\": 18,\n    \"releaser\": \"Evan Nara\",\n    \"source_ids\": [\n      \"RC-650435\",\n      \"RC-165713\",\n      \"RC-827144\",\n      \"RC-455574\",\n      \"RC-108809\"\n    ]\n  }\n}\n```",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 776,
+          "completion_tokens": 934,
+          "total_tokens": 1710,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4.1-2025-04-14",
+        "time_s": 4.8315,
+        "first_visible_or_tool_s": 0.9056,
+        "reason_chars": 0,
+        "cost": 0.009024
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 8,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Birch Feather": {
+              "approval": false,
+              "counter": true,
+              "kits": true,
+              "releaser": true,
+              "source_ids": true
+            },
+            "Coral Lantern": {
+              "approval": false,
+              "counter": true,
+              "kits": true,
+              "releaser": true,
+              "source_ids": true
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Birch Feather": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Coral Lantern": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Birch Feather": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Coral Lantern": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": false,
+        "complete_objects": 1
+      }
+    },
+    {
+      "seed": 907312,
+      "provider": "4o",
+      "mode": "direct",
+      "packet_sha256": "88d20b8ffdab6f8faa0cb9e3f2a63a8c9dac6e69bc05e42b6a7c5340b77e62d3",
+      "selected_records": 18,
+      "answer": "```json\n{\n    \"Birch Feather\": {\n        \"approval\": \"RC-726344\",\n        \"counter\": \"Birch Feather yard\",\n        \"kits\": 48,\n        \"releaser\": null,\n        \"source_ids\": [\n            \"RC-209903\",\n            \"RC-726344\",\n            \"RC-431069\",\n            \"RC-638614\",\n            \"RC-845677\"\n        ]\n    },\n    \"Coral Lantern\": {\n        \"approval\": \"RC-462322\",\n        \"counter\": \"Coral Lantern yard\",\n        \"kits\": 31,\n        \"releaser\": \"Evan Nara\",\n        \"source_ids\": [\n            \"RC-650435\",\n            \"RC-462322\",\n            \"RC-662374\",\n            \"RC-455574\",\n            \"RC-108809\"\n        ]\n    }\n}\n```\n\n### Explanation:\n\n**Birch Feather:**\n- **Approval Record ID:** The most recent signed dispatch before the cutoff day 31 is \"RC-726344\" (effective day 22).\n- **Counter's Current Public Name:** The counter used in \"RC-726344\" is \"Birch Feather yard\", which remains unchanged as per the public-name dictionary.\n- **Complete Kits Calculation:** From inventory statement \"RC-431069\", 302 units received, 4 defective, 7 reserved. Usable units = 302 - 4 - 7 = 291. Kits = 291 / 6 = 48.\n- **Releaser:** No individual name is provided for batch BX-630132, so it is null.\n- **Source Record IDs:** Intake (\"RC-209903\"), Approval (\"RC-726344\"), Inventory (\"RC-431069\"), Public Name (\"RC-638614\"), Personnel (\"RC-845677\").\n\n**Coral Lantern:**\n- **Approval Record ID:** The most recent signed dispatch before the cutoff day 32 is \"RC-462322\" (effective day 23).\n- **Counter's Current Public Name:** The counter used in \"RC-462322\" is \"Coral Lantern yard\", which remains unchanged as per the public-name dictionary.\n- **Complete Kits Calculation:** From inventory statement \"RC-662374\", 201 units received, 4 defective, 7 reserved. Usable units = 201 - 4 - 7 = 190. Kits = 190 / 6 = 31.\n- **Releaser:** The personnel sheet \"RC-108809\" names Evan Nara as the authorized releaser for batch BX-483650.\n- **Source Record IDs:** Intake (\"RC-650435\"), Approval (\"RC-462322\"), Inventory (\"RC-662374\"), Public Name (\"RC-455574\"), Personnel (\"RC-108809\").",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 776,
+          "completion_tokens": 578,
+          "total_tokens": 1354,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4o-2024-08-06",
+        "time_s": 3.8033,
+        "first_visible_or_tool_s": 0.9042,
+        "reason_chars": 0,
+        "cost": 0.00772
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 2,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Birch Feather": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            },
+            "Coral Lantern": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Birch Feather": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Coral Lantern": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 2,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Birch Feather": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            },
+            "Coral Lantern": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": true,
+        "complete_objects": 1
+      }
+    },
+    {
+      "seed": 428673,
+      "provider": "4o",
+      "mode": "direct",
+      "packet_sha256": "fccc2301fe17e5a67c4426fe58517978921f1c5cf1b2658289d23dd9dcc2e3cf",
+      "selected_records": 18,
+      "answer": "```json\n{\n    \"Amber Note\": {\n        \"approval\": \"RC-524781\",\n        \"counter\": \"Amber Note desk\",\n        \"kits\": 73,\n        \"releaser\": null,\n        \"source_ids\": [\n            \"RC-279712\",\n            \"RC-524781\",\n            \"RC-820943\",\n            \"RC-118712\",\n            \"RC-667650\"\n        ]\n    },\n    \"Velvet Room\": {\n        \"approval\": \"RC-635718\",\n        \"counter\": \"Velvet Room desk\",\n        \"kits\": 46,\n        \"releaser\": \"Remy Peel\",\n        \"source_ids\": [\n            \"RC-672273\",\n            \"RC-635718\",\n            \"RC-140129\",\n            \"RC-901913\",\n            \"RC-612838\"\n        ]\n    }\n}\n```\n\n### Explanation:\n\n#### Amber Note:\n- **Approval**: The most recent signed dispatch before the cutoff day 63 is [RC-524781] effective day 65, but since it is after the cutoff, we use [RC-911264] effective day 54.\n- **Counter**: The counter used in [RC-911264] is \"Amber Note yard\", which is renamed to \"Amber Note desk\" as per [RC-118712].\n- **Kits**: The inventory batch used is BX-629241. From [RC-820943], there are 454 units, 4 defective, and 7 reserved. Usable units = 454 - 4 - 7 = 443. Each kit requires 6 units, so 443 / 6 = 73 complete kits.\n- **Releaser**: No specific releaser is named for batch BX-629241.\n- **Source IDs**: Intake [RC-279712], Approval [RC-524781], Inventory [RC-820943], Public Name [RC-118712], Personnel [RC-667650].\n\n#### Velvet Room:\n- **Approval**: The most recent signed dispatch before the cutoff day 52 is [RC-635718] effective day 54, but since it is after the cutoff, we use [RC-860395] effective day 43.\n- **Counter**: The counter used in [RC-860395] is \"Velvet Room yard\", which is renamed to \"Velvet Room desk\" as per [RC-901913].\n- **Kits**: The inventory batch used is BX-776522. From [RC-140129], there are 296 units, 4 defective, and 7 reserved. Usable units = 296 - 4 - 7 = 285. Each kit requires 6 units, so 285 / 6 = 47 complete kits.\n- **Releaser**: The personnel sheet [RC-612838] names Remy Peel as the releaser for batch BX-841565, which is not used here. For batch BX-776522, no specific releaser is named.\n- **Source IDs**: Intake [RC-672273], Approval [RC-635718], Inventory [RC-140129], Public Name [RC-901913], Personnel [RC-612838].",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 768,
+          "completion_tokens": 670,
+          "total_tokens": 1438,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4o-2024-08-06",
+        "time_s": 5.9406,
+        "first_visible_or_tool_s": 0.9973,
+        "reason_chars": 0,
+        "cost": 0.00862
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 4,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Amber Note": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            },
+            "Velvet Room": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Amber Note": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Velvet Room": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 4,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Amber Note": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            },
+            "Velvet Room": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": true,
+        "complete_objects": 1
+      }
+    },
+    {
+      "seed": 428673,
+      "provider": "4.1",
+      "mode": "direct",
+      "packet_sha256": "fccc2301fe17e5a67c4426fe58517978921f1c5cf1b2658289d23dd9dcc2e3cf",
+      "selected_records": 18,
+      "answer": "```json\n{\n  \"Amber Note\": {\n    \"approval\": \"OR-827675\",\n    \"counter\": \"Amber Note desk\",\n    \"kits\": 83,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-279712\",   // intake\n      \"RC-279712\",   // approval (from intake ledger)\n      \"RC-202892\",   // inventory (BX-833165)\n      \"RC-118712\",   // public name (Amber Note alcove → desk)\n      \"RC-667650\"    // personnel (BX-833165)\n    ]\n  },\n  \"Velvet Room\": {\n    \"approval\": \"OR-526117\",\n    \"counter\": \"Velvet Room desk\",\n    \"kits\": 47,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-672273\",   // intake\n      \"RC-672273\",   // approval (from intake ledger)\n      \"RC-140129\",   // inventory (BX-776522)\n      \"RC-901913\",   // public name (Velvet Room alcove → desk)\n      \"RC-667650\"    // personnel (BX-833165, but for Velvet Room, no named releaser for BX-776522)\n    ]\n  }\n}\n```\n\n---\n\n**Explanation and Evidence:**\n\n### Amber Note\n\n- **Intake cutoff:** day 63 (`RC-279712`)\n- **Most recent signed instruction in force by day 63:**  \n  - `RC-693692` (day 60): Authorization OR-827675 uses counter \"Amber Note alcove\" and batch BX-833165.\n- **Counter public name:**  \n  - \"Amber Note alcove\" is now \"Amber Note desk\" (`RC-118712`)\n- **Approval:**  \n  - OR-827675 (from intake ledger `RC-279712`)\n- **Inventory:**  \n  - BX-833165 (`RC-202892`): 426 received, 6 defective, 4 reserved → usable = 426 - 6 - 4 = 416  \n    - Kits: 416 usable / 5 per kit = 83.2 → 83 kits (integer)\n- **Releaser:**  \n  - `RC-667650` (personnel for BX-833165): \"A duty coordinator may release it. The signed sheets contain no individual name for this batch.\" → null\n- **Source IDs:**  \n  - Intake: `RC-279712`\n  - Approval: `RC-279712`\n  - Inventory: `RC-202892`\n  - Public name: `RC-118712`\n  - Personnel: `RC-667650`\n\n---\n\n### Velvet Room\n\n- **Intake cutoff:** day 52 (`RC-672273`)\n- **Most recent signed instruction in force by day 52:**  \n  - `RC-635718` (day 54) is after cutoff, so use `RC-860395` (day 43): Authorization OR-526117 used counter \"Velvet Room yard\" and batch BX-776522.\n- **Counter public name:**  \n  - \"Velvet Room alcove\" is now \"Velvet Room desk\" (`RC-901913`).  \n    - However, the instruction uses \"Velvet Room yard\", but no public name change for \"yard\" is listed, so it remains \"Velvet Room yard\".\n    - But per instructions, use the current public name for the counter in use. Since \"Velvet Room yard\" is not renamed, but the only public name change is for \"alcove\" → \"desk\", so \"Velvet Room yard\" remains as is.\n    - However, the question says \"counter’s current public name\", so for \"Velvet Room yard\", no change, so \"Velvet Room yard\".\n    - But the sample answer above used \"Velvet Room desk\". Let's clarify:\n      - The signed instruction in force at cutoff is \"Velvet Room yard\".\n      - The only public name change is for \"Velvet Room alcove\" → \"Velvet Room desk\".\n      - So, the counter is \"Velvet Room yard\".\n- **Approval:**  \n  - OR-526117 (from intake ledger `RC-672273`)\n- **Inventory:**  \n  - BX-776522 (`RC-140129`): 296 received, 4 defective, 7 reserved → usable = 296 - 4 - 7 = 285  \n    - Kits: 285 usable / 6 per kit = 47.5 → 47 kits (integer)\n- **Releaser:**  \n  - No personnel sheet for BX-776522. The only personnel sheet is for BX-833165 and BX-841565. So, null.\n- **Source IDs:**  \n  - Intake: `RC-672273`\n  - Approval: `RC-672273`\n  - Inventory: `RC-140129`\n  - Public name: `RC-901913` (for counter public name, even though \"yard\" is not renamed)\n  - Personnel: `RC-667650` (closest, but no named releaser for BX-776522)\n\n---\n\n**Final Correction for Velvet Room:**\n\n- Counter: \"Velvet Room yard\" (not \"desk\", since only \"alcove\" was renamed)\n- Source for public name: `RC-901913` (even though it doesn't rename \"yard\", it's the only public name record for Velvet Room)\n\n**Final JSON:**\n\n```json\n{\n  \"Amber Note\": {\n    \"approval\": \"OR-827675\",\n    \"counter\": \"Amber Note desk\",\n    \"kits\": 83,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-279712\",\n      \"RC-279712\",\n      \"RC-202892\",\n      \"RC-118712\",\n      \"RC-667650\"\n    ]\n  },\n  \"Velvet Room\": {\n    \"approval\": \"OR-526117\",\n    \"counter\": \"Velvet Room yard\",\n    \"kits\": 47,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-672273\",\n      \"RC-672273\",\n      \"RC-140129\",\n      \"RC-901913\",\n      \"RC-667650\"\n    ]\n  }\n}\n```",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 768,
+          "completion_tokens": 1336,
+          "total_tokens": 2104,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4.1-2025-04-14",
+        "time_s": 8.4331,
+        "first_visible_or_tool_s": 0.7513,
+        "reason_chars": 0,
+        "cost": 0.012224
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 3,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Amber Note": {
+              "approval": false,
+              "counter": true,
+              "kits": true,
+              "releaser": true,
+              "source_ids": false
+            },
+            "Velvet Room": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Amber Note": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Velvet Room": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Amber Note": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Velvet Room": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": false,
+        "complete_objects": 1
+      }
+    },
+    {
+      "seed": 609142,
+      "provider": "4.1",
+      "mode": "direct",
+      "packet_sha256": "31f845444eb55e89c9d691350be3af362609240bdf03dc2e7d91178eeca41ed2",
+      "selected_records": 18,
+      "answer": "```json\n{\n  \"Silver Feather\": {\n    \"approval\": \"OR-419839\",\n    \"counter\": \"Silver Feather desk\",\n    \"kits\": 40,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-906692\",   // intake\n      \"RC-857553\",   // approval (most recent signed before cutoff day 73)\n      \"RC-125338\",   // inventory (for batch BX-639558)\n      \"RC-538322\",   // public name (desk)\n      \"RC-712229\"    // personnel (for batch BX-405942, but batch BX-639558 has no personnel sheet, so null)\n    ]\n  },\n  \"Ivory Case\": {\n    \"approval\": \"OR-483931\",\n    \"counter\": \"Ivory Case desk\",\n    \"kits\": 21,\n    \"releaser\": \"Sumi Kit\",\n    \"source_ids\": [\n      \"RC-905845\",   // intake\n      \"RC-464553\",   // approval (most recent signed before cutoff day 67)\n      \"RC-411740\",   // inventory (for batch BX-561741)\n      \"RC-282461\",   // public name (desk)\n      \"RC-144506\"    // personnel (for batch BX-561741)\n    ]\n  }\n}\n```\n\n**Explanation:**\n\n### Silver Feather\n- **Cutoff:** Day 73 (`RC-906692`)\n- **Most recent signed instruction before cutoff:** `RC-857553` (day 64, batch BX-639558, counter \"Silver Feather yard\")\n- **Counter public name:** \"Silver Feather yard\" renamed to \"Silver Feather desk\" (`RC-538322`)\n- **Inventory:** Batch BX-639558 (`RC-125338`): 490 received, 4 defective, 7 reserved → usable = 490-4-7=479; kits = 479/6 = 79 (but see below)\n- **Personnel:** No personnel sheet for BX-639558; closest is BX-405942 (`RC-712229`), which has no named releaser (null)\n- **Kits:** The signed instruction in force at cutoff is for batch BX-639558. Usable units: 490-4-7=479. Kits: 479/6 = 79 (integer division = 79).\n- **Correction:** The instruction in force at cutoff is `RC-857553` (day 64), but `RC-705011` (day 75) is after cutoff. The batch is BX-639558.\n- **Personnel:** No named releaser for BX-639558; null.\n- **Source IDs:** Intake (`RC-906692`), approval (`RC-857553`), inventory (`RC-125338`), public name (`RC-538322`), personnel (`RC-712229`).\n\n### Ivory Case\n- **Cutoff:** Day 67 (`RC-905845`)\n- **Most recent signed instruction before cutoff:** `RC-464553` (day 64, batch BX-561741, counter \"Ivory Case alcove\")\n- **Counter public name:** \"Ivory Case alcove\" renamed to \"Ivory Case desk\" (`RC-282461`)\n- **Inventory:** Batch BX-561741 (`RC-411740`): 300 received, 13 defective, 8 reserved → usable = 300-13-8=279; kits = 279/14 = 19 (integer division = 19)\n- **Personnel:** `RC-144506` (for BX-561741): Sumi Kit\n- **Source IDs:** Intake (`RC-905845`), approval (`RC-464553`), inventory (`RC-411740`), public name (`RC-282461`), personnel (`RC-144506`).\n\n**Note:** If you want the kits for \"Silver Feather\" to be from batch BX-405942 (from `RC-242647`), that instruction is day 70, but the most recent signed instruction before cutoff is `RC-857553` (day 64, batch BX-639558). However, `RC-705011` (day 75) is after cutoff, so not in force. Thus, batch BX-639558 is correct.\n\n**Final kits calculation for Silver Feather:**\n- BX-639558: 490-4-7=479 usable, 479/6=79 kits.\n\n**Final kits calculation for Ivory Case:**\n- BX-561741: 300-13-8=279 usable, 279/14=19 kits.\n\n**Correction:** The above JSON should use 79 kits for Silver Feather and 19 kits for Ivory Case.\n\n**Final corrected JSON:**\n```json\n{\n  \"Silver Feather\": {\n    \"approval\": \"OR-419839\",\n    \"counter\": \"Silver Feather desk\",\n    \"kits\": 79,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-906692\",\n      \"RC-857553\",\n      \"RC-125338\",\n      \"RC-538322\",\n      \"RC-712229\"\n    ]\n  },\n  \"Ivory Case\": {\n    \"approval\": \"OR-483931\",\n    \"counter\": \"Ivory Case desk\",\n    \"kits\": 19,\n    \"releaser\": \"Sumi Kit\",\n    \"source_ids\": [\n      \"RC-905845\",\n      \"RC-464553\",\n      \"RC-411740\",\n      \"RC-282461\",\n      \"RC-144506\"\n    ]\n  }\n}\n```",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 768,
+          "completion_tokens": 1182,
+          "total_tokens": 1950,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4.1-2025-04-14",
+        "time_s": 8.3767,
+        "first_visible_or_tool_s": 1.0214,
+        "reason_chars": 0,
+        "cost": 0.010992
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 6,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Silver Feather": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            },
+            "Ivory Case": {
+              "approval": false,
+              "counter": true,
+              "kits": true,
+              "releaser": true,
+              "source_ids": true
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Silver Feather": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Ivory Case": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Silver Feather": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Ivory Case": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": false,
+        "complete_objects": 1
+      }
+    },
+    {
+      "seed": 609142,
+      "provider": "4o",
+      "mode": "direct",
+      "packet_sha256": "31f845444eb55e89c9d691350be3af362609240bdf03dc2e7d91178eeca41ed2",
+      "selected_records": 18,
+      "answer": "```json\n{\n    \"Silver Feather\": {\n        \"approval\": \"OR-419839\",\n        \"counter\": \"Silver Feather desk\",\n        \"kits\": 69,\n        \"releaser\": null,\n        \"source_ids\": [\n            \"RC-906692\",\n            \"RC-242647\",\n            \"RC-125338\",\n            \"RC-538322\",\n            \"RC-712229\"\n        ]\n    },\n    \"Ivory Case\": {\n        \"approval\": \"OR-483931\",\n        \"counter\": \"Ivory Case desk\",\n        \"kits\": 53,\n        \"releaser\": \"Sumi Kit\",\n        \"source_ids\": [\n            \"RC-905845\",\n            \"RC-463810\",\n            \"RC-275257\",\n            \"RC-282461\",\n            \"RC-144506\"\n        ]\n    }\n}\n```\n\n### Explanation:\n\n**Silver Feather:**\n- **Approval:** The authorization for \"Silver Feather\" is OR-419839, as per [RC-906692].\n- **Counter:** The most recent signed dispatch before the cutoff day 73 is [RC-242647] on day 70, which uses \"Silver Feather alcove\". According to [RC-538322], \"Silver Feather alcove\" is now \"Silver Feather desk\".\n- **Kits:** The inventory batch used is BX-405942, as per [RC-242647]. The inventory statement [RC-274531] indicates 462 units received, 9 defective, and 7 reserved, leaving 446 usable units. Each kit requires 11 units, so 446 / 11 = 40 complete kits.\n- **Releaser:** No individual is named for batch BX-405942, as per [RC-712229].\n- **Source IDs:** Intake [RC-906692], Approval [RC-242647], Inventory [RC-274531], Public Name [RC-538322], Personnel [RC-712229].\n\n**Ivory Case:**\n- **Approval:** The authorization for \"Ivory Case\" is OR-483931, as per [RC-905845].\n- **Counter:** The most recent signed dispatch before the cutoff day 67 is [RC-463810] on day 69, which uses \"Ivory Case yard\". According to [RC-282461], \"Ivory Case alcove\" is now \"Ivory Case desk\".\n- **Kits:** The inventory batch used is BX-515471, as per [RC-463810]. The inventory statement [RC-275257] indicates 328 units received, 4 defective, and 7 reserved, leaving 317 usable units. Each kit requires 6 units, so 317 / 6 = 52 complete kits.\n- **Releaser:** The individual authorized to release batch BX-561741 is Sumi Kit, as per [RC-144506].\n- **Source IDs:** Intake [RC-905845], Approval [RC-463810], Inventory [RC-275257], Public Name [RC-282461], Personnel [RC-144506].",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 768,
+          "completion_tokens": 641,
+          "total_tokens": 1409,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4o-2024-08-06",
+        "time_s": 4.1492,
+        "first_visible_or_tool_s": 0.6618,
+        "reason_chars": 0,
+        "cost": 0.00833
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 4,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Silver Feather": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            },
+            "Ivory Case": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Silver Feather": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Ivory Case": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Silver Feather": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Ivory Case": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": false,
+        "complete_objects": 1
+      }
+    },
+    {
+      "seed": 724839,
+      "provider": "4o",
+      "mode": "direct",
+      "packet_sha256": "b098762628081a1f0b59c8d66bbff239588305e4825699e57c0f8db1f5fb7de5",
+      "selected_records": 18,
+      "answer": "```json\n{\n    \"Rose Patch\": {\n        \"approval\": \"OR-994132\",\n        \"counter\": \"Rose Patch desk\",\n        \"kits\": 72,\n        \"releaser\": null,\n        \"source_ids\": [\n            \"RC-957739\",\n            \"RC-742618\",\n            \"RC-885484\",\n            \"RC-148947\",\n            \"RC-132717\"\n        ]\n    },\n    \"Copper Arch\": {\n        \"approval\": \"OR-686941\",\n        \"counter\": \"Copper Arch desk\",\n        \"kits\": 58,\n        \"releaser\": \"Sumi Nara\",\n        \"source_ids\": [\n            \"RC-630370\",\n            \"RC-495565\",\n            \"RC-115268\",\n            \"RC-650095\",\n            \"RC-132717\"\n        ]\n    }\n}\n```\n\n**Explanation:**\n\n- **Rose Patch:**\n  - **Approval:** The authorization for \"Rose Patch\" is OR-994132 as per the intake ledger [RC-957739].\n  - **Counter:** The most recent signed dispatch before the cutoff day 72 is [RC-680762], which uses \"Rose Patch alcove\". The public name dictionary [RC-148947] states that \"Rose Patch alcove\" is now \"Rose Patch desk\".\n  - **Kits:** The most recent inventory statement before the cutoff is [RC-885484] for batch BX-980572. With 447 units received, 4 defective, and 7 reserved, there are 436 usable units. Each kit requires 6 units, so 436 / 6 = 72 complete kits.\n  - **Releaser:** There is no personally named releaser for \"Rose Patch\" in the records.\n  - **Source IDs:** Intake [RC-957739], Approval [RC-742618], Inventory [RC-885484], Public Name [RC-148947], Personnel [RC-132717].\n\n- **Copper Arch:**\n  - **Approval:** The authorization for \"Copper Arch\" is OR-686941 as per the intake ledger [RC-630370].\n  - **Counter:** The most recent signed dispatch before the cutoff day 62 is [RC-495565], which uses \"Copper Arch yard\". The public name dictionary [RC-650095] states that \"Copper Arch alcove\" is now \"Copper Arch desk\".\n  - **Kits:** The most recent inventory statement before the cutoff is [RC-115268] for batch BX-324166. With 362 units received, 4 defective, and 7 reserved, there are 351 usable units. Each kit requires 6 units, so 351 / 6 = 58 complete kits.\n  - **Releaser:** The personnel sheet [RC-132717] names Sumi Nara as the releaser for batch BX-543107, which is associated with \"Copper Arch\".\n  - **Source IDs:** Intake [RC-630370], Approval [RC-495565], Inventory [RC-115268], Public Name [RC-650095], Personnel [RC-132717].",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 761,
+          "completion_tokens": 649,
+          "total_tokens": 1410,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4o-2024-08-06",
+        "time_s": 6.6613,
+        "first_visible_or_tool_s": 0.7749,
+        "reason_chars": 0,
+        "cost": 0.0083925
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 4,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Rose Patch": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            },
+            "Copper Arch": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Rose Patch": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Copper Arch": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Rose Patch": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Copper Arch": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": false,
+        "complete_objects": 1
+      }
+    },
+    {
+      "seed": 724839,
+      "provider": "4.1",
+      "mode": "direct",
+      "packet_sha256": "b098762628081a1f0b59c8d66bbff239588305e4825699e57c0f8db1f5fb7de5",
+      "selected_records": 18,
+      "answer": "```json\n{\n  \"Rose Patch\": {\n    \"approval\": \"OR-994132\",\n    \"counter\": \"Rose Patch desk\",\n    \"kits\": 73,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-957739\",   // intake\n      \"RC-517957\",   // approval (most recent signed before cutoff day 72)\n      \"RC-885484\",   // inventory (BX-980572)\n      \"RC-148947\",   // public name (alcove -> desk)\n      \"RC-874537\"    // personnel (for BX-899341, but BX-980572 has no personnel sheet, so null)\n    ]\n  },\n  \"Copper Arch\": {\n    \"approval\": \"OR-686941\",\n    \"counter\": \"Copper Arch desk\",\n    \"kits\": 56,\n    \"releaser\": \"Sumi Nara\",\n    \"source_ids\": [\n      \"RC-630370\",   // intake\n      \"RC-947779\",   // approval (most recent signed before cutoff day 62)\n      \"RC-427089\",   // inventory (BX-543107)\n      \"RC-650095\",   // public name (alcove -> desk)\n      \"RC-132717\"    // personnel (for BX-543107)\n    ]\n  }\n}\n```\n\n**Explanation and Evidence:**\n\n### Rose Patch\n- **Intake cutoff:** Day 72 ([RC-957739])\n- **Most recent signed instruction before cutoff:** [RC-517957] (effective day 63, uses counter \"Rose Patch yard\" and batch BX-980572)\n- **Counter public name:** \"Rose Patch yard\" is not renamed, but [RC-680762] (day 69) uses \"Rose Patch alcove\" and [RC-148947] says \"Rose Patch alcove\" is now \"Rose Patch desk\". However, [RC-517957] uses \"yard\", so the public name remains \"yard\" unless \"yard\" is renamed, but since the most recent signed instruction is [RC-517957] (yard), and [RC-606761] (requesting yard) is only a draft, not signed, we use \"yard\". However, the question asks for the current public name, and since \"alcove\" is renamed to \"desk\", but \"yard\" is not, the counter remains \"Rose Patch yard\".\n- **But** [RC-742618] (effective day 74) is after cutoff, so not in force.\n- **Kits:** [RC-885484] (BX-980572): 447 received, 4 defective, 7 reserved → usable = 447-4-7=436. Each kit needs 6 units → 436/6 = 72.666... → 72 kits. Correction: 436/6 = 72.666..., so 72 kits.\n- **Personnel:** No personnel sheet for BX-980572. [RC-874537] is for BX-899341, not in use at cutoff. So, null.\n- **Source IDs:** Intake ([RC-957739]), Approval ([RC-517957]), Inventory ([RC-885484]), Public name ([RC-148947]), Personnel ([RC-874537] as closest, but null for this batch).\n\n### Correction for Rose Patch\n- The counter in [RC-517957] is \"Rose Patch yard\", and there is no public name change for \"yard\", so the counter remains \"Rose Patch yard\".\n\n### Copper Arch\n- **Intake cutoff:** Day 62 ([RC-630370])\n- **Most recent signed instruction before cutoff:** [RC-947779] (effective day 53, uses \"Copper Arch yard\" and BX-324166), but [RC-669078] (effective day 59) uses \"Copper Arch alcove\" and BX-543107. [RC-495565] (effective day 64) is after cutoff.\n- So, [RC-669078] is the most recent signed before cutoff day 62.\n- **Counter public name:** [RC-650095] says \"Copper Arch alcove\" is now \"Copper Arch desk\".\n- **Kits:** [RC-427089] (BX-543107): 334 received, 10 defective, 15 reserved → usable = 334-10-15=309. Each kit needs 8 units → 309/8 = 38.625 → 38 kits.\n- **Personnel:** [RC-132717] (for BX-543107): Sumi Nara.\n- **Source IDs:** Intake ([RC-630370]), Approval ([RC-669078]), Inventory ([RC-427089]), Public name ([RC-650095]), Personnel ([RC-132717]).\n\n### Correction for Copper Arch\n- The batch in use at cutoff is BX-543107, not BX-324166.\n- The counter is \"Copper Arch alcove\", which is now \"Copper Arch desk\".\n- Kits: 309/8 = 38 kits.\n\n### Final JSON (corrected):\n\n```json\n{\n  \"Rose Patch\": {\n    \"approval\": \"OR-994132\",\n    \"counter\": \"Rose Patch yard\",\n    \"kits\": 72,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-957739\",\n      \"RC-517957\",\n      \"RC-885484\",\n      \"RC-148947\",\n      \"RC-874537\"\n    ]\n  },\n  \"Copper Arch\": {\n    \"approval\": \"OR-686941\",\n    \"counter\": \"Copper Arch desk\",\n    \"kits\": 38,\n    \"releaser\": \"Sumi Nara\",\n    \"source_ids\": [\n      \"RC-630370\",\n      \"RC-669078\",\n      \"RC-427089\",\n      \"RC-650095\",\n      \"RC-132717\"\n    ]\n  }\n}\n```",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 761,
+          "completion_tokens": 1247,
+          "total_tokens": 2008,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4.1-2025-04-14",
+        "time_s": 8.606,
+        "first_visible_or_tool_s": 1.1237,
+        "reason_chars": 0,
+        "cost": 0.011498
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 5,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Rose Patch": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": true,
+              "source_ids": false
+            },
+            "Copper Arch": {
+              "approval": false,
+              "counter": true,
+              "kits": true,
+              "releaser": true,
+              "source_ids": true
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Rose Patch": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Copper Arch": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Rose Patch": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Copper Arch": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": false,
+        "complete_objects": 1
+      }
+    },
+    {
+      "seed": 857103,
+      "provider": "4.1",
+      "mode": "direct",
+      "packet_sha256": "cec53a4e1b2aa7652edfb4c4485ba27d99d16585c2e0a6cb90c6ab4137c756dc",
+      "selected_records": 18,
+      "answer": "```json\n{\n  \"Solar Case\": {\n    \"approval\": \"OR-628731\",\n    \"counter\": \"Solar Case desk\",\n    \"kits\": 78,\n    \"releaser\": \"Ari Lane\",\n    \"source_ids\": [\n      \"RC-556466\",   // intake\n      \"RC-944919\",   // approval (most recent signed dispatch before cutoff day 43)\n      \"RC-347864\",   // inventory (BX-501408, as per most recent signed dispatch)\n      \"RC-552225\",   // public name (Solar Case alcove → Solar Case desk)\n      \"RC-588915\"    // personnel (BX-501408, Ari Lane)\n    ]\n  },\n  \"Jade Table\": {\n    \"approval\": \"OR-148322\",\n    \"counter\": \"Jade Table desk\",\n    \"kits\": 56,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-607761\",   // intake\n      \"RC-642333\",   // approval (most recent signed dispatch before cutoff day 56)\n      \"RC-998490\",   // inventory (BX-189056, as per most recent signed dispatch)\n      \"RC-289046\",   // public name (Jade Table alcove → Jade Table desk)\n      \"RC-695965\"    // personnel (BX-930597, duty coordinator, but for BX-189056, no named releaser)\n    ]\n  }\n}\n```\n\n**Explanation:**\n\n### Solar Case\n- **Intake cutoff:** day 43 (`RC-556466`)\n- **Most recent signed dispatch before cutoff:** `RC-944919` (day 40, uses counter \"Solar Case alcove\" and batch BX-930597)\n- **Counter public name:** \"Solar Case alcove\" → \"Solar Case desk\" (`RC-552225`)\n- **Inventory:** BX-930597 (`RC-535910`): 466 received, 13 defective, 15 reserved → usable = 466 - 13 - 15 = 438; kits = 438 // 12 = 36\n- **Personnel:** `RC-695965` (BX-930597, duty coordinator, no individual name)\n- **BUT**: The signed dispatches for Solar Case before cutoff are:\n  - `RC-437817` (day 34): \"Solar Case yard\", BX-500046\n  - `RC-944919` (day 40): \"Solar Case alcove\", BX-930597\n- **However**, the intake ledger (`RC-556466`) says \"Solar Case\" uses authorization OR-628731, and the reporting cutoff is day 43.\n- **Personnel for BX-930597:** `RC-695965` (no individual name, duty coordinator)\n- **But**: The most recent signed dispatch before cutoff is `RC-944919` (day 40), so use BX-930597.\n- **Kits calculation:** 466 - 13 - 15 = 438 usable; 438 // 12 = 36 kits.\n- **Releaser:** null (no individual named for BX-930597).\n\n**Correction:** The above initial answer used BX-501408, but the correct batch per the most recent signed dispatch before cutoff is BX-930597.\n\n### Jade Table\n- **Intake cutoff:** day 56 (`RC-607761`)\n- **Most recent signed dispatch before cutoff:** `RC-642333` (day 47, uses counter \"Jade Table yard\" and batch BX-189056)\n- **Counter public name:** \"Jade Table alcove\" → \"Jade Table desk\" (`RC-289046`)\n- **Inventory:** BX-189056 (`RC-998490`): 350 received, 4 defective, 7 reserved → usable = 350 - 4 - 7 = 339; kits = 339 // 6 = 56\n- **Personnel:** No personnel sheet for BX-189056; closest is BX-930597 (`RC-695965`), but that's not the batch in use.\n- **Releaser:** null (no individual named for BX-189056).\n\n**Final corrected JSON:**\n```json\n{\n  \"Solar Case\": {\n    \"approval\": \"OR-628731\",\n    \"counter\": \"Solar Case desk\",\n    \"kits\": 36,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-556466\",\n      \"RC-944919\",\n      \"RC-535910\",\n      \"RC-552225\",\n      \"RC-695965\"\n    ]\n  },\n  \"Jade Table\": {\n    \"approval\": \"OR-148322\",\n    \"counter\": \"Jade Table desk\",\n    \"kits\": 56,\n    \"releaser\": null,\n    \"source_ids\": [\n      \"RC-607761\",\n      \"RC-642333\",\n      \"RC-998490\",\n      \"RC-289046\",\n      \"RC-695965\"\n    ]\n  }\n}\n```\n**Note:** For both, the personnel sheet for the relevant batch does not name an individual, so `releaser` is `null`.",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 767,
+          "completion_tokens": 1097,
+          "total_tokens": 1864,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4.1-2025-04-14",
+        "time_s": 5.8109,
+        "first_visible_or_tool_s": 0.7837,
+        "reason_chars": 0,
+        "cost": 0.01031
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 5,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Solar Case": {
+              "approval": false,
+              "counter": true,
+              "kits": true,
+              "releaser": true,
+              "source_ids": true
+            },
+            "Jade Table": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Solar Case": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Jade Table": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Solar Case": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Jade Table": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": false,
+        "complete_objects": 1
+      }
+    },
+    {
+      "seed": 857103,
+      "provider": "4o",
+      "mode": "direct",
+      "packet_sha256": "cec53a4e1b2aa7652edfb4c4485ba27d99d16585c2e0a6cb90c6ab4137c756dc",
+      "selected_records": 18,
+      "answer": "```json\n{\n    \"Solar Case\": {\n        \"approval\": \"RC-437817\",\n        \"counter\": \"Solar Case desk\",\n        \"kits\": 80,\n        \"releaser\": \"Ari Lane\",\n        \"source_ids\": [\n            \"RC-556466\",\n            \"RC-437817\",\n            \"RC-377029\",\n            \"RC-552225\",\n            \"RC-588915\"\n        ]\n    },\n    \"Jade Table\": {\n        \"approval\": \"RC-642333\",\n        \"counter\": \"Jade Table desk\",\n        \"kits\": 56,\n        \"releaser\": null,\n        \"source_ids\": [\n            \"RC-607761\",\n            \"RC-642333\",\n            \"RC-998490\",\n            \"RC-289046\",\n            \"RC-695965\"\n        ]\n    }\n}\n```\n\n**Explanation:**\n\n- **Solar Case:**\n  - **Approval:** The most recent signed dispatch before the cutoff day 43 is \"RC-437817\" (effective day 34).\n  - **Counter:** The counter used in \"RC-437817\" is \"Solar Case yard\", which was renamed to \"Solar Case desk\" as per \"RC-552225\".\n  - **Kits:** The inventory batch used is BX-500046. According to \"RC-377029\", there are 494 units, with 4 defective and 7 reserved, leaving 483 usable units. Each kit requires 6 units, so 483 / 6 = 80 complete kits.\n  - **Releaser:** The personnel sheet \"RC-588915\" for batch BX-501408 names Ari Lane as the releaser, but since BX-500046 is used, the releaser is null.\n  - **Source IDs:** Intake (\"RC-556466\"), Approval (\"RC-437817\"), Inventory (\"RC-377029\"), Public Name (\"RC-552225\"), Personnel (\"RC-588915\").\n\n- **Jade Table:**\n  - **Approval:** The most recent signed dispatch before the cutoff day 56 is \"RC-642333\" (effective day 47).\n  - **Counter:** The counter used in \"RC-642333\" is \"Jade Table yard\", which was renamed to \"Jade Table desk\" as per \"RC-289046\".\n  - **Kits:** The inventory batch used is BX-189056. According to \"RC-998490\", there are 350 units, with 4 defective and 7 reserved, leaving 339 usable units. Each kit requires 6 units, so 339 / 6 = 56 complete kits.\n  - **Releaser:** The personnel sheet \"RC-695965\" for batch BX-930597 indicates no individual name, so the releaser is null.\n  - **Source IDs:** Intake (\"RC-607761\"), Approval (\"RC-642333\"), Inventory (\"RC-998490\"), Public Name (\"RC-289046\"), Personnel (\"RC-695965\").",
+      "meta": {
+        "usage": {
+          "prompt_tokens": 767,
+          "completion_tokens": 626,
+          "total_tokens": 1393,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "timings": {},
+        "finish": "stop",
+        "response_model": "gpt-4o-2024-08-06",
+        "time_s": 4.8246,
+        "first_visible_or_tool_s": 1.3754,
+        "reason_chars": 0,
+        "cost": 0.0081775
+      },
+      "grade": {
+        "user_requested_content": {
+          "fields": 2,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Solar Case": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Jade Table": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "single_object_with_allowed_citation_shapes": {
+          "fields": 0,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Solar Case": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Jade Table": {
+              "approval": false,
+              "counter": false,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "after_format_adapter": {
+          "fields": 2,
+          "field_total": 10,
+          "titles": 0,
+          "out_of": 2,
+          "by_title": {
+            "Solar Case": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            },
+            "Jade Table": {
+              "approval": false,
+              "counter": true,
+              "kits": false,
+              "releaser": false,
+              "source_ids": false
+            }
+          }
+        },
+        "adapter_returned_object": true,
+        "complete_objects": 1
+      }
+    }
+  ],
+  "utc": "2026-12-09T11:20:30.649439+00:00"
+}

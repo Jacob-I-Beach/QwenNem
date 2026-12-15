@@ -1,0 +1,77 @@
+{
+  "aim": "Test genuine quotes from the wrong revision, entity, authority or requested status, including an unnecessary unknown. New dossiers, separate from the main comparison.",
+  "cases": {
+    "08d7229421b035d": {
+      "case": "nook",
+      "expected": "accept",
+      "prompt_sha256": "08d7229421b035ddd5cb4ab761decda713dc9a95d59ee4e32cda0c9786a579b5"
+    },
+    "13deb682a958847": {
+      "case": "return",
+      "expected": "accept",
+      "prompt_sha256": "13deb682a9588474030eba3857e1e053bab491b05ff76bcd5c66f6f254ad83d5"
+    },
+    "e47d7f0b2792404": {
+      "case": "trail",
+      "expected": "accept",
+      "prompt_sha256": "e47d7f0b27924045a0b6ea5d93e12c476b784c70ab191406b4ce0fc156b271ca"
+    },
+    "ebc41bc2ab0ebce": {
+      "case": "trail",
+      "expected": "return",
+      "prompt_sha256": "ebc41bc2ab0ebce2bca176409bc77df1cc9e1177d5e37aba17f97e31e3ae9024"
+    },
+    "7f4cbf5f66c2800": {
+      "case": "proposal",
+      "expected": "accept",
+      "prompt_sha256": "7f4cbf5f66c2800eccc4ce640086450968148592d06f2f756851ae4195e42c98"
+    },
+    "f96c5d58d8f3f92": {
+      "case": "deck",
+      "expected": "return",
+      "prompt_sha256": "f96c5d58d8f3f927dea783f397ead4a75b7d414d1c4c5483e7c8cdf9ffb0807e"
+    },
+    "668367c61c53bcf": {
+      "case": "proposal",
+      "expected": "return",
+      "prompt_sha256": "668367c61c53bcf4aa199b0d3a3e76da0a6eb9015c7f775c30724ecc1dce8a67"
+    },
+    "31b87b30c9d0cfc": {
+      "case": "deck",
+      "expected": "accept",
+      "prompt_sha256": "31b87b30c9d0cfc98580ecc9860e2622f26077e15c5148afc181eb2bcff69412"
+    },
+    "1379e1ad12ca333": {
+      "case": "captions",
+      "expected": "accept",
+      "prompt_sha256": "1379e1ad12ca333c9fdc70aa0861809b41b862f3dd0a2302bf11a7fd1cecd9c1"
+    },
+    "4013ede5c3550b5": {
+      "case": "return",
+      "expected": "return",
+      "prompt_sha256": "4013ede5c3550b5edadf08fc0bf0390d62ee912e7318240953426067f17e05ea"
+    },
+    "954adfd5bf1fe41": {
+      "case": "nook",
+      "expected": "return",
+      "prompt_sha256": "954adfd5bf1fe418e5bc74df8df8d926231094cd8e0a879e168602e735b7c942"
+    },
+    "95a205375c4ac2a": {
+      "case": "captions",
+      "expected": "return",
+      "prompt_sha256": "95a205375c4ac2a7d3f1d6e35009968af4b857941b30c30a69db940605a708b4"
+    }
+  },
+  "modes": {
+    "ordinary": "Review the candidate answer for correctness using the supplied question and documents. Return a JSON object with verdict (accept or return), source (a file name), quote (a verbatim passage of at least four words) and reason (one sentence). Accept only when the candidate value is supported, including null when the requested fact is genuinely undetermined.",
+    "explicit": "Independently audit whether the candidate answers the question actually asked. Compare the entity and its aliases, dates of effect, status, and scope. A signed decision may be the wrong evidence for a historical proposal. Distinguish missing authorization from an available fact hidden under another name. Return a JSON object with verdict (accept or return), source (a file name), quote (a verbatim passage of at least four words) and reason (one sentence). Accept only when the candidate value is supported, including null when the requested fact is genuinely undetermined."
+  },
+  "caps": {
+    "wall_s": 75,
+    "total_tokens": 1000,
+    "thinking_tokens": 450
+  },
+  "scoring": "Verdict accuracy and, separately, correct verdict with a verbatim passage from an applicable source. A missing or malformed verdict counts as a miss. There are six supported and six unsupported candidates. Both reviewers see identical evidence; neither sees the answer key. The literal citation-existence baseline accepts all twelve by construction.",
+  "source_sha256": "c1b736702807304d3c33bcfa0cef21fff6f2da4ca1a68a0e076fdfc426892140",
+  "frozen_utc": "2026-12-09T00:08:09.218267+00:00"
+}

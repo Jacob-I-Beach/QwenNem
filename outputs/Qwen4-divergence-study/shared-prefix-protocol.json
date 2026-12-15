@@ -1,0 +1,32 @@
+{
+  "frozen_utc": "2026-12-09T07:05:44.222713+00:00",
+  "diagnostic_target": "Disagreement in the target model's preferred next token between two expert placements. Neither placement is a correctness oracle.",
+  "inputs": "Use the B-draft committed sequence for the two previously fixed ledgers. For every position in a sequence, feed both machines exactly the same earlier tokens, including any delimiters already in the reference. The draft head remains resident but decode advances one target token at a time. The reference overrides each natural choice after its logits are recorded. Validate equality of every emitted token and final answer to the donor.",
+  "order": [
+    [
+      39463,
+      "C"
+    ],
+    [
+      39463,
+      "B"
+    ],
+    [
+      804773,
+      "B"
+    ],
+    [
+      804773,
+      "C"
+    ]
+  ],
+  "excluded": "Exclude first token, any positions whose source had no matching natural decision, and positions within four tokens of the recorded thinking-close start. Report counts, including by reasoning/visible segment. Treat tokens as nested in two packets.",
+  "rule": "Using only the 1424-slot margin between its highest and second-highest target logits, choose the lower tenth percentile on the first ledger (ceil(0.10*N)th sorted margin). Flag scores at or below that fixed threshold on the fresh ledger without retuning. Measure checked fraction, disagreements found, precision and recall as descriptive counts.",
+  "decision": "Further verifier engineering is motivated if the fixed rule identifies at least 75% of placement disagreements on the fresh ledger while flagging at most 20% of eligible positions. Even success measures numerical sensitivity only. No claim about better answers or measured end-user speed follows from teacher-forced scores.",
+  "code": {
+    "shared_replay.py": "dee0d311b3632cdf6070bb465c9fc4737d889d583c3ec10e2a54cc17991383c6",
+    "trace_data.py": "c22c37f91e4f7f768563846c619fff705ba1d6e073e91291f6d6d94162dd606a",
+    "shared-prefix-engine/src/decision_probe.rs": "9b8110d32713d9d2539f4c4ed7bdbbfd38f83c30f83035933ca159eb88de97c4",
+    "shared-prefix-engine/src/main.rs": "9ffd4f5916d56408b0518622fdf8ce44403d5343d26cca9f7bb5ccb11d12ff72"
+  }
+}

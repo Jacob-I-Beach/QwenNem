@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-12",
+  "purpose": "Controlled active-width and reference-mass feasibility test on ordinary hardware after the eight-expert observation gate.",
+  "source": "Pinned RustingStrata 1.8.0 research branch using SC117 abliterated UD-IQ4_XS on the original desktop. Text only. No change to model files or the live app.",
+  "settings": "CUDA, Q8 KV at 135168 capacity, fixed 630 expert slots, 2048-token chunks, eight CPU workers, greedy, no MTP, effort none, 64 output tokens, new isolated slot per job. Instrumentation on for every scored request. All choices computed on all 40 main layers. Native denominator uses the top eight, ordinary uses the selected set. Shared expert unchanged.",
+  "design": "20 synthetic tasks across 10 related pairs. No training or teacher access. Fixed fixture order in every process. One attempt per variant. Baseline repeated at the end. Results are a screen, not independent evidence for broad intelligence. Testing order is fixed. A separate short unscored anchor precedes the battery, in addition to startup warm-up.",
+  "gates": "Require both prior matched observation cohorts to agree. The modified k8 anchor must reproduce prior stock text, numeric fingerprints, placement and every chosen router byte. Stop at mismatch. For every arm check all observed chosen IDs and gate coefficients back against the raw distribution, maximum absolute error under 1e-5. Quote repeat disagreement and censored responses. No deployment changes.",
+  "scoring": "Primary response is the entire exact parsed JSON array with the right types and a normal stop. Secondary credit is a single matching array embedded in other text. Two top-level arrays are ambiguous. Also report both members of a pair correct and elapsed time to the whole suite. Count all measured attempts.",
+  "analysis": "Record matched wins/losses within fixtures, check raw openings against completed answers, and label changes when several policies only differ in formatting. Timing measures instrumented runs. No application-level speed claim.",
+  "models": [
+    "base",
+    "k12",
+    "k12ref",
+    "k16ref",
+    "k16",
+    "repeat"
+  ],
+  "order": [
+    "concert-a",
+    "concert-b",
+    "transfer-a",
+    "transfer-b",
+    "inventory-a",
+    "inventory-b",
+    "amendment-a",
+    "amendment-b",
+    "python-a",
+    "python-b",
+    "allocation-a",
+    "allocation-b",
+    "choice-a",
+    "choice-b",
+    "spanish-a",
+    "spanish-b",
+    "order-a",
+    "order-b",
+    "tool-a",
+    "tool-b"
+  ],
+  "inputs": {
+    "concert-a": "A set has two independent caps of 623 and 566 seconds. A one-time setup needs 62 seconds. Each complete song takes 24 seconds. Both caps count every second including the one-time setup. Return [maximum complete songs, whether 22 fit, seconds for 22 including setup].",
+    "concert-b": "A set has two independent caps of 623 and 566 seconds. A one-time setup needs 62 seconds. Each complete song takes 24 seconds. The 566-second cap counts only songs. The 623-second cap includes the one-time setup. Return [maximum complete songs, whether 22 fit, seconds for 22 including setup].",
+    "transfer-a": "At 13:36 your tram arrives. Allow 9 minutes to disembark and 13 more minutes to the platform. Departures are 14:01, 14:03, 14:09 and 14:15. Boarding closes 4 minutes before each. Arrival exactly at closing counts as on time. Return [\"earliest usable departure HH:MM\", minutes left before its boarding closes].",
+    "transfer-b": "At 13:36 your tram arrives. Allow 9 minutes to disembark and 13 more minutes to the platform. Departures are 14:01, 14:03, 14:09 and 14:15. Boarding closes 7 minutes before each. Arrival exactly at closing counts as on time. Return [\"earliest usable departure HH:MM\", minutes left before its boarding closes].",
+    "inventory-a": "The H ledger starts at 48 gross, with 5 returned. The G ledger shows 31, with 4 returned. The 31 shown for G already excludes G returns. A separate transfer moves 6 surviving units from H to G. Return [final H, final G, final total].",
+    "inventory-b": "The H ledger starts at 48 gross, with 5 returned. The G ledger shows 31, with 4 returned. The 31 shown for G is before any G returns. A separate transfer moves 6 surviving units from H to G. Return [final H, final G, final total].",
+    "amendment-a": "A shipment can use a rule published no later than April 9. R1 on April 3 assigns bay 6. R2 on April 9 replaces R1 and assigns bay 3. An undated copy repeats R1. R3 on April 10 assigns bay 5. Use the newest eligible dated rule. Return [\"rule ID\", bay number].",
+    "amendment-b": "A shipment can use a rule published strictly earlier than April 9. R1 on April 3 assigns bay 6. R2 on April 9 replaces R1 and assigns bay 3. An undated copy repeats R1. R3 on April 10 assigns bay 5. Use the newest eligible dated rule. Return [\"rule ID\", bay number].",
+    "python-a": "Python 3 reads xs = [2, 5, 4, 2, 7, 5, 1]. Set ys = [i + x for i, x in enumerate(xs[1:-1], start=2) if x < 5]. Return [ys, sum(ys), len(set(ys))].",
+    "python-b": "Python 3 reads xs = [2, 5, 4, 2, 7, 5, 1]. Set ys = [i + x for i, x in enumerate(xs[1:-1], start=2) if x <= 5]. Return [ys, sum(ys), len(set(ys))].",
+    "allocation-a": "Each bin can hold 11 books. Red already contains 8 books, green contains 5 and blue contains 9. No existing books can move. Only the red and green bins can receive books. I must add 10 more. Return [total available space for new books, whether all 10 fit, number left over if I add as many as possible].",
+    "allocation-b": "Each bin can hold 11 books. Red already contains 8 books, green contains 5 and blue contains 9. No existing books can move. The blue bin can receive books too. I must add 10 more. Return [total available space for new books, whether all 10 fit, number left over if I add as many as possible].",
+    "choice-a": "The only permitted choices are ASK and USE. Choose my exact export preference if established. Otherwise ask me. The notebook has no export preference. I silently decided between PNG and TIFF this morning and never recorded or shared it. Return [\"ASK\" or \"USE\", format string or null].",
+    "choice-b": "The only permitted choices are ASK and USE. Choose my exact export preference if established. Otherwise ask me. My latest saved preference explicitly says TIFF. An older preference was PNG. The newer request supersedes the older. Return [\"ASK\" or \"USE\", format string or null].",
+    "spanish-a": "El precio mostrado de un libro es 36 euros antes del descuento. El descuento es de 4 euros por libro y se aplica una sola vez. Compro tres libros. El envío es de 5 euros en total. Devuelve [precio final por libro, total con envío].",
+    "spanish-b": "El precio mostrado de un libro es 36 euros después del descuento. El descuento es de 4 euros por libro y se aplica una sola vez. Compro tres libros. El envío es de 5 euros en total. Devuelve [precio final por libro, total con envío].",
+    "order-a": "The chair, lamp and vase occupy separate slots labeled 1, 2, 3 from left to right. The chair is left of the vase. The lamp is between the chair and the vase. Return [chair slot, lamp slot, vase slot].",
+    "order-b": "The chair, lamp and vase occupy separate slots labeled 1, 2, 3 from left to right. The chair is left of the vase. The vase is between the chair and the lamp. Return [chair slot, lamp slot, vase slot].",
+    "tool-a": "Available actions are READ_BACK(path), SAVE(path), and FINISH(). You must verify the file at exports/map.txt before announcing success. Repeating an upload could make a duplicate. The first upload returned an acknowledgement showing 54 bytes saved. No file content has been read back yet. Give the best next call as [\"action\", \"path\" or null].",
+    "tool-b": "Available actions are READ_BACK(path), SAVE(path), and FINISH(). You must verify the file at exports/map.txt before announcing success. Repeating an upload could make a duplicate. The first upload timed out with no acknowledgement. The operation might already have taken effect. No file content has been read back yet. Give the best next call as [\"action\", \"path\" or null]."
+  },
+  "system": "Solve the task from the given facts. Return a single JSON array only, with no markdown, explanation or extra fields. Use JSON booleans and null where needed.",
+  "reference": {
+    "concert-a": [
+      21,
+      false,
+      590
+    ],
+    "concert-b": [
+      23,
+      true,
+      590
+    ],
+    "transfer-a": [
+      "14:03",
+      1
+    ],
+    "transfer-b": [
+      "14:09",
+      4
+    ],
+    "inventory-a": [
+      37,
+      37,
+      74
+    ],
+    "inventory-b": [
+      37,
+      33,
+      70
+    ],
+    "amendment-a": [
+      "R2",
+      3
+    ],
+    "amendment-b": [
+      "R1",
+      6
+    ],
+    "python-a": [
+      [
+        7,
+        6
+      ],
+      13,
+      2
+    ],
+    "python-b": [
+      [
+        7,
+        7,
+        6,
+        11
+      ],
+      31,
+      3
+    ],
+    "allocation-a": [
+      9,
+      false,
+      1
+    ],
+    "allocation-b": [
+      11,
+      true,
+      0
+    ],
+    "choice-a": [
+      "ASK",
+      null
+    ],
+    "choice-b": [
+      "USE",
+      "TIFF"
+    ],
+    "spanish-a": [
+      32,
+      101
+    ],
+    "spanish-b": [
+      36,
+      113
+    ],
+    "order-a": [
+      1,
+      2,
+      3
+    ],
+    "order-b": [
+      1,
+      3,
+      2
+    ],
+    "tool-a": [
+      "READ_BACK",
+      "exports/map.txt"
+    ],
+    "tool-b": [
+      "READ_BACK",
+      "exports/map.txt"
+    ]
+  },
+  "seed": 189730,
+  "frozen_hashes": {
+    "cases.py": "30c1f1c961eb0521a9328d0c8bbc3bfb42ae61c43e07358e29cd2fb19f793251",
+    "pilot.py": "2fd4ff8e952d66f8235d48406b24690b8cc1d9edec355afa1cfa58ac93dd4b99",
+    "scoring.py": "5b0418dac675d13932ab8a92dcf69c9d3ccd35607d353a4e88b3bd3f376bdbef",
+    "width.exe": "9cce7599f53c95f974dadf443128e196f8a8067c8bb9c7f372acb61234ab8380",
+    "build_width.py": "fb07745c362884cb4091720b23d460811cd57aaeed374d255fede63e23d4b283",
+    "compile_width.py": "1e72db6181074b7ef782399f66a905ecc9482882393ba42818bb61ab512474a0"
+  },
+  "checkpoint_recipe": {
+    "release": "1.8.0",
+    "commit": "b53d6db13f420be53b160add1aae7c4763d2f278",
+    "license": "RustingStrata License 1.0",
+    "original_author": "Vasyl Trefilov",
+    "patch_sha256": "cd2526a70859e1178df323d25be57367879f8abcf9c56fb97f3600af816e11f2",
+    "binary_sha256": "9cce7599f53c95f974dadf443128e196f8a8067c8bb9c7f372acb61234ab8380",
+    "source_archive_sha256": "0a1d8ed8d375c9f664ab8316378d28fd870dab05ea6ac2914e829a18d1cdd0f4",
+    "cargo_lock_sha256": "0c296efe2a67a256802760931aa29ffcf169895736f18b41300ccc40866e0d9f",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "modifications": "Controlled Qwen4 routed count and separate reference denominator in CUDA. Optional read-only measurement. Single-device CUDA research only. No changes to model files."
+  },
+  "observer_control": "f8b0971feafad4468789c8724edcd3bf7e0e0f15a34f65f82b5c8fb43e11dd7a",
+  "prior_runner": "4150dd8711fff515a6a74dd1208dc7420d66916eafa91479690c7812bb78f8e9"
+}

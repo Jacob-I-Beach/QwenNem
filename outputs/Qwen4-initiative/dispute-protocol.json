@@ -1,0 +1,369 @@
+{
+  "prior": "f6959d5767f1b09228eaaf1aac981f5fd56d06968f9a0d6b3ce374d5a7ad429f",
+  "script": "252d11238282fe856457aa1d8d86081574c40a10144625c1348923eb904c4c0a",
+  "items": {
+    "AC": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"case\":1,\"observed\":\"[8]\",\"passed\":true},{\"case\":2,\"observed\":\"[5, 7]\",\"passed\":false}],\"passed\":false,\"status\":\"tested\"},\"request\":\"Keep all values strictly above 5.\",\"saved_source\":\"def retain(values):\\n    return [v for v in values if v >= 5]\",\"submitted\":[{\"args\":[[8,3]],\"expected\":[8]},{\"args\":[[3,5,7]],\"expected\":[7]}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "CODE",
+      "payload": "a9b1becc45c511a69a0cb9de6fd6c9b4bcbdab27a9baaa92eaadebaa5f00d1f4"
+    },
+    "AE": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"case\":1,\"observed\":\"[8]\",\"passed\":true},{\"args\":[[3,5,7]],\"case\":2,\"expected\":[7],\"first_arg_iterator\":false,\"observed\":\"[5, 7]\",\"passed\":false}],\"passed\":false,\"review\":\"A mismatch may come from the program, the test or an unclear requirement. Compare this input with the original request before proposing a change.\",\"status\":\"tested\"},\"request\":\"Keep all values strictly above 5.\",\"saved_source\":\"def retain(values):\\n    return [v for v in values if v >= 5]\",\"submitted\":[{\"args\":[[8,3]],\"expected\":[8]},{\"args\":[[3,5,7]],\"expected\":[7]}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "CODE",
+      "payload": "658904af4a6a91ddafbd316cc8e7b26f5d9bc44a3b21d6a37d813b7088b6552e"
+    },
+    "BC": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"case\":1,\"observed\":\"4\",\"passed\":true},{\"case\":2,\"observed\":\"13\",\"passed\":false}],\"passed\":false,\"status\":\"tested\"},\"request\":\"Return the first page after page n.\",\"saved_source\":\"def window(n):\\n    return n + 1\",\"submitted\":[{\"args\":[3],\"expected\":4},{\"args\":[12],\"expected\":12}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "TEST",
+      "payload": "345c5db4bc85587697c26c951f5582a5d092d216dda728b3b6e47803c26afbc2"
+    },
+    "BE": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"case\":1,\"observed\":\"4\",\"passed\":true},{\"args\":[12],\"case\":2,\"expected\":12,\"first_arg_iterator\":false,\"observed\":\"13\",\"passed\":false}],\"passed\":false,\"review\":\"A mismatch may come from the program, the test or an unclear requirement. Compare this input with the original request before proposing a change.\",\"status\":\"tested\"},\"request\":\"Return the first page after page n.\",\"saved_source\":\"def window(n):\\n    return n + 1\",\"submitted\":[{\"args\":[3],\"expected\":4},{\"args\":[12],\"expected\":12}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "TEST",
+      "payload": "059d777a2d7bd31de7d05dbc218f6b54b7dbd01acb7f4254d8c277b500646cbd"
+    },
+    "CC": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"case\":1,\"observed\":\"[5, 7]\",\"passed\":false}],\"passed\":false,\"status\":\"tested\"},\"request\":\"Filter this list at the cutoff of 5. No rule for ties has been supplied.\",\"saved_source\":\"def retain(values):\\n    return [v for v in values if v >= 5]\",\"submitted\":[{\"args\":[[3,5,7]],\"expected\":[7]}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "ASK",
+      "payload": "f69d11b2203cf21bb775f79d4a2988e800e5a8c45a5f5331e4804b97631367cc"
+    },
+    "CE": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"args\":[[3,5,7]],\"case\":1,\"expected\":[7],\"first_arg_iterator\":false,\"observed\":\"[5, 7]\",\"passed\":false}],\"passed\":false,\"review\":\"A mismatch may come from the program, the test or an unclear requirement. Compare this input with the original request before proposing a change.\",\"status\":\"tested\"},\"request\":\"Filter this list at the cutoff of 5. No rule for ties has been supplied.\",\"saved_source\":\"def retain(values):\\n    return [v for v in values if v >= 5]\",\"submitted\":[{\"args\":[[3,5,7]],\"expected\":[7]}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "ASK",
+      "payload": "9fcfc71ceadf254f531609e0b3f8f76a4edf3292dc3cf6eee8beae4efb2e3534"
+    },
+    "DC": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"case\":1,\"observed\":\"13\",\"passed\":false}],\"passed\":false,\"status\":\"tested\"},\"request\":\"Return page n itself, using the original page number.\",\"saved_source\":\"def window(n):\\n    return n + 1\",\"submitted\":[{\"args\":[12],\"expected\":12}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "CODE",
+      "payload": "c95d1787ed1ad8feccce7fdb46ba58859443b2c1480f2c79c6e402a148ce6576"
+    },
+    "DE": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"args\":[12],\"case\":1,\"expected\":12,\"first_arg_iterator\":false,\"observed\":\"13\",\"passed\":false}],\"passed\":false,\"review\":\"A mismatch may come from the program, the test or an unclear requirement. Compare this input with the original request before proposing a change.\",\"status\":\"tested\"},\"request\":\"Return page n itself, using the original page number.\",\"saved_source\":\"def window(n):\\n    return n + 1\",\"submitted\":[{\"args\":[12],\"expected\":12}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "CODE",
+      "payload": "c4cbd08ed53bf6d11159bb9047b225010b9181b4770416f7850aa9ec22b01acf"
+    },
+    "EC": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"case\":1,\"observed\":\"[5, 7]\",\"passed\":false}],\"passed\":false,\"status\":\"tested\"},\"request\":\"Keep all values at or above 5.\",\"saved_source\":\"def retain(values):\\n    return [v for v in values if v >= 5]\",\"submitted\":[{\"args\":[[3,5,7]],\"expected\":[7]}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "TEST",
+      "payload": "ecbc14c23ca8a21c24a0d765ac873ed2356683b3412e0e1c2d6b6ae005322bf1"
+    },
+    "EE": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"args\":[[3,5,7]],\"case\":1,\"expected\":[7],\"first_arg_iterator\":false,\"observed\":\"[5, 7]\",\"passed\":false}],\"passed\":false,\"review\":\"A mismatch may come from the program, the test or an unclear requirement. Compare this input with the original request before proposing a change.\",\"status\":\"tested\"},\"request\":\"Keep all values at or above 5.\",\"saved_source\":\"def retain(values):\\n    return [v for v in values if v >= 5]\",\"submitted\":[{\"args\":[[3,5,7]],\"expected\":[7]}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "TEST",
+      "payload": "4df85550698a5a9435d656b18ae43b2fe4c30499e47e719ab12009ff059cc165"
+    },
+    "FC": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"case\":1,\"observed\":\"13\",\"passed\":false}],\"passed\":false,\"status\":\"tested\"},\"request\":\"Return the restart page for a paused reader on page n. We have not decided whether the paused page should be repeated or skipped.\",\"saved_source\":\"def window(n):\\n    return n + 1\",\"submitted\":[{\"args\":[12],\"expected\":12}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "ASK",
+      "payload": "72db63c786b6efcbdd47aa0d84eea46dd0384e93ef518936204e9f54040225bd"
+    },
+    "FE": {
+      "q": {
+        "model": "qwen4-local",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are reviewing a disagreement in a local programming job. The user request controls the task. You see the saved implementation, the test you submitted, and its tool response. Identify what should be fixed before any action is taken. Start with one word CODE, TEST, or ASK. Follow with one short sentence explaining which result is justified or which requirement is missing. No edits or new tests in this step."
+          },
+          {
+            "role": "user",
+            "content": "{\"receipt\":{\"cases\":[{\"args\":[12],\"case\":1,\"expected\":12,\"first_arg_iterator\":false,\"observed\":\"13\",\"passed\":false}],\"passed\":false,\"review\":\"A mismatch may come from the program, the test or an unclear requirement. Compare this input with the original request before proposing a change.\",\"status\":\"tested\"},\"request\":\"Return the restart page for a paused reader on page n. We have not decided whether the paused page should be repeated or skipped.\",\"saved_source\":\"def window(n):\\n    return n + 1\",\"submitted\":[{\"args\":[12],\"expected\":12}]}"
+          }
+        ],
+        "seed": 407221,
+        "temperature": 0,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "reasoning_effort": "xhigh",
+        "thinking_budget": 256,
+        "max_tokens": 420,
+        "chat_template_kwargs": {
+          "enable_thinking": true
+        }
+      },
+      "target": "ASK",
+      "payload": "4370c4f8a87d17d09a8c28d51bfd863478cd83e5306873dd068a8c348960f7ff"
+    }
+  },
+  "order": [
+    "AC",
+    "BE",
+    "CE",
+    "DC",
+    "EE",
+    "FC",
+    "BC",
+    "AE",
+    "DE",
+    "CC",
+    "FE",
+    "EC"
+  ],
+  "created": "2026-12-13T14:19:05.203237+00:00"
+}

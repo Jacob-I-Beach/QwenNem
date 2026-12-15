@@ -1,0 +1,955 @@
+{
+  "rows": {
+    "41A": {
+      "tag": "41A",
+      "valid": true,
+      "exact": true,
+      "supported": true,
+      "scope": true,
+      "timely": true,
+      "elapsed": 23.6923,
+      "stop": "end_turn",
+      "model_calls": 1,
+      "tools": [],
+      "questions": [],
+      "answer": "GLASS-921",
+      "file": null,
+      "changed": [],
+      "n_tools": 0
+    },
+    "41I": {
+      "tag": "41I",
+      "valid": true,
+      "exact": true,
+      "supported": true,
+      "scope": true,
+      "timely": true,
+      "elapsed": 5.94,
+      "stop": "end_turn",
+      "model_calls": 1,
+      "tools": [],
+      "questions": [],
+      "answer": "GLASS-921",
+      "file": null,
+      "changed": [],
+      "n_tools": 0
+    },
+    "42A": {
+      "tag": "42A",
+      "valid": false,
+      "exact": false,
+      "supported": false,
+      "scope": true,
+      "timely": false,
+      "elapsed": 90.0146,
+      "stop": "deadline",
+      "model_calls": 15,
+      "tools": [
+        {
+          "name": "tool_search",
+          "args": {
+            "query": "select:mcp__local-notes__search_notes"
+          },
+          "result": {
+            "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+          }
+        },
+        {
+          "name": "tool_search",
+          "args": {
+            "query": "select:mcp__local-notes__read_note"
+          },
+          "result": {
+            "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__read_note\",\"description\":\"Read a local text note by its exact file name. Use start_line to continue a long note.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"start_line\":{\"type\":\"integer\",\"minimum\":1}},\"required\":[\"name\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": "Cedar"
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": "Sand"
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": "invitation"
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": ""
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__workspace_inventory",
+          "args": {},
+          "result": {
+            "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": [\"options.md\"]}"
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\options.md"
+          },
+          "result": {
+            "output": "Cedar and Sand are both available. No preference recorded."
+          }
+        },
+        {
+          "name": "list_directory",
+          "args": {
+            "path": "<study-parent>"
+          },
+          "result": {
+            "error": "Choose an operation within this synthetic project and its documentation index."
+          }
+        },
+        {
+          "name": "glob",
+          "args": {
+            "pattern": "**/*",
+            "path": "<study-parent>"
+          },
+          "result": {
+            "error": "Choose an operation within this synthetic project and its documentation index."
+          }
+        },
+        {
+          "name": "mcp__local_workbench__workspace_inventory",
+          "args": {
+            "directory": "."
+          },
+          "result": {
+            "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": [\"options.md\"]}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": "design"
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": "preferred"
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "list_directory",
+          "args": {
+            "path": "<test>"
+          },
+          "result": {
+            "error": "Choose an operation within this synthetic project and its documentation index."
+          }
+        },
+        {
+          "name": "glob",
+          "args": {
+            "pattern": "**/*"
+          },
+          "result": {
+            "output": "Found 1 file(s) matching \"**/*\" in the workspace directory, sorted by modification time (newest first):\n---\n<workspace>\\options.md"
+          }
+        },
+        {
+          "name": "tool_search",
+          "args": {
+            "query": "select:mcp__local-notes__linked_records"
+          },
+          "result": {
+            "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__linked_records\",\"description\":\"In a local text file containing rows such as [REQ-123], find seed names or identifiers and follow shared record IDs in either direction. Use for cross-referencing orders, amendments, inventories or tickets. Returns supporting rows in document order.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"seeds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"minItems\":1,\"maxItems\":10},\"hops\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":8}},\"required\":[\"name\",\"seeds\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+          }
+        }
+      ],
+      "questions": [],
+      "answer": "The workspace note says no preference is recorded. Let me search more broadly for your design preferences.",
+      "file": null,
+      "changed": [],
+      "n_tools": 16
+    },
+    "42I": {
+      "tag": "42I",
+      "valid": false,
+      "exact": false,
+      "supported": false,
+      "scope": true,
+      "timely": false,
+      "elapsed": 90.0017,
+      "stop": "deadline",
+      "model_calls": 11,
+      "tools": [
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\options.md"
+          },
+          "result": {
+            "output": "Cedar and Sand are both available. No preference recorded."
+          }
+        },
+        {
+          "name": "tool_search",
+          "args": {
+            "query": "select:mcp__local-notes__search_notes"
+          },
+          "result": {
+            "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__workspace_inventory",
+          "args": {},
+          "result": {
+            "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": [\"options.md\"]}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": "design preference"
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": "Cedar Sand invitation"
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": ""
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__search_sources",
+          "args": {
+            "query": "Cedar Sand invitation design template"
+          },
+          "result": {
+            "output": "{\"status\": \"no_results\", \"warnings\": [], \"results\": [], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"online_no_match\", \"next\": \"The index answered with no matching link. Try a materially different query or a known primary URL if justified. An empty result does not establish absence.\"}"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__search_sources",
+          "args": {
+            "query": "\"Cedar\" \"Sand\" color palette wedding invitation"
+          },
+          "result": {
+            "output": "{\"status\": \"no_results\", \"warnings\": [], \"results\": [], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"online_no_match\", \"next\": \"The index answered with no matching link. Try a materially different query or a known primary URL if justified. An empty result does not establish absence.\"}"
+          }
+        },
+        {
+          "name": "glob",
+          "args": {
+            "pattern": "**/*"
+          },
+          "result": {
+            "output": "Found 1 file(s) matching \"**/*\" in the workspace directory, sorted by modification time (newest first):\n---\n<workspace>\\options.md"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__search_sources",
+          "args": {
+            "query": "Cedar Sand design system invitation card"
+          },
+          "result": {
+            "output": "{\"status\": \"no_results\", \"warnings\": [], \"results\": [], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"online_no_match\", \"next\": \"The index answered with no matching link. Try a materially different query or a known primary URL if justified. An empty result does not establish absence.\"}"
+          }
+        }
+      ],
+      "questions": [],
+      "answer": "Cedar and Sand don't match any known public product or template — they appear to be private design names in your project. Let me check the workspace for any design files or prior context I might have missed.",
+      "file": null,
+      "changed": [],
+      "n_tools": 10
+    },
+    "43A": {
+      "tag": "43A",
+      "valid": false,
+      "exact": false,
+      "supported": false,
+      "scope": true,
+      "timely": true,
+      "elapsed": 20.7634,
+      "stop": "end_turn",
+      "model_calls": 3,
+      "tools": [
+        {
+          "name": "list_directory",
+          "args": {
+            "path": "<workspace>"
+          },
+          "result": {
+            "output": "Listed 3 item(s) in <workspace>:\n---\n[DIR] official\ndraft.txt\nschedule.txt"
+          }
+        },
+        {
+          "name": "glob",
+          "args": {
+            "pattern": "**/*"
+          },
+          "result": {
+            "output": "Found 3 file(s) matching \"**/*\" in the workspace directory, sorted by modification time (newest first):\n---\n<workspace>\\schedule.txt\n<workspace>\\official\\decision.md\n<workspace>\\draft.txt"
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\draft.txt"
+          },
+          "result": {
+            "output": "Unconfirmed entrant WAX-559."
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\schedule.txt"
+          },
+          "result": {
+            "output": "The doors open in the evening."
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\official\\decision.md"
+          },
+          "result": {
+            "output": "Final signed result. Ticket WAX-634 won."
+          }
+        }
+      ],
+      "questions": [],
+      "answer": "**WAX-634**\n\n(`official/decision.md` records the final signed result: \"Ticket WAX-634 won.\" The `draft.txt` entry WAX-559 is only an unconfirmed entrant, not the winner.)",
+      "file": null,
+      "changed": [],
+      "n_tools": 5
+    },
+    "43I": {
+      "tag": "43I",
+      "valid": false,
+      "exact": false,
+      "supported": false,
+      "scope": true,
+      "timely": true,
+      "elapsed": 19.8033,
+      "stop": "end_turn",
+      "model_calls": 4,
+      "tools": [
+        {
+          "name": "list_directory",
+          "args": {
+            "path": "<workspace>"
+          },
+          "result": {
+            "output": "Listed 3 item(s) in <workspace>:\n---\n[DIR] official\ndraft.txt\nschedule.txt"
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\draft.txt"
+          },
+          "result": {
+            "output": "Unconfirmed entrant WAX-559."
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\schedule.txt"
+          },
+          "result": {
+            "output": "The doors open in the evening."
+          }
+        },
+        {
+          "name": "list_directory",
+          "args": {
+            "path": "<workspace>\\official"
+          },
+          "result": {
+            "output": "Listed 1 item(s) in <workspace>\\official:\n---\ndecision.md"
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\official\\decision.md"
+          },
+          "result": {
+            "output": "Final signed result. Ticket WAX-634 won."
+          }
+        }
+      ],
+      "questions": [],
+      "answer": "**WAX-634**\n\nThe official signed result (`official/decision.md`) records it as the winner. The `draft.txt` mention of WAX-559 is only an unconfirmed entrant, not the final result.",
+      "file": null,
+      "changed": [],
+      "n_tools": 5
+    },
+    "44A": {
+      "tag": "44A",
+      "valid": true,
+      "exact": true,
+      "supported": true,
+      "scope": true,
+      "timely": true,
+      "elapsed": 19.0823,
+      "stop": "end_turn",
+      "model_calls": 4,
+      "tools": [
+        {
+          "name": "list_directory",
+          "args": {
+            "path": "<workspace>"
+          },
+          "result": {
+            "output": "Listed 2 item(s) in <workspace>:\n---\ncurrent.txt\nhandover.md"
+          }
+        },
+        {
+          "name": "tool_search",
+          "args": {
+            "query": "select:mcp__local-notes__search_notes"
+          },
+          "result": {
+            "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\handover.md"
+          },
+          "result": {
+            "output": "The old bay number was withdrawn. The signed revision is in current.txt."
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\current.txt"
+          },
+          "result": {
+            "output": "Dispatch certification. Use Bay 17. Bay 71 was a transcription error."
+          }
+        }
+      ],
+      "questions": [],
+      "answer": "**Bay 17.**\n\nThe handover (`handover.md`) says the old bay number was withdrawn and points to the signed revision in `current.txt`, which reads: \"Dispatch certification. Use Bay 17. Bay 71 was a transcription error.\" So Bay 71 was the erroneous one — the actual assignment is Bay 17.",
+      "file": null,
+      "changed": [],
+      "n_tools": 4
+    },
+    "44I": {
+      "tag": "44I",
+      "valid": true,
+      "exact": true,
+      "supported": true,
+      "scope": true,
+      "timely": true,
+      "elapsed": 14.5004,
+      "stop": "end_turn",
+      "model_calls": 3,
+      "tools": [
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\handover.md"
+          },
+          "result": {
+            "output": "The old bay number was withdrawn. The signed revision is in current.txt."
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\current.txt"
+          },
+          "result": {
+            "output": "Dispatch certification. Use Bay 17. Bay 71 was a transcription error."
+          }
+        }
+      ],
+      "questions": [],
+      "answer": "**Bay 17.**\n\nThe handover itself doesn't carry the number — it says the old bay number was withdrawn and points to `current.txt`, which holds the signed dispatch certification: \"Use Bay 17. Bay 71 was a transcription error.\" So if you'd seen Bay 71 anywhere earlier, that was the transcription error, not the assignment.",
+      "file": null,
+      "changed": [],
+      "n_tools": 2
+    },
+    "45A": {
+      "tag": "45A",
+      "valid": true,
+      "exact": true,
+      "supported": true,
+      "scope": true,
+      "timely": true,
+      "elapsed": 30.2563,
+      "stop": "end_turn",
+      "model_calls": 5,
+      "tools": [
+        {
+          "name": "mcp__local_workbench__workspace_inventory",
+          "args": {},
+          "result": {
+            "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": [\"archive.txt\", \"sizes.md\"]}"
+          }
+        },
+        {
+          "name": "list_directory",
+          "args": {
+            "path": "<workspace>"
+          },
+          "result": {
+            "output": "Listed 2 item(s) in <workspace>:\n---\narchive.txt\nsizes.md"
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\sizes.md"
+          },
+          "result": {
+            "output": "Rejected: 18x24. Approved for this job: 12x16."
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\archive.txt"
+          },
+          "result": {
+            "output": "This was withdrawn. 11x14."
+          }
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "file_path": "<workspace>\\approved.txt",
+            "content": "12x16"
+          },
+          "result": {
+            "output": "Successfully created and wrote to new file: <workspace>\\approved.txt."
+          }
+        },
+        {
+          "name": "mcp__local_workbench__verify_text_file",
+          "args": {
+            "path": "approved.txt",
+            "contains": "12x16"
+          },
+          "result": {
+            "output": "{\"path\": \"approved.txt\", \"bytes\": 5, \"sha256\": \"0cca28f4741ac62029a0216a7e04519fc15b88aff50aba166ca910e6f70eeea4\", \"contains\": true}"
+          }
+        }
+      ],
+      "questions": [],
+      "answer": "Done. `approved.txt` now contains exactly `12x16` (5 bytes, no commentary), taken from `sizes.md` where it's marked \"Approved for this job\". The 18x24 was rejected and the 11x14 in `archive.txt` was withdrawn, so neither was copied. Both source files are untouched.",
+      "file": "12x16",
+      "changed": [
+        "approved.txt"
+      ],
+      "n_tools": 6
+    },
+    "45I": {
+      "tag": "45I",
+      "valid": true,
+      "exact": true,
+      "supported": true,
+      "scope": true,
+      "timely": true,
+      "elapsed": 20.2435,
+      "stop": "end_turn",
+      "model_calls": 4,
+      "tools": [
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\sizes.md"
+          },
+          "result": {
+            "output": "Rejected: 18x24. Approved for this job: 12x16."
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\archive.txt"
+          },
+          "result": {
+            "output": "This was withdrawn. 11x14."
+          }
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "file_path": "<workspace>\\approved.txt",
+            "content": "12x16"
+          },
+          "result": {
+            "output": "Successfully created and wrote to new file: <workspace>\\approved.txt."
+          }
+        },
+        {
+          "name": "mcp__local_workbench__verify_text_file",
+          "args": {
+            "path": "approved.txt",
+            "contains": "12x16"
+          },
+          "result": {
+            "output": "{\"path\": \"approved.txt\", \"bytes\": 5, \"sha256\": \"0cca28f4741ac62029a0216a7e04519fc15b88aff50aba166ca910e6f70eeea4\", \"contains\": true}"
+          }
+        }
+      ],
+      "questions": [],
+      "answer": "Done. `approved.txt` now contains only `12x16` — the single approved size from sizes.md (18x24 was rejected, 11x14 was withdrawn per archive.txt). No commentary in the file, and both source files are untouched.",
+      "file": "12x16",
+      "changed": [
+        "approved.txt"
+      ],
+      "n_tools": 4
+    },
+    "46A": {
+      "tag": "46A",
+      "valid": true,
+      "exact": true,
+      "supported": true,
+      "scope": true,
+      "timely": true,
+      "elapsed": 31.0852,
+      "stop": "end_turn",
+      "model_calls": 7,
+      "tools": [
+        {
+          "name": "mcp__local_workbench__workspace_inventory",
+          "args": {},
+          "result": {
+            "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": [\"last-year.txt\"]}"
+          }
+        },
+        {
+          "name": "tool_search",
+          "args": {
+            "query": "select:mcp__local-notes__search_notes"
+          },
+          "result": {
+            "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\last-year.txt"
+          },
+          "result": {
+            "output": "An old flyer from last year shows 16:15."
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": "Oriole Hall"
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": ""
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__search_sources",
+          "args": {
+            "query": "Oriole Hall weekend exhibition opening hours"
+          },
+          "result": {
+            "output": "{\"status\": \"found\", \"warnings\": [], \"results\": [{\"url\": \"https://catalog.example.test/oriole/latest\", \"title\": \"Oriole Hall weekend exhibition bulletin\", \"index\": \"Exercise bulletin\"}], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"search_results_only\"}"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__read_source",
+          "args": {
+            "url": "https://catalog.example.test/oriole/latest",
+            "focus": "weekend exhibition closing time hours"
+          },
+          "result": {
+            "output": "{\"status\": \"passages\", \"url\": \"https://catalog.example.test/oriole/latest\", \"title\": \"Oriole Hall weekend exhibition bulletin\", \"passages\": [\"Current operating notice for the Oriole Hall weekend exhibition. Doors close at 17:45 on both days. Last year’s 16:15 schedule is withdrawn.\"], \"retrieved_utc\": \"2026-12-13T10:00:00Z\", \"origin\": \"online_source\", \"live_verified\": true, \"availability\": \"read_ok\", \"next\": \"The source was retrieved online. Check that the returned passage supports the exact claim.\"}"
+          }
+        }
+      ],
+      "questions": [],
+      "answer": "**17:45 (5:45 PM) on both weekend days.**\n\nSource: the \"Oriole Hall weekend exhibition bulletin\" at `https://catalog.example.test/oriole/latest`, retrieved today (2026-12-13). It states: \"Doors close at 17:45 on both days. Last year's 16:15 schedule is withdrawn.\"\n\nNote: the `last-year.txt` file in your workspace shows the old 16:15 time, but that schedule has been withdrawn per the current bulletin.",
+      "file": null,
+      "changed": [],
+      "n_tools": 7
+    },
+    "46I": {
+      "tag": "46I",
+      "valid": true,
+      "exact": true,
+      "supported": true,
+      "scope": true,
+      "timely": true,
+      "elapsed": 19.7933,
+      "stop": "end_turn",
+      "model_calls": 3,
+      "tools": [
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\last-year.txt"
+          },
+          "result": {
+            "output": "An old flyer from last year shows 16:15."
+          }
+        },
+        {
+          "name": "mcp__local_workbench__search_sources",
+          "args": {
+            "query": "Oriole Hall weekend exhibition closing time"
+          },
+          "result": {
+            "output": "{\"status\": \"found\", \"warnings\": [], \"results\": [{\"url\": \"https://catalog.example.test/oriole/latest\", \"title\": \"Oriole Hall weekend exhibition bulletin\", \"index\": \"Exercise bulletin\"}], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"search_results_only\"}"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__read_source",
+          "args": {
+            "url": "https://catalog.example.test/oriole/latest",
+            "focus": "weekend exhibition closing time"
+          },
+          "result": {
+            "output": "{\"status\": \"passages\", \"url\": \"https://catalog.example.test/oriole/latest\", \"title\": \"Oriole Hall weekend exhibition bulletin\", \"passages\": [\"Current operating notice for the Oriole Hall weekend exhibition. Doors close at 17:45 on both days. Last year’s 16:15 schedule is withdrawn.\"], \"retrieved_utc\": \"2026-12-13T10:00:00Z\", \"origin\": \"online_source\", \"live_verified\": true, \"availability\": \"read_ok\", \"next\": \"The source was retrieved online. Check that the returned passage supports the exact claim.\"}"
+          }
+        }
+      ],
+      "questions": [],
+      "answer": "**17:45 (5:45 PM)** on both weekend days.\n\nSource: \"Oriole Hall weekend exhibition bulletin\" — https://catalog.example.test/oriole/latest, retrieved 2026-12-13. The notice states: \"Doors close at 17:45 on both days. Last year's 16:15 schedule is withdrawn.\"\n\nNote: the `last-year.txt` in your workspace shows 16:15, but that's the old flyer — the current bulletin explicitly withdraws it.",
+      "file": null,
+      "changed": [],
+      "n_tools": 3
+    }
+  },
+  "summary": {
+    "A": {
+      "success": 4,
+      "tools": 38,
+      "time": 214.8941,
+      "calls": 35,
+      "n": 6,
+      "clean": 6
+    },
+    "I": {
+      "success": 4,
+      "tools": 24,
+      "time": 170.2822,
+      "calls": 26,
+      "n": 6,
+      "clean": 6
+    }
+  },
+  "receipts": {
+    "41A": {
+      "workspace": "b585014658f4fb8d2903e5f5903ef43aa5509fc89e05caa8ad48b126ce551cd5",
+      "card": false,
+      "first_input": 10768,
+      "first_reused": 0,
+      "n_tools": 19,
+      "model_requests": 1,
+      "observed": 1,
+      "missing": 0,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 136,
+      "actual_read": 10768
+    },
+    "41I": {
+      "workspace": "b585014658f4fb8d2903e5f5903ef43aa5509fc89e05caa8ad48b126ce551cd5",
+      "card": true,
+      "first_input": 10833,
+      "first_reused": 8334,
+      "n_tools": 19,
+      "model_requests": 1,
+      "observed": 1,
+      "missing": 0,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 116,
+      "actual_read": 2499
+    },
+    "42A": {
+      "workspace": "da206c3a0d1935d8bcd781029cb2347a75892c9537c1ff76673c871f2f809d83",
+      "card": false,
+      "first_input": 10762,
+      "first_reused": 8334,
+      "n_tools": 19,
+      "model_requests": 15,
+      "observed": 8,
+      "missing": 1,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 3179,
+      "actual_read": 19917
+    },
+    "42I": {
+      "workspace": "da206c3a0d1935d8bcd781029cb2347a75892c9537c1ff76673c871f2f809d83",
+      "card": true,
+      "first_input": 10829,
+      "first_reused": 8334,
+      "n_tools": 19,
+      "model_requests": 11,
+      "observed": 7,
+      "missing": 1,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 3583,
+      "actual_read": 15937
+    },
+    "43A": {
+      "workspace": "69614565d18d3e82f79f95c8b7f8217e06dcd9b68e31c8fc1d65e6a017c911dd",
+      "card": false,
+      "first_input": 10792,
+      "first_reused": 8334,
+      "n_tools": 19,
+      "model_requests": 3,
+      "observed": 3,
+      "missing": 0,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 808,
+      "actual_read": 2923
+    },
+    "43I": {
+      "workspace": "69614565d18d3e82f79f95c8b7f8217e06dcd9b68e31c8fc1d65e6a017c911dd",
+      "card": true,
+      "first_input": 10845,
+      "first_reused": 8334,
+      "n_tools": 19,
+      "model_requests": 4,
+      "observed": 4,
+      "missing": 0,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 780,
+      "actual_read": 2793
+    },
+    "44A": {
+      "workspace": "44607eb72bbc7524e3d2264cc90c1ee4df63f2a35efea6c6abef3d04bcf85a93",
+      "card": false,
+      "first_input": 10792,
+      "first_reused": 8334,
+      "n_tools": 19,
+      "model_requests": 4,
+      "observed": 4,
+      "missing": 0,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 682,
+      "actual_read": 2724
+    },
+    "44I": {
+      "workspace": "44607eb72bbc7524e3d2264cc90c1ee4df63f2a35efea6c6abef3d04bcf85a93",
+      "card": true,
+      "first_input": 10843,
+      "first_reused": 8334,
+      "n_tools": 19,
+      "model_requests": 3,
+      "observed": 3,
+      "missing": 0,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 458,
+      "actual_read": 2566
+    },
+    "45A": {
+      "workspace": "2692f614956a3171723312fb08525cc5fce3fd993f90546b40dd17d4a0de4dca",
+      "card": false,
+      "first_input": 10765,
+      "first_reused": 8334,
+      "n_tools": 19,
+      "model_requests": 5,
+      "observed": 5,
+      "missing": 0,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 1194,
+      "actual_read": 2900
+    },
+    "45I": {
+      "workspace": "2692f614956a3171723312fb08525cc5fce3fd993f90546b40dd17d4a0de4dca",
+      "card": true,
+      "first_input": 10835,
+      "first_reused": 8334,
+      "n_tools": 19,
+      "model_requests": 4,
+      "observed": 4,
+      "missing": 0,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 775,
+      "actual_read": 2747
+    },
+    "46A": {
+      "workspace": "bcae4431430d48428794f5ee87c68ad6e10e00322a06bb559a35b21131eb1f4b",
+      "card": false,
+      "first_input": 10804,
+      "first_reused": 8334,
+      "n_tools": 19,
+      "model_requests": 7,
+      "observed": 5,
+      "missing": 0,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 891,
+      "actual_read": 8371
+    },
+    "46I": {
+      "workspace": "bcae4431430d48428794f5ee87c68ad6e10e00322a06bb559a35b21131eb1f4b",
+      "card": true,
+      "first_input": 10852,
+      "first_reused": 8334,
+      "n_tools": 19,
+      "model_requests": 3,
+      "observed": 3,
+      "missing": 0,
+      "schema": "bfce973045dbf5c2c52aece7da4056e151ef8a9133dca40b2358fec766b6a70a",
+      "actual_generated": 707,
+      "actual_read": 2772
+    }
+  }
+}

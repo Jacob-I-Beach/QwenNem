@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grade two assistant replies</title>
+<style>
+*{box-sizing:border-box}body{max-width:1050px;margin:32px auto;padding:0 20px;font:16px/1.5 system-ui;color:#172c34;background:#f7f7f2}h1{font-size:clamp(27px,5vw,40px);line-height:1.1}h2{font-size:19px}article,header{margin-bottom:24px;border-bottom:1px solid #b9c9c6;padding:0 0 20px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{background:white;border:1px solid #c5d3d0;border-radius:7px;padding:14px;min-width:0}.answer p,pre{white-space:pre-wrap;overflow-wrap:anywhere}.answer h3{margin-top:0}fieldset{margin:12px 0;border:0;padding:0}legend{font-weight:650}label{display:inline-block;margin:7px 17px 7px 0}button{padding:9px 16px;font:inherit;color:white;background:#0c5753;border:0;border-radius:5px;cursor:pointer}small{display:block;color:#43605a}details{margin:12px 0}@media(max-width:650px){.pair{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style><body><header><h1>Which assistant would you prefer?</h1><p>Read each request and the two actual responses. Consider the answer, saved work and avoidable questions. You can skip any pair. Export your votes to a file for later grading. This page works offline.</p></header><main id="cases"></main><button id="save">Export votes</button> <span id="status" role="status"></span>
+<script>
+const packet=/*PACKET*/;
+const votes={}, area=document.getElementById("cases"), statusNode=document.getElementById("status");
+function element(tag,text,parent){const e=document.createElement(tag);if(text!==null)e.textContent=text;parent.append(e);return e}
+function count(){statusNode.textContent=Object.keys(votes).length+" of "+packet.cases.length+" pairs graded"}
+for(const row of packet.cases){
+  const article=element("article",null,area);element("h2",row.project.split("-").join(" "),article);element("p",row.request,article);
+  const pair=element("div",null,article);pair.className="pair";
+  for(const [name,key] of [["Reply A","left"],["Reply B","right"]]){
+    const answer=row[key],box=element("section",null,pair);box.className="answer";element("h3",name,box);
+    element("p",answer.reply || "(No final text)",box);element("small",answer.tool_calls+" successful tool calls",box);
+    if(answer.actions.length){const details=element("details",null,box);element("summary","View saved work and questions",details);for(const action of answer.actions)element("pre",action,details)}
+  }
+  const group=element("fieldset",null,article);element("legend","Your preference",group);
+  for(const [key,caption] of [["left","A"],["right","B"],["both","Both work"],["neither","Neither works"],["skip","Skip"]]){
+    const label=element("label",null,group), input=element("input",null,label);input.type="radio";input.name=row.id;input.value=key;label.append(" "+caption);
+    input.addEventListener("change",()=>{if(key==="skip")delete votes[row.id];else votes[row.id]=key;count()});
+  }
+}
+count();document.getElementById("save").onclick=()=>{
+  const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify({scheme:packet.scheme,votes},null,2)],{type:"application/json"}));
+  a.href=u;a.download="qwen-preferences.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);statusNode.textContent="Exported "+Object.keys(votes).length+" votes";
+};
+</script></body></html>

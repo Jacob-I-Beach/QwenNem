@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-09T11:13:31.545376+00:00",
+  "observation": "All four local alias-retrieval answers contained the correct five source IDs with explicit role names. The primary and first content graders required a list, although the user never specified the representation. This was a scoring error.",
+  "correction": "Regrade all previously observed local and hosted replies with the same rule. Preserve both older numerical scores. Accept any unordered list with exactly the required five IDs or a map whose five role assignments each match the original record for that role. An incorrect role-to-ID pairing fails. Factual values, integer types and null still follow the previously established content rules. Report a whole-response parse, a last-whole-object content read and a gold-free format adapter that abstains on conflicting objects or absent cited IDs.",
+  "timing": "This interpretation is retrospective on the two original inputs and prospectively fixed before any inference on the four fresh archives. Both approaches on the fresh archives are scored the same way.",
+  "controls": [
+    "equivalent list",
+    "equivalent role map",
+    "swapped roles fail",
+    "prose wrapper canonicalized",
+    "conflicting answers abstain",
+    "absent ID abstains"
+  ],
+  "sha256": {
+    "source_audit.py": "b179216166159d6d37d2122f86a9c47bd2f25e8808e10f16751ed4e0f9537e3f",
+    "evidence_format.py": "b34354e0320b511b7aa741d71bfb1031d191c9e9a299d0c409b7247f18238d9b"
+  }
+}

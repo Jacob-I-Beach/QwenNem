@@ -1,0 +1,406 @@
+{
+  "review_date": "2026-12-12",
+  "type": "Focused research scan",
+  "papers": [
+    {
+      "id": "2509.21892",
+      "title": "Elastic MoE: Unlocking the Inference-Time Scalability of Mixture-of-Experts",
+      "url": "https://arxiv.org/abs/2509.21892",
+      "review_level": "abstract",
+      "section": "Expert selection and calibration",
+      "label": "Elastic MoE",
+      "finding": "Widening a fixed-width MoE can harm quality. Training across widths can change the curve.",
+      "use": "Keep plain expansion and width-aware training separate. Different model sizes."
+    },
+    {
+      "id": "2612.13386",
+      "title": "Watch Your Norms: On Test-Time Expert Reduction in Multilingual MoEs",
+      "url": "https://arxiv.org/abs/2612.13386",
+      "review_level": "abstract and selected paper sections",
+      "section": "Expert selection and calibration",
+      "label": "Watch Your Norms",
+      "finding": "Renormalizing a smaller selected set changes contribution scale. Equation 4 uses selected mass relative to the trained selection.",
+      "use": "This tests reduction. Increasing Qwen4 to 16 is an extrapolation. Include multilingual checks."
+    },
+    {
+      "id": "2609.04575",
+      "title": "Training-Free Halving of Activated Experts in Fine-Grained Mixture-of-Experts Models",
+      "url": "https://arxiv.org/abs/2609.04575",
+      "review_level": "abstract",
+      "section": "Expert selection and calibration",
+      "label": "Halving activated experts",
+      "finding": "Activation count and normalization reference can differ. The preferred reference can depend on the evaluation.",
+      "use": "Include a matched fixed scalar and the native denominator. Do not choose a policy from loss alone."
+    },
+    {
+      "id": "2604.08133",
+      "title": "Alloc-MoE: Budget-Aware Expert Activation Allocation for Efficient Mixture-of-Experts Inference",
+      "url": "https://arxiv.org/abs/2604.08133",
+      "review_level": "abstract",
+      "section": "Expert selection and calibration",
+      "label": "Alloc-MoE",
+      "finding": "Layer sensitivity and per-token routing can allocate a shared activation budget.",
+      "use": "Compare the same number of expert calls with measured time. Most published acceleration concerns other models."
+    },
+    {
+      "id": "2608.04401",
+      "title": "Elbow-Based MoE Routing: A Training-Free Inference Time Plugin for Expert Selection",
+      "url": "https://arxiv.org/abs/2608.04401",
+      "review_level": "abstract",
+      "section": "Expert selection and calibration",
+      "label": "Elbow-based routing",
+      "finding": "Sorted gate probabilities can support a variable cutoff.",
+      "use": "Compare with a shuffled cutoff at equal average work. Scores describe selection, not certainty of the final answer."
+    },
+    {
+      "id": "2605.18643",
+      "title": "Post-Trained MoE Can Skip Half Experts via Self-Distillation",
+      "url": "https://arxiv.org/abs/2605.18643",
+      "review_level": "abstract",
+      "section": "Expert selection and calibration",
+      "label": "Zero-expert self-distillation",
+      "finding": "A post-trained MoE can learn to skip work using a teacher and zero-output experts.",
+      "use": "A training project on other families. It does not imply that our untrained weights support arbitrary widths."
+    },
+    {
+      "id": "2611.05919",
+      "title": "Routes of Reasoning: Reading and Reshaping Test-Time Compute in MoE Models",
+      "url": "https://arxiv.org/abs/2611.05919",
+      "review_level": "abstract and selected paper sections",
+      "section": "Expert selection and calibration",
+      "label": "Routes of Reasoning",
+      "finding": "Routing signals can track broad reasoning behaviors. The paper tests interventions that reduce redundant output.",
+      "use": "Use a read-only probe first. Compare to simpler indicators and test whether correct answers get spoiled."
+    },
+    {
+      "id": "2612.12529",
+      "title": "Do Mixture-of-Experts Transformers Repair Routing Errors?",
+      "url": "https://arxiv.org/abs/2612.12529",
+      "review_level": "abstract",
+      "section": "Expert selection and calibration",
+      "label": "Repair of routing errors",
+      "finding": "Matched-noise controls help distinguish genuine recovery from ordinary attenuation. Downstream routes mediate some damage.",
+      "use": "Cross frozen-route and free-route interventions on the modified checkpoint, stratified by layer."
+    },
+    {
+      "id": "2611.28550",
+      "title": "CCAMoE: Cache-Conditioned Adaptive Inference for Offloaded MoE",
+      "url": "https://arxiv.org/abs/2611.28550",
+      "review_level": "abstract",
+      "section": "Moving weights, drafting and numerical reliability",
+      "label": "CCAMoE",
+      "finding": "Resident target experts can make cheap proposals and inform cache refresh.",
+      "use": "Use the regular model for verification. Compare with our existing adaptive expert placements and an empty draft."
+    },
+    {
+      "id": "2510.10302",
+      "title": "SP-MoE: Speculative Decoding and Prefetching for Accelerating MoE-based Model Inference",
+      "url": "https://arxiv.org/abs/2510.10302",
+      "review_level": "abstract",
+      "section": "Moving weights, drafting and numerical reliability",
+      "label": "SP-MoE",
+      "finding": "Speculative verification can amplify bandwidth pressure. A planned transfer cutoff can reduce overfetching.",
+      "use": "Measure useful prefetches, bytes and critical-path stalls. Distinguish speed from a higher cache hit count."
+    },
+    {
+      "id": "2511.14102",
+      "title": "Specter: Fast MoE Inference via Quantization-Enabled Multi-Step Speculative Offloading",
+      "url": "https://arxiv.org/abs/2511.14102",
+      "review_level": "abstract",
+      "section": "Moving weights, drafting and numerical reliability",
+      "label": "Specter",
+      "finding": "A smaller quantized draft can predict future expert demand ahead of verification.",
+      "use": "First test whether the existing draft predicts routing well enough. Charge any additional weights against 8 GB."
+    },
+    {
+      "id": "2602.06036",
+      "title": "DFlash: Block Diffusion for Flash Speculative Decoding",
+      "url": "https://arxiv.org/abs/2602.06036",
+      "review_level": "abstract",
+      "section": "Moving weights, drafting and numerical reliability",
+      "label": "DFlash",
+      "finding": "Block drafting can propose several tokens from target features.",
+      "use": "Treat reported speedups as specific to their runtime. A compatible draft for our edited model, memory and acceptance must be measured."
+    },
+    {
+      "id": "2302.01318",
+      "title": "Accelerating Large Language Model Decoding with Speculative Sampling",
+      "url": "https://arxiv.org/abs/2302.01318",
+      "review_level": "abstract",
+      "section": "Moving weights, drafting and numerical reliability",
+      "label": "Speculative sampling",
+      "finding": "A target verification and correction rule can preserve the target distribution within numerical limits.",
+      "use": "Do not equate unverified draft tokens with target output. Check greedy and sampled serving separately."
+    },
+    {
+      "id": "2404.16710",
+      "title": "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding",
+      "url": "https://arxiv.org/abs/2404.16710",
+      "review_level": "abstract",
+      "section": "Moving weights, drafting and numerical reliability",
+      "label": "LayerSkip",
+      "finding": "Joint training can make earlier layers useful draft generators.",
+      "use": "Compare against the built-in draft head before training for early exit. Blindly dropping layers is a different intervention."
+    },
+    {
+      "id": "2505.03804",
+      "title": "MoEQuant: Enhancing Quantization for Mixture-of-Experts Large Language Models via Expert-Balanced Sampling and Affinity Guidance",
+      "url": "https://arxiv.org/abs/2505.03804",
+      "review_level": "abstract",
+      "section": "Moving weights, drafting and numerical reliability",
+      "label": "MoEQuant",
+      "finding": "Unequal exposure can leave some experts poorly calibrated for low-bit operation.",
+      "use": "Profile calibration coverage per layer and include infrequent cases. Historical hit frequency is a distinct signal."
+    },
+    {
+      "id": "2606.05688",
+      "title": "Value-and-Structure Alignment for Routing-Consistent Quantization of Mixture-of-Experts Models",
+      "url": "https://arxiv.org/abs/2606.05688",
+      "review_level": "abstract",
+      "section": "Moving weights, drafting and numerical reliability",
+      "label": "Routing-consistent quantization",
+      "finding": "Preserving expert rankings and score boundaries can complement weight reconstruction.",
+      "use": "Measure both route preservation and successful work. Additional precision can evict useful experts."
+    },
+    {
+      "id": "2609.38981",
+      "title": "Vosti: Specifying, Implementing, and Verifying Deterministic LLM Inference",
+      "url": "https://arxiv.org/abs/2609.38981",
+      "review_level": "abstract",
+      "section": "Moving weights, drafting and numerical reliability",
+      "label": "Vosti",
+      "finding": "Cache and scheduling choices can affect reproducibility even under controlled sampling.",
+      "use": "Capture placement and state in addition to a seed. This does not diagnose our particular divergent request."
+    },
+    {
+      "id": "2606.13603",
+      "title": "Beyond the Commitment Boundary: Probing Epiphenomenal Chain-of-Thought in Large Reasoning Models",
+      "url": "https://arxiv.org/abs/2606.13603",
+      "review_level": "abstract",
+      "section": "Reasoning, supervision and judges",
+      "label": "Commitment boundary",
+      "finding": "Answer stability can emerge before the end of a generation.",
+      "use": "Compare stable-right and stable-wrong answers. An independent test is still necessary."
+    },
+    {
+      "id": "2606.30852",
+      "title": "When Does Learning to Stop Help? Configuring Risk-Controlled Early Exit for Reasoning-Model Services",
+      "url": "https://arxiv.org/abs/2606.30852",
+      "review_level": "abstract",
+      "section": "Reasoning, supervision and judges",
+      "label": "When Does Learning to Stop Help?",
+      "finding": "Learned stopping and fixed budgets can trade places depending on task and the price of a probe.",
+      "use": "Recalibrate on new families. Include the real cost of measuring stability and static controls."
+    },
+    {
+      "id": "2504.01005",
+      "title": "When To Solve, When To Verify: Compute-Optimal Problem Solving and Generative Verification for LLM Reasoning",
+      "url": "https://arxiv.org/abs/2504.01005",
+      "review_level": "abstract",
+      "section": "Reasoning, supervision and judges",
+      "label": "When to solve or verify",
+      "finding": "Under fixed inference budgets, generating alternative solutions can beat expensive generative verification.",
+      "use": "Compare one fresh attempt, one targeted correction and a verifiable CPU check. The paper studies generative verification."
+    },
+    {
+      "id": "2502.05171",
+      "title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
+      "url": "https://arxiv.org/abs/2502.05171",
+      "review_level": "abstract",
+      "section": "Reasoning, supervision and judges",
+      "label": "Recurrent depth",
+      "finding": "A model trained to iterate a shared block can spend internal depth instead of expanding the written sequence.",
+      "use": "Use a small separately trained control. Repeating arbitrary pretrained Qwen layers has no such guarantee."
+    },
+    {
+      "id": "2409.12917",
+      "title": "Training Language Models to Self-Correct via Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2409.12917",
+      "review_level": "abstract",
+      "section": "Reasoning, supervision and judges",
+      "label": "SCoRe",
+      "finding": "Multi-turn reinforcement on a model’s own error distribution can address failures of static correction examples.",
+      "use": "Start with natural failed states, a verified fix and already-right examples. Budget every attempted rollout."
+    },
+    {
+      "id": "2410.08146",
+      "title": "Rewarding Progress: Scaling Automated Process Verifiers for LLM Reasoning",
+      "url": "https://arxiv.org/abs/2410.08146",
+      "review_level": "abstract",
+      "section": "Reasoning, supervision and judges",
+      "label": "Rewarding Progress",
+      "finding": "The value of a step can be modeled by how it affects later success.",
+      "use": "Estimate the benefit of a tool call using sibling continuations. Avoid rewarding calls or repeated critiques by count."
+    },
+    {
+      "id": "2609.32201",
+      "title": "Instruct, Not Answer: Using Instruction Privileges in On-Policy Context Distillation",
+      "url": "https://arxiv.org/abs/2609.32201",
+      "review_level": "abstract",
+      "section": "Reasoning, supervision and judges",
+      "label": "Instruction privileges",
+      "finding": "General advice targeted to recurring errors can transfer better than answer access in studied formal tasks.",
+      "use": "Compare instruction, example and evidence privileges on novel project types. Test again with all help removed."
+    },
+    {
+      "id": "2602.04942",
+      "title": "Privileged Information Distillation for Language Models",
+      "url": "https://arxiv.org/abs/2602.04942",
+      "review_level": "abstract",
+      "section": "Reasoning, supervision and judges",
+      "label": "Privileged Information Distillation",
+      "finding": "Observable action trajectories can provide useful teaching signals even without an exposed deliberation stream.",
+      "use": "Compare verified actions with concise reasons and permitted longer explanations. Keep teacher-only knowledge labeled."
+    },
+    {
+      "id": "2305.18290",
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "review_level": "abstract",
+      "section": "Reasoning, supervision and judges",
+      "label": "Direct Preference Optimization",
+      "finding": "A policy can learn from paired preferences without a separate fitted reward model.",
+      "use": "Use actual same-state preferences, keep human and AI labels distinct, and compare exported students."
+    },
+    {
+      "id": "2306.05685",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "review_level": "abstract",
+      "section": "Reasoning, supervision and judges",
+      "label": "Judging LLM-as-a-Judge",
+      "finding": "Presentation order, verbosity and model identity can bias model-based judgments.",
+      "use": "Blind the model and policy, reverse a subset, and grade objective facts before style."
+    },
+    {
+      "id": "2210.10760",
+      "title": "Scaling Laws for Reward Model Overoptimization",
+      "url": "https://arxiv.org/abs/2210.10760",
+      "review_level": "abstract",
+      "section": "Reasoning, supervision and judges",
+      "label": "Reward-model overoptimization",
+      "finding": "Improving a proxy reward can stop improving an independent target.",
+      "use": "Retain independent outcome tests and fresh human votes. The original measurement used a synthetic proxy setup."
+    },
+    {
+      "id": "2605.24660",
+      "title": "How Many Tools Should an LLM Agent See? A Chance-Corrected Answer",
+      "url": "https://arxiv.org/abs/2605.24660",
+      "review_level": "abstract",
+      "section": "Tools, personal memory and long-context evidence",
+      "label": "How many tools?",
+      "finding": "The right shortlist size depends on whether missing the correct tool or overwhelming selection is more costly.",
+      "use": "Measure both tool recall and actual completion. Always allow an expansion path when the shortlist fails."
+    },
+    {
+      "id": "2606.16364",
+      "title": "Looking Is Not Picking: An Attention-Segment Account of Tool-Selection Failures in LLM Agents",
+      "url": "https://arxiv.org/abs/2606.16364",
+      "review_level": "abstract",
+      "section": "Tools, personal memory and long-context evidence",
+      "label": "Looking Is Not Picking",
+      "finding": "In function selection, recognizing a relevant tool and choosing it can diverge.",
+      "use": "Compare discovery, naming, schema review, invocation and recovery. Never use a grader-known correct tool at deployment."
+    },
+    {
+      "id": "2610.36114",
+      "title": "Context Is a Pipeline, Not a Window: Information Attrition in LLM Agent Harnesses",
+      "url": "https://arxiv.org/abs/2610.36114",
+      "review_level": "abstract",
+      "section": "Tools, personal memory and long-context evidence",
+      "label": "Information attrition in agent harnesses",
+      "finding": "A tool result can lose decisive fields before the model sees it, even in a small context.",
+      "use": "Log fields returned, fields delivered and the evidence supporting the answer. Exercise repaired and original readers."
+    },
+    {
+      "id": "2408.04682",
+      "title": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities",
+      "url": "https://arxiv.org/abs/2408.04682",
+      "review_level": "abstract",
+      "section": "Tools, personal memory and long-context evidence",
+      "label": "ToolSandbox",
+      "finding": "Stateful tools, missing context and intermediate milestones reveal failures that a final response can hide.",
+      "use": "Check the saved file, the source actually read and whether a question was justified."
+    },
+    {
+      "id": "2406.12045",
+      "title": "$τ$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "review_level": "abstract",
+      "section": "Tools, personal memory and long-context evidence",
+      "label": "τ-bench",
+      "finding": "A final environment state and repeated task success can assess more than single-turn tool syntax.",
+      "use": "Score independent repeat reliability, including hard user-direction changes and duplicated side effects."
+    },
+    {
+      "id": "2310.03046",
+      "title": "EcoAssistant: Using LLM Assistant More Affordably and Accurately",
+      "url": "https://arxiv.org/abs/2310.03046",
+      "review_level": "abstract",
+      "section": "Tools, personal memory and long-context evidence",
+      "label": "EcoAssistant",
+      "finding": "Code execution, escalating to another model and reusing successful solutions can be complementary.",
+      "use": "Use one on-device student with multiple effort modes before introducing a paid teacher. Test copied mistakes."
+    },
+    {
+      "id": "2405.21047",
+      "title": "Grammar-Aligned Decoding",
+      "url": "https://arxiv.org/abs/2405.21047",
+      "review_level": "abstract",
+      "section": "Tools, personal memory and long-context evidence",
+      "label": "Grammar-Aligned Decoding",
+      "finding": "A syntactic constraint can alter the token distribution. Grammatical output can still be wrong.",
+      "use": "Compare late rendering, constrained fields and direct text. Count invalid claims inside valid JSON."
+    },
+    {
+      "id": "2609.04434",
+      "title": "What Attention Recalls and Recurrence Controls in Hybrid Language Models",
+      "url": "https://arxiv.org/abs/2609.04434",
+      "review_level": "abstract",
+      "section": "Tools, personal memory and long-context evidence",
+      "label": "Attention and recurrence",
+      "finding": "Other hybrid models exhibit different sensitivities in retrieval and behavior when attention or recurrent state is perturbed.",
+      "use": "Test exact values, instructions and user corrections separately. Verify the Qwen4 state format before experimentation."
+    },
+    {
+      "id": "2608.01631",
+      "title": "Does Accuracy Equal Evidence? Reasoning Faithfulness under KV Cache Compression",
+      "url": "https://arxiv.org/abs/2608.01631",
+      "review_level": "abstract",
+      "section": "Tools, personal memory and long-context evidence",
+      "label": "Evidence under KV compression",
+      "finding": "Final answers and supporting evidence can degrade at different rates under eviction.",
+      "use": "Score recoverable source spans, counterfactual updates and numerical answers together."
+    },
+    {
+      "id": "2405.16444",
+      "title": "CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion",
+      "url": "https://arxiv.org/abs/2405.16444",
+      "review_level": "abstract",
+      "section": "Tools, personal memory and long-context evidence",
+      "label": "CacheBlend",
+      "finding": "Non-prefix reuse can require recomputation of cross-chunk dependencies.",
+      "use": "Start with exact-prefix reuse. Hybrid recurrence, sparse indexing and prior token dependencies need separate compatibility checks."
+    },
+    {
+      "id": "2611.25382",
+      "title": "Text Lives in the Guidance: Preventing Silent Text Rewriting in Cached Diffusion Transformers",
+      "url": "https://arxiv.org/abs/2611.25382",
+      "review_level": "abstract",
+      "section": "Image generation and fidelity",
+      "label": "Text Lives in the Guidance",
+      "finding": "Some diffusion caching methods can alter words while standard image scores barely move.",
+      "use": "Test literal text and geometry separately on approved materials. Verify guidance support on the installed Turbo path."
+    },
+    {
+      "id": "2607.16307",
+      "title": "CoBind: Stage-Aware Compositional Binding for Training-Free Text-to-Image Generation",
+      "url": "https://arxiv.org/abs/2607.16307",
+      "review_level": "abstract",
+      "section": "Image generation and fidelity",
+      "label": "CoBind",
+      "finding": "Staged layout and attribute checks can improve compositional binding on tested image models.",
+      "use": "Test correct relationships and opposing scenes separately on each installed backend. No assumption of direct compatibility."
+    }
+  ]
+}

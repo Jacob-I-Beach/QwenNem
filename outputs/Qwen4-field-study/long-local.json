@@ -1,0 +1,566 @@
+{
+  "runs": [
+    {
+      "seed": 281949,
+      "provider": "qwen",
+      "version": "full",
+      "mode": "high",
+      "actual_input": 131072,
+      "selected_ids": null,
+      "selection_s": 6.998889148235321e-07,
+      "answer": "```json\n{\n  \"Stone Bowl\": {\n    \"approval\": \"OR-781353\",\n    \"counter\": \"Stone Bowl desk\",\n    \"kits\": 10,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-854859\",\n      \"approval\": \"RC-479057\",\n      \"inventory\": \"RC-934004\",\n      \"public_name\": \"RC-654063\",\n      \"personnel\": \"RC-773400\"\n    }\n  },\n  \"Violet Frame\": {\n    \"approval\": \"OR-503438\",\n    \"counter\": \"Violet Frame desk\",\n    \"kits\": 6,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-321067\",\n      \"approval\": \"RC-309651\",\n      \"inventory\": \"RC-296363\",\n      \"public_name\": \"RC-982658\",\n      \"personnel\": \"RC-641619\"\n    }\n  }\n}\n```\n\n**Reasoning notes**\n\n- **Stone Bowl** — Intake RC-854859 ties the collection to OR-781353 with a cutoff of day 32. Signed instructions for OR-781353: day 23 (RC-917595), day 29 (RC-479057), day 34 (RC-554453); the day-31 item (RC-136900) is only a draft. The latest signed instruction in force at day 32 is therefore RC-479057 → counter \"Stone Bowl alcove\", batch BX-109383. RC-654063 renames that alcove to \"Stone Bowl desk\". RC-934004: 180 − 18 defective − 12 reserved = 150 usable ÷ 15 per kit = 10 kits. RC-773400 names no individual (duty coordinator only) → null.\n- **Violet Frame** — Intake RC-321067 ties the collection to OR-503438 with a cutoff of day 62. Signed instructions: day 53 (RC-949207), day 59 (RC-309651), day 64 (RC-699752); the day-61 item (RC-262126) is only a draft. The latest signed instruction in force at day 62 is RC-309651 → counter \"Violet Frame alcove\", batch BX-675588. RC-982658 renames that alcove to \"Violet Frame desk\". RC-296363: 110 − 16 − 4 = 90 usable ÷ 15 per kit = 6 kits. RC-641619 names Tara Roy as the authorized releaser for BX-675588.",
+      "grade": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 0,
+        "field_total": 10,
+        "by_title": {
+          "Stone Bowl": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          },
+          "Violet Frame": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          }
+        }
+      },
+      "meta": {
+        "usage": {
+          "completion_tokens": 1761,
+          "prompt_tokens": 131072,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 132833
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 83092.1477,
+          "predicted_n": 1761,
+          "predicted_per_second": 21.193338344773583,
+          "predicted_per_token_ms": 47.18463810335037,
+          "prompt_ms": 211084.6141,
+          "prompt_n": 131072,
+          "prompt_per_second": 620.9453046061683,
+          "prompt_per_token_ms": 1.6104478004455567
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 294.3357,
+        "first_visible_or_tool_s": 271.5026,
+        "reason_chars": 2729,
+        "cost": 0.0
+      },
+      "request_sha256": "a65fbc6a716e458ae23c25a060780e1360c0a2226c18b65612d471efcae15d95",
+      "finished": "2026-12-09T10:51:13.040257+00:00"
+    },
+    {
+      "seed": 281949,
+      "provider": "qwen",
+      "version": "full",
+      "mode": "direct",
+      "actual_input": 131073,
+      "selected_ids": null,
+      "selection_s": 5.997717380523682e-07,
+      "answer": "# Resolving \"Stone Bowl\" and \"Violet Frame\"\n\n## Stone Bowl\n\n**Intake:** [RC-854859] — Collection \"Stone Bowl\", authorization OR-781353, cutoff day 32.\n\n**Approval (most recent signed dispatch ≤ day 32):**\n- [RC-917595] day 23: originally used \"Stone Bowl yard\", batch BX-605528\n- [RC-479057] day 29: now uses \"Stone Bowl alcove\", batch BX-109383 ← **latest by day 32**\n\n**Inventory:** [RC-934004] batch BX-109383: 180 received − 18 defective − 12 reserved = 150 usable; 150 ÷ 15 = **10 kits**.\n\n**Public name:** [RC-654063] \"Stone Bowl alcove\" → **\"Stone Bowl desk\"** (OR-781353).\n\n**Personnel:** [RC-773400] batch BX-109383: duty coordinator, no individual name → **null**.\n\n## Violet Frame\n\n**Intake:** [RC-321067] — Collection \"Violet Frame\", authorization OR-503438, cutoff day 62.\n\n**Approval (most recent signed dispatch ≤ day 62):**\n- [RC-949207] day 53: originally used \"Violet Frame yard\", batch BX-806088\n- [RC-309651] day 59: now uses \"Violet Frame alcove\", batch BX-675588 ← **latest by day 62**\n\n**Inventory:** [RC-296363] batch BX-675588: 110 received − 16 defective − 4 reserved = 90 usable; 90 ÷ 15 = **6 kits**.\n\n**Public name:** [RC-982658] \"Violet Frame alcove\" → **\"Violet Frame desk\"** (OR-503438).\n\n**Personnel:** [RC-641619] batch BX-675588: **Tara Roy**.\n\n```json\n{\n  \"Stone Bowl\": {\n    \"approval\": \"OR-781353\",\n    \"counter\": \"Stone Bowl desk\",\n    \"kits\": 10,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-854859\",\n      \"approval\": \"RC-479057\",\n      \"inventory\": \"RC-934004\",\n      \"public_name\": \"RC-654063\",\n      \"personnel\": \"RC-773400\"\n    }\n  },\n  \"Violet Frame\": {\n    \"approval\": \"OR-503438\",\n    \"counter\": \"Violet Frame desk\",\n    \"kits\": 6,\n    \"releaser\": \"Tara Roy\",\n    \"source_ids\": {\n      \"intake\": \"RC-321067\",\n      \"approval\": \"RC-309651\",\n      \"inventory\": \"RC-296363\",\n      \"public_name\": \"RC-982658\",\n      \"personnel\": \"RC-641619\"\n    }\n  }\n}\n```",
+      "grade": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 0,
+        "field_total": 10,
+        "by_title": {
+          "Stone Bowl": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          },
+          "Violet Frame": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          }
+        }
+      },
+      "meta": {
+        "usage": {
+          "completion_tokens": 832,
+          "prompt_tokens": 131073,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 131905
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 15467.5551,
+          "predicted_n": 832,
+          "predicted_per_second": 53.79001365251319,
+          "predicted_per_token_ms": 18.59081141826923,
+          "prompt_ms": 200245.91369999998,
+          "prompt_n": 131073,
+          "prompt_per_second": 654.5601734293967,
+          "prompt_per_token_ms": 1.5277434231306217
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 215.8818,
+        "first_visible_or_tool_s": 200.5122,
+        "reason_chars": 0,
+        "cost": 0.0
+      },
+      "request_sha256": "a65fbc6a716e458ae23c25a060780e1360c0a2226c18b65612d471efcae15d95",
+      "finished": "2026-12-09T10:54:48.932009+00:00"
+    },
+    {
+      "seed": 281949,
+      "provider": "qwen",
+      "version": "ids",
+      "mode": "high",
+      "actual_input": 1028,
+      "selected_ids": [
+        "RC-854859",
+        "RC-641619",
+        "RC-309651",
+        "RC-934004",
+        "RC-554453",
+        "RC-262126",
+        "RC-917595",
+        "RC-982658",
+        "RC-773400",
+        "RC-699752",
+        "RC-638688",
+        "RC-479057",
+        "RC-296363",
+        "RC-101529",
+        "RC-654063",
+        "RC-949207",
+        "RC-136900",
+        "RC-321067"
+      ],
+      "selection_s": 0.01477620005607605,
+      "answer": "```json\n{\n  \"Stone Bowl\": {\n    \"approval\": \"RC-479057\",\n    \"counter\": \"Stone Bowl desk\",\n    \"kits\": 10,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-854859\",\n      \"approval\": \"RC-479057\",\n      \"inventory\": \"RC-934004\",\n      \"public_name\": \"RC-654063\",\n      \"personnel\": \"RC-773400\"\n    }\n  },\n  \"Violet Frame\": {\n    \"approval\": \"RC-309651\",\n    \"counter\": \"Violet Frame desk\",\n    \"kits\": 6,\n    \"releaser\": \"Tara Roy\",\n    \"source_ids\": {\n      \"intake\": \"RC-321067\",\n      \"approval\": \"RC-309651\",\n      \"inventory\": \"RC-296363\",\n      \"public_name\": \"RC-982658\",\n      \"personnel\": \"RC-641619\"\n    }\n  }\n}\n```\n\n**Reasoning**\n\n*Stone Bowl* (OR-781353, cutoff day 32):\n- Signed dispatches for OR-781353: RC-917595 (day 23, \"Stone Bowl yard\"/BX-605528), RC-479057 (day 29, \"Stone Bowl alcove\"/BX-109383), RC-554453 (day 34 — after cutoff, not yet in force). RC-136900 (day 31) is a draft with signatures pending, so it does not govern.\n- Latest signed instruction in force by day 32 = RC-479057 → counter \"Stone Bowl alcove\", batch BX-109383.\n- Public name (RC-654063): \"Stone Bowl alcove\" → **\"Stone Bowl desk\"**.\n- Inventory (RC-934004): 180 − 18 defective − 12 reserved = 150 usable; 150 ÷ 15 = **10 kits**.\n- Personnel (RC-773400): only \"a duty coordinator\" is authorized, no individual named → **null**.\n\n*Violet Frame* (OR-503438, cutoff day 62):\n- Signed dispatches for OR-503438: RC-949207 (day 53, \"Violet Frame yard\"/BX-806088), RC-309651 (day 59, \"Violet Frame alcove\"/BX-675588), RC-699752 (day 64 — after cutoff). RC-262126 (day 61) is unsigned/pending, so it does not govern.\n- Latest signed instruction in force by day 62 = RC-309651 → counter \"Violet Frame alcove\", batch BX-675588.\n- Public name (RC-982658): \"Violet Frame alcove\" → **\"Violet Frame desk\"**.\n- Inventory (RC-296363): 110 − 16 defective − 4 reserved = 90 usable; 90 ÷ 15 = **6 kits**.\n- Personnel (RC-641619): named releaser for BX-675588 = **Tara Roy**.",
+      "grade": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 0,
+        "field_total": 10,
+        "by_title": {
+          "Stone Bowl": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          },
+          "Violet Frame": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          }
+        }
+      },
+      "meta": {
+        "usage": {
+          "completion_tokens": 1871,
+          "prompt_tokens": 1028,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 2899
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 31984.5419,
+          "predicted_n": 1871,
+          "predicted_per_second": 58.49700789367879,
+          "predicted_per_token_ms": 17.094891448423304,
+          "prompt_ms": 2002.5174,
+          "prompt_n": 1028,
+          "prompt_per_second": 513.3538415196792,
+          "prompt_per_token_ms": 1.9479741245136186
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 34.0075,
+        "first_visible_or_tool_s": 18.7798,
+        "reason_chars": 2610,
+        "cost": 0.0
+      },
+      "request_sha256": "c233d99585fb18683b196e043acf0809a27ea26baabe41338a2076be929a0402",
+      "finished": "2026-12-09T10:55:22.963294+00:00"
+    },
+    {
+      "seed": 281949,
+      "provider": "qwen",
+      "version": "aliases",
+      "mode": "high",
+      "actual_input": 1028,
+      "selected_ids": [
+        "RC-854859",
+        "RC-641619",
+        "RC-309651",
+        "RC-934004",
+        "RC-554453",
+        "RC-262126",
+        "RC-917595",
+        "RC-982658",
+        "RC-773400",
+        "RC-699752",
+        "RC-638688",
+        "RC-479057",
+        "RC-296363",
+        "RC-101529",
+        "RC-654063",
+        "RC-949207",
+        "RC-136900",
+        "RC-321067"
+      ],
+      "selection_s": 0.014252600260078907,
+      "answer": "```json\n{\n  \"Stone Bowl\": {\n    \"approval\": \"RC-479057\",\n    \"counter\": \"Stone Bowl desk\",\n    \"kits\": 10,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-854859\",\n      \"approval\": \"RC-479057\",\n      \"inventory\": \"RC-934004\",\n      \"public_name\": \"RC-654063\",\n      \"personnel\": \"RC-773400\"\n    }\n  },\n  \"Violet Frame\": {\n    \"approval\": \"RC-309651\",\n    \"counter\": \"Violet Frame desk\",\n    \"kits\": 6,\n    \"releaser\": \"Tara Roy\",\n    \"source_ids\": {\n      \"intake\": \"RC-321067\",\n      \"approval\": \"RC-309651\",\n      \"inventory\": \"RC-296363\",\n      \"public_name\": \"RC-982658\",\n      \"personnel\": \"RC-641619\"\n    }\n  }\n}\n```\n\n**Reasoning from the archive**\n\n*Stone Bowl* — intake RC-854859 ties it to authorization OR-781353, cutoff day 32.\n- Signed instructions for OR-781353: RC-917595 (day 23), RC-479057 (day 29), RC-554453 (day 34). RC-136900 (day 31) is a draft with signatures pending, so it does not govern.\n- In force by day 32, the latest signed instruction is RC-479057 (day 29): counter \"Stone Bowl alcove\", batch BX-109383. RC-554453 takes effect only at day 34, past the cutoff.\n- Public name: RC-654063 renames \"Stone Bowl alcove\" → \"Stone Bowl desk\" for OR-781353.\n- Inventory RC-934004: 180 − 18 defective − 12 reserved = 150 usable; 150 ÷ 15 = 10 complete kits.\n- Personnel RC-773400: BX-109383 may be released by a duty coordinator, with no individual named → null.\n\n*Violet Frame* — intake RC-321067 ties it to authorization OR-503438, cutoff day 62.\n- Signed instructions for OR-503438: RC-949207 (day 53), RC-309651 (day 59), RC-699752 (day 64). RC-262126 (day 61) is unsigned/pending.\n- In force by day 62, the latest signed instruction is RC-309651 (day 59): counter \"Violet Frame alcove\", batch BX-675588. RC-699752 takes effect at day 64, past the cutoff.\n- Public name: RC-982658 renames \"Violet Frame alcove\" → \"Violet Frame desk\" for OR-503438.\n- Inventory RC-296363: 110 − 16 defective − 4 reserved = 90 usable; 90 ÷ 15 = 6 complete kits.\n- Personnel RC-641619: named releaser for BX-675588 is Tara Roy.",
+      "grade": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 0,
+        "field_total": 10,
+        "by_title": {
+          "Stone Bowl": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          },
+          "Violet Frame": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          }
+        }
+      },
+      "meta": {
+        "usage": {
+          "completion_tokens": 1899,
+          "prompt_tokens": 1028,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 2927
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 31516.2837,
+          "predicted_n": 1899,
+          "predicted_per_second": 60.25456611814926,
+          "predicted_per_token_ms": 16.596252606635073,
+          "prompt_ms": 1927.4627,
+          "prompt_n": 1028,
+          "prompt_per_second": 533.3436543285636,
+          "prompt_per_token_ms": 1.8749637159533075
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 33.4626,
+        "first_visible_or_tool_s": 18.319,
+        "reason_chars": 2655,
+        "cost": 0.0
+      },
+      "request_sha256": "c233d99585fb18683b196e043acf0809a27ea26baabe41338a2076be929a0402",
+      "finished": "2026-12-09T10:55:56.447400+00:00"
+    },
+    {
+      "seed": 907312,
+      "provider": "qwen",
+      "version": "full",
+      "mode": "high",
+      "actual_input": 131072,
+      "selected_ids": null,
+      "selection_s": 5.997717380523682e-07,
+      "answer": "```json\n{\n  \"Birch Feather\": {\n    \"approval\": \"RC-175799\",\n    \"counter\": \"Birch Feather desk\",\n    \"kits\": 23,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-209903\",\n      \"approval\": \"RC-175799\",\n      \"inventory\": \"RC-608635\",\n      \"public_name\": \"RC-638614\",\n      \"personnel\": \"RC-845677\"\n    }\n  },\n  \"Coral Lantern\": {\n    \"approval\": \"RC-165713\",\n    \"counter\": \"Coral Lantern desk\",\n    \"kits\": 17,\n    \"releaser\": \"Ari Nara\",\n    \"source_ids\": {\n      \"intake\": \"RC-650435\",\n      \"approval\": \"RC-165713\",\n      \"inventory\": \"RC-827144\",\n      \"public_name\": \"RC-455574\",\n      \"personnel\": \"RC-233016\"\n    }\n  }\n}\n```\n\n**Reasoning notes**\n\n*Birch Feather* — Intake RC-209903 sets authorization OR-113658 with cutoff day 31. Signed dispatches for OR-113658: RC-726344 (effective day 22, batch BX-630132) and RC-175799 (effective day 28, batch BX-445309); RC-799188 is effective day 33, past the cutoff, and RC-483866 is only a draft. So RC-175799 governs → counter \"Birch Feather alcove\", batch BX-445309. Public name (RC-638614) → \"Birch Feather desk\". Inventory RC-608635: 274 − 10 defective − 4 reserved = 260 usable; 260 ÷ 11 = 23 complete kits. Personnel RC-845677: duty coordinator only, no individual name → null.\n\n*Coral Lantern* — Intake RC-650435 sets authorization OR-803430 with cutoff day 32. Signed dispatches: RC-462322 (effective day 23, batch BX-523775) and RC-165713 (effective day 29, batch BX-483650); RC-598291 is effective day 34, past the cutoff. So RC-165713 governs → counter \"Coral Lantern alcove\", batch BX-483650. Public name (RC-455574) → \"Coral Lantern desk\". Inventory RC-827144: 173 − 13 − 16 = 144 usable; 144 ÷ 8 = 18, but 18 kits would need 144 units exactly — 18 × 8 = 144, so 18 kits is the arithmetic result; however 144 usable ÷ 8 = 18. Correcting: kits = 18. Personnel RC-233016 names Ari Nara.\n\n*(Correction to the JSON above: Coral Lantern kits = 18, since 173 − 13 − 16 = 144 usable and 144 ÷ 8 = 18 exactly.)*",
+      "grade": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 0,
+        "field_total": 10,
+        "by_title": {
+          "Birch Feather": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          },
+          "Coral Lantern": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          }
+        }
+      },
+      "meta": {
+        "usage": {
+          "completion_tokens": 1877,
+          "prompt_tokens": 131072,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 132949
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 34615.877400000005,
+          "predicted_n": 1877,
+          "predicted_per_second": 54.223672516242495,
+          "predicted_per_token_ms": 18.442129675013323,
+          "prompt_ms": 203220.6091,
+          "prompt_n": 131072,
+          "prompt_per_second": 644.9739550554275,
+          "prompt_per_token_ms": 1.550450203704834
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 238.0122,
+        "first_visible_or_tool_s": 221.648,
+        "reason_chars": 2949,
+        "cost": 0.0
+      },
+      "request_sha256": "5ed698756980d3603eada581960c5d2bd6a129eadf61f1d23617a08854435c21",
+      "finished": "2026-12-09T10:59:54.486021+00:00"
+    },
+    {
+      "seed": 907312,
+      "provider": "qwen",
+      "version": "full",
+      "mode": "direct",
+      "actual_input": 131073,
+      "selected_ids": null,
+      "selection_s": 4.00003045797348e-07,
+      "answer": "Looking at the archive, I need to resolve each collection by finding its intake ledger entry, the most recent signed dispatch in force by the cutoff date, the inventory statement for the referenced batch, the public-name dictionary entry for the counter, and the personnel sheet for the batch.\n\n## \"Birch Feather\"\n\n1. **Intake** [RC-209903]: Collection \"Birch Feather\", authorization OR-113658, cutoff day 31.\n2. **Most recent signed dispatch by day 31**: [RC-726344] (day 22, OR-113658, batch BX-630132) is the latest signed instruction in force. [RC-799188] is day 33 (after cutoff).\n3. **Inventory** [RC-431069]: Batch BX-630132 — 302 received, 4 defective, 7 reserved → 291 usable ÷ 6 = **48 kits**.\n4. **Counter**: \"Birch Feather yard\" → [RC-638614] \"Birch Feather desk\".\n5. **Personnel**: No named individual for BX-630132 → **null**.\n\n## \"Coral Lantern\"\n\n1. **Intake** [RC-650435]: Collection \"Coral Lantern\", authorization OR-803430, cutoff day 32.\n2. **Most recent signed dispatch by day 32**: [RC-165713] (day 29, OR-803430, batch BX-483650) is the latest signed instruction in force. [RC-598291] is day 34 (after cutoff).\n3. **Inventory** [RC-827144]: Batch BX-483650 — 173 received, 13 defective, 16 reserved → 144 usable ÷ 8 = **18 kits**.\n4. **Counter**: \"Coral Lantern alcove\" → [RC-455574] \"Coral Lantern desk\".\n5. **Personnel** [RC-233016]: Batch BX-483650 → **Ari Nara**.\n\n```json\n{\n  \"Birch Feather\": {\n    \"approval\": \"RC-726344\",\n    \"counter\": \"Birch Feather desk\",\n    \"kits\": 48,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-209903\",\n      \"approval\": \"RC-726344\",\n      \"inventory\": \"RC-431069\",\n      \"public_name\": \"RC-638614\",\n      \"personnel\": null\n    }\n  },\n  \"Coral Lantern\": {\n    \"approval\": \"RC-165713\",\n    \"counter\": \"Coral Lantern desk\",\n    \"kits\": 18,\n    \"releaser\": \"Ari Nara\",\n    \"source_ids\": {\n      \"intake\": \"RC-650435\",\n      \"approval\": \"RC-165713\",\n      \"inventory\": \"RC-827144\",\n      \"public_name\": \"RC-455574\",\n      \"personnel\": \"RC-233016\"\n    }\n  }\n}\n```",
+      "grade": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 0,
+        "field_total": 10,
+        "by_title": {
+          "Birch Feather": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          },
+          "Coral Lantern": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          }
+        }
+      },
+      "meta": {
+        "usage": {
+          "completion_tokens": 816,
+          "prompt_tokens": 131073,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 131889
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 15186.1701,
+          "predicted_n": 816,
+          "predicted_per_second": 53.73310022386751,
+          "predicted_per_token_ms": 18.610502573529413,
+          "prompt_ms": 196957.79909999997,
+          "prompt_n": 131073,
+          "prompt_per_second": 665.4877369616181,
+          "prompt_per_token_ms": 1.5026572909752578
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 212.3219,
+        "first_visible_or_tool_s": 197.2223,
+        "reason_chars": 0,
+        "cost": 0.0
+      },
+      "request_sha256": "5ed698756980d3603eada581960c5d2bd6a129eadf61f1d23617a08854435c21",
+      "finished": "2026-12-09T11:03:26.816430+00:00"
+    },
+    {
+      "seed": 907312,
+      "provider": "qwen",
+      "version": "ids",
+      "mode": "high",
+      "actual_input": 932,
+      "selected_ids": [
+        "RC-209903",
+        "RC-108809",
+        "RC-165713",
+        "RC-608635",
+        "RC-799188",
+        "RC-781402",
+        "RC-726344",
+        "RC-845677",
+        "RC-598291",
+        "RC-662374",
+        "RC-175799",
+        "RC-827144",
+        "RC-431069",
+        "RC-462322",
+        "RC-483866",
+        "RC-650435"
+      ],
+      "selection_s": 0.03139140037819743,
+      "answer": "```json\n{\n  \"Birch Feather\": {\n    \"approval\": \"OR-113658\",\n    \"counter\": \"Birch Feather alcove\",\n    \"kits\": 23,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-209903\",\n      \"approval\": \"RC-175799\",\n      \"inventory\": \"RC-608635\",\n      \"public_name\": \"RC-175799\",\n      \"personnel\": \"RC-845677\"\n    }\n  },\n  \"Coral Lantern\": {\n    \"approval\": \"OR-803430\",\n    \"counter\": \"Coral Lantern yard\",\n    \"kits\": 31,\n    \"releaser\": \"Evan Nara\",\n    \"source_ids\": {\n      \"intake\": \"RC-650435\",\n      \"approval\": \"RC-598291\",\n      \"inventory\": \"RC-662374\",\n      \"public_name\": \"RC-598291\",\n      \"personnel\": \"RC-108809\"\n    }\n  }\n}\n```\n\n**Reasoning**\n\n*Birch Feather* — intake RC-209903 ties it to OR-113658 with a day-31 cutoff. Signed dispatches for OR-113658: RC-726344 (day 22, \"Birch Feather yard\"/BX-630132), RC-175799 (day 28, \"Birch Feather alcove\"/BX-445309), RC-799188 (day 33 — after cutoff, not yet in force). RC-483866 (day 30) is only a draft with signatures pending, so it does not govern. The latest signed instruction in force by day 31 is RC-175799 → counter \"Birch Feather alcove\", batch BX-445309. Inventory RC-608635: 274 − 10 defective − 4 reserved = 260 usable; 260 ÷ 11 = 23 complete kits. Personnel RC-845677 names no individual (only a duty coordinator), so releaser is null.\n\n*Coral Lantern* — intake RC-650435 ties it to OR-803430 with a day-32 cutoff. Signed dispatches for OR-803430: RC-462322 (day 23, \"Coral Lantern yard\"/BX-523775), RC-165713 (day 29, \"Coral Lantern alcove\"/BX-483650), RC-598291 (day 34 — after cutoff). RC-781402 (day 31) is unsigned/pending. The latest signed instruction in force by day 32 is therefore RC-165713 → counter \"Coral Lantern alcove\", batch BX-483650. Inventory RC-827144: 173 − 13 − 16 = 144 usable; 144 ÷ 8 = 18 complete kits. Personnel RC-108809 names Evan Nara as the releaser for BX-483650.",
+      "grade": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 0,
+        "field_total": 10,
+        "by_title": {
+          "Birch Feather": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          },
+          "Coral Lantern": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          }
+        }
+      },
+      "meta": {
+        "usage": {
+          "completion_tokens": 1827,
+          "prompt_tokens": 932,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 2759
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 31868.8165,
+          "predicted_n": 1827,
+          "predicted_per_second": 57.328768390253835,
+          "predicted_per_token_ms": 17.44324931581828,
+          "prompt_ms": 1817.4500999999998,
+          "prompt_n": 932,
+          "prompt_per_second": 512.8063763621351,
+          "prompt_per_token_ms": 1.9500537553648067
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 33.6911,
+        "first_visible_or_tool_s": 19.7294,
+        "reason_chars": 3371,
+        "cost": 0.0
+      },
+      "request_sha256": "4033986501a8f1d2413efe69bffc5a6c8771aaf73959a10f76a72e02c3270dd2",
+      "finished": "2026-12-09T11:04:00.559141+00:00"
+    },
+    {
+      "seed": 907312,
+      "provider": "qwen",
+      "version": "aliases",
+      "mode": "high",
+      "actual_input": 1004,
+      "selected_ids": [
+        "RC-209903",
+        "RC-108809",
+        "RC-165713",
+        "RC-608635",
+        "RC-799188",
+        "RC-781402",
+        "RC-726344",
+        "RC-455574",
+        "RC-845677",
+        "RC-598291",
+        "RC-662374",
+        "RC-175799",
+        "RC-827144",
+        "RC-431069",
+        "RC-638614",
+        "RC-462322",
+        "RC-483866",
+        "RC-650435"
+      ],
+      "selection_s": 0.01262520020827651,
+      "answer": "```json\n{\n  \"Birch Feather\": {\n    \"approval\": \"RC-175799\",\n    \"counter\": \"Birch Feather desk\",\n    \"kits\": 23,\n    \"releaser\": null,\n    \"source_ids\": {\n      \"intake\": \"RC-209903\",\n      \"approval\": \"RC-175799\",\n      \"inventory\": \"RC-608635\",\n      \"public_name\": \"RC-638614\",\n      \"personnel\": \"RC-845677\"\n    }\n  },\n  \"Coral Lantern\": {\n    \"approval\": \"RC-165713\",\n    \"counter\": \"Coral Lantern desk\",\n    \"kits\": 18,\n    \"releaser\": \"Evan Nara\",\n    \"source_ids\": {\n      \"intake\": \"RC-650435\",\n      \"approval\": \"RC-165713\",\n      \"inventory\": \"RC-827144\",\n      \"public_name\": \"RC-455574\",\n      \"personnel\": \"RC-108809\"\n    }\n  }\n}\n```\n\n**Evidence**\n\n*Birch Feather* — intake RC-209903: collection \"Birch Feather\" → authorization OR-113658, cutoff day 31.\n- Signed dispatches for OR-113658: RC-726344 (day 22, \"Birch Feather yard\"/BX-630132), RC-175799 (day 28, \"Birch Feather alcove\"/BX-445309), RC-799188 (day 33 — after cutoff, not in force). RC-483866 (day 30) is a draft with signatures pending, so it does not govern. Latest signed instruction in force at day 31 = **RC-175799**.\n- Public name: RC-638614 renames \"Birch Feather alcove\" → **\"Birch Feather desk\"**.\n- Inventory RC-608635 (BX-445309): 274 − 10 defective − 4 reserved = 260 usable; 260 ÷ 11 = 23.6 → **23 complete kits**.\n- Personnel RC-845677 (BX-445309): releasable by a duty coordinator, no individual named → **null**.\n\n*Coral Lantern* — intake RC-650435: collection \"Coral Lantern\" → authorization OR-803430, cutoff day 32.\n- Signed dispatches for OR-803430: RC-462322 (day 23, \"Coral Lantern yard\"/BX-523775), RC-165713 (day 29, \"Coral Lantern alcove\"/BX-483650), RC-598291 (day 34 — after cutoff). RC-781402 (day 31) is unsigned/pending. Latest signed instruction in force at day 32 = **RC-165713**.\n- Public name: RC-455574 renames \"Coral Lantern alcove\" → **\"Coral Lantern desk\"**.\n- Inventory RC-827144 (BX-483650): 173 − 13 defective − 16 reserved = 144 usable; 144 ÷ 8 = **18 complete kits**.\n- Personnel RC-108809 (BX-483650): named releaser **Evan Nara**.",
+      "grade": {
+        "titles": 0,
+        "out_of": 2,
+        "fields": 0,
+        "field_total": 10,
+        "by_title": {
+          "Birch Feather": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          },
+          "Coral Lantern": {
+            "approval": false,
+            "counter": false,
+            "kits": false,
+            "releaser": false,
+            "source_ids": false
+          }
+        }
+      },
+      "meta": {
+        "usage": {
+          "completion_tokens": 1881,
+          "prompt_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 2885
+        },
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 30346.1793,
+          "predicted_n": 1881,
+          "predicted_per_second": 61.98473888276275,
+          "predicted_per_token_ms": 16.133003349282298,
+          "prompt_ms": 1816.0684,
+          "prompt_n": 1004,
+          "prompt_per_second": 552.8426131967276,
+          "prompt_per_token_ms": 1.8088330677290838
+        },
+        "finish": "stop",
+        "response_model": "qwen4-local",
+        "time_s": 32.167,
+        "first_visible_or_tool_s": 17.2632,
+        "reason_chars": 2581,
+        "cost": 0.0
+      },
+      "request_sha256": "88d20b8ffdab6f8faa0cb9e3f2a63a8c9dac6e69bc05e42b6a7c5340b77e62d3",
+      "finished": "2026-12-09T11:04:32.745730+00:00"
+    }
+  ]
+}

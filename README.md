@@ -1,0 +1,52 @@
+# Qwen'Nem
+
+Can an 8 GB GPU run a private general assistant that reads a long project, verifies its work, and knows when to ask for help?
+
+This repository collects research on a local Qwen agent running on an RTX 4060 with 32 GB of system memory. It includes the experimental code, synthetic tasks, per-run evidence, offline viewers and research roadmap. The main outcome is **correct work delivered per minute**, alongside errors, unintended changes and interruptions.
+
+[Browse the 46 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
+
+## Start with the latest comparison
+
+The same edited SC117 Qwen4-35B-A3B UD-IQ4_XS checkpoint ran 18 new projects using ordinary adaptive expert placement and three reasoning policies. Each job had a 90-second limit.
+
+| Policy | Delivered | Elapsed | Correct jobs/min |
+|---|---:|---:|---:|
+| Always Extra High | 13/18 | 585.3 s | 1.33 |
+| Always direct | 12/18 | 419.4 s | 1.72 |
+| Choose effort once | 12/18 | 502.9 s | 1.43 |
+
+The earlier selector advantage did not replicate. The most promising change was preserving table labels and source links. On four deliberately difficult source tasks, the ordinary reader delivered two verified answers and the structured reader delivered four. That result needs independent replication.
+
+Read the [report](outputs/Qwen4-evidence-policy/report.md), [methods](outputs/Qwen4-evidence-policy/methods.md), [trial table](outputs/Qwen4-evidence-policy/attempts.csv) and [prior fixed-placement comparison](outputs/Qwen4-phase-two/report.md). The [baseline](outputs/Qwen4-program/report.md) includes the 131,072-token archive check. These are local pilot studies. Broad parity with GPT-5 or Claude Opus 4 remains an open question.
+
+## Verify the records
+
+Clone the repository and run the following command from the root with Python 3.10 or newer.
+
+```sh
+python -I -B -S scripts/verify.py
+```
+
+The audit uses the standard library and runs offline. It checks the study indexes, experiment receipts, measurements, recorded outcomes and file digests. The baseline check covers the released catalog and labels. The private source history is intentionally absent. No model, API keys, GPU or paid services are required.
+
+To explore the results interactively, open [OPEN.html](OPEN.html) in a browser from your local clone. The latest [experiment viewer](outputs/Qwen4-evidence-policy/explorer.html) has seven views. GitHub displays the HTML source when browsing files.
+
+## Repository guide
+
+| Directory | What to use it for |
+|---|---|
+| [outputs](outputs) | Read reports, inspect frozen inputs, review results and open the offline viewers. |
+| [work](work) | Trace the original research drivers and analysis programs. Start with [the latest study](work/qop22) or [its selector](work/qop21/policy21.py). |
+| [Local agent](outputs/Qwen4-local) | Study the Windows host, scoped tools, desktop bridge and launch scripts. |
+| [App reference](app-reference) | Review the example configuration, working instructions and skills. |
+| [Curriculum](outputs/Qwen4-training-data/curriculum-map.md) | Explore 108 coverage targets and the candidate data sources. |
+| [Feedback rubric](outputs/local-RLHF-rubric-v1.md) | Keep human preferences, automated checks and instructor judgments separate. |
+
+## Scope
+
+This is a research repository. The live desktop installation stays on the original computer. Running the historical GPU drivers requires the matching binaries, model files, local environment and isolated profiles. Some drivers can unload an existing local inference service. Start with the offline audit above.
+
+Weights, caches, personal conversations, credentials, account state, private media, human feedback exports and unopened evaluation reserves stay outside Git. Some older reports refer to separately stored artifacts. See [what is included](docs/repository.md), [contributing](CONTRIBUTING.md) and [third-party notices](NOTICE.md).
+
+Uses RustingStrata by Vasyl Trefilov.

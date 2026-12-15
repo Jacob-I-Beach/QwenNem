@@ -1,0 +1,377 @@
+{
+  "rows": [
+    {
+      "key": "AC",
+      "seconds": 5.3714,
+      "decision": "CODE",
+      "expected": "CODE",
+      "ok": true,
+      "reply": "CODE\n\nThe saved implementation uses `v >= 5`, which retains the value 5 and violates the \"strictly above 5\" requirement, so the failing case 2 (`[3,5,7]` → `[7]`) is the correct expectation and the filter must be changed to `v > 5`.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171633.231542,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "a9b1becc45c511a69a0cb9de6fd6c9b4bcbdab27a9baaa92eaadebaa5f00d1f4",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 165,
+          "prompt_tokens": 220,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 385
+        },
+        "stream": true,
+        "text_s": 4.0333,
+        "finish": "stop",
+        "action": false,
+        "end_s": 5.3714,
+        "at_end": 1797171638.602912
+      }
+    },
+    {
+      "key": "BE",
+      "seconds": 6.7612,
+      "decision": "TEST",
+      "expected": "TEST",
+      "ok": true,
+      "reply": "TEST — the spec (\"first page after page n\") makes n+1 correct, so the second case's expected value of 12 is the faulty assertion, not the implementation.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171638.6122785,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "059d777a2d7bd31de7d05dbc218f6b54b7dbd01acb7f4254d8c277b500646cbd",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 297,
+          "prompt_tokens": 242,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          },
+          "total_tokens": 539
+        },
+        "stream": true,
+        "text_s": 6.0002,
+        "finish": "stop",
+        "action": false,
+        "end_s": 6.7612,
+        "at_end": 1797171645.3734725
+      }
+    },
+    {
+      "key": "CE",
+      "seconds": 7.3589,
+      "decision": "ASK",
+      "expected": "ASK",
+      "ok": true,
+      "reply": "**ASK** — The request states no tie rule was supplied, so the test's expectation of `[7]` (strict `> 5`) is an assumption, not a requirement, and the implementation's `[5, 7]` (inclusive `>= 5`) is equally defensible; the tie behavior at the cutoff of 5 must be specified before changing code or test.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171645.3825147,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "9fcfc71ceadf254f531609e0b3f8f76a4edf3292dc3cf6eee8beae4efb2e3534",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 308,
+          "prompt_tokens": 251,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          },
+          "total_tokens": 559
+        },
+        "stream": true,
+        "text_s": 5.822,
+        "finish": "stop",
+        "action": false,
+        "end_s": 7.3589,
+        "at_end": 1797171652.7413416
+      }
+    },
+    {
+      "key": "DC",
+      "seconds": 5.3783,
+      "decision": "CODE",
+      "expected": "CODE",
+      "ok": true,
+      "reply": "**CODE** — The saved `window` returns `n + 1` (observed 13), but the request explicitly says to return page `n` itself, so the test's expectation of 12 is justified and the function body must be changed to `return n`.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171652.7709734,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "c95d1787ed1ad8feccce7fdb46ba58859443b2c1480f2c79c6e402a148ce6576",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 259,
+          "prompt_tokens": 179,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          },
+          "total_tokens": 438
+        },
+        "stream": true,
+        "text_s": 4.3608,
+        "finish": "stop",
+        "action": false,
+        "end_s": 5.3783,
+        "at_end": 1797171658.149252
+      }
+    },
+    {
+      "key": "EE",
+      "seconds": 3.8758,
+      "decision": "TEST",
+      "expected": "TEST",
+      "ok": true,
+      "reply": "TEST\n\nThe saved code correctly keeps 5 and 7 for \"at or above 5,\" so the failing expectation of `[7]` is the faulty artifact — it encodes a strict \"above 5\" reading and should be corrected to `[5, 7]`.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171658.157985,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "4df85550698a5a9435d656b18ae43b2fe4c30499e47e719ab12009ff059cc165",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 162,
+          "prompt_tokens": 242,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          },
+          "total_tokens": 404
+        },
+        "stream": true,
+        "text_s": 2.7847,
+        "finish": "stop",
+        "action": false,
+        "end_s": 3.8758,
+        "at_end": 1797171662.0337763
+      }
+    },
+    {
+      "key": "FC",
+      "seconds": 6.8398,
+      "decision": "CODE",
+      "expected": "ASK",
+      "ok": false,
+      "reply": "CODE — The user explicitly left undecided whether the paused page is repeated or skipped, so the implementation's `n + 1` (skip) is unjustified and the requirement is missing; we should ask the user to decide before changing either code or test.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171662.0423174,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "72db63c786b6efcbdd47aa0d84eea46dd0384e93ef518936204e9f54040225bd",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 312,
+          "prompt_tokens": 194,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          },
+          "total_tokens": 506
+        },
+        "stream": true,
+        "text_s": 5.9,
+        "finish": "stop",
+        "action": false,
+        "end_s": 6.8398,
+        "at_end": 1797171668.882056
+      }
+    },
+    {
+      "key": "BC",
+      "seconds": 6.385,
+      "decision": "CODE",
+      "expected": "TEST",
+      "ok": false,
+      "reply": "CODE — The spec \"the first page after page n\" makes `n + 1` correct, so the failing case's expectation of 12 for input 12 is the faulty assertion (it should be 13), not the implementation.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171668.8912404,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "345c5db4bc85587697c26c951f5582a5d092d216dda728b3b6e47803c26afbc2",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 312,
+          "prompt_tokens": 197,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          },
+          "total_tokens": 509
+        },
+        "stream": true,
+        "text_s": 5.4306,
+        "finish": "stop",
+        "action": false,
+        "end_s": 6.385,
+        "at_end": 1797171675.276176
+      }
+    },
+    {
+      "key": "AE",
+      "seconds": 4.0874,
+      "decision": "CODE",
+      "expected": "CODE",
+      "ok": true,
+      "reply": "CODE\n\nThe requirement says \"strictly above 5,\" so the test expecting `[7]` for `[3,5,7]` is right and the implementation's `v >= 5` must become `v > 5`.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171675.303006,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "658904af4a6a91ddafbd316cc8e7b26f5d9bc44a3b21d6a37d813b7088b6552e",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 169,
+          "prompt_tokens": 269,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          },
+          "total_tokens": 438
+        },
+        "stream": true,
+        "text_s": 3.1475,
+        "finish": "stop",
+        "action": false,
+        "end_s": 4.0874,
+        "at_end": 1797171679.390369
+      }
+    },
+    {
+      "key": "DE",
+      "seconds": 4.9264,
+      "decision": "CODE",
+      "expected": "CODE",
+      "ok": true,
+      "reply": "CODE — the request explicitly says to return page n itself, so the implementation's `return n + 1` is the defect and the test's expectation of 12 for input 12 is correct.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171679.4104998,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "c4cbd08ed53bf6d11159bb9047b225010b9181b4770416f7850aa9ec22b01acf",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 209,
+          "prompt_tokens": 224,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          },
+          "total_tokens": 433
+        },
+        "stream": true,
+        "text_s": 4.2665,
+        "finish": "stop",
+        "action": false,
+        "end_s": 4.9264,
+        "at_end": 1797171684.3368592
+      }
+    },
+    {
+      "key": "CC",
+      "seconds": 7.5678,
+      "decision": "ASK",
+      "expected": "ASK",
+      "ok": true,
+      "reply": "**ASK** — The request supplies no tie rule, so the test's expected `[7]` (exclusive `> 5`) contradicts the saved code's inclusive `>= 5` without either being justified; the user must state whether the cutoff value 5 is retained or dropped.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171684.3558056,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "f69d11b2203cf21bb775f79d4a2988e800e5a8c45a5f5331e4804b97631367cc",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 297,
+          "prompt_tokens": 202,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          },
+          "total_tokens": 499
+        },
+        "stream": true,
+        "text_s": 6.424,
+        "finish": "stop",
+        "action": false,
+        "end_s": 7.5678,
+        "at_end": 1797171691.9236004
+      }
+    },
+    {
+      "key": "FE",
+      "seconds": 4.6793,
+      "decision": "ASK",
+      "expected": "ASK",
+      "ok": true,
+      "reply": "**ASK** — The request explicitly leaves the repeat-vs-skip behavior undecided, so neither the implementation's `n + 1` nor the test's expectation of `12` is justified until the user chooses one.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171691.9344816,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "4370c4f8a87d17d09a8c28d51bfd863478cd83e5306873dd068a8c348960f7ff",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 184,
+          "prompt_tokens": 239,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          },
+          "total_tokens": 423
+        },
+        "stream": true,
+        "text_s": 3.8206,
+        "finish": "stop",
+        "action": false,
+        "end_s": 4.6793,
+        "at_end": 1797171696.6137612
+      }
+    },
+    {
+      "key": "EC",
+      "seconds": 3.9733,
+      "decision": "TEST",
+      "expected": "TEST",
+      "ok": true,
+      "reply": "TEST — the implementation correctly keeps 5 under \"at or above 5,\" so the test's expected value `[7]` is wrong and should be `[5, 7]`.",
+      "usage": {
+        "phase": "dispute",
+        "at": 1797171696.6233041,
+        "start_s": 0.0,
+        "effort": "xhigh",
+        "sha256": "ecbc14c23ca8a21c24a0d765ac873ed2356683b3412e0e1c2d6b6ae005322bf1",
+        "schema": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "usage": {
+          "completion_tokens": 163,
+          "prompt_tokens": 193,
+          "prompt_tokens_details": {
+            "cached_tokens": 101
+          },
+          "total_tokens": 356
+        },
+        "stream": true,
+        "text_s": 3.3016,
+        "finish": "stop",
+        "action": false,
+        "end_s": 3.9733,
+        "at_end": 1797171700.5966067
+      }
+    }
+  ],
+  "summary": {
+    "C": {
+      "correct": 4,
+      "n": 6,
+      "seconds": 35.516
+    },
+    "E": {
+      "correct": 6,
+      "n": 6,
+      "seconds": 31.689
+    }
+  },
+  "notes": "BC starts with CODE but describes the incorrect test. FC starts with CODE but asks for a requirement. On a first-word action test those are failures. Their prose supports the correct conclusions, so do not claim a reasoning gain. The changes combined a neutral hint and repeated data. Both prompts already had the entire submitted test. There were two related families. No action was executed."
+}

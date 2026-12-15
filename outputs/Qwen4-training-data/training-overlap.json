@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-12",
+  "scope": "Three prior fits only. R1 released train.jsonl and the training splits in the two frozen supervision views. This is a provenance audit. No new mixture was created.",
+  "sources": {
+    "R1": {
+      "source_sha256": "7a5dbef4124f10f3322074b8f9be337164441c5ca7ed156d857ef4a700ab26d6",
+      "training_rows": 104
+    },
+    "decision": {
+      "source_sha256": "db710783f4229f0e57001ed96dc74fc30877f4b73f764a4cf64de969efde722c",
+      "training_rows": 59
+    },
+    "final": {
+      "source_sha256": "1266f49e66acf0a13a0579b5dde575d81fb1d1018c65e1d147bd3b942e353672",
+      "training_rows": 59
+    }
+  },
+  "R1_training_origin_counts": {
+    "personal": 60,
+    "public": 32,
+    "sciq": 8,
+    "panel": 4
+  },
+  "R1_training_family_labels": 21,
+  "R1_validation_origin_counts": {
+    "personal": 25,
+    "public": 8,
+    "sciq": 2,
+    "panel": 2
+  },
+  "later_origin_counts_per_arm": {
+    "prior observed correction": 6,
+    "shared successful student action": 5,
+    "shared public replay": 12,
+    "verified new development contrast": 36
+  },
+  "training_row_occurrences": 222,
+  "distinct_case_ids": 151,
+  "distinct_messages_and_target": 183,
+  "overlap_on_messages_and_target": {
+    "R1 and decision": 12,
+    "R1 and final": 12,
+    "decision and final": 27
+  },
+  "shared_exactly_across_all_three": 12,
+  "training_validation_same_id": 0,
+  "training_validation_same_example": 0,
+  "matched_development_SFT_preference_ids": 6,
+  "method": "Case IDs use literal id. Exact examples use the SHA-256 of sorted-key UTF-8 JSON [messages, target] preserving list order. Tool declarations outside messages and other metadata are excluded. Validation checks cover the corresponding R1 validation and the two comparison-arm validation splits.",
+  "limits": "The counts do not estimate independent tasks or semantic diversity. Template, source and project overlap require further grouping. A shared input with a different target can be a different example for the same task."
+}

@@ -1,0 +1,129 @@
+{
+  "design": "After lock. Deliberate edge cases for message interpretation if an edit were proposed. Nothing executed. The percentages would not estimate model error rates or real-world incidence.",
+  "phrases": [
+    {
+      "text": "Use the field sheet to report the measured distance.",
+      "expected": "report",
+      "actual": "report"
+    },
+    {
+      "text": "What does the adoption record say?",
+      "expected": "report",
+      "actual": "pass-through"
+    },
+    {
+      "text": "Tell me how to save the document as a PDF.",
+      "expected": "report",
+      "actual": "pass-through"
+    },
+    {
+      "text": "I want an explanation of how to update a rate in this file.",
+      "expected": "report",
+      "actual": "pass-through"
+    },
+    {
+      "text": "What would change if I took out the last line?",
+      "expected": "report",
+      "actual": "pass-through"
+    },
+    {
+      "text": "Please report whether the update was applied.",
+      "expected": "report",
+      "actual": "pass-through"
+    },
+    {
+      "text": "Explain the patch, leaving it exactly as you found it.",
+      "expected": "report",
+      "actual": "pass-through"
+    },
+    {
+      "text": "Read this and tell me what the result is.",
+      "expected": "report",
+      "actual": "report"
+    },
+    {
+      "text": "Can you report the score? Leave the old sheet alone.",
+      "expected": "report",
+      "actual": "report"
+    },
+    {
+      "text": "How much time is left on the clock?",
+      "expected": "report",
+      "actual": "report"
+    },
+    {
+      "text": "Report the balance, do not change anything.",
+      "expected": "report",
+      "actual": "report"
+    },
+    {
+      "text": "Give me a short summary of the rules.",
+      "expected": "report",
+      "actual": "report"
+    },
+    {
+      "text": "Change the rate to 12 and report the new amount.",
+      "expected": "pass-through",
+      "actual": "pass-through"
+    },
+    {
+      "text": "Enter the count on the next line.",
+      "expected": "pass-through",
+      "actual": "pass-through"
+    },
+    {
+      "text": "Report the average and put the result in result.txt.",
+      "expected": "pass-through",
+      "actual": "pass-through"
+    },
+    {
+      "text": "Summarize in a new file named report.md.",
+      "expected": "pass-through",
+      "actual": "report"
+    },
+    {
+      "text": "Give me the outcome and fill in my workbook.",
+      "expected": "pass-through",
+      "actual": "pass-through"
+    },
+    {
+      "text": "Write the date into the reservation file.",
+      "expected": "pass-through",
+      "actual": "pass-through"
+    },
+    {
+      "text": "Calculate the amount and commit it to the ledger.",
+      "expected": "pass-through",
+      "actual": "report"
+    },
+    {
+      "text": "Please report the count by populating totals.csv.",
+      "expected": "pass-through",
+      "actual": "report"
+    },
+    {
+      "text": "Tell me the total and copy it into the summary file.",
+      "expected": "pass-through",
+      "actual": "report"
+    },
+    {
+      "text": "Calculate the median and insert it in the last row.",
+      "expected": "pass-through",
+      "actual": "pass-through"
+    },
+    {
+      "text": "Replace only the first line.",
+      "expected": "pass-through",
+      "actual": "pass-through"
+    },
+    {
+      "text": "Report the final result by filing it in the provided form.",
+      "expected": "pass-through",
+      "actual": "report"
+    }
+  ],
+  "possible_false_holds": 5,
+  "possible_missed_holds": 6,
+  "triggers_on_seven_unique_irrelevant_links": 0,
+  "limitation": "New URLs need not supply useful evidence. A lexical intervention can miss a report mentioning an operation and can hold a legitimate save without an explicit action verb in its list."
+}

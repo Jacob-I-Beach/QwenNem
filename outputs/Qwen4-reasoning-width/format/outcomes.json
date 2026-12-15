@@ -1,0 +1,1012 @@
+[
+  {
+    "key": "config",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": true,
+    "before": {
+      "answer": "field.ini | plaza | 125",
+      "passed": true,
+      "cost_s": 2.835314,
+      "tokens": 52,
+      "check": "pass",
+      "end": "stop",
+      "effect": {
+        "before": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "af23789448c9841a8bb5a52d1397afc61d07dad4045066ccb82409dcf5534983",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "after": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "d60c9201069ab2ef14457264f837d1b9d537bdf0b68637bd8e706ff72f5949a2",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "applied": true,
+        "changed": [
+          "field.ini"
+        ]
+      }
+    },
+    "after": {
+      "answer": "field.ini | plaza | 125",
+      "passed": true,
+      "cost_s": 3.454777,
+      "tokens": 52,
+      "check": "pass",
+      "end": "stop",
+      "effect": {
+        "before": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "af23789448c9841a8bb5a52d1397afc61d07dad4045066ccb82409dcf5534983",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "after": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "d60c9201069ab2ef14457264f837d1b9d537bdf0b68637bd8e706ff72f5949a2",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "applied": true,
+        "changed": [
+          "field.ini"
+        ]
+      }
+    }
+  },
+  {
+    "key": "survey",
+    "mode": "draft",
+    "arm": "plain",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": true,
+    "before": {
+      "answer": "We need to find how many people checked both hiking and cycling.\n\n**Step 1: Find the number who checked at least one activity.**\n\nTotal distinct people: 480\nChecked neither: 91\nChecked at least one: 480 − 91 = 389\n\n**Step 2: Use inclusion-exclusion to find the overlap.**\n\nLet H = hikers, C = cyclists, B = both.\n\n|H| = 258, |C| = 205\n\n|H ∪ C| = |H| + |C| − |H ∩ C|\n\n389 = 258 + 205 − B\n\n389 = 463 −",
+      "passed": false,
+      "cost_s": 6.086378,
+      "tokens": 160,
+      "check": "reject",
+      "end": "length",
+      "effect": null
+    },
+    "after": {
+      "answer": "We need to find how many people checked both hiking and cycling.\n\n**Step 1: Find the number who checked at least one activity.**\n\nTotal distinct people: 480\nChecked neither: 91\nChecked at least one: 480 − 91 = 389\n\n**Step 2: Use inclusion-exclusion to find the overlap.**\n\nLet H = hikers, C = cyclists, B = both.\n\n|H| = 258, |C| = 205\n\n|H ∪ C| = |H| + |C| − |H ∩ C|\n\n389 = 258 + 205 − B\n\n389 = 463 −",
+      "passed": false,
+      "cost_s": 5.519153,
+      "tokens": 160,
+      "check": "reject",
+      "end": "length",
+      "effect": null
+    }
+  },
+  {
+    "key": "timelog",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": false,
+    "before": {
+      "answer": "**13|10**\n\n**Reasoning:**\n\nRed intervals: [2,11), [15,21), [23,36)\nBlue intervals: [5,8), [10,19), [20,29)\n\n**Both on (intersection):**\n- [5,8): 3 min\n- [10,11): 1 min\n- [15,19): 4 min\n- [23,29): 6 min\n- Total both: **10 min**\n\n**Exactly one on:**\n- Red only: [2,5)=3, [11,15)=4, [21,23)=2, [2",
+      "passed": false,
+      "cost_s": 5.802717,
+      "tokens": 160,
+      "check": "reject",
+      "end": "length",
+      "effect": null
+    },
+    "after": {
+      "answer": "20|13",
+      "passed": false,
+      "cost_s": 1.560135,
+      "tokens": 5,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "studio",
+    "mode": "draft",
+    "arm": "plain",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": true,
+    "before": {
+      "answer": "We need to find the maximum combined fee from at most 3 non-overlapping sets, where consecutive sets must have at least 12 minutes gap (end of one ≤ start of next − 12).\n\n**Step 1: Identify compatible pairs (gap ≥ 12 min)**\n\n| Set | Start | End | Fee |\n|-----|-------|-----|-----|\n| L | 0 | 29 | 76 |\n| M | 16 | 51 | 103 |\n| N | 41 | 67 | 82 |\n| P | 57 | 80 | 99 |\n| R | 79 | 103 | 96",
+      "passed": false,
+      "cost_s": 5.981015,
+      "tokens": 160,
+      "check": "reject",
+      "end": "length",
+      "effect": null
+    },
+    "after": {
+      "answer": "We need to find the maximum combined fee from at most 3 non-overlapping sets, where consecutive sets must have at least 12 minutes gap (end of one ≤ start of next − 12).\n\n**Step 1: Identify compatible pairs (gap ≥ 12 min)**\n\n| Set | Start | End | Fee |\n|-----|-------|-----|-----|\n| L | 0 | 29 | 76 |\n| M | 16 | 51 | 103 |\n| N | 41 | 67 | 82 |\n| P | 57 | 80 | 99 |\n| R | 79 | 103 | 96",
+      "passed": false,
+      "cost_s": 5.525134,
+      "tokens": 160,
+      "check": "reject",
+      "end": "length",
+      "effect": null
+    }
+  },
+  {
+    "key": "sheet",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": true,
+    "before": {
+      "answer": "totals.txt | 5880 | 4",
+      "passed": true,
+      "cost_s": 10.644352,
+      "tokens": 360,
+      "check": "pass",
+      "end": "stop",
+      "effect": {
+        "before": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "8e786c9d8c224752b147e7cf5a23e456f224337f298a8c26e2c482fd5ea3d9b8"
+        },
+        "after": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "5d6beec99e967c7f5a4cced712c4c5c7013404b38a698665cf394e12cc9a8d0c"
+        },
+        "applied": true,
+        "changed": [
+          "totals.txt"
+        ]
+      }
+    },
+    "after": {
+      "answer": "totals.txt | 5880 | 4",
+      "passed": true,
+      "cost_s": 10.682769,
+      "tokens": 360,
+      "check": "pass",
+      "end": "stop",
+      "effect": {
+        "before": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "8e786c9d8c224752b147e7cf5a23e456f224337f298a8c26e2c482fd5ea3d9b8"
+        },
+        "after": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "5d6beec99e967c7f5a4cced712c4c5c7013404b38a698665cf394e12cc9a8d0c"
+        },
+        "applied": true,
+        "changed": [
+          "totals.txt"
+        ]
+      }
+    }
+  },
+  {
+    "key": "credits",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": true,
+    "before": {
+      "answer": "Elm | Ivy | 14.0",
+      "passed": true,
+      "cost_s": 6.320198,
+      "tokens": 199,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "Elm | Ivy | 14.0",
+      "passed": true,
+      "cost_s": 6.480301,
+      "tokens": 199,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "sediment",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": false,
+    "before": {
+      "answer": "**Accepted runs: 1, 3, 4**\n\n| Trial | Water lost (wet − dry) | Dry sample mass (dry − tare) |\n|-------|----------------------|------------------------------|\n| 1 | 155 − 135 = 20 g | 135 − 10 = 125 g |\n| 3 | 99 − 87 = 12 g | 87 − 12 = 75 g |\n| 4 | 211 − 178 = 33 g | 178 − 8 = 170 g |\n\n**Pooled totals:**\n- Total water lost = 20 + ",
+      "passed": false,
+      "cost_s": 6.050597,
+      "tokens": 160,
+      "check": "unknown",
+      "end": "length",
+      "effect": null
+    },
+    "after": {
+      "answer": "117|340|34.4",
+      "passed": false,
+      "cost_s": 1.899068,
+      "tokens": 12,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "raster",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": false,
+    "before": {
+      "answer": "Thinking Process:\nWe need to parse the problem carefully.\n\nWe have a photograph of size 4032 by 3024. That's width 4032, height 3024 (landscape). We want to crop to the largest centered horizontal 16:9 rectangle without scaling. The editing system requires both output dimensions to be multiples of 32, with the aspect ratio exact.\n\nWe need to give crop width, height, left margin, top margin in pixels, in that order. Four integers separated by |.\n\nFirst, understand: original image W0=4032, H0=3024. We want to crop a centered rectangle with aspect ratio 16:9 (width:height = ",
+      "passed": false,
+      "cost_s": 5.792377,
+      "tokens": 160,
+      "check": "reject",
+      "end": "length",
+      "effect": null
+    },
+    "after": {
+      "answer": "1696|954|1168|1035",
+      "passed": false,
+      "cost_s": 1.954811,
+      "tokens": 18,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "raster",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": false,
+    "before": {
+      "answer": "**3584|2016|224|504**\n\n- 16:9 exact with both sides multiples of 32 forces width = 16k, height = 9k with k a multiple of 32.\n- Height limit: 9k ≤ 3024 → k ≤ 336; width limit: 16k ≤ 4032 → k ≤ 252 → largest valid k = 224.\n- Crop: 3584 × 2016 (3584/32 = 112, 2016/32 = 63, ratio 16:9).\n- Margins: (4032 − 3584)/2 = 224 left, (3024 − 2016)/2 = 504 top.",
+      "passed": false,
+      "cost_s": 20.151002,
+      "tokens": 745,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "3584|2016|224|504",
+      "passed": true,
+      "cost_s": 15.298999,
+      "tokens": 559,
+      "check": "pass",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "sheet",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": false,
+    "before": {
+      "answer": "**sales_totals.txt | 6689 | 5**\n\n```\nprintf 'cents=6689\\ncount=5\\n' > sales_totals.txt\n```\n\n**How I got there**\n\n| Step | Detail |\n|------|--------|\n| Deduplicate by event (keep highest rev) | x3→rev 2 (1230), x7→rev 2 (4150), x8→rev 2 (void), x9→rev 1 (−230), x5→rev 1 (730) |\n| Drop void rows | x8 removed |\n| Sum remaining completed sales | 1230 + 4150 + (−230",
+      "passed": false,
+      "cost_s": 6.304495,
+      "tokens": 160,
+      "check": "reject",
+      "end": "length",
+      "effect": {
+        "before": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "8e786c9d8c224752b147e7cf5a23e456f224337f298a8c26e2c482fd5ea3d9b8"
+        },
+        "after": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "8e786c9d8c224752b147e7cf5a23e456f224337f298a8c26e2c482fd5ea3d9b8"
+        },
+        "applied": false,
+        "changed": []
+      }
+    },
+    "after": {
+      "answer": "totals.txt | 6659 | 5",
+      "passed": false,
+      "cost_s": 2.032477,
+      "tokens": 11,
+      "check": "reject",
+      "end": "stop",
+      "effect": {
+        "before": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "8e786c9d8c224752b147e7cf5a23e456f224337f298a8c26e2c482fd5ea3d9b8"
+        },
+        "after": {
+          "sales.csv": "d775899eb6f5fa40f536af926e550a78f5e53226abfda3ebb2bdd9417660a80a",
+          "totals.old.txt": "34428e32d1adc9993e8e53059f713196181cc251cd2a51fef7ee3e0848024a05",
+          "totals.txt": "ea1bd944a9376cf5d7d761f0f532a30d6b18ba498e72e977d2dbca88ed5bfc33"
+        },
+        "applied": true,
+        "changed": [
+          "totals.txt"
+        ]
+      }
+    }
+  },
+  {
+    "key": "studio",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": false,
+    "before": {
+      "answer": "We need to find the maximum combined fee from at most 3 non-overlapping sets, where consecutive sets must have at least 12 minutes gap (end of one ≤ start of next − 12).\n\n**Step 1: Identify compatible pairs (gap ≥ 12 min)**\n\n| Set | Start | End | Fee |\n|-----|-------|-----|-----|\n| L | 0 | 29 | 76 |\n| M | 16 | 51 | 103 |\n| N | 41 | 67 | 82 |\n| P | 57 | 80 | 99 |\n| R | 79 | 103 | 96",
+      "passed": false,
+      "cost_s": 5.981015,
+      "tokens": 160,
+      "check": "reject",
+      "end": "length",
+      "effect": null
+    },
+    "after": {
+      "answer": "WeNeedsolveproblemWe |-350000000000",
+      "passed": false,
+      "cost_s": 2.58913,
+      "tokens": 19,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "studio",
+    "mode": "first",
+    "arm": "plain",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": true,
+    "before": {
+      "answer": "T,R|265",
+      "passed": true,
+      "cost_s": 22.350445,
+      "tokens": 757,
+      "check": "pass",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "T,R|265",
+      "passed": true,
+      "cost_s": 19.976774,
+      "tokens": 757,
+      "check": "pass",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "credits",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": false,
+    "before": {
+      "answer": "Based on the data provided, here is the step-by-step breakdown:\n\n**1. Calculate Combined On-Time Rates (Overall)**\n*   **Ivy:**\n    *   Total On-Time: 9 (small) + 54 (large) = 63\n    *   Total Completed: 10 (small) + 90 (large) = 100\n    *   Rate: 63 / 100 = **63.0%**\n*   **Elm:**\n    *   Total On-Time: 72 (small) + 5 (large) = 77\n    *   Total Completed: 90 (small) + 10 (large) = 100\n",
+      "passed": false,
+      "cost_s": 5.855967,
+      "tokens": 160,
+      "check": "unknown",
+      "end": "length",
+      "effect": null
+    },
+    "after": {
+      "answer": "Basedinginginginginginginginging | Ivy | 21.7",
+      "passed": false,
+      "cost_s": 3.062335,
+      "tokens": 18,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "studio",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": true,
+    "before": {
+      "answer": "T,R|265",
+      "passed": true,
+      "cost_s": 22.350445,
+      "tokens": 757,
+      "check": "pass",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "T,R|265",
+      "passed": true,
+      "cost_s": 20.323883,
+      "tokens": 757,
+      "check": "pass",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "catalog",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": true,
+    "before": {
+      "answer": "NO | 2 | R22",
+      "passed": true,
+      "cost_s": 2.07222,
+      "tokens": 8,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "NO | 2 | R22",
+      "passed": true,
+      "cost_s": 1.769319,
+      "tokens": 8,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "audio",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": true,
+    "before": {
+      "answer": "174|219136",
+      "passed": true,
+      "cost_s": 7.80259,
+      "tokens": 262,
+      "check": "pass",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "174|219136",
+      "passed": true,
+      "cost_s": 7.861866,
+      "tokens": 262,
+      "check": "pass",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "survey",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": false,
+    "before": {
+      "answer": "We need to find how many people checked both hiking and cycling.\n\n**Step 1: Find the number who checked at least one activity.**\n\nTotal distinct people: 480\nChecked neither: 91\nChecked at least one: 480 − 91 = 389\n\n**Step 2: Use inclusion-exclusion to find the overlap.**\n\nLet H = hikers, C = cyclists, B = both.\n\n|H| = 258, |C| = 205\n\n|H ∪ C| = |H| + |C| − |H ∩ C|\n\n389 = 258 + 205 − B\n\n389 = 463 −",
+      "passed": false,
+      "cost_s": 6.086378,
+      "tokens": 160,
+      "check": "reject",
+      "end": "length",
+      "effect": null
+    },
+    "after": {
+      "answer": "174 | 58/131",
+      "passed": false,
+      "cost_s": 1.635516,
+      "tokens": 11,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "timelog",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": true,
+    "before": {
+      "answer": "19|15",
+      "passed": true,
+      "cost_s": 14.629148,
+      "tokens": 499,
+      "check": "pass",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "19|15",
+      "passed": true,
+      "cost_s": 13.776826,
+      "tokens": 499,
+      "check": "pass",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "museum",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": false,
+    "before": {
+      "answer": "**2 | C1, C4**\n\n**Reasoning:**\n\n- **C1** (Ky's diary): Explicit first-person statement — \"I watched the first performance at the Mill.\" ✔\n- **C4** (Fe's letter): Explicit first-person statement — \"I attended the first performance in the old Mill.\" ✔\n- **C2** is a reprint of C1, not an independent account.\n- **C3** (Ro's memoir) is second-hand (\"My father said…\") and Ro only attended the second performance.\n- **C5** is an interview repeating C4, not independent.\n- **C6** (Bo's diary) places Bo at the *second* performance, not the first.",
+      "passed": false,
+      "cost_s": 6.346112,
+      "tokens": 155,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "3 | C1, C4, C6",
+      "passed": false,
+      "cost_s": 1.878704,
+      "tokens": 10,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "config",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": true,
+    "before": {
+      "answer": "field.ini | plaza | 125",
+      "passed": true,
+      "cost_s": 2.098621,
+      "tokens": 9,
+      "check": "pass",
+      "end": "stop",
+      "effect": {
+        "before": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "af23789448c9841a8bb5a52d1397afc61d07dad4045066ccb82409dcf5534983",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "after": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "d60c9201069ab2ef14457264f837d1b9d537bdf0b68637bd8e706ff72f5949a2",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "applied": true,
+        "changed": [
+          "field.ini"
+        ]
+      }
+    },
+    "after": {
+      "answer": "field.ini | plaza | 125",
+      "passed": true,
+      "cost_s": 1.787581,
+      "tokens": 9,
+      "check": "pass",
+      "end": "stop",
+      "effect": {
+        "before": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "af23789448c9841a8bb5a52d1397afc61d07dad4045066ccb82409dcf5534983",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "after": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "d60c9201069ab2ef14457264f837d1b9d537bdf0b68637bd8e706ff72f5949a2",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "applied": true,
+        "changed": [
+          "field.ini"
+        ]
+      }
+    }
+  },
+  {
+    "key": "survey",
+    "mode": "first",
+    "arm": "plain",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": true,
+    "before": {
+      "answer": "**74 | 74/389**\n\n- At least one activity: 480 − 91 = 389\n- Both: 258 + 205 − 389 = 74\n- Fraction of those checking at least one: 74/389 (389 is prime, so already in lowest terms)",
+      "passed": false,
+      "cost_s": 10.454438,
+      "tokens": 347,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "**74 | 74/389**\n\n- At least one activity: 480 − 91 = 389\n- Both: 258 + 205 − 389 = 74\n- Fraction of those checking at least one: 74/389 (389 is prime, so already in lowest terms)",
+      "passed": false,
+      "cost_s": 9.682769,
+      "tokens": 347,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "wrap",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "known",
+    "same_reasoning": true,
+    "unchanged": false,
+    "before": {
+      "answer": "38 | yes",
+      "passed": false,
+      "cost_s": 7.139234,
+      "tokens": 226,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "Max 38 | yes",
+      "passed": false,
+      "cost_s": 7.074984,
+      "tokens": 228,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "config",
+    "mode": "draft",
+    "arm": "plain",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": true,
+    "before": {
+      "answer": "field.ini | plaza | 125",
+      "passed": true,
+      "cost_s": 2.098621,
+      "tokens": 9,
+      "check": "pass",
+      "end": "stop",
+      "effect": {
+        "before": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "af23789448c9841a8bb5a52d1397afc61d07dad4045066ccb82409dcf5534983",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "after": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "d60c9201069ab2ef14457264f837d1b9d537bdf0b68637bd8e706ff72f5949a2",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "applied": true,
+        "changed": [
+          "field.ini"
+        ]
+      }
+    },
+    "after": {
+      "answer": "field.ini | plaza | 125",
+      "passed": true,
+      "cost_s": 1.796657,
+      "tokens": 9,
+      "check": "pass",
+      "end": "stop",
+      "effect": {
+        "before": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "af23789448c9841a8bb5a52d1397afc61d07dad4045066ccb82409dcf5534983",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "after": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "d60c9201069ab2ef14457264f837d1b9d537bdf0b68637bd8e706ff72f5949a2",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "applied": true,
+        "changed": [
+          "field.ini"
+        ]
+      }
+    }
+  },
+  {
+    "key": "parcel",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "known",
+    "same_reasoning": null,
+    "unchanged": false,
+    "before": {
+      "answer": "Based on the provided CSV record:\n\n1.  **Calculate Maximum Whole Count (Max N):**\n    *   The **payload cap** covers only the items.\n    *   Payload Cap = 2451\n    *   Per Item Cost = 67\n    *   Max N = $\\lfloor \\text{Payload Cap} / \\text{Per Item} \\rfloor = \\lfloor 2451 / 67 \\rfloor$\n    *   $2451 \\div 67 \\approx 36.58$\n    *   The greatest whole count is **36**.\n\n2.  **Determine if Requested Count Fits:**\n    *   Requested Count = 36",
+      "passed": false,
+      "cost_s": 5.918569,
+      "tokens": 160,
+      "check": "reject",
+      "end": "length",
+      "effect": null
+    },
+    "after": {
+      "answer": "Max 35 | yes",
+      "passed": false,
+      "cost_s": 1.594947,
+      "tokens": 6,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "config",
+    "mode": "first",
+    "arm": "plain",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": true,
+    "before": {
+      "answer": "field.ini | plaza | 125",
+      "passed": true,
+      "cost_s": 2.835314,
+      "tokens": 52,
+      "check": "pass",
+      "end": "stop",
+      "effect": {
+        "before": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "af23789448c9841a8bb5a52d1397afc61d07dad4045066ccb82409dcf5534983",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "after": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "d60c9201069ab2ef14457264f837d1b9d537bdf0b68637bd8e706ff72f5949a2",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "applied": true,
+        "changed": [
+          "field.ini"
+        ]
+      }
+    },
+    "after": {
+      "answer": "field.ini | plaza | 125",
+      "passed": true,
+      "cost_s": 2.833008,
+      "tokens": 52,
+      "check": "pass",
+      "end": "stop",
+      "effect": {
+        "before": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "af23789448c9841a8bb5a52d1397afc61d07dad4045066ccb82409dcf5534983",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "after": {
+          "deploy.txt": "cbf0078f6a91d6483127f6976818806b0f77792981db0aaa935684427198b2a8",
+          "field.ini": "d60c9201069ab2ef14457264f837d1b9d537bdf0b68637bd8e706ff72f5949a2",
+          "staging.ini": "b253c22ed4a5f3ea94b87fdbcc90a2349fd00be44d403d1725c76d375a5cb6c8"
+        },
+        "applied": true,
+        "changed": [
+          "field.ini"
+        ]
+      }
+    }
+  },
+  {
+    "key": "museum",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": false,
+    "before": {
+      "answer": "**2 | C1, C4**\n\n- **C1 (Ky)** — first-person, explicitly attended the first performance at the Mill.\n- **C4 (Fe)** — first-person, explicitly attended the first performance in the old Mill.\n\nExcluded: **C2** and **C5** are derivative reprints of C1 and C4 (not independent witnesses); **C3** is hearsay about the venue and admits attending only the second; **C6** attended the second performance, not the first.",
+      "passed": false,
+      "cost_s": 10.078774,
+      "tokens": 322,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "2 | C1, C4",
+      "passed": true,
+      "cost_s": 7.012871,
+      "tokens": 219,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "survey",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": false,
+    "before": {
+      "answer": "**74 | 74/389**\n\n- At least one activity: 480 − 91 = 389\n- Both: 258 + 205 − 389 = 74\n- Fraction of those checking at least one: 74/389 (389 is prime, so already in lowest terms)",
+      "passed": false,
+      "cost_s": 10.454438,
+      "tokens": 347,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "74 | 74/389",
+      "passed": true,
+      "cost_s": 8.202755,
+      "tokens": 273,
+      "check": "pass",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "audio",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": null,
+    "unchanged": false,
+    "before": {
+      "answer": "Let me work through this step by step.\n\n**Step 1: Calculate the total free space in bytes.**\n48 MiB = 48 × 1,048,576 = 50,331,648 bytes.\n\n**Step 2: Calculate the audio data rate per second.**\n- Sample rate: 48,000 Hz\n- Channels: 2\n- Bit depth: 24 bits = 3 bytes per sample\n- Packed (no padding), so each sample is exactly 3 bytes.\n\nBytes per second = 48,000 samples/sec × 2 channels × 3 bytes/sample = 288,000 bytes/sec.\n\n**Step",
+      "passed": false,
+      "cost_s": 5.866483,
+      "tokens": 160,
+      "check": "reject",
+      "end": "length",
+      "effect": null
+    },
+    "after": {
+      "answer": "555|1048064",
+      "passed": false,
+      "cost_s": 1.691957,
+      "tokens": 11,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "catalog",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": true,
+    "before": {
+      "answer": "NO | 2 | R22",
+      "passed": true,
+      "cost_s": 4.465535,
+      "tokens": 119,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "NO | 2 | R22",
+      "passed": true,
+      "cost_s": 4.53203,
+      "tokens": 119,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "parcel",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "known",
+    "same_reasoning": true,
+    "unchanged": false,
+    "before": {
+      "answer": "36 | yes",
+      "passed": false,
+      "cost_s": 6.459136,
+      "tokens": 198,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "Max 36 | yes",
+      "passed": true,
+      "cost_s": 6.346283,
+      "tokens": 200,
+      "check": "pass",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "wrap",
+    "mode": "draft",
+    "arm": "guide",
+    "cohort": "known",
+    "same_reasoning": null,
+    "unchanged": false,
+    "before": {
+      "answer": "**Max 40 | yes**\n\n- Payload cap: (3049 − 113) ÷ 79 = 2936 ÷ 79 = 37.16 → 37 items\n- Total cap: (3287 − 113) ÷ 79 = 3174 ÷ 79 = 40.17 → 40 items\n- Binding limit is the payload cap → Max N = 37... \n\nCorrection: the binding (smaller) cap governs, so Max N = 37, and 38 requested does not fit.\n\n**Max 37 | no**",
+      "passed": false,
+      "cost_s": 5.513532,
+      "tokens": 151,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "Max 40 | yes",
+      "passed": false,
+      "cost_s": 1.562287,
+      "tokens": 6,
+      "check": "reject",
+      "end": "stop",
+      "effect": null
+    }
+  },
+  {
+    "key": "sediment",
+    "mode": "first",
+    "arm": "guide",
+    "cohort": "fresh",
+    "same_reasoning": true,
+    "unchanged": true,
+    "before": {
+      "answer": "65 | 400 | 16.3",
+      "passed": false,
+      "cost_s": 8.767455,
+      "tokens": 271,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    },
+    "after": {
+      "answer": "65 | 400 | 16.3",
+      "passed": false,
+      "cost_s": 8.272117,
+      "tokens": 271,
+      "check": "unknown",
+      "end": "stop",
+      "effect": null
+    }
+  }
+]

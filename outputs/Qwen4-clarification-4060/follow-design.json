@@ -1,0 +1,12 @@
+{
+  "plan": "e3f33593fa3fd5811951d28d16b7da5dfedc9450c60df996a90c618788cd0416",
+  "script": "ef68fedc4c08b22c8a1abbc1fcedf8b1591b7388bf9c5f3772717dcb520f0710",
+  "trigger": "Both fixed-cache variants recovered 4K and 32K codes and warm responses. 4096 chunk improved 32K input rate by more than the preselected 10% threshold. Repeat on adaptive 4K, 32K and 128K. Also compare matched 32K activity intervals for a mechanism.",
+  "changes": "The first CUPTI buffer reader left the previous-record cursor uninitialized. Discard all its traces. Use the corrected cursor and diagnostic flags. Skip the separate line-delimited usage log in JSON analysis. No model, sample, instruction or hardware change. Re-run 2048 trace sample and add 4096 in reversed size order relative to the uninstrumented pair. Keep the alternative dequantizing floating route a separate diagnostic.",
+  "plugin": "4a35577d5883fd75152089b5deab73088feec42459c7c579130ced1f08ce1316",
+  "source": "3b684a1d0ef13ab0614af10f29373b7365ecf6c36f931dcc795ecc25fdfd1bb1",
+  "timeline": "b1e67ea21c4f56900ba3e5963f5052855828568a26afb2da7084e3eae36b541f",
+  "logic": "9bd9b6777f995fe6236c7d6c83502cbcb325d751b809f1bab66d81294d0f5292",
+  "hypothesis": "Larger chunks should reduce repeated host-to-device expert staging per prompt, launch overhead or both. Compare explicit transfer count and bytes, copy overlap, kernel counts, response hashes, actual wall time and available expert slots. No equivalence claim for numerical changes or old benchmarks.",
+  "created": "2026-12-13T18:44:41.104959+00:00"
+}

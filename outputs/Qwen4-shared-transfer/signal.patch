@@ -1,0 +1,225 @@
+--- a/src/gguf.rs
++++ b/src/gguf.rs
+@@ -195,6 +195,9 @@
+             }
+         }
+         g.add_ple(path, ple)?;
++        if let Some(path)=std::env::var_os("RS16_OVERLAY"){
++            g.apply_tensor_overlay(Path::new(&path))?;
++        }
+         if let Some(t) = g.tensors.get(PLE_TENSOR) {
+             let (m, _) = &g.files[t.file];
+             if !m.2 && matches!(m.0, Bytes::File(_)) {
+@@ -258,6 +261,54 @@
+     /// Whether a file holds only the n-gram table (`per_layer_token_embd.weight`).
+     fn is_ple_only(tensors: &BTreeMap<String, TensorInfo>) -> bool {
+         !tensors.is_empty() && tensors.keys().all(|n| n == PLE_TENSOR)
++    }
++
++    /// Optional read-only backing for same-type, same-shape tensors in matched model experiments.
++    fn apply_tensor_overlay(&mut self, manifest: &Path) -> anyhow::Result<()> {
++        #[derive(serde::Deserialize)]
++        #[serde(deny_unknown_fields)]
++        struct Binding { offset: u64, span: u64, dims: Vec<u64>, ty: u32 }
++        #[derive(serde::Deserialize)]
++        #[serde(deny_unknown_fields)]
++        struct Overlay { format: String, source: PathBuf, tensors: BTreeMap<String, Binding> }
++
++        let overlay: Overlay = serde_json::from_reader(std::fs::File::open(manifest)?)
++            .with_context(|| format!("invalid tensor overlay {}", manifest.display()))?;
++        anyhow::ensure!(overlay.format == "same-layout-gguf-v1" && !overlay.tensors.is_empty(), "invalid overlay format or empty tensor set");
++        let source = manifest.parent().unwrap_or_else(|| Path::new(".")).join(overlay.source).canonicalize()?;
++        let file = std::fs::File::open(&source)?;
++        let metadata = file.metadata()?;
++        anyhow::ensure!(metadata.is_file(), "overlay source must be a regular file");
++        let existing = self.files.iter().position(|(m,_)| m.1.canonicalize().ok().as_ref() == Some(&source));
++        let index = existing.unwrap_or(self.files.len());
++        let base = existing.map(|i| self.files[i].1 as u64).unwrap_or(0);
++        let mut updates = Vec::with_capacity(overlay.tensors.len());
++        for (name, binding) in overlay.tensors {
++            anyhow::ensure!((name=="blk.24.ffn_down_shexp.weight" || name=="blk.24.ffn_up_shexp.weight") && binding.ty==8,"not a block-24 probe");
++            let tensor = self.tensors.get(&name).with_context(|| format!("unknown overlay tensor {name}"))?;
++            anyhow::ensure!(tensor.dims == binding.dims && tensor.ty == binding.ty, "overlay shape or type differs for {name}");
++            let ty = GgmlType::from_u32(tensor.ty)?;
++            let row_bytes = ty.row_bytes(*tensor.dims.first().context("overlay tensor has no dimensions")?) as u64;
++            let size = tensor.dims.iter().skip(1).try_fold(row_bytes, |n, &dim| n.checked_mul(dim))
++                .context("overlay tensor size exceeds address space")?;
++            anyhow::ensure!(binding.span >= size && binding.span - size < 32, "overlay span differs for {name}");
++            anyhow::ensure!(binding.offset % 32 == 0 && binding.offset.checked_add(binding.span).is_some_and(|e| e <= metadata.len()), "overlay range outside source for {name}");
++            let offset = binding.offset.checked_sub(base).context("overlay offset before shard data")?;
++            updates.push((name, offset));
++        }
++        if existing.is_none() {
++            // The original backing is already counted for fits_ram. Only the binding changes.
++            let mmap = unsafe { Mmap::map(&file)? };
++            self.files.push((Map(Bytes::File(mmap), source.clone(), false), 0));
++        }
++        let count = updates.len();
++        for (name, offset) in updates {
++            let t = self.tensors.get_mut(&name).expect("validated overlay tensor");
++            t.file = index;
++            t.offset = offset;
++        }
++        crate::say!("research tensor overlay: {count} validated bindings from {}", source.display());
++        Ok(())
+     }
+ 
+     /// Takes the n-gram table, and only it, from the opened `file`.
+--- a/src/gpu_model.rs
++++ b/src/gpu_model.rs
+@@ -595,6 +595,7 @@
+     ctx: usize,
+     pub pos: usize,
+     pub cache: Option<ExpertCache>,
++    tap16: Option<Buf>,
+     /// Swap experts every this many tokens (0 = fixed placement).
+     pub adapt_every: usize,
+     /// Experts one `adapt` may swap per pool (default 64; `STRATA_ADAPT_SWAPS`).
+@@ -1440,7 +1441,11 @@
+         let keep_decode_set = std::env::var_os("STRATA_RESET_COUNTS").is_some();
+         let _ = &mut ext_draft;
+         crate::weights::trim_working_set();
+-        Ok(GpuModel { m, gpu, layers, output_norm, output_hc, output, ple_ring, qsa, ple_prev: [-1, -1], saved_ple_prev: [-1, -1], ple_undo: ([-1, -1], vec![]), bufs, x, worker, logits, amax, ids, slots, step_buf, rope_buf, rope_offset: 0, hada, mrope: false, mrope_buf: gpu_mrope, pf_mrope: None, pf_mrope_buf: None, ctx, pos: 0, saved, saved_pos: 0, saved_ids: vec![], reply_base: vec![], reply_mark: 0, sys: None, parked: vec![], owner: 0, saved_owner: 0, sys_owner: 0, cache_ram: 0, cache, adapt_every, adapt_swaps, keep_decode_set, hits: 0, misses: 0, tokens: 0, mailbox_writes: Default::default(), mailbox_reads: Default::default(), pids, host_exp, hc_defer: Default::default(), hc_pend: Default::default(), hc_cnt, cpu_time: Duration::ZERO, resumed: Default::default(), lora_applied: Default::default(), lora_down, lora_tmp, lora_host, lora_host_deltas: lora_host || std::env::var_os("STRATA_LORA_HOST").is_some(), drafts: (0, 0), split_time: Default::default(), k, nsnap, short: 32, pf, prompt_cache_path: None, bt, mtp, dflash, ext_draft, ext_draft_pend: Vec::new(), drafts_off: None, mhc_ones, graph_tag: 0, ngram: None, first: range.start, next: None, vram_margin,
++        let tap16=if std::env::var_os("RS16_TAP").is_some(){
++            anyhow::ensure!(c.hc_n==4 && c.n_embd==2048 && c.hc_rank==256 && c.n_ff_shexp==512 && c.n_layer==40 && c.n_expert==256 && c.n_expert_used==8 && gpu.name()=="cuda","unexpected dimensions");
++            Some(gpu.alloc(TAP_BYTES*BLOCKS16.len())?)
++        }else{None};
++        Ok(GpuModel { tap16, m, gpu, layers, output_norm, output_hc, output, ple_ring, qsa, ple_prev: [-1, -1], saved_ple_prev: [-1, -1], ple_undo: ([-1, -1], vec![]), bufs, x, worker, logits, amax, ids, slots, step_buf, rope_buf, rope_offset: 0, hada, mrope: false, mrope_buf: gpu_mrope, pf_mrope: None, pf_mrope_buf: None, ctx, pos: 0, saved, saved_pos: 0, saved_ids: vec![], reply_base: vec![], reply_mark: 0, sys: None, parked: vec![], owner: 0, saved_owner: 0, sys_owner: 0, cache_ram: 0, cache, adapt_every, adapt_swaps, keep_decode_set, hits: 0, misses: 0, tokens: 0, mailbox_writes: Default::default(), mailbox_reads: Default::default(), pids, host_exp, hc_defer: Default::default(), hc_pend: Default::default(), hc_cnt, cpu_time: Duration::ZERO, resumed: Default::default(), lora_applied: Default::default(), lora_down, lora_tmp, lora_host, lora_host_deltas: lora_host || std::env::var_os("STRATA_LORA_HOST").is_some(), drafts: (0, 0), split_time: Default::default(), k, nsnap, short: 32, pf, prompt_cache_path: None, bt, mtp, dflash, ext_draft, ext_draft_pend: Vec::new(), drafts_off: None, mhc_ones, graph_tag: 0, ngram: None, first: range.start, next: None, vram_margin,
+                       cur: 0, seqs, kv_cap: if grow { vec![kv0; ns] } else { vec![] }, kv0,
+                       kv_win: if grow { vec![0; ns] } else { vec![] }, kv_drop: if grow { vec![0; ns] } else { vec![] },
+                       kv_window_on: std::env::var_os("STRATA_KV_WINDOW").is_some_and(|v| v != "0"), rows: vec![], row_keys: HashMap::new(), row_tokens: 0, cpu_frac: 0.5, cpu_unsampled: 0, kv_stage, hand: Vec::new() })
+@@ -4463,6 +4468,14 @@
+                         let use_ge = md.ty.float_x();
+                         self.apply_lora_gpu_down(il, nt, k, c.n_ff_exp, c.n_embd, l.hc.is_some(), use_ge)?;
+                     }
++                    if nt==1 && let Some(dst)=&self.tap16 && let Some(ix)=BLOCKS16.iter().position(|&x|x==il) {
++                        anyhow::ensure!(sg!=0 && !sh_gemm,"expected shared gate, single row");
++                        let mut offset=ix*TAP_BYTES;
++                        for (name,len)in [("shq",576),("shy",8192),("sg",4),("inj",16),("h",8192),("rl",1024)]{
++                            g.dtod(&self.bufs[name],0,dst,offset,len)?;
++                            offset+=len;
++                        }
++                    }
+                     // Deferred into the next layer's hc_read, where it runs fused with the norm (`hc_defer`).
+                     if l.hc.is_some() {
+                         if self.hc_defer.get() { self.hc_pend.set(p("mo")); } else { g.hc_write(x, p("mo"), p("inj"), ne, c.hc_n, nt, true)?; }
+@@ -5048,3 +5061,34 @@
+ fn kv_alloc(gpu: &dyn Backend, il: usize, bytes: usize) -> anyhow::Result<Buf> {
+     if crate::host_attn::on_host(il) { gpu.alloc_host(bytes) } else { gpu.alloc(bytes) }
+ }
++
++// Local research modification of RustingStrata by Vasyl Trefilov.
++// One-token probes only; copy selected scratch before the next block overwrites it.
++const BLOCKS16:[usize;8]=[8,16,24,32,35,37,38,39];
++const TAP_BYTES:usize=576+4*(2048+1+4+2048+256);
++impl GpuModel<'_>{
++    pub fn retrieve16(&self)->anyhow::Result<Vec<f32>>{
++        use anyhow::ensure;
++        let t=self.tail();
++        let dst=t.tap16.as_ref().ok_or_else(||anyhow::anyhow!("probe inactive"))?;
++        let mut result=Vec::new();
++        for i in 0..BLOCKS16.len(){
++            let mut bytes=vec![0u8;TAP_BYTES];
++            t.gpu.dtoh(dst,i*TAP_BYTES,&mut bytes)?;
++            let f=|q:usize|f32::from_le_bytes(bytes[q..q+4].try_into().unwrap());
++            for j in 0..512 {result.push(bytes[j]as i8 as f32*f(512+4*(j/32)));}
++            for j in (576..TAP_BYTES).step_by(4){result.push(f(j));}
++        }
++        result.extend(t.gpu.get::<f32>(&t.x,0,8192)?);
++        for (name,n)in [("xn",8192),("lo",256),("hg",8192),("h",2048)]{
++            result.extend(t.gpu.get::<f32>(&t.bufs[name],0,n)?);
++        }
++        ensure!(result.iter().all(|x|x.is_finite()),"nonfinite probe");
++        Ok(result)
++    }
++    pub fn outrow16(&self,id:usize)->anyhow::Result<Vec<f32>> {
++        let w=self.tail().m.w.get("output.weight")?;
++        anyhow::ensure!(id<w.rows,"invalid id");
++        let mut v=vec![0.0;w.cols];w.row(id,&mut v);Ok(v)
++    }
++}
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,3 +1,4 @@
++mod read16;
+ use clap::{Args, Parser, Subcommand};
+ use anyhow::Context;
+ use rusting_strata::memory;
+@@ -2721,6 +2722,10 @@
+             let mut r = engine.runner(&m, &model)?;
+             let mut smp = engine.sampler();
+             let tpl = template(&g);
++            if let Some(path)=std::env::var_os("RS16_JOB"){
++                let Runner::Gpu(ref mut gpu)=r else {anyhow::bail!("GPU required")};
++                return read16::run(gpu,&tok,&tpl,std::path::Path::new(&path));
++            }
+             // The video's vision tokens (nx * ny a group), stamps and markers sit in every prompt, so they count against --ctx.
+             let video_cost = match &video_input {
+                 Some(v) => v.grids.iter().map(|&(nx, ny)| nx * ny).sum::<usize>()
+--- /dev/null
++++ b/src/read16.rs
+@@ -0,0 +1,64 @@
++//! Local single-token research measurement. No reasoning is generated or saved.
++use std::fs::{self,File};
++use std::io::{Write,BufWriter};
++use std::path::Path;
++use std::collections::BTreeSet;
++use anyhow::{Context,Result,ensure};
++use serde_json::{Value,json};
++use rusting_strata::{chat::Template,gpu_model::GpuModel,tokenizer::Tokenizer,serve};
++fn floats(w:&mut impl Write,v:&[f32])->Result<()>{
++    let mut b=Vec::with_capacity(4*v.len());for x in v { b.extend_from_slice(&x.to_le_bytes()); }
++    w.write_all(&b)?;Ok(())
++}
++pub fn run(g:&mut GpuModel,tok:&Tokenizer,tpl:&Template,file:&Path)->Result<()>{
++    let data:Value=serde_json::from_slice(&fs::read(file)?)?;
++    let p=Path::new(data["destination"].as_str().context("dest")?);
++    let want=data["features"].as_bool().unwrap_or(false);
++    let mut f=BufWriter::new(File::create(p.join("states.f32"))?);
++    let mut rows=BufWriter::new(File::create(p.join("head.bin"))?);
++    let mut out=BufWriter::new(File::create(p.join("logits.jsonl"))?);
++    let mut seen=BTreeSet::new();
++    let mut size=0;let mut count=0;
++    for item in data["items"].as_array().context("rows")?{
++        let body=json!({"messages":item["messages"],"tools":item.get("tools").cloned().unwrap_or_else(||json!([]))});
++        let req=serve::chat_request(&serde_json::to_vec(&body)?)?;
++        let (tpl2,think)=tpl.clone().with_effort(Some("none"),Some(false));
++        let prompt=tpl2.render(&req.messages,&req.tools,think.unwrap_or(false),false,true);
++        let mut ids=tok.encode(&prompt)?;
++        if let Some(prefix)=item.get("prefix").and_then(|v|v.as_str()) {ids.extend(tok.encode(prefix)?);}
++        let labels:Vec<usize>=item["labels"].as_array().context("labels")?.iter().map(|v|{
++            let q=tok.encode(v.as_str().context("label")?)?;
++            ensure!(!q.is_empty(),"empty label"); Ok(q[0]as usize)
++        }).collect::<Result<_>>()?;
++        ensure!(labels.len()>=2 && labels[0]!=labels[1] && ids.len()>1,"invalid alternatives");
++        g.reset()?;
++        let _=g.prefill(&ids[..ids.len()-1])?;
++        let scores=g.verify(&ids[ids.len()-1..])?;
++        let logits=&scores[0];
++        let mut order:Vec<usize>=(0..logits.len()).collect();
++        let cmp=|a:&usize,b:&usize|logits[*b].total_cmp(&logits[*a]).then(a.cmp(b));
++        order.select_nth_unstable_by(32,cmp);order.truncate(32);order.sort_unstable_by(cmp);
++        let best=order[0];let second=order[1];
++        let max=logits[best]as f64;
++        let norm=max+logits.iter().map(|x|((*x as f64)-max).exp()).sum::<f64>().ln();
++        ensure!(norm.is_finite(),"nan logits");
++        order.extend(labels.iter());order.sort_unstable();order.dedup();
++        let v:Vec<f32>=order.iter().map(|i|logits[*i]).collect();
++        if want{
++            let features=g.retrieve16()?;
++            if size==0{size=features.len();}ensure!(size==features.len(),"layout drift");
++            floats(&mut f,&features)?;
++            for id in &order{
++                if seen.insert(*id){
++                    rows.write_all(&(*id as u32).to_le_bytes())?;floats(&mut rows,&g.outrow16(*id)?)?;
++                }
++            }
++        }
++        writeln!(out,"{}",json!({"id":item["id"],"tokens":ids.len(),"best":best,"second":second,"labels":labels,"ids":order,"scores":v,"logz":norm}))?;
++        count+=1;
++        if count%20==0{eprintln!("Measured {count} positions");}
++    }
++    out.flush()?;rows.flush()?;f.flush()?;
++    fs::write(p.join("complete.json"),serde_json::to_vec_pretty(&json!({"count":count,"width":size,"head_rows":seen.len()}))?)?;
++    Ok(())
++}

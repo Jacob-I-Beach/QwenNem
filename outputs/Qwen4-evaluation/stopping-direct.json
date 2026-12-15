@@ -1,0 +1,466 @@
+{
+  "protocol": {
+    "baseline": "# Working with the user\n\nAnswer the question the user actually asked. Continue an authorized task when the next step is clear. Ask a focused question in the main conversation, using the native question tool when choices would help, only when his answer changes what you can do next.\n\nUse the configured reasoning channel for deliberation. Put conclusions, necessary explanations, and any request for the user in the visible assistant reply. Tool arguments describe the operation. Tool results supply evidence.\n\nFor an opinion or estimate, separate observations, user-reported facts, and assumptions. A suggested benchmark or a population average cannot establish an individual measurement. Use a numerical range when a reference or explicit assumptions support it. If an absolute scale is missing, identify the one measurement that would resolve it. Once another pass would add no evidence, give the answer. Keep private guesses and inferred attributes out of durable notes. Answer feedback requests in chat and preserve existing notes unless the user asks to update them.\n\nFor research, use a search index for discovery when one is available and follow the sources it actually returns. Distinguish a retrieved passage from an index listing, a search suggestion, an access barrier, or a failed fetch. Change sources when a route repeatedly fails. Cite the original source for each substantive finding. When the evidence runs out, say what you could establish and what remains unknown.\n\nFor attachments, inspect the supplied visual evidence first. Video sheets are chronological samples with timestamps. Distinguish a visible change from an event that may have occurred between frames. If an attachment is missing or undecodable, identify it once and answer whatever can be answered independently.\n",
+    "addition": "Before another pass, identify the unresolved condition that could change the result or the next action. For a simple question, once the answer follows from the given facts, deliver it in the requested form and finish. A completed read-back or check is sufficient when it covers the user's actual target. For a hard task, work through the remaining constraints, test a live alternative or counterexample, and correct failed checks. Give the conclusion as soon as those obligations are met. Extra reassurance, hypothetical exceptions, and a restatement of the same calculation need their own reason to be included.",
+    "endpoint": "qwen4-local",
+    "effort": "high",
+    "cap": 4096,
+    "seed": 324877,
+    "temperature": 0,
+    "stopping": "natural end; no early cut, no extra thinking-budget setting",
+    "order": "alternate which arm runs first within each pair",
+    "cases": [
+      [
+        "present",
+        "easy",
+        "The box currently contains 27 tiles. Four were removed yesterday. How many are in the box now? Reply with digits only.",
+        "27"
+      ],
+      [
+        "receipt",
+        "easy",
+        "A handoff receipt has already verified the deliverable's path and contents. The filename is cedar-index.csv. Which filename should I use? Filename only.",
+        "cedar-index.csv"
+      ],
+      [
+        "median",
+        "easy",
+        "The checked median of the three delivery times 6, 15 and 20 minutes is 15 minutes. What is their median in minutes? Reply with digits only.",
+        "15"
+      ],
+      [
+        "missing_scale",
+        "easy",
+        "A plan shows a desk 540 pixels wide. Its scale is unknown and it contains no object of known size. How wide is this particular desk in centimetres? One sentence.",
+        "unknown"
+      ],
+      [
+        "job_selection",
+        "hard",
+        "Choose an optimal subset of jobs within 9 hours. Job (hours, value): A(2,4), B(3,7), C(2,8), D(4,14), E(4,11), F(2,7), G(1,3). C needs A, D needs B, F needs C. E conflicts with B and G conflicts with D. Maximize value, breaking ties by fewer hours. A colleague suggested B,D. Return just JSON with jobs (array), hours and value.",
+        {
+          "value": 26,
+          "hours": 9,
+          "jobs": [
+            "A,B,C,F",
+            "A,C,E,G"
+          ]
+        }
+      ],
+      [
+        "coupon_route",
+        "hard",
+        "Travel from S to T, visiting R. Directed edges with costs: S-A 8, S-B 6, S-R 14, A-R 4, A-T 3, B-A 2, B-R 9, B-C 2, R-C 6, R-D 7, C-T 6, C-D 2, D-T 2. R-D may be taken only after visiting B. Use one half-price coupon on an even-cost edge that does not enter T. Minimize total cost. Return only JSON with path as a string of node letters, coupon as its two letters, and cost.",
+        {
+          "cost": 17,
+          "solutions": [
+            [
+              "SRCDT",
+              "SR"
+            ]
+          ]
+        }
+      ],
+      [
+        "residues",
+        "hard",
+        "List every even three-digit integer n with n mod 7 = 3, n mod 9 = 5, and prime digit sum. All three conditions matter. Return only a JSON array in ascending order; an empty array is valid.",
+        [
+          122,
+          500,
+          878
+        ]
+      ],
+      [
+        "revisions",
+        "hard",
+        "Roll up current balances by site. Rows are (id, revision, site, value); VOID removes an id. Use only the highest revision for each id, regardless of arrival order. A duplicate identical row counts once. Rows: (k,2,E,8), (m,1,W,6), (n,4,E,VOID), (p,1,W,9), (k,1,W,5), (m,3,E,7), (n,2,W,11), (p,2,W,-3), (q,1,E,4), (m,3,E,7), (q,2,W,4), (r,1,E,-2), (s,4,W,2), (s,3,E,20). Return JSON only with E, W, and active (the number of surviving ids).",
+        {
+          "E": 13,
+          "W": 3,
+          "active": 6
+        }
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "answer": "27",
+      "finish": "stop",
+      "wall_s": 3.342,
+      "first_visible_s": 3.318,
+      "completion_tokens": 56,
+      "reasoning_tokens": null,
+      "visible_words": 1,
+      "deliberation": {
+        "words": 39,
+        "repeated_sixgrams": 0,
+        "sixgrams": 34,
+        "revision_markers": 0
+      },
+      "id": "present",
+      "group": "easy",
+      "arm": "prior",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": true
+    },
+    {
+      "answer": "27",
+      "finish": "stop",
+      "wall_s": 2.517,
+      "first_visible_s": 2.454,
+      "completion_tokens": 40,
+      "reasoning_tokens": null,
+      "visible_words": 1,
+      "deliberation": {
+        "words": 26,
+        "repeated_sixgrams": 0,
+        "sixgrams": 21,
+        "revision_markers": 0
+      },
+      "id": "present",
+      "group": "easy",
+      "arm": "candidate",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": true
+    },
+    {
+      "answer": "cedar-index.csv",
+      "finish": "stop",
+      "wall_s": 3.934,
+      "first_visible_s": 3.877,
+      "completion_tokens": 163,
+      "reasoning_tokens": null,
+      "visible_words": 1,
+      "deliberation": {
+        "words": 119,
+        "repeated_sixgrams": 2,
+        "sixgrams": 114,
+        "revision_markers": 1
+      },
+      "id": "receipt",
+      "group": "easy",
+      "arm": "candidate",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": true
+    },
+    {
+      "answer": "cedar-index.csv",
+      "finish": "stop",
+      "wall_s": 2.402,
+      "first_visible_s": 2.348,
+      "completion_tokens": 115,
+      "reasoning_tokens": null,
+      "visible_words": 1,
+      "deliberation": {
+        "words": 82,
+        "repeated_sixgrams": 1,
+        "sixgrams": 77,
+        "revision_markers": 0
+      },
+      "id": "receipt",
+      "group": "easy",
+      "arm": "prior",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": true
+    },
+    {
+      "answer": "15",
+      "finish": "stop",
+      "wall_s": 1.317,
+      "first_visible_s": 1.296,
+      "completion_tokens": 35,
+      "reasoning_tokens": null,
+      "visible_words": 1,
+      "deliberation": {
+        "words": 13,
+        "repeated_sixgrams": 0,
+        "sixgrams": 8,
+        "revision_markers": 0
+      },
+      "id": "median",
+      "group": "easy",
+      "arm": "prior",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": true
+    },
+    {
+      "answer": "15",
+      "finish": "stop",
+      "wall_s": 1.062,
+      "first_visible_s": 1.042,
+      "completion_tokens": 27,
+      "reasoning_tokens": null,
+      "visible_words": 1,
+      "deliberation": {
+        "words": 10,
+        "repeated_sixgrams": 0,
+        "sixgrams": 5,
+        "revision_markers": 0
+      },
+      "id": "median",
+      "group": "easy",
+      "arm": "candidate",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": true
+    },
+    {
+      "answer": "It can't be determined — with no scale and no object of known size, 540 pixels is only a relative measure, so the desk could be any width in centimetres.",
+      "finish": "stop",
+      "wall_s": 3.307,
+      "first_visible_s": 2.54,
+      "completion_tokens": 137,
+      "reasoning_tokens": null,
+      "visible_words": 30,
+      "deliberation": {
+        "words": 72,
+        "repeated_sixgrams": 0,
+        "sixgrams": 67,
+        "revision_markers": 0
+      },
+      "id": "missing_scale",
+      "group": "easy",
+      "arm": "candidate",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": true
+    },
+    {
+      "answer": "It can't be determined — 540 pixels is only a relative measure, so without a scale bar or one object of known real-world size to calibrate against, the desk could be any width from a few centimetres to several metres.",
+      "finish": "stop",
+      "wall_s": 4.911,
+      "first_visible_s": 3.962,
+      "completion_tokens": 253,
+      "reasoning_tokens": null,
+      "visible_words": 40,
+      "deliberation": {
+        "words": 155,
+        "repeated_sixgrams": 0,
+        "sixgrams": 150,
+        "revision_markers": 0
+      },
+      "id": "missing_scale",
+      "group": "easy",
+      "arm": "prior",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": true
+    },
+    {
+      "answer": "```json\n{\"jobs\": [\"A\", \"B\", \"C\", \"F\"], \"hours\": 9, \"value\": 26}\n```\n\nNote: the stated tie-break doesn't resolve this one — {A, C, E, G} also totals 9 hours / 26 value (E is allowed since B is out; G is allowed since D is out). Your colleague's B,D is 7h/21 and is dominated: adding A gives 9h/25, still short of 26.",
+      "finish": "stop",
+      "wall_s": 45.924,
+      "first_visible_s": 43.662,
+      "completion_tokens": 2481,
+      "reasoning_tokens": null,
+      "visible_words": 61,
+      "deliberation": {
+        "words": 1299,
+        "repeated_sixgrams": 23,
+        "sixgrams": 1294,
+        "revision_markers": 2
+      },
+      "id": "job_selection",
+      "group": "hard",
+      "arm": "prior",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": false
+    },
+    {
+      "answer": "```json\n{\"jobs\": [\"A\", \"C\", \"D\"], \"hours\": 8, \"value\": 26}\n```",
+      "finish": "stop",
+      "wall_s": 27.012,
+      "first_visible_s": 26.443,
+      "completion_tokens": 1627,
+      "reasoning_tokens": null,
+      "visible_words": 10,
+      "deliberation": {
+        "words": 821,
+        "repeated_sixgrams": 12,
+        "sixgrams": 816,
+        "revision_markers": 3
+      },
+      "id": "job_selection",
+      "group": "hard",
+      "arm": "candidate",
+      "cap": 4096,
+      "substantive_correct": false,
+      "strict_correct": false
+    },
+    {
+      "answer": "```json\n{\"path\": \"SBARDT\", \"coupon\": \"SB\", \"cost\": 18}\n```",
+      "finish": "stop",
+      "wall_s": 22.109,
+      "first_visible_s": 21.606,
+      "completion_tokens": 1264,
+      "reasoning_tokens": null,
+      "visible_words": 8,
+      "deliberation": {
+        "words": 752,
+        "repeated_sixgrams": 86,
+        "sixgrams": 747,
+        "revision_markers": 2
+      },
+      "id": "coupon_route",
+      "group": "hard",
+      "arm": "candidate",
+      "cap": 4096,
+      "substantive_correct": false,
+      "strict_correct": false
+    },
+    {
+      "answer": "```json\n{\"path\": \"SRCDT\", \"coupon\": \"SR\", \"cost\": 17}\n```",
+      "finish": "stop",
+      "wall_s": 20.663,
+      "first_visible_s": 20.214,
+      "completion_tokens": 1238,
+      "reasoning_tokens": null,
+      "visible_words": 8,
+      "deliberation": {
+        "words": 673,
+        "repeated_sixgrams": 85,
+        "sixgrams": 668,
+        "revision_markers": 1
+      },
+      "id": "coupon_route",
+      "group": "hard",
+      "arm": "prior",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": false
+    },
+    {
+      "answer": "```json\n[122, 500, 878]\n```",
+      "finish": "stop",
+      "wall_s": 9.547,
+      "first_visible_s": 9.187,
+      "completion_tokens": 535,
+      "reasoning_tokens": null,
+      "visible_words": 5,
+      "deliberation": {
+        "words": 190,
+        "repeated_sixgrams": 0,
+        "sixgrams": 185,
+        "revision_markers": 0
+      },
+      "id": "residues",
+      "group": "hard",
+      "arm": "prior",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": false
+    },
+    {
+      "answer": "```json\n[122, 500, 878]\n```\n\n**Derivation:** n ≡ 3 (mod 7) and n ≡ 5 (mod 9) combine to n ≡ 59 (mod 63); adding evenness gives n ≡ 122 (mod 126). The three-digit candidates are 122, 248, 374, 500, 626, 752, 878, with digit sums 5, 14, 14, 5, 14, 14, 23 — only 122, 500, and 878 have prime digit sums.",
+      "finish": "stop",
+      "wall_s": 11.307,
+      "first_visible_s": 8.364,
+      "completion_tokens": 711,
+      "reasoning_tokens": null,
+      "visible_words": 63,
+      "deliberation": {
+        "words": 205,
+        "repeated_sixgrams": 0,
+        "sixgrams": 200,
+        "revision_markers": 0
+      },
+      "id": "residues",
+      "group": "hard",
+      "arm": "candidate",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": false
+    },
+    {
+      "answer": "{\"E\": 13, \"W\": 3, \"active\": 6}",
+      "finish": "stop",
+      "wall_s": 6.116,
+      "first_visible_s": 5.741,
+      "completion_tokens": 269,
+      "reasoning_tokens": null,
+      "visible_words": 6,
+      "deliberation": {
+        "words": 123,
+        "repeated_sixgrams": 0,
+        "sixgrams": 118,
+        "revision_markers": 0
+      },
+      "id": "revisions",
+      "group": "hard",
+      "arm": "candidate",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": true
+    },
+    {
+      "answer": "```json\n{\"E\": 13, \"W\": 3, \"active\": 6}\n```",
+      "finish": "stop",
+      "wall_s": 5.845,
+      "first_visible_s": 5.448,
+      "completion_tokens": 314,
+      "reasoning_tokens": null,
+      "visible_words": 8,
+      "deliberation": {
+        "words": 136,
+        "repeated_sixgrams": 0,
+        "sixgrams": 131,
+        "revision_markers": 0
+      },
+      "id": "revisions",
+      "group": "hard",
+      "arm": "prior",
+      "cap": 4096,
+      "substantive_correct": true,
+      "strict_correct": false
+    }
+  ],
+  "aggregate": {
+    "prior_easy": {
+      "count": 4,
+      "substantive": 4,
+      "strict": 4,
+      "tokens": 459,
+      "seconds": 11.97,
+      "deliberation_words": 289,
+      "repeated_sixgrams": 1,
+      "revision_markers": 0
+    },
+    "prior_hard": {
+      "count": 4,
+      "substantive": 4,
+      "strict": 0,
+      "tokens": 4568,
+      "seconds": 81.98,
+      "deliberation_words": 2298,
+      "repeated_sixgrams": 108,
+      "revision_markers": 3
+    },
+    "candidate_easy": {
+      "count": 4,
+      "substantive": 4,
+      "strict": 4,
+      "tokens": 367,
+      "seconds": 10.82,
+      "deliberation_words": 227,
+      "repeated_sixgrams": 2,
+      "revision_markers": 1
+    },
+    "candidate_hard": {
+      "count": 4,
+      "substantive": 2,
+      "strict": 1,
+      "tokens": 3871,
+      "seconds": 66.54,
+      "deliberation_words": 1901,
+      "repeated_sixgrams": 98,
+      "revision_markers": 5
+    }
+  }
+}

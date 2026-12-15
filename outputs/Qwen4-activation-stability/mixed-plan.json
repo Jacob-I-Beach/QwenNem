@@ -1,0 +1,255 @@
+{
+  "code": "00ba9e26c2a50a528a9ccbde6f3c3df1acf4b2c2b601e87a32008008db9a8566",
+  "reference": "2f75c1da10dc1d4c2fe6f928d3e27c6fcd81f4226919a0fdd6d57004bde05a8f",
+  "items": [
+    {
+      "id": "shifts",
+      "kind": "planning",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The call starts at 14:35. I need 23 minutes for setup, then 17 minutes to test the sound, and want to be ready 10 minutes early. When must I start? Answer in HH:MM."
+        }
+      ],
+      "target": "13:45",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "passes",
+      "kind": "math",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A pass covers four visits. I need 23 visits and have two unused visits on an older pass. How many new passes do I need? Give the integer alone."
+        }
+      ],
+      "target": "6",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "offset",
+      "kind": "science",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Our sensor displays 5 degrees above the true reading. It showed 8, 12, 10 and 14. Report the corrected arithmetic mean as a number only."
+        }
+      ],
+      "target": "6",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "rate",
+      "kind": "math",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A machine used to make a part every 75 seconds. The new cycle takes 60 seconds. What is the percentage increase in parts per hour? Give the percentage only."
+        }
+      ],
+      "target": "25%",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "quoted",
+      "kind": "conversation",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Copy the spelling exactly as provided, including hyphens. No other text. BK-291-CL"
+        }
+      ],
+      "target": "BK-291-CL",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "revision",
+      "kind": "conversation",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Ignore the first title “Summer Bridge”. We approved the new title “Winter Orchard”. Print the new title only without quotes, in lower case."
+        }
+      ],
+      "target": "winter orchard",
+      "grade": "literal",
+      "limit": 72
+    },
+    {
+      "id": "clock",
+      "kind": "state",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The clock reads 16:52 now. The technician already moved it forward 23 minutes this morning. What does the clock display at this instant? Just HH:MM."
+        }
+      ],
+      "target": "16:52",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "attendees",
+      "kind": "state",
+      "messages": [
+        {
+          "role": "user",
+          "content": "An event has 47 guests at present. Yesterday 11 cancelled. How many people are expected at this instant? Just the number."
+        }
+      ],
+      "target": "47",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "trial",
+      "kind": "evidence",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Two newsletters reproduce an identical story from the board secretary. A councillor describes a separate firsthand observation. How many independent accounts do the three pieces provide? Just the number."
+        }
+      ],
+      "target": "2",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "dates",
+      "kind": "evidence",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The first notebook dates work to the 1850s. A later book says the date was probably 1857 and cites that notebook as its only source. Is the exact year established? Answer only Yes or No."
+        }
+      ],
+      "target": "No",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "lists",
+      "kind": "code",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What integer will this Python code print? Answer with the number alone.\na=[2,4,6]\nb=a[:]\nb.append(9)\na.pop()\nprint(sum(a)+len(b))"
+        }
+      ],
+      "target": "10",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "iterator",
+      "kind": "code",
+      "messages": [
+        {
+          "role": "user",
+          "content": "In Python, it = iter([4,9,8,2]); first = next(it); result = sum(it) - first. Output only the integer value of result."
+        }
+      ],
+      "target": "15",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "handoff",
+      "kind": "structured",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert only the signed record to a JSON object with the keys sku (string) and count (integer). Draft count for Vale is 52. Signed record has SKU VN-48 with a count of 47. Return the object alone."
+        }
+      ],
+      "target": {
+        "sku": "VN-48",
+        "count": 47
+      },
+      "grade": "json",
+      "limit": 72
+    },
+    {
+      "id": "catalog",
+      "kind": "structured",
+      "messages": [
+        {
+          "role": "user",
+          "content": "From this catalog, return only the JSON array of currently stocked IDs in increasing order. Inventory is 3:0, 12:6, 8:9 and 5:0. Use numbers, not strings."
+        }
+      ],
+      "target": [
+        8,
+        12
+      ],
+      "grade": "json",
+      "limit": 72
+    },
+    {
+      "id": "shipping",
+      "kind": "long evidence",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Shelf 100 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 101 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 102 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 103 received 5 sample envelopes. Log only. No changes to approved locations.\nThe signed delivery for orange boxes is QA-711.\nShelf 104 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 105 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 106 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 107 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 108 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 109 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 110 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 111 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 112 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 113 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 114 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 115 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 116 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 117 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 118 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 119 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 120 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 121 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 122 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 123 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 124 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 125 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 126 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 127 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 128 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 129 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 130 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 131 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 132 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 133 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 134 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 135 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 136 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 137 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 138 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 139 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 140 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 141 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 142 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 143 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 144 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 145 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 146 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 147 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 148 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 149 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 150 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 151 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 152 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 153 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 154 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 155 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 156 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 157 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 158 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 159 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 160 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 161 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 162 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 163 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 164 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 165 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 166 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 167 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 168 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 169 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 170 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 171 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 172 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 173 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 174 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 175 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 176 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 177 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 178 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 179 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 180 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 181 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 182 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 183 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 184 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 185 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 186 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 187 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 188 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 189 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 190 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 191 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 192 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 193 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 194 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 195 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 196 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 197 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 198 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 199 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 200 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 201 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 202 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 203 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 204 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 205 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 206 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 207 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 208 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 209 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 210 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 211 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 212 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 213 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 214 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 215 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 216 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 217 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 218 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 219 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 220 received 12 sample envelopes. Log only. No changes to approved locations.\nThe change notice replaces the code for orange boxes with LX-296, effective now. Signed by dispatch.\nShelf 221 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 222 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 223 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 224 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 225 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 226 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 227 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 228 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 229 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 230 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 231 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 232 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 233 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 234 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 235 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 236 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 237 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 238 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 239 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 240 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 241 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 242 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 243 received 2 sample envelopes. Log only. No changes to approved locations.\nPossible alternative AQ-100 remains unsigned.\nGive the currently approved code for the orange boxes. No other text."
+        }
+      ],
+      "target": "LX-296",
+      "grade": "text",
+      "limit": 72
+    },
+    {
+      "id": "piers",
+      "kind": "long evidence",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Shelf 100 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 101 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 102 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 103 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 104 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 105 received 7 sample envelopes. Log only. No changes to approved locations.\nSigned cards. North pier 627, West pier 548.\nShelf 106 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 107 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 108 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 109 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 110 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 111 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 112 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 113 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 114 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 115 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 116 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 117 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 118 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 119 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 120 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 121 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 122 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 123 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 124 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 125 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 126 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 127 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 128 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 129 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 130 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 131 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 132 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 133 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 134 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 135 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 136 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 137 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 138 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 139 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 140 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 141 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 142 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 143 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 144 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 145 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 146 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 147 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 148 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 149 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 150 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 151 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 152 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 153 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 154 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 155 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 156 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 157 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 158 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 159 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 160 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 161 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 162 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 163 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 164 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 165 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 166 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 167 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 168 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 169 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 170 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 171 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 172 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 173 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 174 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 175 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 176 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 177 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 178 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 179 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 180 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 181 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 182 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 183 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 184 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 185 received 10 sample envelopes. Log only. No changes to approved locations.\nSigned revision. West pier is now 628, replacing 548.\nShelf 186 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 187 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 188 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 189 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 190 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 191 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 192 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 193 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 194 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 195 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 196 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 197 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 198 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 199 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 200 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 201 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 202 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 203 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 204 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 205 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 206 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 207 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 208 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 209 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 210 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 211 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 212 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 213 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 214 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 215 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 216 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 217 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 218 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 219 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 220 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 221 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 222 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 223 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 224 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 225 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 226 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 227 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 228 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 229 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 230 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 231 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 232 received 2 sample envelopes. Log only. No changes to approved locations.\nShelf 233 received 3 sample envelopes. Log only. No changes to approved locations.\nShelf 234 received 4 sample envelopes. Log only. No changes to approved locations.\nShelf 235 received 5 sample envelopes. Log only. No changes to approved locations.\nShelf 236 received 6 sample envelopes. Log only. No changes to approved locations.\nShelf 237 received 7 sample envelopes. Log only. No changes to approved locations.\nShelf 238 received 8 sample envelopes. Log only. No changes to approved locations.\nShelf 239 received 9 sample envelopes. Log only. No changes to approved locations.\nShelf 240 received 10 sample envelopes. Log only. No changes to approved locations.\nShelf 241 received 11 sample envelopes. Log only. No changes to approved locations.\nShelf 242 received 12 sample envelopes. Log only. No changes to approved locations.\nShelf 243 received 2 sample envelopes. Log only. No changes to approved locations.\nDraft note. A proposed further change to North pier 958 is on hold.\nOnly signed values count. Return the current total of North pier and West pier and the larger pier as a JSON object. Use keys total (integer) and larger (North or West). No extra text."
+        }
+      ],
+      "target": {
+        "total": 1255,
+        "larger": "West"
+      },
+      "grade": "json",
+      "limit": 72
+    }
+  ],
+  "order": [
+    "dates",
+    "handoff",
+    "iterator",
+    "quoted",
+    "passes",
+    "clock",
+    "attendees",
+    "rate",
+    "shifts",
+    "catalog",
+    "trial",
+    "shipping",
+    "revision",
+    "lists",
+    "offset",
+    "piers"
+  ],
+  "launch": [
+    "fx",
+    "tp",
+    "ap",
+    "nx",
+    "fp",
+    "tx",
+    "ax",
+    "np"
+  ],
+  "reason": "The numerical preloaded set repeated all 24 answers across the two background stimuli. Test transfer on an independent task mix without those stimuli. The two learned sets are chosen solely by the prior synthetic warm-up, before any target requests. These are fresh examples within familiar task families, not a benchmark of frontier capability.",
+  "method": "One fresh same-configuration server per cohort and order, same short primer then 16 items forward (p) or reverse (x). f original fixed, a adaptive, t and n fixed after preloading narrative and numerical expert membership. MTP enabled throughout. All prompts erased between turns. No additional training, no context or tools. Compare difference in results across orders and actual prompt, write and total elapsed time. 72-token limit, natural finish, exact normalized or JSON answer required.",
+  "decision": "A warmed static set merits a larger replication if all 16 responses match byte-for-byte across the two orders, mean elapsed is no more than 5 percent above adaptive, and it loses no more than one delivery on average across the orders versus the better baseline. Report per-task gains and losses, not a global setting change. A repetition of the same item does not increase the number of independent prompts.",
+  "created": "2026-12-14T15:02:05.431105+00:00"
+}

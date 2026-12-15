@@ -1,0 +1,16 @@
+{
+  "impl": "47032ca925c992d29484604dc249bdaae52eca6dcd170c47eef4dcaddfe8ba7d",
+  "prior": {
+    "lab16.py": "cf83825e62e359fd025706723409667e674a259f59fea5ef6c3e92fcefbd30a4",
+    "math16.py": "b4603a89001f80d148fcff484dbacd97188c59d453589085b29050c4f77355da",
+    "gradient16.py": "9e76d1f23d0e12d2fb6eb7904c27cb40ef0908322186032ce1f954322dbd7aae",
+    "fit16.py": "877f7123c3ebf34a19be083c0c6583afc20e092711b9eb4620f18a82738d897f"
+  },
+  "inputs": "b712f117abf17d29396e33752e7079c2e8d6a4da700ceaf188725aa34f192305",
+  "reader": "9f2c3ddb8dd51be8165a3fac7cb9f33980e529445d6648a6fcc8a87dd8032fc3",
+  "compiled_before": "4655af531c2f91a6c15079322e9368a975b19cd7b41711fecda4d92dfc470386",
+  "model": "Use the prior calibrated single-position Q8 reader on fixed placement (MTP0, KV Q8). Use each fit prompt once and no development or transfer features to optimize. The readout gradient approximates the effect on a last-position logit. Re-evaluate every inference after exporting to the original layout. Each objective has at most 20480 low-rank coefficients, rank 8, pre-rounding norm cap 2.5% of the layer. No router training.",
+  "objective": "Logistic loss on correct minus wrong word with a paired equal-shift penalty of .10, or the average logit of the allowed first words minus the leading unrelated token, no paired penalty. Use same local damping. Rank-truncate each continuous direction. Add before requantization. Random control reflects independent output rows in the combined edit. Reconstructed margins are proposals only. Actual native predictions control the decision.",
+  "limits": "All variants are frozen before development scoring. Score the two-choice ranking, opening token and requested entire answer separately under the original checkpoint, no-op and four candidate arms. No external service or trial release.",
+  "created": "2026-12-14T18:21:46.780012+00:00"
+}

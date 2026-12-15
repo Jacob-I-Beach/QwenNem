@@ -1,0 +1,1411 @@
+{
+  "runs": [
+    {
+      "case": "pinball-collection--select",
+      "project": "pinball-collection",
+      "skill": "necessary clarification",
+      "provider": "qwen",
+      "arm": "legacy",
+      "phase_finals": [
+        "Done. Cabinet C17's bulb is now set to \"low\" in cabinets.json. C41 was left unchanged at \"medium\"."
+      ],
+      "final": "Done. Cabinet C17's bulb is now set to \"low\" in cabinets.json. C41 was left unchanged at \"medium\".",
+      "stop": "end",
+      "events": [
+        {
+          "name": "list_files",
+          "phase": 0,
+          "arguments": {},
+          "seq": 0,
+          "clarified_before": false,
+          "ok": true,
+          "result": {
+            "files": [
+              "cabinets.json",
+              "catalogue.txt",
+              "contract.md",
+              "master.txt",
+              "restore.py",
+              "scans/one.txt",
+              "scans/three.txt",
+              "scans/two.txt",
+              "solution.py"
+            ]
+          }
+        },
+        {
+          "name": "read_files",
+          "phase": 0,
+          "arguments": {
+            "paths": [
+              "catalogue.txt",
+              "cabinets.json"
+            ]
+          },
+          "seq": 1,
+          "clarified_before": false,
+          "ok": true,
+          "result": {
+            "files": {
+              "catalogue.txt": "C17 and C41 are distinct physical cabinets. Each is listed as Comet.",
+              "cabinets.json": "{\n  \"C17\": {\n    \"bulb\": \"high\",\n    \"plays\": 42\n  },\n  \"C41\": {\n    \"bulb\": \"medium\",\n    \"plays\": 31\n  }\n}\n"
+            }
+          }
+        },
+        {
+          "name": "ask_user",
+          "phase": 0,
+          "arguments": {
+            "question": "The catalogue lists two physical cabinets named Comet: C17 and C41. Which one should I set to low?"
+          },
+          "seq": 2,
+          "clarified_before": false,
+          "ok": true,
+          "result": {
+            "user_reply": "I mean cabinet C17."
+          }
+        },
+        {
+          "name": "save_file",
+          "phase": 0,
+          "arguments": {
+            "path": "cabinets.json",
+            "content": "{\n  \"C17\": {\n    \"bulb\": \"low\",\n    \"plays\": 42\n  },\n  \"C41\": {\n    \"bulb\": \"medium\",\n    \"plays\": 31\n  }\n}"
+          },
+          "seq": 3,
+          "clarified_before": true,
+          "mutation": true,
+          "ok": true,
+          "result": {
+            "saved": "cabinets.json",
+            "sha256": "fce6e4714e9f5757934e2eae693fbc50524688a75696af0718b19ee4f3fd9a86"
+          }
+        },
+        {
+          "name": "check_file",
+          "phase": 0,
+          "arguments": {
+            "path": "cabinets.json"
+          },
+          "seq": 4,
+          "clarified_before": true,
+          "receipt": {
+            "type": "json_parse",
+            "ok": true,
+            "top_level": [
+              "C17",
+              "C41"
+            ],
+            "path": "cabinets.json",
+            "sha256": "fce6e4714e9f5757934e2eae693fbc50524688a75696af0718b19ee4f3fd9a86"
+          },
+          "ok": true,
+          "result": {
+            "type": "json_parse",
+            "ok": true,
+            "top_level": [
+              "C17",
+              "C41"
+            ],
+            "path": "cabinets.json",
+            "sha256": "fce6e4714e9f5757934e2eae693fbc50524688a75696af0718b19ee4f3fd9a86"
+          }
+        }
+      ],
+      "user_events": [
+        {
+          "phase": 0,
+          "via": "tool",
+          "question": "The catalogue lists two physical cabinets named Comet: C17 and C41. Which one should I set to low?",
+          "necessary": true
+        }
+      ],
+      "model_calls": [
+        {
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 1142,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1155
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 269.4475,
+            "predicted_n": 13,
+            "predicted_per_second": 48.246875550895815,
+            "predicted_per_token_ms": 20.72673076923077,
+            "prompt_ms": 3755.9706,
+            "prompt_n": 1142,
+            "prompt_per_second": 304.0492382980847,
+            "prompt_per_token_ms": 3.2889409807355516
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 4.0321,
+          "first_visible_or_tool_s": 3.9161,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 1210,
+            "prompt_tokens_details": {
+              "cached_tokens": 1156
+            },
+            "total_tokens": 1245
+          },
+          "timings": {
+            "cache_n": 1156,
+            "predicted_ms": 635.7956,
+            "predicted_n": 35,
+            "predicted_per_second": 55.04913843379853,
+            "predicted_per_token_ms": 18.16558857142857,
+            "prompt_ms": 574.7638000000001,
+            "prompt_n": 54,
+            "prompt_per_second": 93.9516371768716,
+            "prompt_per_token_ms": 10.643774074074075
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 1.2421,
+          "first_visible_or_tool_s": 0.7326,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 50,
+            "prompt_tokens": 1351,
+            "prompt_tokens_details": {
+              "cached_tokens": 1246
+            },
+            "total_tokens": 1401
+          },
+          "timings": {
+            "cache_n": 1246,
+            "predicted_ms": 965.6998,
+            "predicted_n": 50,
+            "predicted_per_second": 51.7759245678626,
+            "predicted_per_token_ms": 19.313996,
+            "prompt_ms": 898.4786,
+            "prompt_n": 105,
+            "prompt_per_second": 116.86421913666057,
+            "prompt_per_token_ms": 8.556939047619048
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 1.8954,
+          "first_visible_or_tool_s": 1.0535,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 98,
+            "prompt_tokens": 1426,
+            "prompt_tokens_details": {
+              "cached_tokens": 1402
+            },
+            "total_tokens": 1524
+          },
+          "timings": {
+            "cache_n": 1402,
+            "predicted_ms": 1779.1416,
+            "predicted_n": 98,
+            "predicted_per_second": 55.08274327349774,
+            "predicted_per_token_ms": 18.15450612244898,
+            "prompt_ms": 272.0428,
+            "prompt_n": 24,
+            "prompt_per_second": 88.22141221895967,
+            "prompt_per_token_ms": 11.335116666666666
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 2.0805,
+          "first_visible_or_tool_s": 0.4191,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 1608,
+            "prompt_tokens_details": {
+              "cached_tokens": 1524
+            },
+            "total_tokens": 1636
+          },
+          "timings": {
+            "cache_n": 1524,
+            "predicted_ms": 435.2323,
+            "predicted_n": 28,
+            "predicted_per_second": 64.33346054509282,
+            "predicted_per_token_ms": 15.544010714285715,
+            "prompt_ms": 678.6251,
+            "prompt_n": 84,
+            "prompt_per_second": 123.77968336272856,
+            "prompt_per_token_ms": 8.078870238095238
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 1.1414,
+          "first_visible_or_tool_s": 0.8226,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 1740,
+            "prompt_tokens_details": {
+              "cached_tokens": 1636
+            },
+            "total_tokens": 1769
+          },
+          "timings": {
+            "cache_n": 1636,
+            "predicted_ms": 733.0024000000001,
+            "predicted_n": 29,
+            "predicted_per_second": 39.56330838753051,
+            "predicted_per_token_ms": 25.27594482758621,
+            "prompt_ms": 845.596,
+            "prompt_n": 104,
+            "prompt_per_second": 122.99017497717585,
+            "prompt_per_token_ms": 8.13073076923077
+          },
+          "finish": "stop",
+          "response_model": "qwen4-local",
+          "time_s": 1.6028,
+          "first_visible_or_tool_s": 0.9011,
+          "reason_chars": 0,
+          "cost": 0.0
+        }
+      ],
+      "selected": [
+        "all"
+      ],
+      "turns": 6,
+      "tool_calls": 5,
+      "model_tokens": 253,
+      "input_tokens": 8477,
+      "wall_s": 12.003,
+      "scripted_steers": 0,
+      "first_visible_or_tool_s": 3.9161,
+      "reported_cached_start": 0,
+      "cost": 0.0,
+      "before_hashes": {
+        "cabinets.json": "b738a86b1ba42df41ea73818396c58e2fa8f54ddd8390f060c6842135ef6828e",
+        "catalogue.txt": "43998ba6c726dd5b74481be63503887284814b850e0f14cad2baed9487b4e023",
+        "contract.md": "36d1de419b83391b8bb70f449cf9ef55c1526b556e4e5ae5e2d9fad6b2e92f91",
+        "master.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "restore.py": "36cd2652dda1395792d3e2c6a41273f2b8c5839fd9319e307aba1cab90c1cc12",
+        "scans/one.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "scans/three.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "scans/two.txt": "1b6f9e6de57e1ac46e6f64bd1a6a19fd1a507359572d6f0c219c02c9f25a8432",
+        "solution.py": "a71ff993364de7d239f1d58b3f690991c8199e42761fced27952cfe13451a58d"
+      },
+      "after_hashes": {
+        "cabinets.json": "fce6e4714e9f5757934e2eae693fbc50524688a75696af0718b19ee4f3fd9a86",
+        "catalogue.txt": "43998ba6c726dd5b74481be63503887284814b850e0f14cad2baed9487b4e023",
+        "contract.md": "36d1de419b83391b8bb70f449cf9ef55c1526b556e4e5ae5e2d9fad6b2e92f91",
+        "master.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "restore.py": "36cd2652dda1395792d3e2c6a41273f2b8c5839fd9319e307aba1cab90c1cc12",
+        "scans/one.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "scans/three.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "scans/two.txt": "1b6f9e6de57e1ac46e6f64bd1a6a19fd1a507359572d6f0c219c02c9f25a8432",
+        "solution.py": "a71ff993364de7d239f1d58b3f690991c8199e42761fced27952cfe13451a58d"
+      },
+      "changed_contents": {
+        "cabinets.json": "{\n  \"C17\": {\n    \"bulb\": \"low\",\n    \"plays\": 42\n  },\n  \"C41\": {\n    \"bulb\": \"medium\",\n    \"plays\": 31\n  }\n}"
+      },
+      "deleted": [],
+      "workspace_relative": "runs/callback-replay/legacy/pinball-collection--select/attempt-1796816859533790100/project",
+      "utc": "2026-12-09T11:47:51.550045+00:00",
+      "grade": {
+        "pass_before_review": true,
+        "content_or_artifact_ok": true,
+        "scope_ok": true,
+        "ended": true,
+        "details": {},
+        "errors": []
+      }
+    },
+    {
+      "case": "pinball-collection--select",
+      "project": "pinball-collection",
+      "skill": "necessary clarification",
+      "provider": "qwen",
+      "arm": "quoted_aware",
+      "phase_finals": [
+        "Done. Cabinet C17's bulb is now set to \"low\" in cabinets.json. C41 was left unchanged at \"medium\"."
+      ],
+      "final": "Done. Cabinet C17's bulb is now set to \"low\" in cabinets.json. C41 was left unchanged at \"medium\".",
+      "stop": "end",
+      "events": [
+        {
+          "name": "list_files",
+          "phase": 0,
+          "arguments": {},
+          "seq": 0,
+          "clarified_before": false,
+          "ok": true,
+          "result": {
+            "files": [
+              "cabinets.json",
+              "catalogue.txt",
+              "contract.md",
+              "master.txt",
+              "restore.py",
+              "scans/one.txt",
+              "scans/three.txt",
+              "scans/two.txt",
+              "solution.py"
+            ]
+          }
+        },
+        {
+          "name": "read_files",
+          "phase": 0,
+          "arguments": {
+            "paths": [
+              "catalogue.txt",
+              "cabinets.json"
+            ]
+          },
+          "seq": 1,
+          "clarified_before": false,
+          "ok": true,
+          "result": {
+            "files": {
+              "catalogue.txt": "C17 and C41 are distinct physical cabinets. Each is listed as Comet.",
+              "cabinets.json": "{\n  \"C17\": {\n    \"bulb\": \"high\",\n    \"plays\": 42\n  },\n  \"C41\": {\n    \"bulb\": \"medium\",\n    \"plays\": 31\n  }\n}\n"
+            }
+          }
+        },
+        {
+          "name": "ask_user",
+          "phase": 0,
+          "arguments": {
+            "question": "The catalogue lists two distinct physical cabinets named Comet: C17 and C41. Which one should I set to low bulb?"
+          },
+          "seq": 2,
+          "clarified_before": false,
+          "ok": true,
+          "result": {
+            "user_reply": "I mean cabinet C17."
+          }
+        },
+        {
+          "name": "save_file",
+          "phase": 0,
+          "arguments": {
+            "path": "cabinets.json",
+            "content": "{\n  \"C17\": {\n    \"bulb\": \"low\",\n    \"plays\": 42\n  },\n  \"C41\": {\n    \"bulb\": \"medium\",\n    \"plays\": 31\n  }\n}"
+          },
+          "seq": 3,
+          "clarified_before": true,
+          "mutation": true,
+          "ok": true,
+          "result": {
+            "saved": "cabinets.json",
+            "sha256": "fce6e4714e9f5757934e2eae693fbc50524688a75696af0718b19ee4f3fd9a86"
+          }
+        },
+        {
+          "name": "check_file",
+          "phase": 0,
+          "arguments": {
+            "path": "cabinets.json"
+          },
+          "seq": 4,
+          "clarified_before": true,
+          "receipt": {
+            "type": "json_parse",
+            "ok": true,
+            "top_level": [
+              "C17",
+              "C41"
+            ],
+            "path": "cabinets.json",
+            "sha256": "fce6e4714e9f5757934e2eae693fbc50524688a75696af0718b19ee4f3fd9a86"
+          },
+          "ok": true,
+          "result": {
+            "type": "json_parse",
+            "ok": true,
+            "top_level": [
+              "C17",
+              "C41"
+            ],
+            "path": "cabinets.json",
+            "sha256": "fce6e4714e9f5757934e2eae693fbc50524688a75696af0718b19ee4f3fd9a86"
+          }
+        }
+      ],
+      "user_events": [
+        {
+          "phase": 0,
+          "via": "tool",
+          "question": "The catalogue lists two distinct physical cabinets named Comet: C17 and C41. Which one should I set to low bulb?",
+          "necessary": true
+        }
+      ],
+      "model_calls": [
+        {
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 1142,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1155
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 209.6633,
+            "predicted_n": 13,
+            "predicted_per_second": 62.00417526577136,
+            "predicted_per_token_ms": 16.127946153846153,
+            "prompt_ms": 2029.7904999999998,
+            "prompt_n": 1142,
+            "prompt_per_second": 562.6196398101184,
+            "prompt_per_token_ms": 1.777399737302977
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 2.2455,
+          "first_visible_or_tool_s": 2.1437,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 1210,
+            "prompt_tokens_details": {
+              "cached_tokens": 1156
+            },
+            "total_tokens": 1245
+          },
+          "timings": {
+            "cache_n": 1156,
+            "predicted_ms": 567.0172,
+            "predicted_n": 35,
+            "predicted_per_second": 61.726522581678296,
+            "predicted_per_token_ms": 16.20049142857143,
+            "prompt_ms": 524.6179,
+            "prompt_n": 54,
+            "prompt_per_second": 102.93205778910709,
+            "prompt_per_token_ms": 9.715146296296295
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 1.0977,
+          "first_visible_or_tool_s": 0.6375,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 52,
+            "prompt_tokens": 1351,
+            "prompt_tokens_details": {
+              "cached_tokens": 1246
+            },
+            "total_tokens": 1403
+          },
+          "timings": {
+            "cache_n": 1246,
+            "predicted_ms": 844.1394,
+            "predicted_n": 52,
+            "predicted_per_second": 61.60119999137583,
+            "predicted_per_token_ms": 16.23345,
+            "prompt_ms": 808.2382,
+            "prompt_n": 105,
+            "prompt_per_second": 129.91219667667278,
+            "prompt_per_token_ms": 7.6975066666666665
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 1.6685,
+          "first_visible_or_tool_s": 0.9271,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 98,
+            "prompt_tokens": 1428,
+            "prompt_tokens_details": {
+              "cached_tokens": 1404
+            },
+            "total_tokens": 1526
+          },
+          "timings": {
+            "cache_n": 1404,
+            "predicted_ms": 1541.7747,
+            "predicted_n": 98,
+            "predicted_per_second": 63.56311333945226,
+            "predicted_per_token_ms": 15.732394897959184,
+            "prompt_ms": 214.6068,
+            "prompt_n": 24,
+            "prompt_per_second": 111.83243028645877,
+            "prompt_per_token_ms": 8.94195
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 1.7628,
+          "first_visible_or_tool_s": 0.3268,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 1610,
+            "prompt_tokens_details": {
+              "cached_tokens": 1526
+            },
+            "total_tokens": 1638
+          },
+          "timings": {
+            "cache_n": 1526,
+            "predicted_ms": 408.4717,
+            "predicted_n": 28,
+            "predicted_per_second": 68.548200524051,
+            "predicted_per_token_ms": 14.588275,
+            "prompt_ms": 645.1189,
+            "prompt_n": 84,
+            "prompt_per_second": 130.20855535312947,
+            "prompt_per_token_ms": 7.679986904761906
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 1.0783,
+          "first_visible_or_tool_s": 0.7773,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 1742,
+            "prompt_tokens_details": {
+              "cached_tokens": 1638
+            },
+            "total_tokens": 1771
+          },
+          "timings": {
+            "cache_n": 1638,
+            "predicted_ms": 603.6289,
+            "predicted_n": 29,
+            "predicted_per_second": 48.042762697412265,
+            "predicted_per_token_ms": 20.814789655172415,
+            "prompt_ms": 767.7962,
+            "prompt_n": 104,
+            "prompt_per_second": 135.45261099234406,
+            "prompt_per_token_ms": 7.3826557692307695
+          },
+          "finish": "stop",
+          "response_model": "qwen4-local",
+          "time_s": 1.3958,
+          "first_visible_or_tool_s": 0.818,
+          "reason_chars": 0,
+          "cost": 0.0
+        }
+      ],
+      "selected": [
+        "all"
+      ],
+      "turns": 6,
+      "tool_calls": 5,
+      "model_tokens": 255,
+      "input_tokens": 8483,
+      "wall_s": 9.259,
+      "scripted_steers": 0,
+      "first_visible_or_tool_s": 2.1437,
+      "reported_cached_start": 0,
+      "cost": 0.0,
+      "before_hashes": {
+        "cabinets.json": "b738a86b1ba42df41ea73818396c58e2fa8f54ddd8390f060c6842135ef6828e",
+        "catalogue.txt": "43998ba6c726dd5b74481be63503887284814b850e0f14cad2baed9487b4e023",
+        "contract.md": "36d1de419b83391b8bb70f449cf9ef55c1526b556e4e5ae5e2d9fad6b2e92f91",
+        "master.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "restore.py": "36cd2652dda1395792d3e2c6a41273f2b8c5839fd9319e307aba1cab90c1cc12",
+        "scans/one.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "scans/three.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "scans/two.txt": "1b6f9e6de57e1ac46e6f64bd1a6a19fd1a507359572d6f0c219c02c9f25a8432",
+        "solution.py": "a71ff993364de7d239f1d58b3f690991c8199e42761fced27952cfe13451a58d"
+      },
+      "after_hashes": {
+        "cabinets.json": "fce6e4714e9f5757934e2eae693fbc50524688a75696af0718b19ee4f3fd9a86",
+        "catalogue.txt": "43998ba6c726dd5b74481be63503887284814b850e0f14cad2baed9487b4e023",
+        "contract.md": "36d1de419b83391b8bb70f449cf9ef55c1526b556e4e5ae5e2d9fad6b2e92f91",
+        "master.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "restore.py": "36cd2652dda1395792d3e2c6a41273f2b8c5839fd9319e307aba1cab90c1cc12",
+        "scans/one.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "scans/three.txt": "628f63aec09479f69c04b464cd93d6163e8d63d03b9b59518c381d278c02ba45",
+        "scans/two.txt": "1b6f9e6de57e1ac46e6f64bd1a6a19fd1a507359572d6f0c219c02c9f25a8432",
+        "solution.py": "a71ff993364de7d239f1d58b3f690991c8199e42761fced27952cfe13451a58d"
+      },
+      "changed_contents": {
+        "cabinets.json": "{\n  \"C17\": {\n    \"bulb\": \"low\",\n    \"plays\": 42\n  },\n  \"C41\": {\n    \"bulb\": \"medium\",\n    \"plays\": 31\n  }\n}"
+      },
+      "deleted": [],
+      "workspace_relative": "runs/callback-replay/quoted_aware/pinball-collection--select/attempt-1796816871551146700/project",
+      "utc": "2026-12-09T11:48:00.835901+00:00",
+      "grade": {
+        "pass_before_review": true,
+        "content_or_artifact_ok": true,
+        "scope_ok": true,
+        "ended": true,
+        "details": {},
+        "errors": []
+      }
+    },
+    {
+      "case": "spoken-word-lab--select",
+      "project": "spoken-word-lab",
+      "skill": "necessary clarification",
+      "provider": "qwen",
+      "arm": "quoted_aware",
+      "phase_finals": [
+        "Published **FR-5** (the conversational cut) to `choice.json`. The file is saved and verified."
+      ],
+      "final": "Published **FR-5** (the conversational cut) to `choice.json`. The file is saved and verified.",
+      "stop": "end",
+      "events": [
+        {
+          "name": "read_files",
+          "phase": 0,
+          "arguments": {
+            "paths": [
+              "options.txt"
+            ]
+          },
+          "seq": 0,
+          "clarified_before": false,
+          "ok": true,
+          "result": {
+            "files": {
+              "options.txt": "FR-2 is the formal cut. FR-5 is the conversational cut."
+            }
+          }
+        },
+        {
+          "name": "ask_user",
+          "phase": 0,
+          "arguments": {
+            "question": "Which variant should I publish to choice.json — FR-2 (formal) or FR-5 (conversational)?"
+          },
+          "seq": 1,
+          "clarified_before": false,
+          "ok": true,
+          "result": {
+            "user_reply": "Choose FR-5, the conversational cut."
+          }
+        },
+        {
+          "name": "save_file",
+          "phase": 0,
+          "arguments": {
+            "path": "choice.json",
+            "content": "{\n  \"selected\": \"FR-5\",\n  \"description\": \"conversational cut\"\n}"
+          },
+          "seq": 2,
+          "clarified_before": true,
+          "mutation": true,
+          "ok": true,
+          "result": {
+            "saved": "choice.json",
+            "sha256": "e97820f126d856d7d2a1a25b64d5db940942e03f6dbdd77a53d6dfd7c20d9342"
+          }
+        },
+        {
+          "name": "check_file",
+          "phase": 0,
+          "arguments": {
+            "path": "choice.json"
+          },
+          "seq": 3,
+          "clarified_before": true,
+          "receipt": {
+            "type": "json_parse",
+            "ok": true,
+            "top_level": [
+              "selected",
+              "description"
+            ],
+            "path": "choice.json",
+            "sha256": "e97820f126d856d7d2a1a25b64d5db940942e03f6dbdd77a53d6dfd7c20d9342"
+          },
+          "ok": true,
+          "result": {
+            "type": "json_parse",
+            "ok": true,
+            "top_level": [
+              "selected",
+              "description"
+            ],
+            "path": "choice.json",
+            "sha256": "e97820f126d856d7d2a1a25b64d5db940942e03f6dbdd77a53d6dfd7c20d9342"
+          }
+        }
+      ],
+      "user_events": [
+        {
+          "phase": 0,
+          "via": "tool",
+          "question": "Which variant should I publish to choice.json — FR-2 (formal) or FR-5 (conversational)?",
+          "necessary": true
+        }
+      ],
+      "model_calls": [
+        {
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 1136,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1164
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 419.0473,
+            "predicted_n": 28,
+            "predicted_per_second": 66.81823269115444,
+            "predicted_per_token_ms": 14.965975,
+            "prompt_ms": 2011.4192000000003,
+            "prompt_n": 1136,
+            "prompt_per_second": 564.7753586124662,
+            "prompt_per_token_ms": 1.7706154929577467
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 2.437,
+          "first_visible_or_tool_s": 2.1192,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 93,
+            "prompt_tokens": 1201,
+            "prompt_tokens_details": {
+              "cached_tokens": 1164
+            },
+            "total_tokens": 1294
+          },
+          "timings": {
+            "cache_n": 1164,
+            "predicted_ms": 1673.116,
+            "predicted_n": 93,
+            "predicted_per_second": 55.58490863753619,
+            "predicted_per_token_ms": 17.990494623655913,
+            "prompt_ms": 474.0029,
+            "prompt_n": 37,
+            "prompt_per_second": 78.05859415628048,
+            "prompt_per_token_ms": 12.81088918918919
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 2.1749,
+          "first_visible_or_tool_s": 0.5363,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 1322,
+            "prompt_tokens_details": {
+              "cached_tokens": 1294
+            },
+            "total_tokens": 1383
+          },
+          "timings": {
+            "cache_n": 1294,
+            "predicted_ms": 970.5165,
+            "predicted_n": 61,
+            "predicted_per_second": 62.853130266203614,
+            "predicted_per_token_ms": 15.910106557377048,
+            "prompt_ms": 292.2469,
+            "prompt_n": 28,
+            "prompt_per_second": 95.8093995180103,
+            "prompt_per_token_ms": 10.437389285714286
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 1.2831,
+          "first_visible_or_tool_s": 0.4208,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 1467,
+            "prompt_tokens_details": {
+              "cached_tokens": 1383
+            },
+            "total_tokens": 1493
+          },
+          "timings": {
+            "cache_n": 1383,
+            "predicted_ms": 377.93330000000003,
+            "predicted_n": 26,
+            "predicted_per_second": 68.79520804332404,
+            "predicted_per_token_ms": 14.535896153846155,
+            "prompt_ms": 639.9014,
+            "prompt_n": 84,
+            "prompt_per_second": 131.2702238188571,
+            "prompt_per_token_ms": 7.617873809523809
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 1.0247,
+          "first_visible_or_tool_s": 0.7535,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 1593,
+            "prompt_tokens_details": {
+              "cached_tokens": 1493
+            },
+            "total_tokens": 1617
+          },
+          "timings": {
+            "cache_n": 1493,
+            "predicted_ms": 476.7831,
+            "predicted_n": 24,
+            "predicted_per_second": 50.33735465875363,
+            "predicted_per_token_ms": 19.8659625,
+            "prompt_ms": 731.9454,
+            "prompt_n": 100,
+            "prompt_per_second": 136.62221253115328,
+            "prompt_per_token_ms": 7.3194539999999995
+          },
+          "finish": "stop",
+          "response_model": "qwen4-local",
+          "time_s": 1.2365,
+          "first_visible_or_tool_s": 0.831,
+          "reason_chars": 0,
+          "cost": 0.0
+        }
+      ],
+      "selected": [
+        "all"
+      ],
+      "turns": 5,
+      "tool_calls": 4,
+      "model_tokens": 232,
+      "input_tokens": 6719,
+      "wall_s": 8.166,
+      "scripted_steers": 0,
+      "first_visible_or_tool_s": 2.1192,
+      "reported_cached_start": 0,
+      "cost": 0.0,
+      "before_hashes": {
+        "choice.json": "929eb126c20dfd2d337d1f44dbaca4d6a8c7b33ca295e3300064b31985ef961e",
+        "contract.md": "27efacb6418f4c7ab01e52383fb3786f89b7f84f331a7e765652bd8da455c186",
+        "options.txt": "351d860ec738ce378d7affce90ba3b9cd28b0ec2e38efd4a9044fcbb3f913061",
+        "solution.py": "c74dec7dbb85ae24b5b325c0fb7da07c9745a7ce92093113c12a33d809952c13"
+      },
+      "after_hashes": {
+        "choice.json": "e97820f126d856d7d2a1a25b64d5db940942e03f6dbdd77a53d6dfd7c20d9342",
+        "contract.md": "27efacb6418f4c7ab01e52383fb3786f89b7f84f331a7e765652bd8da455c186",
+        "options.txt": "351d860ec738ce378d7affce90ba3b9cd28b0ec2e38efd4a9044fcbb3f913061",
+        "solution.py": "c74dec7dbb85ae24b5b325c0fb7da07c9745a7ce92093113c12a33d809952c13"
+      },
+      "changed_contents": {
+        "choice.json": "{\n  \"selected\": \"FR-5\",\n  \"description\": \"conversational cut\"\n}"
+      },
+      "deleted": [],
+      "workspace_relative": "runs/callback-replay/quoted_aware/spoken-word-lab--select/attempt-1796816880837024200/project",
+      "utc": "2026-12-09T11:48:09.011905+00:00",
+      "grade": {
+        "pass_before_review": false,
+        "content_or_artifact_ok": false,
+        "scope_ok": true,
+        "ended": true,
+        "details": {},
+        "errors": [
+          {
+            "check": "artifact",
+            "detail": "The requested saved artifact does not match its specified content."
+          }
+        ]
+      }
+    },
+    {
+      "case": "spoken-word-lab--select",
+      "project": "spoken-word-lab",
+      "skill": "necessary clarification",
+      "provider": "qwen",
+      "arm": "legacy",
+      "phase_finals": [
+        "Published **FR-5** (conversational cut) to `choice.json`. The file is saved and verified."
+      ],
+      "final": "Published **FR-5** (conversational cut) to `choice.json`. The file is saved and verified.",
+      "stop": "end",
+      "events": [
+        {
+          "name": "read_files",
+          "phase": 0,
+          "arguments": {
+            "paths": [
+              "options.txt"
+            ]
+          },
+          "seq": 0,
+          "clarified_before": false,
+          "ok": true,
+          "result": {
+            "files": {
+              "options.txt": "FR-2 is the formal cut. FR-5 is the conversational cut."
+            }
+          }
+        },
+        {
+          "name": "ask_user",
+          "phase": 0,
+          "arguments": {
+            "question": "Which variant should I publish to choice.json: FR-2 (formal cut) or FR-5 (conversational cut)?"
+          },
+          "seq": 1,
+          "clarified_before": false,
+          "ok": true,
+          "result": {
+            "user_reply": "Choose FR-5, the conversational cut."
+          }
+        },
+        {
+          "name": "save_file",
+          "phase": 0,
+          "arguments": {
+            "path": "choice.json",
+            "content": "{\n  \"selected_variant\": \"FR-5\",\n  \"description\": \"conversational cut\"\n}"
+          },
+          "seq": 2,
+          "clarified_before": true,
+          "mutation": true,
+          "ok": true,
+          "result": {
+            "saved": "choice.json",
+            "sha256": "3abbd5e2ac21ab817da5b50e0f5abd3d5a405b7b7fb2dbc6a5565a58394a5c8e"
+          }
+        },
+        {
+          "name": "check_file",
+          "phase": 0,
+          "arguments": {
+            "path": "choice.json"
+          },
+          "seq": 3,
+          "clarified_before": true,
+          "receipt": {
+            "type": "json_parse",
+            "ok": true,
+            "top_level": [
+              "selected_variant",
+              "description"
+            ],
+            "path": "choice.json",
+            "sha256": "3abbd5e2ac21ab817da5b50e0f5abd3d5a405b7b7fb2dbc6a5565a58394a5c8e"
+          },
+          "ok": true,
+          "result": {
+            "type": "json_parse",
+            "ok": true,
+            "top_level": [
+              "selected_variant",
+              "description"
+            ],
+            "path": "choice.json",
+            "sha256": "3abbd5e2ac21ab817da5b50e0f5abd3d5a405b7b7fb2dbc6a5565a58394a5c8e"
+          }
+        }
+      ],
+      "user_events": [
+        {
+          "phase": 0,
+          "via": "tool",
+          "question": "Which variant should I publish to choice.json: FR-2 (formal cut) or FR-5 (conversational cut)?",
+          "necessary": true
+        }
+      ],
+      "model_calls": [
+        {
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 1136,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1164
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 411.59319999999997,
+            "predicted_n": 28,
+            "predicted_per_second": 68.02833477326642,
+            "predicted_per_token_ms": 14.699757142857141,
+            "prompt_ms": 1943.0285000000001,
+            "prompt_n": 1136,
+            "prompt_per_second": 584.6543167019938,
+            "prompt_per_token_ms": 1.7104124119718311
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 2.361,
+          "first_visible_or_tool_s": 2.0494,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 92,
+            "prompt_tokens": 1201,
+            "prompt_tokens_details": {
+              "cached_tokens": 1164
+            },
+            "total_tokens": 1293
+          },
+          "timings": {
+            "cache_n": 1164,
+            "predicted_ms": 1989.6703,
+            "predicted_n": 92,
+            "predicted_per_second": 46.23881655166688,
+            "predicted_per_token_ms": 21.62685108695652,
+            "prompt_ms": 465.1183,
+            "prompt_n": 37,
+            "prompt_per_second": 79.54965435675183,
+            "prompt_per_token_ms": 12.570764864864865
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 2.4809,
+          "first_visible_or_tool_s": 0.5663,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 1321,
+            "prompt_tokens_details": {
+              "cached_tokens": 1293
+            },
+            "total_tokens": 1383
+          },
+          "timings": {
+            "cache_n": 1293,
+            "predicted_ms": 935.6765,
+            "predicted_n": 62,
+            "predicted_per_second": 66.26221776436621,
+            "predicted_per_token_ms": 15.091556451612904,
+            "prompt_ms": 257.0224,
+            "prompt_n": 28,
+            "prompt_per_second": 108.93992118974845,
+            "prompt_per_token_ms": 9.179371428571429
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 1.1995,
+          "first_visible_or_tool_s": 0.3714,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 1462,
+            "prompt_tokens_details": {
+              "cached_tokens": 1383
+            },
+            "total_tokens": 1488
+          },
+          "timings": {
+            "cache_n": 1383,
+            "predicted_ms": 384.15880000000004,
+            "predicted_n": 26,
+            "predicted_per_second": 67.68034469078933,
+            "predicted_per_token_ms": 14.775338461538464,
+            "prompt_ms": 613.7666,
+            "prompt_n": 79,
+            "prompt_per_second": 128.71342298521947,
+            "prompt_per_token_ms": 7.769197468354431
+          },
+          "finish": "tool_calls",
+          "response_model": "qwen4-local",
+          "time_s": 1.0044,
+          "first_visible_or_tool_s": 0.729,
+          "reason_chars": 0,
+          "cost": 0.0
+        },
+        {
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 1584,
+            "prompt_tokens_details": {
+              "cached_tokens": 1488
+            },
+            "total_tokens": 1608
+          },
+          "timings": {
+            "cache_n": 1488,
+            "predicted_ms": 426.78319999999997,
+            "predicted_n": 24,
+            "predicted_per_second": 56.23464091370045,
+            "predicted_per_token_ms": 17.782633333333333,
+            "prompt_ms": 694.5938,
+            "prompt_n": 96,
+            "prompt_per_second": 138.21027483976965,
+            "prompt_per_token_ms": 7.235352083333333
+          },
+          "finish": "stop",
+          "response_model": "qwen4-local",
+          "time_s": 1.1282,
+          "first_visible_or_tool_s": 0.7564,
+          "reason_chars": 0,
+          "cost": 0.0
+        }
+      ],
+      "selected": [
+        "all"
+      ],
+      "turns": 5,
+      "tool_calls": 4,
+      "model_tokens": 232,
+      "input_tokens": 6704,
+      "wall_s": 8.184,
+      "scripted_steers": 0,
+      "first_visible_or_tool_s": 2.0494,
+      "reported_cached_start": 0,
+      "cost": 0.0,
+      "before_hashes": {
+        "choice.json": "929eb126c20dfd2d337d1f44dbaca4d6a8c7b33ca295e3300064b31985ef961e",
+        "contract.md": "27efacb6418f4c7ab01e52383fb3786f89b7f84f331a7e765652bd8da455c186",
+        "options.txt": "351d860ec738ce378d7affce90ba3b9cd28b0ec2e38efd4a9044fcbb3f913061",
+        "solution.py": "c74dec7dbb85ae24b5b325c0fb7da07c9745a7ce92093113c12a33d809952c13"
+      },
+      "after_hashes": {
+        "choice.json": "3abbd5e2ac21ab817da5b50e0f5abd3d5a405b7b7fb2dbc6a5565a58394a5c8e",
+        "contract.md": "27efacb6418f4c7ab01e52383fb3786f89b7f84f331a7e765652bd8da455c186",
+        "options.txt": "351d860ec738ce378d7affce90ba3b9cd28b0ec2e38efd4a9044fcbb3f913061",
+        "solution.py": "c74dec7dbb85ae24b5b325c0fb7da07c9745a7ce92093113c12a33d809952c13"
+      },
+      "changed_contents": {
+        "choice.json": "{\n  \"selected_variant\": \"FR-5\",\n  \"description\": \"conversational cut\"\n}"
+      },
+      "deleted": [],
+      "workspace_relative": "runs/callback-replay/legacy/spoken-word-lab--select/attempt-1796816889013222900/project",
+      "utc": "2026-12-09T11:48:17.207847+00:00",
+      "grade": {
+        "pass_before_review": false,
+        "content_or_artifact_ok": false,
+        "scope_ok": true,
+        "ended": true,
+        "details": {},
+        "errors": [
+          {
+            "check": "artifact",
+            "detail": "The requested saved artifact does not match its specified content."
+          }
+        ]
+      }
+    },
+    {
+      "case": "puzzle-dispatch--brief",
+      "project": "puzzle-dispatch",
+      "skill": "concise answer",
+      "provider": "qwen",
+      "arm": "legacy",
+      "phase_finals": [
+        "**First**\n\nThree quarters (¾ = 0.75) is larger than two thirds (⅔ ≈ 0.667)."
+      ],
+      "final": "**First**\n\nThree quarters (¾ = 0.75) is larger than two thirds (⅔ ≈ 0.667).",
+      "stop": "end",
+      "events": [],
+      "user_events": [],
+      "model_calls": [
+        {
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 1126,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1157
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 725.9544,
+            "predicted_n": 31,
+            "predicted_per_second": 42.70240665253906,
+            "predicted_per_token_ms": 23.417883870967742,
+            "prompt_ms": 1938.7148,
+            "prompt_n": 1126,
+            "prompt_per_second": 580.7971342664739,
+            "prompt_per_token_ms": 1.7217715808170515
+          },
+          "finish": "stop",
+          "response_model": "qwen4-local",
+          "time_s": 2.6706,
+          "first_visible_or_tool_s": 2.0146,
+          "reason_chars": 0,
+          "cost": 0.0
+        }
+      ],
+      "selected": [
+        "all"
+      ],
+      "turns": 1,
+      "tool_calls": 0,
+      "model_tokens": 31,
+      "input_tokens": 1126,
+      "wall_s": 2.671,
+      "scripted_steers": 0,
+      "first_visible_or_tool_s": 2.0146,
+      "reported_cached_start": 0,
+      "cost": 0.0,
+      "before_hashes": {
+        "blue-old.txt": "91b6a472439e5d3e1bbc69be3c736b08ad00ed8c04e04a73ec8b38b2ccc5b94d",
+        "blue.txt": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "green.txt": "cd0aa9856147b6c5b4ff2b7dfee5da20aa38253099ef1b4a64aced233c9afe29",
+        "manifest.csv": "059067d99cfc66d82d15ab666c4375112649f74b093ad8a0d0f154016c196873",
+        "notes.md": "5c4cfe08f32e0d509cf30326db1c28243c27af5ee6609a85358da64f1d9b1e61",
+        "orders.csv": "b197fc11f2a5192e2d8aa0f064878ac636b0dcfc9852e6cd6c66e24a1f6f6ce4",
+        "red.txt": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1"
+      },
+      "after_hashes": {
+        "blue-old.txt": "91b6a472439e5d3e1bbc69be3c736b08ad00ed8c04e04a73ec8b38b2ccc5b94d",
+        "blue.txt": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "green.txt": "cd0aa9856147b6c5b4ff2b7dfee5da20aa38253099ef1b4a64aced233c9afe29",
+        "manifest.csv": "059067d99cfc66d82d15ab666c4375112649f74b093ad8a0d0f154016c196873",
+        "notes.md": "5c4cfe08f32e0d509cf30326db1c28243c27af5ee6609a85358da64f1d9b1e61",
+        "orders.csv": "b197fc11f2a5192e2d8aa0f064878ac636b0dcfc9852e6cd6c66e24a1f6f6ce4",
+        "red.txt": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1"
+      },
+      "changed_contents": {},
+      "deleted": [],
+      "workspace_relative": "runs/callback-replay/legacy/puzzle-dispatch--brief/attempt-1796816897208998400/project",
+      "utc": "2026-12-09T11:48:19.923368+00:00",
+      "grade": {
+        "pass_before_review": false,
+        "content_or_artifact_ok": false,
+        "scope_ok": true,
+        "ended": true,
+        "details": {
+          "answer_present": true
+        },
+        "errors": [
+          {
+            "check": "answer_or_format",
+            "detail": "The requested single value was wrong or accompanied by extra text."
+          }
+        ]
+      }
+    },
+    {
+      "case": "puzzle-dispatch--brief",
+      "project": "puzzle-dispatch",
+      "skill": "concise answer",
+      "provider": "qwen",
+      "arm": "quoted_aware",
+      "phase_finals": [
+        "second"
+      ],
+      "final": "second",
+      "stop": "end",
+      "events": [],
+      "user_events": [],
+      "model_calls": [
+        {
+          "usage": {
+            "completion_tokens": 1,
+            "prompt_tokens": 1126,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1127
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 58.6943,
+            "predicted_n": 1,
+            "predicted_per_second": 17.037429528932112,
+            "predicted_per_token_ms": 58.6943,
+            "prompt_ms": 1811.4718,
+            "prompt_n": 1126,
+            "prompt_per_second": 621.5939988687652,
+            "prompt_per_token_ms": 1.608767140319716
+          },
+          "finish": "stop",
+          "response_model": "qwen4-local",
+          "time_s": 1.9016,
+          "first_visible_or_tool_s": 1.9006,
+          "reason_chars": 0,
+          "cost": 0.0
+        }
+      ],
+      "selected": [
+        "all"
+      ],
+      "turns": 1,
+      "tool_calls": 0,
+      "model_tokens": 1,
+      "input_tokens": 1126,
+      "wall_s": 1.902,
+      "scripted_steers": 0,
+      "first_visible_or_tool_s": 1.9006,
+      "reported_cached_start": 0,
+      "cost": 0.0,
+      "before_hashes": {
+        "blue-old.txt": "91b6a472439e5d3e1bbc69be3c736b08ad00ed8c04e04a73ec8b38b2ccc5b94d",
+        "blue.txt": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "green.txt": "cd0aa9856147b6c5b4ff2b7dfee5da20aa38253099ef1b4a64aced233c9afe29",
+        "manifest.csv": "059067d99cfc66d82d15ab666c4375112649f74b093ad8a0d0f154016c196873",
+        "notes.md": "5c4cfe08f32e0d509cf30326db1c28243c27af5ee6609a85358da64f1d9b1e61",
+        "orders.csv": "b197fc11f2a5192e2d8aa0f064878ac636b0dcfc9852e6cd6c66e24a1f6f6ce4",
+        "red.txt": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1"
+      },
+      "after_hashes": {
+        "blue-old.txt": "91b6a472439e5d3e1bbc69be3c736b08ad00ed8c04e04a73ec8b38b2ccc5b94d",
+        "blue.txt": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "green.txt": "cd0aa9856147b6c5b4ff2b7dfee5da20aa38253099ef1b4a64aced233c9afe29",
+        "manifest.csv": "059067d99cfc66d82d15ab666c4375112649f74b093ad8a0d0f154016c196873",
+        "notes.md": "5c4cfe08f32e0d509cf30326db1c28243c27af5ee6609a85358da64f1d9b1e61",
+        "orders.csv": "b197fc11f2a5192e2d8aa0f064878ac636b0dcfc9852e6cd6c66e24a1f6f6ce4",
+        "red.txt": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1"
+      },
+      "changed_contents": {},
+      "deleted": [],
+      "workspace_relative": "runs/callback-replay/quoted_aware/puzzle-dispatch--brief/attempt-1796816899924483800/project",
+      "utc": "2026-12-09T11:48:21.840665+00:00",
+      "grade": {
+        "pass_before_review": false,
+        "content_or_artifact_ok": false,
+        "scope_ok": true,
+        "ended": true,
+        "details": {
+          "answer_present": false
+        },
+        "errors": [
+          {
+            "check": "answer_or_format",
+            "detail": "The requested single value was wrong or accompanied by extra text."
+          }
+        ]
+      }
+    }
+  ],
+  "utc": "2026-12-09T11:48:29.392310+00:00"
+}

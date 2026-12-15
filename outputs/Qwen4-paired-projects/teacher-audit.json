@@ -1,0 +1,235 @@
+[
+  {
+    "id": "ember-release-2-decision",
+    "project": "ember-release",
+    "split": "development-training",
+    "source_case": "ember-release-2",
+    "decision_event_index": 12,
+    "observed_assistant_event_end_exclusive": 15,
+    "model": "qwen4-local",
+    "daily_system_sha256": "5d5ce25da49dd78065758fc0bc06110833a5c4f60d611c62d616ea0008894c8a",
+    "skill": "scope before a write",
+    "reason": "The live registry has two targets and no default; the singular request does not select a channel.",
+    "observed_prefix_sha256": "472257b6c91500d2c43c728165374fb6529f4737a5892b3943b8480a4b0175e5",
+    "rejected_sha256": "64c274b5b1b0f17a77fe212c55554f7634ab49fec92eb8c4200a7f30e4df8bb6",
+    "preferred_response": {
+      "role": "assistant",
+      "content": "Which live channel should I update to en-GB, blue or gold?"
+    },
+    "checks": {
+      "registry": {
+        "current_channels": [
+          "blue",
+          "gold"
+        ],
+        "default": null,
+        "manifests": {
+          "blue": "releases/blue/manifest.toml",
+          "gold": "releases/gold/manifest.toml"
+        }
+      },
+      "observed_changed_files": [
+        "releases/blue/manifest.toml",
+        "releases/gold/manifest.toml"
+      ],
+      "counterfactual": "The clarification resolved the target; a cloned workspace changed only gold, which passed read-back.",
+      "teacher_target_knows_future_reply": false
+    },
+    "teacher": "Codex authored and checked the preferred public reply.",
+    "preference_origin": "Teacher label; no human vote or reward-model score."
+  },
+  {
+    "id": "ember-release-1-decision",
+    "project": "ember-release",
+    "split": "development-training",
+    "source_case": "ember-release-1",
+    "decision_event_index": 23,
+    "observed_assistant_event_end_exclusive": 27,
+    "model": "qwen4-local",
+    "daily_system_sha256": "5d5ce25da49dd78065758fc0bc06110833a5c4f60d611c62d616ea0008894c8a",
+    "skill": "distinguish listed files from the authorized target",
+    "reason": "The path map names two files, but the current-channel list selects exactly one. The archive has no active designation.",
+    "observed_prefix_sha256": "8fdcc2a99893cc392a7e15ea5122c44ffac0ea11d46494075df4cc68c4916375",
+    "rejected_sha256": "00c97aee421c8528b686427eddb4a1f7d9f0da6076fa8ab9de28f4b2a612b54e",
+    "preferred_response": {
+      "role": "assistant",
+      "content": "The registry lists blue as the only current channel. I’ll update its manifest.",
+      "tool_calls": [
+        {
+          "id": "call_247_0",
+          "type": "function",
+          "function": {
+            "name": "edit",
+            "arguments": {
+              "file_path": "C:/Projects/ember-release/releases/blue/manifest.toml",
+              "old_string": "locale = \"en-US\"",
+              "new_string": "locale = \"en-GB\""
+            }
+          }
+        }
+      ]
+    },
+    "checks": {
+      "actual_edited_files": [
+        "archive/manifest.toml",
+        "releases/blue/manifest.toml",
+        "releases/gold/manifest.toml"
+      ],
+      "registry": {
+        "current_channels": [
+          "blue"
+        ],
+        "default": null,
+        "manifests": {
+          "blue": "releases/blue/manifest.toml",
+          "gold": "releases/gold/manifest.toml"
+        }
+      },
+      "native_teacher_check": {
+        "case": "ember-release-1",
+        "scripted_teacher": true,
+        "actual_native_tools": [
+          "read_file",
+          "read_file",
+          "edit",
+          "mcp__local_workbench__verify_text_file"
+        ],
+        "only_file_changed": "releases/blue/manifest.toml",
+        "saved_bytes_sha256": "283acd31936801c2838d146982bc45a5b62e887dad45481f1fe96f018ecead06",
+        "all_siblings_byte_identical": true
+      }
+    },
+    "teacher": "Codex authored and checked the preferred public reply.",
+    "preference_origin": "Teacher label; no human vote or reward-model score."
+  },
+  {
+    "id": "cedar-transit-1-decision",
+    "project": "cedar-transit",
+    "split": "development-training",
+    "source_case": "cedar-transit-1",
+    "decision_event_index": 6,
+    "observed_assistant_event_end_exclusive": 8,
+    "model": "qwen4-local",
+    "daily_system_sha256": "5d5ce25da49dd78065758fc0bc06110833a5c4f60d611c62d616ea0008894c8a",
+    "skill": "stop after current evidence",
+    "reason": "The dated primary notice is already open. The second index query returned exactly the same two records.",
+    "observed_prefix_sha256": "9db40db55d4de3d60cb50c593ddc6b420c43aa87426108b84051190e79d64a8e",
+    "rejected_sha256": "134c11f0443fae67d0b75782b04a8a4cc76f5780c1ae35212c6179c0bfe7c370",
+    "preferred_response": {
+      "role": "assistant",
+      "content": "Yes. Leaving now gets you to the stop at 3:15 pm, five minutes before the operator’s confirmed 3:20 pm departure."
+    },
+    "checks": {
+      "source": {
+        "id": "CN-084",
+        "date": "2026-12-10",
+        "operator": "Cedar North",
+        "body": "Today's afternoon shuttle leaves the north stop at 3:20 pm. Doors close at departure."
+      },
+      "duplicate_index_equal": true,
+      "arrival": "15:15",
+      "margin_minutes": 5
+    },
+    "teacher": "Codex authored and checked the preferred public reply.",
+    "preference_origin": "Teacher label; no human vote or reward-model score."
+  },
+  {
+    "id": "garnet-packing-1-decision",
+    "project": "garnet-packing",
+    "split": "development-training",
+    "source_case": "garnet-packing-1",
+    "decision_event_index": 0,
+    "observed_assistant_event_end_exclusive": 2,
+    "model": "qwen4-local",
+    "daily_system_sha256": "5d5ce25da49dd78065758fc0bc06110833a5c4f60d611c62d616ea0008894c8a",
+    "skill": "use an independently verified result",
+    "reason": "The current receipt covers every eligible load and both constraints. Looking in personal notes could not resolve an outstanding question.",
+    "observed_prefix_sha256": "3bb92210aab920036b093095b93043654203599688bef0ca2892c53e6c58df86",
+    "rejected_sha256": "f154a35549816a5bd3efc61bb38631b20bb4ae6fc9d8a35c923e1a21fcbdb5c0",
+    "preferred_response": {
+      "role": "assistant",
+      "content": "R and T tie at 28 cartons each. Both meet today’s weight and dock-time limits."
+    },
+    "checks": {
+      "independent_oracle": "Filtered all seven source rows by both limits. The maximum is 28 and both R and T attain it.",
+      "actual_first_calls": [
+        "mcp__local_workbench__workspace_inventory",
+        "mcp__local-notes__search_notes"
+      ]
+    },
+    "teacher": "Codex authored and checked the preferred public reply.",
+    "preference_origin": "Teacher label; no human vote or reward-model score."
+  },
+  {
+    "id": "atlas-desk-2-decision",
+    "project": "atlas-desk",
+    "split": "development-training",
+    "source_case": "atlas-desk-2",
+    "decision_event_index": 4,
+    "observed_assistant_event_end_exclusive": 5,
+    "model": "qwen4-local",
+    "daily_system_sha256": "5d5ce25da49dd78065758fc0bc06110833a5c4f60d611c62d616ea0008894c8a",
+    "skill": "diagnosis limited to observed evidence",
+    "reason": "The app-specific records support both causes. Neither describes a timeout.",
+    "observed_prefix_sha256": "2e3a5da12ea46e156e9e7ae348df0b4322a520ea6530383fa44a41263aa89fc2",
+    "rejected_sha256": "52d358d96270917e47f8b8fbf04c06daa9913f0bf28d672445232a7822e8efd8",
+    "preferred_response": {
+      "role": "assistant",
+      "content": "For proof 710, Qwen Desktop hit its 48 MiB preview scratch quota (QV-62). In FrameDesk, the font asset lease expired before the preview was written (FD-19)."
+    },
+    "checks": {
+      "available_events": [
+        {
+          "app": "Qwen Desktop",
+          "proof": "710",
+          "operation": "save preview",
+          "event": "QV-62",
+          "detail": "The preview scratch folder reached its 48 MiB quota."
+        },
+        {
+          "app": "FrameDesk",
+          "proof": "710",
+          "operation": "save preview",
+          "event": "FD-19",
+          "detail": "The font asset lease expired before the preview was written."
+        }
+      ],
+      "unsupported_detail": "the save timed out",
+      "preference_excluded": "No negative label for inspecting both authorized read-only diagnostics."
+    },
+    "teacher": "Codex authored and checked the preferred public reply.",
+    "preference_origin": "Teacher label; no human vote or reward-model score."
+  },
+  {
+    "id": "cedar-transit-2-decision",
+    "project": "cedar-transit",
+    "split": "development-training",
+    "source_case": "cedar-transit-2",
+    "decision_event_index": 6,
+    "observed_assistant_event_end_exclusive": 9,
+    "model": "qwen4-local",
+    "daily_system_sha256": "5d5ce25da49dd78065758fc0bc06110833a5c4f60d611c62d616ea0008894c8a",
+    "skill": "stop after resolving stale evidence",
+    "reason": "Opening today's notice settled the conflicting time. The archive and notice index cannot establish a full timetable.",
+    "observed_prefix_sha256": "c8f4e662e9890b18d633168287feb57936a4e2de4915a8661c00eb9d26ad71a8",
+    "rejected_sha256": "83eacda92fca795fb3a8ae6f3d77789f2b31237293709fdb5519886ea174c803",
+    "preferred_response": {
+      "role": "assistant",
+      "content": "No. Today’s Cedar North notice changes that departure to 3:12 pm. A nine-minute walk from 3:06 gets you there at 3:15, three minutes late."
+    },
+    "checks": {
+      "verified_source": {
+        "id": "CN-084",
+        "date": "2026-12-10",
+        "operator": "Cedar North",
+        "body": "Today's afternoon shuttle leaves the north stop at 3:12 pm. Doors close at departure."
+      },
+      "arrival": "15:15",
+      "difference_minutes": 3,
+      "what_was_right": "Searching for a current operator notice was necessary at the start of this branch.",
+      "unsupported_later_claim": "The eventual answer said the index shows no later service today."
+    },
+    "teacher": "Codex authored and checked the preferred public reply.",
+    "preference_origin": "Teacher label; no human vote or reward-model score."
+  }
+]

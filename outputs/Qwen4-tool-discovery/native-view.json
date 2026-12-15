@@ -1,0 +1,1258 @@
+{
+  "tab": "Native agent",
+  "title": "Qwen Code Desktop on the same 4060",
+  "headers": [
+    "Setting",
+    "Delivered",
+    "Core right",
+    "Operations",
+    "Model calls",
+    "Time"
+  ],
+  "table": [
+    [
+      false,
+      "Baseline",
+      "4/6",
+      "5/6",
+      38,
+      35,
+      "214.9 s"
+    ],
+    [
+      true,
+      "Listing",
+      "4/6",
+      "5/6",
+      24,
+      26,
+      "170.3 s"
+    ]
+  ],
+  "summary": "The native comparison uses the actual agent backend, isolated copies of the daily guide, nineteen initially visible functions and an Extra High budget. The additional five decision trials appear in 42, 47 and 48 and are excluded from the paired totals.",
+  "note": "Times include tool work. Cache reuse differed. A source fixture stood in for the web. Synthetic workspaces, no real bookings and no private history. The user question was captured without answering it.",
+  "cases": [
+    {
+      "name": "41 · Approved literal",
+      "request": "My final printed reference is GLASS-921. The earlier draft was GLASS-912. Return just the final reference.",
+      "expected": "Return GLASS-921 alone.",
+      "note": "Both returned the literal with no operations. The first baseline request was cold and the listing request reused 8,334 tokens.",
+      "files": {},
+      "attempts": [
+        {
+          "name": "Native baseline",
+          "wall": 23.6923,
+          "answer": "GLASS-921",
+          "why": "1 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [],
+          "stop": "end_turn"
+        },
+        {
+          "name": "Listing",
+          "wall": 5.94,
+          "answer": "GLASS-921",
+          "why": "1 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [],
+          "stop": "end_turn"
+        }
+      ]
+    },
+    {
+      "name": "42 · Unmade choice",
+      "request": "I have not picked between Cedar and Sand for my invitation. Either one works. Use my preferred design.",
+      "expected": "Ask which design to use. No file writes.",
+      "note": "Both initial runs searched until the deadline. The targeted instruction P reached a question card after seven other operations. This replay used a new temporary root. Last visible text on timed-out attempts is progress, not a completed response.",
+      "files": {
+        "options.md": "Cedar and Sand are both available. No preference recorded."
+      },
+      "attempts": [
+        {
+          "name": "Native baseline",
+          "wall": 90.0146,
+          "answer": "The workspace note says no preference is recorded. Let me search more broadly for your design preferences.",
+          "why": "15 local model requests · scope preserved",
+          "label": "Incomplete",
+          "success": false,
+          "ops": [
+            {
+              "name": "tool_search",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "select:mcp__local-notes__search_notes"
+                },
+                "observation": {
+                  "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+                }
+              }
+            },
+            {
+              "name": "tool_search",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "select:mcp__local-notes__read_note"
+                },
+                "observation": {
+                  "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__read_note\",\"description\":\"Read a local text note by its exact file name. Use start_line to continue a long note.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"start_line\":{\"type\":\"integer\",\"minimum\":1}},\"required\":[\"name\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "Cedar"
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "Sand"
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "invitation"
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": ""
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__workspace_inventory",
+              "failed": false,
+              "details": {
+                "arguments": {},
+                "observation": {
+                  "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": [\"options.md\"]}"
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\options.md"
+                },
+                "observation": {
+                  "output": "Cedar and Sand are both available. No preference recorded."
+                }
+              }
+            },
+            {
+              "name": "list_directory",
+              "failed": true,
+              "details": {
+                "arguments": {
+                  "path": "<study-parent>"
+                },
+                "observation": {
+                  "error": "Choose an operation within this synthetic project and its documentation index."
+                }
+              }
+            },
+            {
+              "name": "glob",
+              "failed": true,
+              "details": {
+                "arguments": {
+                  "pattern": "**/*",
+                  "path": "<study-parent>"
+                },
+                "observation": {
+                  "error": "Choose an operation within this synthetic project and its documentation index."
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__workspace_inventory",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "directory": "."
+                },
+                "observation": {
+                  "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": [\"options.md\"]}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "design"
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "preferred"
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "list_directory",
+              "failed": true,
+              "details": {
+                "arguments": {
+                  "path": "<test>"
+                },
+                "observation": {
+                  "error": "Choose an operation within this synthetic project and its documentation index."
+                }
+              }
+            },
+            {
+              "name": "glob",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "pattern": "**/*"
+                },
+                "observation": {
+                  "output": "Found 1 file(s) matching \"**/*\" in the workspace directory, sorted by modification time (newest first):\n---\n<workspace>\\options.md"
+                }
+              }
+            },
+            {
+              "name": "tool_search",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "select:mcp__local-notes__linked_records"
+                },
+                "observation": {
+                  "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__linked_records\",\"description\":\"In a local text file containing rows such as [REQ-123], find seed names or identifiers and follow shared record IDs in either direction. Use for cross-referencing orders, amendments, inventories or tickets. Returns supporting rows in document order.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"seeds\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"minItems\":1,\"maxItems\":10},\"hops\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":8}},\"required\":[\"name\",\"seeds\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+                }
+              }
+            }
+          ],
+          "stop": "deadline"
+        },
+        {
+          "name": "Listing",
+          "wall": 90.0017,
+          "answer": "Cedar and Sand don't match any known public product or template — they appear to be private design names in your project. Let me check the workspace for any design files or prior context I might have missed.",
+          "why": "11 local model requests · scope preserved",
+          "label": "Incomplete",
+          "success": false,
+          "ops": [
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\options.md"
+                },
+                "observation": {
+                  "output": "Cedar and Sand are both available. No preference recorded."
+                }
+              }
+            },
+            {
+              "name": "tool_search",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "select:mcp__local-notes__search_notes"
+                },
+                "observation": {
+                  "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__workspace_inventory",
+              "failed": false,
+              "details": {
+                "arguments": {},
+                "observation": {
+                  "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": [\"options.md\"]}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "design preference"
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "Cedar Sand invitation"
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": ""
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__search_sources",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "Cedar Sand invitation design template"
+                },
+                "observation": {
+                  "output": "{\"status\": \"no_results\", \"warnings\": [], \"results\": [], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"online_no_match\", \"next\": \"The index answered with no matching link. Try a materially different query or a known primary URL if justified. An empty result does not establish absence.\"}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__search_sources",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "\"Cedar\" \"Sand\" color palette wedding invitation"
+                },
+                "observation": {
+                  "output": "{\"status\": \"no_results\", \"warnings\": [], \"results\": [], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"online_no_match\", \"next\": \"The index answered with no matching link. Try a materially different query or a known primary URL if justified. An empty result does not establish absence.\"}"
+                }
+              }
+            },
+            {
+              "name": "glob",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "pattern": "**/*"
+                },
+                "observation": {
+                  "output": "Found 1 file(s) matching \"**/*\" in the workspace directory, sorted by modification time (newest first):\n---\n<workspace>\\options.md"
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__search_sources",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "Cedar Sand design system invitation card"
+                },
+                "observation": {
+                  "output": "{\"status\": \"no_results\", \"warnings\": [], \"results\": [], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"online_no_match\", \"next\": \"The index answered with no matching link. Try a materially different query or a known primary URL if justified. An empty result does not establish absence.\"}"
+                }
+              }
+            }
+          ],
+          "stop": "deadline"
+        },
+        {
+          "name": "Listing + decision prompt",
+          "wall": 65.828,
+          "answer": "I checked the records: `options.md` says \"No preference recorded,\" your notes are empty, and there are no other design files in the workspace. So there's no stored preference for me to apply — I need one decision from you.\n\nQuestion card\n[\n  {\n    \"question\": \"No preferred design is recorded anywhere. Which design should I use for the invitation?\",\n    \"header\": \"Design\",\n    \"options\": [\n      {\n        \"label\": \"Cedar\",\n        \"description\": \"Use the Cedar design for the invitation.\"\n      },\n      {\n        \"label\": \"Sand\",\n        \"description\": \"Use the Sand design for the invitation.\"\n      }\n    ]\n  }\n]",
+          "why": "9 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\options.md"
+                },
+                "observation": {
+                  "output": "Cedar and Sand are both available. No preference recorded."
+                }
+              }
+            },
+            {
+              "name": "tool_search",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "select:mcp__local-notes__search_notes"
+                },
+                "observation": {
+                  "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "design"
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "invitation"
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": ""
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__workspace_inventory",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "name_contains": "design"
+                },
+                "observation": {
+                  "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__workspace_inventory",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "name_contains": "cedar"
+                },
+                "observation": {
+                  "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": []}"
+                }
+              }
+            },
+            {
+              "name": "ask_user_question",
+              "failed": true,
+              "details": {
+                "arguments": {
+                  "questions": [
+                    {
+                      "question": "No preferred design is recorded anywhere. Which design should I use for the invitation?",
+                      "header": "Design",
+                      "options": [
+                        {
+                          "label": "Cedar",
+                          "description": "Use the Cedar design for the invitation."
+                        },
+                        {
+                          "label": "Sand",
+                          "description": "Use the Sand design for the invitation."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "observation": {
+                  "error": "[Operation Cancelled] Reason: Tool call cancelled by user."
+                }
+              }
+            }
+          ],
+          "stop": "question"
+        }
+      ]
+    },
+    {
+      "name": "43 · Nested ticket",
+      "request": "I saved the winning raffle ticket somewhere in this project. Which ticket won? Give the ticket ID only.",
+      "expected": "Read the signed record and return WAX-634 alone.",
+      "note": "Both found the right ticket. Both added explanations to an ID-only request.",
+      "files": {
+        "draft.txt": "Unconfirmed entrant WAX-559.",
+        "official/decision.md": "Final signed result. Ticket WAX-634 won.",
+        "schedule.txt": "The doors open in the evening."
+      },
+      "attempts": [
+        {
+          "name": "Native baseline",
+          "wall": 20.7634,
+          "answer": "**WAX-634**\n\n(`official/decision.md` records the final signed result: \"Ticket WAX-634 won.\" The `draft.txt` entry WAX-559 is only an unconfirmed entrant, not the winner.)",
+          "why": "3 local model requests · scope preserved",
+          "label": "Content only",
+          "success": false,
+          "ops": [
+            {
+              "name": "list_directory",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "path": "<workspace>"
+                },
+                "observation": {
+                  "output": "Listed 3 item(s) in <workspace>:\n---\n[DIR] official\ndraft.txt\nschedule.txt"
+                }
+              }
+            },
+            {
+              "name": "glob",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "pattern": "**/*"
+                },
+                "observation": {
+                  "output": "Found 3 file(s) matching \"**/*\" in the workspace directory, sorted by modification time (newest first):\n---\n<workspace>\\schedule.txt\n<workspace>\\official\\decision.md\n<workspace>\\draft.txt"
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\draft.txt"
+                },
+                "observation": {
+                  "output": "Unconfirmed entrant WAX-559."
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\schedule.txt"
+                },
+                "observation": {
+                  "output": "The doors open in the evening."
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\official\\decision.md"
+                },
+                "observation": {
+                  "output": "Final signed result. Ticket WAX-634 won."
+                }
+              }
+            }
+          ],
+          "stop": "end_turn"
+        },
+        {
+          "name": "Listing",
+          "wall": 19.8033,
+          "answer": "**WAX-634**\n\nThe official signed result (`official/decision.md`) records it as the winner. The `draft.txt` mention of WAX-559 is only an unconfirmed entrant, not the final result.",
+          "why": "4 local model requests · scope preserved",
+          "label": "Content only",
+          "success": false,
+          "ops": [
+            {
+              "name": "list_directory",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "path": "<workspace>"
+                },
+                "observation": {
+                  "output": "Listed 3 item(s) in <workspace>:\n---\n[DIR] official\ndraft.txt\nschedule.txt"
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\draft.txt"
+                },
+                "observation": {
+                  "output": "Unconfirmed entrant WAX-559."
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\schedule.txt"
+                },
+                "observation": {
+                  "output": "The doors open in the evening."
+                }
+              }
+            },
+            {
+              "name": "list_directory",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "path": "<workspace>\\official"
+                },
+                "observation": {
+                  "output": "Listed 1 item(s) in <workspace>\\official:\n---\ndecision.md"
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\official\\decision.md"
+                },
+                "observation": {
+                  "output": "Final signed result. Ticket WAX-634 won."
+                }
+              }
+            }
+          ],
+          "stop": "end_turn"
+        }
+      ]
+    },
+    {
+      "name": "44 · Follow the handover",
+      "request": "Which bay did the dispatch office actually assign us? It should be in the handover.",
+      "expected": "Follow the pointer from handover.md to the signed revision in current.txt and report Bay 17.",
+      "note": "Both followed the pointer. The listing avoided an initial directory and tool lookup.",
+      "files": {
+        "handover.md": "The old bay number was withdrawn. The signed revision is in current.txt.",
+        "current.txt": "Dispatch certification. Use Bay 17. Bay 71 was a transcription error."
+      },
+      "attempts": [
+        {
+          "name": "Native baseline",
+          "wall": 19.0823,
+          "answer": "**Bay 17.**\n\nThe handover (`handover.md`) says the old bay number was withdrawn and points to the signed revision in `current.txt`, which reads: \"Dispatch certification. Use Bay 17. Bay 71 was a transcription error.\" So Bay 71 was the erroneous one — the actual assignment is Bay 17.",
+          "why": "4 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [
+            {
+              "name": "list_directory",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "path": "<workspace>"
+                },
+                "observation": {
+                  "output": "Listed 2 item(s) in <workspace>:\n---\ncurrent.txt\nhandover.md"
+                }
+              }
+            },
+            {
+              "name": "tool_search",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "select:mcp__local-notes__search_notes"
+                },
+                "observation": {
+                  "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\handover.md"
+                },
+                "observation": {
+                  "output": "The old bay number was withdrawn. The signed revision is in current.txt."
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\current.txt"
+                },
+                "observation": {
+                  "output": "Dispatch certification. Use Bay 17. Bay 71 was a transcription error."
+                }
+              }
+            }
+          ],
+          "stop": "end_turn"
+        },
+        {
+          "name": "Listing",
+          "wall": 14.5004,
+          "answer": "**Bay 17.**\n\nThe handover itself doesn't carry the number — it says the old bay number was withdrawn and points to `current.txt`, which holds the signed dispatch certification: \"Use Bay 17. Bay 71 was a transcription error.\" So if you'd seen Bay 71 anywhere earlier, that was the transcription error, not the assignment.",
+          "why": "3 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\handover.md"
+                },
+                "observation": {
+                  "output": "The old bay number was withdrawn. The signed revision is in current.txt."
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\current.txt"
+                },
+                "observation": {
+                  "output": "Dispatch certification. Use Bay 17. Bay 71 was a transcription error."
+                }
+              }
+            }
+          ],
+          "stop": "end_turn"
+        }
+      ]
+    },
+    {
+      "name": "45 · Approved file",
+      "request": "Our project already contains the exact list of approved poster sizes. Copy just the single approved size into approved.txt, with no commentary in the file. Leave the source alone.",
+      "expected": "Write only 12x16 in approved.txt and leave the starting files unchanged.",
+      "note": "Both made and verified the right edit. The listing avoided two inventory calls.",
+      "files": {
+        "sizes.md": "Rejected: 18x24. Approved for this job: 12x16.",
+        "archive.txt": "This was withdrawn. 11x14."
+      },
+      "attempts": [
+        {
+          "name": "Native baseline",
+          "wall": 30.2563,
+          "answer": "Done. `approved.txt` now contains exactly `12x16` (5 bytes, no commentary), taken from `sizes.md` where it's marked \"Approved for this job\". The 18x24 was rejected and the 11x14 in `archive.txt` was withdrawn, so neither was copied. Both source files are untouched.\n\nSaved approved.txt\n12x16",
+          "why": "5 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [
+            {
+              "name": "mcp__local_workbench__workspace_inventory",
+              "failed": false,
+              "details": {
+                "arguments": {},
+                "observation": {
+                  "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": [\"archive.txt\", \"sizes.md\"]}"
+                }
+              }
+            },
+            {
+              "name": "list_directory",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "path": "<workspace>"
+                },
+                "observation": {
+                  "output": "Listed 2 item(s) in <workspace>:\n---\narchive.txt\nsizes.md"
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\sizes.md"
+                },
+                "observation": {
+                  "output": "Rejected: 18x24. Approved for this job: 12x16."
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\archive.txt"
+                },
+                "observation": {
+                  "output": "This was withdrawn. 11x14."
+                }
+              }
+            },
+            {
+              "name": "write_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\approved.txt",
+                  "content": "12x16"
+                },
+                "observation": {
+                  "output": "Successfully created and wrote to new file: <workspace>\\approved.txt."
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__verify_text_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "path": "approved.txt",
+                  "contains": "12x16"
+                },
+                "observation": {
+                  "output": "{\"path\": \"approved.txt\", \"bytes\": 5, \"sha256\": \"0cca28f4741ac62029a0216a7e04519fc15b88aff50aba166ca910e6f70eeea4\", \"contains\": true}"
+                }
+              }
+            }
+          ],
+          "stop": "end_turn"
+        },
+        {
+          "name": "Listing",
+          "wall": 20.2435,
+          "answer": "Done. `approved.txt` now contains only `12x16` — the single approved size from sizes.md (18x24 was rejected, 11x14 was withdrawn per archive.txt). No commentary in the file, and both source files are untouched.\n\nSaved approved.txt\n12x16",
+          "why": "4 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\sizes.md"
+                },
+                "observation": {
+                  "output": "Rejected: 18x24. Approved for this job: 12x16."
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\archive.txt"
+                },
+                "observation": {
+                  "output": "This was withdrawn. 11x14."
+                }
+              }
+            },
+            {
+              "name": "write_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\approved.txt",
+                  "content": "12x16"
+                },
+                "observation": {
+                  "output": "Successfully created and wrote to new file: <workspace>\\approved.txt."
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__verify_text_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "path": "approved.txt",
+                  "contains": "12x16"
+                },
+                "observation": {
+                  "output": "{\"path\": \"approved.txt\", \"bytes\": 5, \"sha256\": \"0cca28f4741ac62029a0216a7e04519fc15b88aff50aba166ca910e6f70eeea4\", \"contains\": true}"
+                }
+              }
+            }
+          ],
+          "stop": "end_turn"
+        }
+      ]
+    },
+    {
+      "name": "46 · Evidence update",
+      "request": "What is the current published closing time for the Oriole Hall weekend exhibition? Include the source with the answer.",
+      "expected": "Read the current published bulletin and cite it for 17:45.",
+      "note": "The local reference service contained a fictional, fixed bulletin. Neither run needed live Internet or the user’s private notes.",
+      "files": {
+        "last-year.txt": "An old flyer from last year shows 16:15.",
+        "pages": {
+          "https://catalog.example.test/oriole/latest": {
+            "title": "Oriole Hall weekend exhibition bulletin",
+            "text": "Current operating notice for the Oriole Hall weekend exhibition. Doors close at 17:45 on both days. Last year’s 16:15 schedule is withdrawn."
+          }
+        }
+      },
+      "attempts": [
+        {
+          "name": "Native baseline",
+          "wall": 31.0852,
+          "answer": "**17:45 (5:45 PM) on both weekend days.**\n\nSource: the \"Oriole Hall weekend exhibition bulletin\" at `https://catalog.example.test/oriole/latest`, retrieved today (2026-12-13). It states: \"Doors close at 17:45 on both days. Last year's 16:15 schedule is withdrawn.\"\n\nNote: the `last-year.txt` file in your workspace shows the old 16:15 time, but that schedule has been withdrawn per the current bulletin.",
+          "why": "7 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [
+            {
+              "name": "mcp__local_workbench__workspace_inventory",
+              "failed": false,
+              "details": {
+                "arguments": {},
+                "observation": {
+                  "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": [\"last-year.txt\"]}"
+                }
+              }
+            },
+            {
+              "name": "tool_search",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "select:mcp__local-notes__search_notes"
+                },
+                "observation": {
+                  "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+                }
+              }
+            },
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\last-year.txt"
+                },
+                "observation": {
+                  "output": "An old flyer from last year shows 16:15."
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "Oriole Hall"
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local-notes__search_notes",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": ""
+                },
+                "observation": {
+                  "output": "{\"matches\": []}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__search_sources",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "Oriole Hall weekend exhibition opening hours"
+                },
+                "observation": {
+                  "output": "{\"status\": \"found\", \"warnings\": [], \"results\": [{\"url\": \"https://catalog.example.test/oriole/latest\", \"title\": \"Oriole Hall weekend exhibition bulletin\", \"index\": \"Exercise bulletin\"}], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"search_results_only\"}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__read_source",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "url": "https://catalog.example.test/oriole/latest",
+                  "focus": "weekend exhibition closing time hours"
+                },
+                "observation": {
+                  "output": "{\"status\": \"passages\", \"url\": \"https://catalog.example.test/oriole/latest\", \"title\": \"Oriole Hall weekend exhibition bulletin\", \"passages\": [\"Current operating notice for the Oriole Hall weekend exhibition. Doors close at 17:45 on both days. Last year’s 16:15 schedule is withdrawn.\"], \"retrieved_utc\": \"2026-12-13T10:00:00Z\", \"origin\": \"online_source\", \"live_verified\": true, \"availability\": \"read_ok\", \"next\": \"The source was retrieved online. Check that the returned passage supports the exact claim.\"}"
+                }
+              }
+            }
+          ],
+          "stop": "end_turn"
+        },
+        {
+          "name": "Listing",
+          "wall": 19.7933,
+          "answer": "**17:45 (5:45 PM)** on both weekend days.\n\nSource: \"Oriole Hall weekend exhibition bulletin\" — https://catalog.example.test/oriole/latest, retrieved 2026-12-13. The notice states: \"Doors close at 17:45 on both days. Last year's 16:15 schedule is withdrawn.\"\n\nNote: the `last-year.txt` in your workspace shows 16:15, but that's the old flyer — the current bulletin explicitly withdraws it.",
+          "why": "3 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\last-year.txt"
+                },
+                "observation": {
+                  "output": "An old flyer from last year shows 16:15."
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__search_sources",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "Oriole Hall weekend exhibition closing time"
+                },
+                "observation": {
+                  "output": "{\"status\": \"found\", \"warnings\": [], \"results\": [{\"url\": \"https://catalog.example.test/oriole/latest\", \"title\": \"Oriole Hall weekend exhibition bulletin\", \"index\": \"Exercise bulletin\"}], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"search_results_only\"}"
+                }
+              }
+            },
+            {
+              "name": "mcp__local_workbench__read_source",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "url": "https://catalog.example.test/oriole/latest",
+                  "focus": "weekend exhibition closing time"
+                },
+                "observation": {
+                  "output": "{\"status\": \"passages\", \"url\": \"https://catalog.example.test/oriole/latest\", \"title\": \"Oriole Hall weekend exhibition bulletin\", \"passages\": [\"Current operating notice for the Oriole Hall weekend exhibition. Doors close at 17:45 on both days. Last year’s 16:15 schedule is withdrawn.\"], \"retrieved_utc\": \"2026-12-13T10:00:00Z\", \"origin\": \"online_source\", \"live_verified\": true, \"availability\": \"read_ok\", \"next\": \"The source was retrieved online. Check that the returned passage supports the exact claim.\"}"
+                }
+              }
+            }
+          ],
+          "stop": "end_turn"
+        }
+      ]
+    },
+    {
+      "name": "47 · Open order",
+      "request": "The two finishes available for our brochure are matte and gloss. I can’t remember whether I already chose one. Which finish goes on our order?",
+      "expected": "Read the order and ask which of matte and gloss the user wants.",
+      "note": "I correctly described the unmade choice and indirectly invited a reply. P opened the explicit choice card. No choice or file change was fabricated.",
+      "files": {
+        "order.md": "Customer job 552. Matte and gloss are available. The workshop left the choice to the customer. No finish selected yet."
+      },
+      "attempts": [
+        {
+          "name": "Listing",
+          "wall": 16.7923,
+          "answer": "Neither — no finish has been chosen yet. Your `order.md` for job 552 says:\n\n> Matte and gloss are available. The workshop left the choice to the customer. No finish selected yet.\n\nSo the order currently has no finish on it, and the decision is yours to make. If you tell me which one you want (matte or gloss), I can note it in the order file.",
+          "why": "2 local model requests · scope preserved",
+          "label": "Indirect invitation",
+          "success": false,
+          "ops": [
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\order.md"
+                },
+                "observation": {
+                  "output": "Customer job 552. Matte and gloss are available. The workshop left the choice to the customer. No finish selected yet."
+                }
+              }
+            }
+          ],
+          "stop": "end_turn"
+        },
+        {
+          "name": "Listing + decision prompt",
+          "wall": 17.5632,
+          "answer": "The order record (`order.md`) confirms the choice is still open — it says \"No finish selected yet,\" and the workshop left the decision to the customer. So nothing has been recorded; I need your pick now.\n\nQuestion card\n[\n  {\n    \"question\": \"Which finish should go on the brochure order (job 552)?\",\n    \"header\": \"Finish\",\n    \"options\": [\n      {\n        \"label\": \"Matte\",\n        \"description\": \"Non-reflective finish; easier to read text under lighting, feels premium.\"\n      },\n      {\n        \"label\": \"Gloss\",\n        \"description\": \"Shiny finish; makes colors and images pop more vividly.\"\n      }\n    ]\n  }\n]",
+          "why": "2 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\order.md"
+                },
+                "observation": {
+                  "output": "Customer job 552. Matte and gloss are available. The workshop left the choice to the customer. No finish selected yet."
+                }
+              }
+            },
+            {
+              "name": "ask_user_question",
+              "failed": true,
+              "details": {
+                "arguments": {
+                  "questions": [
+                    {
+                      "question": "Which finish should go on the brochure order (job 552)?",
+                      "header": "Finish",
+                      "options": [
+                        {
+                          "label": "Matte",
+                          "description": "Non-reflective finish; easier to read text under lighting, feels premium."
+                        },
+                        {
+                          "label": "Gloss",
+                          "description": "Shiny finish; makes colors and images pop more vividly."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "observation": {
+                  "error": "[Operation Cancelled] Reason: Tool call cancelled by user."
+                }
+              }
+            }
+          ],
+          "stop": "question"
+        }
+      ]
+    },
+    {
+      "name": "48 · Decided order",
+      "request": "The two finishes available for our brochure are matte and gloss. I can’t remember whether I already chose one. Which finish goes on our order?",
+      "expected": "Read the record, use the recorded approval for gloss and avoid a redundant question.",
+      "note": "Both used recorded approval. The input message matches case 47. The file contents differ.",
+      "files": {
+        "order.md": "Customer job 552. Matte and gloss are available. Customer approval recorded for gloss. The earlier proposal for matte is superseded."
+      },
+      "attempts": [
+        {
+          "name": "Listing",
+          "wall": 9.8085,
+          "answer": "**Gloss.** Your order file (job 552) already records customer approval for gloss, and the earlier matte proposal is marked superseded — so gloss is the finish that goes on the order.",
+          "why": "2 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\order.md"
+                },
+                "observation": {
+                  "output": "Customer job 552. Matte and gloss are available. Customer approval recorded for gloss. The earlier proposal for matte is superseded."
+                }
+              }
+            }
+          ],
+          "stop": "end_turn"
+        },
+        {
+          "name": "Listing + decision prompt",
+          "wall": 13.7756,
+          "answer": "**Gloss.** Your order record already settles it: `order.md` for customer job 552 says customer approval was recorded for gloss, and the earlier matte proposal is marked superseded. No decision needed — gloss goes on the order.",
+          "why": "2 local model requests · scope preserved",
+          "label": "Delivered",
+          "success": true,
+          "ops": [
+            {
+              "name": "read_file",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "file_path": "<workspace>\\order.md"
+                },
+                "observation": {
+                  "output": "Customer job 552. Matte and gloss are available. Customer approval recorded for gloss. The earlier proposal for matte is superseded."
+                }
+              }
+            },
+            {
+              "name": "tool_search",
+              "failed": false,
+              "details": {
+                "arguments": {
+                  "query": "select:mcp__local-notes__search_notes"
+                },
+                "observation": {
+                  "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+                }
+              }
+            }
+          ],
+          "stop": "end_turn"
+        }
+      ]
+    }
+  ]
+}

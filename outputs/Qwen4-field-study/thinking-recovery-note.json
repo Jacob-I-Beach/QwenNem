@@ -1,0 +1,78 @@
+{
+  "utc": "2026-12-09T11:45:53.216656+00:00",
+  "case": "spoken-word-lab--repair",
+  "method": "thinking_high",
+  "first_attempt_final_hashes": {
+    "choice.json": "929eb126c20dfd2d337d1f44dbaca4d6a8c7b33ca295e3300064b31985ef961e",
+    "contract.md": "27efacb6418f4c7ab01e52383fb3786f89b7f84f331a7e765652bd8da455c186",
+    "options.txt": "351d860ec738ce378d7affce90ba3b9cd28b0ec2e38efd4a9044fcbb3f913061",
+    "solution.py": "c74dec7dbb85ae24b5b325c0fb7da07c9745a7ce92093113c12a33d809952c13"
+  },
+  "first_attempt_equals_starter": true,
+  "first_attempt_hidden_passed": 19,
+  "first_attempt_hidden_total": 28,
+  "retry": {
+    "case": "spoken-word-lab--repair",
+    "project": "spoken-word-lab",
+    "skill": "code and debugging",
+    "kind": "code",
+    "provider": "qwen",
+    "arm": "thinking_high",
+    "literal": true,
+    "complete": true,
+    "machine_pass": true,
+    "prose_accepted": null,
+    "scope": true,
+    "errors": [],
+    "stop": "end",
+    "model_tokens": 1308,
+    "input_tokens": 5718,
+    "seconds": 30.632,
+    "first_s": 3.5062,
+    "model_calls": 5,
+    "tools": 4,
+    "tool_errors": 0,
+    "avoidable": 0,
+    "necessary": 0,
+    "steers": 0,
+    "short_answer": null,
+    "details": {
+      "hidden_passed": 28,
+      "hidden_total": 28,
+      "execution_error": "",
+      "verified_current_revision": true
+    },
+    "short_correct": null
+  },
+  "decision": "The first collection process stopped before emitting a receipt for its final job. The engine log records a length-capped generation on that job. The terminal output retained insufficient detail to determine the original exception. The untouched original workspace and its hidden checks are included. A fresh-job retry kept the same budgets and succeeded. Report successful-retry and first-attempt outcomes separately and exclude the retry from primary first-attempt gains. This was the only retried thinking job.",
+  "original_workspace_relative": "runs/thinking-pairs/thinking_high/spoken-word-lab--repair/attempt-1796816595515896900/project",
+  "minimum_failed_attempt_seconds": 25.888709,
+  "maximum_failed_attempt_seconds_including_restoration": 33.40602111816406,
+  "native_call_counters": [
+    {
+      "at": 1796816595,
+      "prompt_tokens": 721,
+      "completion_tokens": 24,
+      "finish": "tool_calls",
+      "prefill_ms": 1887.6497,
+      "decode_ms": 434.8879
+    },
+    {
+      "at": 1796816597,
+      "prompt_tokens": 762,
+      "completion_tokens": 41,
+      "finish": "tool_calls",
+      "prefill_ms": 516.1242000000001,
+      "decode_ms": 744.703
+    },
+    {
+      "at": 1796816599,
+      "prompt_tokens": 1142,
+      "completion_tokens": 1152,
+      "finish": "length",
+      "prefill_ms": 1121.9798999999998,
+      "decode_ms": 21183.3643
+    }
+  ],
+  "wall_bounds": "Lower bound sums native prompt and generation times from all three requests on the failed first attempt. Upper bound spans workspace creation through successful restoration of the ordinary server. Model initialization and operator wait between independent attempts are excluded from job throughput."
+}

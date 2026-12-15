@@ -1,0 +1,15 @@
+{
+  "policy": "midpart",
+  "script": "48e5ae7e87fbd20bc496dc1815f84ee77432309c519b585e32f75cb0f5282ac8",
+  "archive": "ad9d174fe7cc7e5a55c9ac6e0c50eabd82d9bdc2d30ccca33a46e96efffd90b1",
+  "initial": "905adf08624ab49f62b96750fccff9f1a01f9837bde9cc54437ec64c7953680b",
+  "order": [
+    "whole_tools",
+    "short_direct",
+    "short_tools",
+    "short_extra_tools"
+  ],
+  "purpose": "Exploratory follow-up to the observed wrong totals. Replay the exact assistant list into the total question, then apply the original revision. The original first user prompt is unchanged in the long version, but the native tool schemas add tokens. Preserve 135168 positions. Stop before a likely overflow. No prompt asks to use a tool. The complete replay uses the same research build as the long memory test. Short versions include all six relevant entries, the same reply, and both extension records. They test reduced evidence, not a deployable selector.",
+  "conditions": "One cold replay per condition, then same-slot continuation. Full optional direct, short direct with and without tools, short Extra High with tools. The previous long conversation without tools is a historical, unmatched control. The extra schemas and cache construction differ. Grade arithmetic separately from identifiers. No repairs to primary score.",
+  "created": "2026-12-13T21:03:52.709179+00:00"
+}

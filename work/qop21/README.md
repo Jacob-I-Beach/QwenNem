@@ -1,0 +1,19 @@
+# Qwen'Nem • Phase 2 research kit
+
+The [report](../../outputs/Qwen4-phase-two/report.md) gives the findings. Open [the explorer](../../outputs/Qwen4-phase-two/explorer.html) in a browser to change the score, select a project and inspect the three actual outcomes. Additional tabs cover the search and file-scope follow-ups. The page works offline. All prompts, file contents, tool messages and model answers in the studies are synthetic research material.
+
+## Recheck the evidence
+
+After extracting the kit, run `python -I -B -S verify21.py` in this directory with Python 3.10 or later. This standard-library audit verifies the checksums, matched projects and denominators, request accounting, placement, original configurations, response receipts, aggregate timing and campaign totals. It never starts a model or connects to a service. It does not independently adjudicate the meaning of a reply. Read the individual reviews and counterexamples before adopting a conclusion. A checksum demonstrates consistency with the included record, not independent attestation.
+
+## Where to look
+
+- [Methods](methods.md), [predeclared design](../../outputs/Qwen4-phase-two/protocol.json), [prompts and starting files](../../outputs/Qwen4-phase-two/inputs.json), [answer and action criteria](../../outputs/Qwen4-phase-two/outcomes-key.json), [preflight](../../outputs/Qwen4-phase-two/preflight.json) and [end-state check](../../outputs/Qwen4-phase-two/postflight.json).
+- [Per-attempt CSV](../../outputs/Qwen4-phase-two/trials.csv), [unadjusted automatic results](../../outputs/Qwen4-phase-two/machine.json), [reviewed grades and comparisons](../../outputs/Qwen4-phase-two/results.json) and [decision-level audit](../../outputs/Qwen4-phase-two/decision-audit.json). The CSV uses 1 for the first policy tested on a given project and 3 for the last. The letters A, B and C are policies. An attempt is a whole agent session and can consume several model requests.
+- [Block 1](../../outputs/Qwen4-phase-two/block-0.json), [2](../../outputs/Qwen4-phase-two/block-1.json), [3](../../outputs/Qwen4-phase-two/block-2.json), [4](../../outputs/Qwen4-phase-two/block-3.json), [5](../../outputs/Qwen4-phase-two/block-4.json) and [6](../../outputs/Qwen4-phase-two/block-5.json) contain engine receipts, unscored primer, visible actions, tool feedback, saved outputs and model call metadata. The raw system profile and credentials stay outside this kit.
+- [Search protocol](../../outputs/Qwen4-phase-two/progress/protocol.json), [receipts](../../outputs/Qwen4-phase-two/progress/data.json) and [review](../../outputs/Qwen4-phase-two/progress/results.json). [File protocol](../../outputs/Qwen4-phase-two/scope/protocol.json), [receipts](../../outputs/Qwen4-phase-two/scope/data.json) and [review](../../outputs/Qwen4-phase-two/scope/results.json). [Separate regression plan](../../outputs/Qwen4-phase-two/scope/replay-plan.json), [receipts](../../outputs/Qwen4-phase-two/scope/replay-data.json) and [results](../../outputs/Qwen4-phase-two/scope/replay-results.json) revisit one exposed failure under two folder layouts. These four replays are outside the fresh-case scores.
+- [Follow-up decisions](development.md) and [development evidence](../../outputs/Qwen4-phase-two/development.json) identify exposed examples. Keep them out of evaluations and human preference totals. No weights were updated.
+
+Source copies document the experiment. They use the original working tree, dependencies, loopback fixtures, engine build and installed model. The offline audit is the portable entry point. The live drivers control an existing application and should be studied in their original environment. This archive omits model weights, runtime binaries, live personal settings, user chats and all sealed project material.
+
+Uses RustingStrata by Vasyl Trefilov. Copyright (c) 2026 Vasyl Trefilov. [License](../../outputs/Qwen4-phase-two/LICENSE.md)

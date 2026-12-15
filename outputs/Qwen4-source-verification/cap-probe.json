@@ -1,0 +1,68 @@
+[
+  {
+    "id": "cap-m03",
+    "request_sha256": "1b3f498a63752b78b776dd33a1b0bc4fddd301b4be20451ad4986aea16e396e0",
+    "submitted": 1797095057.8895526,
+    "wall_s": 41.434,
+    "completed": true,
+    "finish": "stop",
+    "effort": "xhigh",
+    "proposed": [],
+    "first_answer_delta_s": 26.448,
+    "first_action_delta_s": null,
+    "answer": "## Recommendation: try G first\n\n**Why:** on the first turn both fit, but only G leaves room for the follow-ups you described.\n\n| | G (gemma-4-26B-A4B-it) | O (gpt-oss-20b) |\n|---|---|---|\n| Published text limit | 262,144 (`text_config.max_position_embeddings`) [G] | 131,072 (`max_position_embeddings`) [O] |\n| Session cap (profile) | 143,360 incl. 4,096 reply | same |\n| **Usable input ceiling here** | **139,264** (profile binds) | **131,072** (model limit binds, not the profile) |\n| Slack at 130,000 input | ~9,264 tokens | ~1,072 tokens |\n| Layer split | 25 sliding / 5 full of 30; `sliding_window` = 1024 [G] | 12 sliding / 12 full of 24; `sliding_window` = 128 [O] |\n| Audio encoder | No — `audio_config = null`; `vision_config` object present [G] | No — `audio_config` and `vision_config` fields absent; `GptOssForCausalLM`, text only [O] |\n\nThe decisive point: the 143,360 profile cap is *above* O's own 131,072 published limit, so O's ceiling is set by the model, not by your launch profile. At 130,000 tokens of input you are 1,072 tokens under it. Your workflow is one long document plus accumulating short follow-ups — assistant replies and new questions get retained in the session, so O will hit its published limit within the first or second follow-up. G's 262,144 published limit means the profile cap binds instead, giving ~9,264 tokens of headroom.\n\n## What I can't establish from these records\n\n- **Speed on this PC: unknown.** You have no timed runs or memory measurements for either build, and neither config extract gives me the numbers I'd need to reason about it (no expert counts, no `num_key_value_heads`/`head_dim`, no quantization field). The \"A4B\" in G's name suggests a sparse MoE with a small active set, but that's from the handle, not the verified extract — treat it as a hint, not evidence.\n- **The real risk for G is 8 GB VRAM.** A 26B-class model's weights plus KV cache will not fit in 8 GB, so expect offload to your 32 GB RAM. Whether that lands at usable tokens/sec is exactly what the missing measurements would tell you.\n- **Whether G's 25/5 sliding/full split helps or hurts long-document recall** is not established by the config. It tells you the architecture; it doesn't tell you the retrieval quality at 130k.\n\n## Check it this way\n\nLoad G, send the 130,000-token document, and confirm it accepts the session without truncation — that validates the 139,264 ceiling. Then measure tokens/sec and peak VRAM/RAM on the first follow-up. If G's offload throughput is unacceptable, O is the fallback, but plan for it: at 131,072 you have ~1,072 tokens of session slack, so you'll need to trim the document or drop retained history early.",
+    "requests": [
+      {
+        "prompt_tokens": 1065,
+        "cached_tokens": 108,
+        "completion_tokens": 2225,
+        "decode_ms": 39681.557499999995,
+        "prefill_ms": 1746.4709,
+        "finish": "stop",
+        "sent_s": 0,
+        "end_s": 41.434,
+        "effort": "xhigh",
+        "first_visible_delta_s": 26.448,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      }
+    ],
+    "other_engine_records": 0,
+    "fork": "m03",
+    "amended_cap": 143360,
+    "combined_s": 49.255
+  },
+  {
+    "id": "cap-m04",
+    "request_sha256": "5adb3cd2902e1aa43c045e658521d516f16851844d7482a262691aa8444663af",
+    "submitted": 1797095099.3432834,
+    "wall_s": 37.088,
+    "completed": true,
+    "finish": "stop",
+    "effort": "xhigh",
+    "proposed": [],
+    "first_answer_delta_s": 25.144,
+    "first_action_delta_s": null,
+    "answer": "## Recommendation: try **G** (gemma-4-26B-A4B-it) first\n\nThe deciding factor is arithmetic, not speed: O's published context is the one that actually binds, and it's too small for your session.\n\n| | **G** [G] | **O** [O] |\n|---|---|---|\n| Published text limit | 262,144 positions | 131,072 positions |\n| Binding ceiling here | 143,360 (launch profile) | 131,072 (model config) |\n| Usable input ceiling | 143,360 − 4,096 = **139,264** | 131,072 − 4,096 = **126,976** |\n| Your 130,000-token input | Fits, 9,264 tokens spare | **Over by 3,024** (needs 134,096) |\n| Layer types | 25 sliding / 5 full (30 layers) | 12 sliding / 12 full (24 layers) |\n| Audio encoder | **No** — `audio_config: null` (vision_config present) | None; CausalLM text only |\n| Faster here? | **Unknown** | **Unknown** |\n\n**Why G should work:** for G the launch profile is the tighter limit, and 130,000 + 4,096 = 134,096 sits under 143,360. For O the config's 131,072 is tighter than the profile, so the same session overflows by 3,024 positions before you get any reply budget. O's record also declares `rope_type: yarn`, `original_max_position_embeddings: 4096`, `factor: 32.0`, `truncate: false` — i.e. 131,072 is the scaled ceiling and the record does not declare silent truncation, so expect an error rather than a quiet drop of your document tail.\n\n**Two things to check before you commit:**\n- The 131,072 in G's file is the *vision* tower's limit (`model_type: gemma4_vision`), not the text limit — don't read it as G's text ceiling [G].\n- To use O you'd have to cut ~3,024 tokens from the document, or raise the reply reservation math accordingly.\n\n**What I cannot establish from these records:** which is faster on this PC, and whether either fits in 8 GB VRAM / 32 GB RAM. You have no timed runs or memory measurements for these builds, and neither config carries throughput or footprint data. G's record shows MoE fields (`moe_intermediate_size: 704`) and O's shows 64 attention heads, but those are architecture facts, not speed evidence. Treat \"G first\" as a fit decision only; benchmark both if latency matters.",
+    "requests": [
+      {
+        "prompt_tokens": 1167,
+        "cached_tokens": 108,
+        "completion_tokens": 2081,
+        "decode_ms": 35440.3007,
+        "prefill_ms": 1642.2052,
+        "finish": "stop",
+        "sent_s": 0,
+        "end_s": 37.088,
+        "effort": "xhigh",
+        "first_visible_delta_s": 25.144,
+        "first_tool_delta_s": null,
+        "provenance": "matched by time and token counts"
+      }
+    ],
+    "other_engine_records": 0,
+    "fork": "m04",
+    "amended_cap": 143360,
+    "combined_s": 44.908
+  }
+]

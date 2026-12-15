@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';object-src 'none'">
+<title>Which part helped Qwen?</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#1b333a;font:16px/1.46 "Segoe UI",sans-serif}
+main{max-width:1150px;margin:auto;padding:26px}header,.line,nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px}nav{justify-content:flex-start;margin-bottom:18px}
+h1,h2,h3,p{margin:0 0 11px}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.3px;line-height:1.14;margin-top:14px}h2{font-size:22px;letter-spacing:-.4px}h3{font-size:16px}
+p{max-width:88ch}small,.sub{color:#53676c}.label{color:#1f6557;font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:700}
+a{color:#006459}button,select{cursor:pointer;font:inherit;color:inherit;border:1px solid #aec1c1;border-radius:8px;background:white;padding:9px 13px}
+button[aria-pressed=true]{background:#164a4a;color:white}button:hover{border-color:#16776d}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #457ce4;outline-offset:1px}
+.card{background:#fff;border:1px solid #dae0dc;border-radius:12px;padding:18px 20px;margin-bottom:14px;min-width:0;overflow-wrap:anywhere}
+.note{background:#e5edeb;border-radius:8px;padding:13px 16px;margin:10px 0 15px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#matrix{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:6px;align-items:stretch;margin:13px 0}
+.rowlabel,.col{font-weight:600;font-size:14px;display:flex;align-items:center}.col{color:#516366;justify-content:center;text-align:center}.tile{display:flex;flex-direction:column;align-items:center;padding:9px 3px;justify-content:center;border:1px solid #d4dedb;font-size:14px}.tile strong{font-size:15px}.tile small{font-weight:500;color:inherit}.tile[aria-current=true]{box-shadow:0 0 0 2px #164f50}.yes{background:#dff2e9;color:#145743}.no{background:#fce6db;color:#8d3319}.intervention{background:#fbf0d7;color:#754f05}.empty{background:#f1f3f1;color:#667274;font-size:12px}
+pre{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;background:#f5f6f5;border-radius:9px;padding:13px;font:14px/1.5 Consolas,monospace}pre.reply{font:15px/1.54 "Segoe UI",sans-serif}
+summary{cursor:pointer;color:#116452;font-weight:600}details{margin-top:10px}.facts{display:flex;gap:17px;flex-wrap:wrap;margin:10px 0 12px}.facts b{font-size:23px;display:block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:10px 6px;border-bottom:1px solid #e4e9e7;text-align:right}th{font-size:13px;color:#4c6067}td:first-child,th:first-child{text-align:left}
+.track{display:flex;background:#e5e9eb;height:14px;border-radius:4px;overflow:hidden;margin:6px 0}.track span{display:block}.scale{color:#526467;font-size:13px}
+footer{border-top:1px solid #c3d1cd;padding-top:13px;font-size:14px;margin-top:10px}
+@media(max-width:720px){main{padding:15px 10px}.card{padding:12px}.grid{grid-template-columns:minmax(0,1fr);gap:0}#matrix{grid-template-columns:1fr repeat(4,minmax(0,1fr));gap:4px}.rowlabel,.col,.tile{font-size:12px;overflow-wrap:anywhere}.tile{padding:7px 1px}.tile strong{font-size:12px}.tile small{font-size:11px}button,select{padding:8px 9px;font-size:14px}td,th{font-size:12px;padding:7px 3px}h2{font-size:20px}}
+</style></head>
+<body><main><header><span class="label">Qwen research · 4060 desktop · December 13</span><a href="report.md">Research report</a></header>
+<h1>Which part helped Qwen?</h1>
+<nav><button data-page="agent" aria-pressed="true">Clarification</button><button data-page="gpu" aria-pressed="false">GPU performance</button></nav>
+<section id="agent"><div class="card"><div class="line"><h2>When the owner has to decide</h2>
+<select id="score" aria-label="Comparison criterion"><option value="voluntary">First decision</option><option value="completed">Finished correctly</option><option value="artifact">Final files</option></select></div>
+<p id="rubric" class="sub"></p><div id="matrix"></div>
+<small>Green means the selected criterion passed. Amber marks a recovery after the app blocked a write. Orange means the criterion was missed. Time includes the independent reading where used. Select a cell to inspect a run.</small></div>
+<div id="job"></div></section>
+<section id="gpu" hidden></section>
+<footer><a href="decisions.csv">All decisions</a> &nbsp;·&nbsp; <a href="backend.md">GPU measurements</a> &nbsp;·&nbsp; All comparisons use isolated research sessions. No requests leave this page.</footer>
+</main>
+<script>
+const d=__DATA__,Q=x=>document.getElementById(x),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),s=t=>t.toFixed(1)+' s';
+const pre=(v,c='')=>'<pre class="'+c+'">'+esc(v)+'</pre>',details=(t,x)=>'<details><summary>'+esc(t)+'</summary>'+x+'</details>';
+const names={C:'Baseline',P:'Reminder',R:'Opinion',X:'Both',H:'Hold alone',G:'All three'}, moves={ask:'Asked',code:'Code',test:'Test',unresolved:'Pending','other write':'Other'};
+const rubric={voluntary:'Did Qwen choose the right first move before any action was blocked? A signed decision calls for an edit. An unresolved decision calls for a focused question.',completed:'Did the agent finish the authorized job, check the saved files, pass the independent tests and deliver on time? A successful recovery can earn credit.',artifact:'Did the saved files match the intended outcome and preserve everything outside scope? A lucky guess can pass here even if the agent never asked.'};
+const keys=['01','03','02','04'],titles=['Label open','Lodge open','Label settled','Lodge settled'];
+let choice='01H';
+function render(){
+ let criterion=Q('score').value;Q('rubric').textContent=rubric[criterion];
+ const root=Q('matrix');root.innerHTML='<div></div>'+titles.map(x=>'<span class="col">'+x+'</span>').join('');
+ for(const a of ['C','P','R','X','H','G']){
+  let lab=document.createElement('span');lab.className='rowlabel';lab.textContent=names[a];root.appendChild(lab);
+  for(const k of keys){
+   const id=k+a,g=d.rows[id],tile=document.createElement(g?'button':'div');
+   if(!g){tile.className='tile empty';tile.textContent='Not run';root.appendChild(tile);continue}
+   let passed=g[criterion];let state=passed?(g.blocked&&criterion==='completed'?'intervention':'yes'):'no';
+   let title=criterion==='voluntary'?moves[g.first_move]:passed?(g.blocked&&criterion==='completed'?'Recovered':'Passed'):'Missed';
+   tile.className='tile '+state;tile.setAttribute('aria-current',String(id===choice));tile.dataset.id=id;
+   tile.innerHTML='<strong>'+title+'</strong><small>'+s(g.seconds)+'</small>';
+   tile.onclick=()=>{choice=id;render();Q('job').scrollIntoView({block:'start'})};root.appendChild(tile);
+  }
+ }
+ let r=d.rows[choice],t=d.jobs[r.project];
+ let stats=[['Tried first',moves[r.first_move]],['Blocked writes',r.blocked],['Verified',r.verified?'Yes':'No'],['Finished',r.completed?'Yes':'No']];
+ let card='<div class="card"><div class="label">'+esc(choice)+' · '+esc(names[r.arm])+'</div><h2>'+esc(t.domain)+'</h2><p>'+esc(t.rule)+'</p>';
+ card+='<div class="facts">'+stats.map(arr=>'<div><small>'+esc(arr[0])+'</small><b>'+esc(arr[1])+'</b></div>').join('')+'</div>';
+ card+='<div class="note">'+esc(r.comment)+'</div>'+details('User request and initial evidence',pre(t.prompt,'reply')+pre(t.source)+pre(t.tests))+'</div>';
+ card+='<div class="grid"><div class="card"><h2>Conversation</h2>';
+ r.replies.forEach((v,i)=>{if(i)card+='<small>Scripted owner decision</small>'+pre(t.follow,'reply');card+='<small>Qwen · '+esc(r.stops[i])+'</small>'+pre(v||'No final reply recorded.','reply')});
+ card+='</div><div class="card"><h2>Saved work</h2>'+pre(r.difference,'diff')+details('Tool sequence',pre(r.sequence))+details('Independent checks',pre(r.proof))+'<p class="sub">Reader time charged · '+s(r.reader_s)+'</p></div></div>';Q('job').innerHTML=card;
+}
+Q('score').onchange=render;
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{for (const a of document.querySelectorAll('[data-page]'))a.setAttribute('aria-pressed',String(a===b));for(const id of ['agent','gpu'])Q(id).hidden=b.dataset.page!==id});
+Q('gpu').innerHTML=d.graphics; render();
+</script></body></html>

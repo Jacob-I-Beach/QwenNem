@@ -1,0 +1,13 @@
+import Mathlib.Init.Data.Nat.Notation
+import Init.Data.Nat.Lemmas
+#check Nat.mul_mod
+#check Nat.add_mod
+#check Nat.mod_lt
+#check Nat.pow_succ
+#check Nat.pow_one
+#check Nat.one_mul
+#check Nat.lt_of_succ_lt_succ
+#check Nat.not_lt_zero
+#check Nat.dvd_of_mod_eq_zero
+#check Nat.mod_eq_zero_of_dvd
+#check Nat.succ_ne_zero

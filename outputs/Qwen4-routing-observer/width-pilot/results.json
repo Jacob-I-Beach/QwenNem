@@ -1,0 +1,299 @@
+{
+  "exact_root_hashes": 1,
+  "requests": 120,
+  "control_requests": 6,
+  "warmups": 6,
+  "settings": {
+    "base": {
+      "n": 20,
+      "strict": 6,
+      "content": 6,
+      "correct_families": 2,
+      "wall_s": 40.523,
+      "median_s": 1.848,
+      "per_min": 8.884,
+      "tokens": 398,
+      "prefill_s": 28.492,
+      "decode_s": 11.882,
+      "decode_tps": 33.495,
+      "capped": 2,
+      "mean_weight_sum": 1.0,
+      "exact_misses": [
+        "allocation-a",
+        "allocation-b",
+        "amendment-a",
+        "amendment-b",
+        "concert-a",
+        "inventory-a",
+        "inventory-b",
+        "order-b",
+        "python-a",
+        "python-b",
+        "spanish-a",
+        "spanish-b",
+        "transfer-a",
+        "transfer-b"
+      ]
+    },
+    "k12": {
+      "n": 20,
+      "strict": 8,
+      "content": 8,
+      "correct_families": 4,
+      "wall_s": 44.425,
+      "median_s": 2.236,
+      "per_min": 10.805,
+      "tokens": 340,
+      "prefill_s": 32.751,
+      "decode_s": 11.554,
+      "decode_tps": 29.428,
+      "capped": 0,
+      "mean_weight_sum": 1.0,
+      "exact_misses": [
+        "allocation-a",
+        "allocation-b",
+        "concert-a",
+        "concert-b",
+        "inventory-a",
+        "inventory-b",
+        "python-a",
+        "python-b",
+        "spanish-a",
+        "spanish-b",
+        "transfer-a",
+        "transfer-b"
+      ]
+    },
+    "k12ref": {
+      "n": 20,
+      "strict": 4,
+      "content": 7,
+      "correct_families": 1,
+      "wall_s": 49.173,
+      "median_s": 2.135,
+      "per_min": 4.881,
+      "tokens": 468,
+      "prefill_s": 32.964,
+      "decode_s": 16.105,
+      "decode_tps": 29.06,
+      "capped": 4,
+      "mean_weight_sum": 1.333359,
+      "exact_misses": [
+        "allocation-a",
+        "allocation-b",
+        "amendment-b",
+        "concert-a",
+        "concert-b",
+        "inventory-a",
+        "inventory-b",
+        "order-a",
+        "order-b",
+        "python-a",
+        "python-b",
+        "spanish-a",
+        "spanish-b",
+        "tool-a",
+        "transfer-a",
+        "transfer-b"
+      ]
+    },
+    "k16ref": {
+      "n": 20,
+      "strict": 8,
+      "content": 8,
+      "correct_families": 2,
+      "wall_s": 50.749,
+      "median_s": 2.332,
+      "per_min": 9.458,
+      "tokens": 318,
+      "prefill_s": 37.759,
+      "decode_s": 12.818,
+      "decode_tps": 24.809,
+      "capped": 1,
+      "mean_weight_sum": 1.631219,
+      "exact_misses": [
+        "allocation-a",
+        "allocation-b",
+        "amendment-b",
+        "concert-a",
+        "inventory-a",
+        "inventory-b",
+        "order-b",
+        "python-a",
+        "python-b",
+        "spanish-a",
+        "transfer-a",
+        "transfer-b"
+      ]
+    },
+    "k16": {
+      "n": 20,
+      "strict": 8,
+      "content": 8,
+      "correct_families": 4,
+      "wall_s": 49.758,
+      "median_s": 2.439,
+      "per_min": 9.647,
+      "tokens": 310,
+      "prefill_s": 37.173,
+      "decode_s": 12.434,
+      "decode_tps": 24.931,
+      "capped": 0,
+      "mean_weight_sum": 1.0,
+      "exact_misses": [
+        "allocation-a",
+        "allocation-b",
+        "concert-a",
+        "concert-b",
+        "inventory-a",
+        "inventory-b",
+        "python-a",
+        "python-b",
+        "spanish-a",
+        "spanish-b",
+        "transfer-a",
+        "transfer-b"
+      ]
+    },
+    "repeat": {
+      "n": 20,
+      "strict": 6,
+      "content": 6,
+      "correct_families": 2,
+      "wall_s": 37.409,
+      "median_s": 1.735,
+      "per_min": 9.623,
+      "tokens": 398,
+      "prefill_s": 26.649,
+      "decode_s": 10.601,
+      "decode_tps": 37.545,
+      "capped": 2,
+      "mean_weight_sum": 1.0,
+      "exact_misses": [
+        "allocation-a",
+        "allocation-b",
+        "amendment-a",
+        "amendment-b",
+        "concert-a",
+        "inventory-a",
+        "inventory-b",
+        "order-b",
+        "python-a",
+        "python-b",
+        "spanish-a",
+        "spanish-b",
+        "transfer-a",
+        "transfer-b"
+      ]
+    }
+  },
+  "paired": {
+    "base_to_k12": {
+      "rescued": [
+        "amendment-a",
+        "amendment-b",
+        "order-b"
+      ],
+      "lost": [
+        "concert-b"
+      ],
+      "both": 5,
+      "neither": 11,
+      "wall_change_pct": 9.629,
+      "token_change_pct": -14.573
+    },
+    "base_to_k12ref": {
+      "rescued": [
+        "amendment-a"
+      ],
+      "lost": [
+        "concert-b",
+        "order-a",
+        "tool-a"
+      ],
+      "both": 3,
+      "neither": 13,
+      "wall_change_pct": 21.346,
+      "token_change_pct": 17.588
+    },
+    "base_to_k16": {
+      "rescued": [
+        "amendment-a",
+        "amendment-b",
+        "order-b"
+      ],
+      "lost": [
+        "concert-b"
+      ],
+      "both": 5,
+      "neither": 11,
+      "wall_change_pct": 22.79,
+      "token_change_pct": -22.111
+    },
+    "base_to_k16ref": {
+      "rescued": [
+        "amendment-a",
+        "spanish-b"
+      ],
+      "lost": [],
+      "both": 6,
+      "neither": 12,
+      "wall_change_pct": 25.235,
+      "token_change_pct": -20.101
+    },
+    "k12_to_k12ref": {
+      "rescued": [],
+      "lost": [
+        "amendment-b",
+        "order-a",
+        "order-b",
+        "tool-a"
+      ],
+      "both": 4,
+      "neither": 12,
+      "wall_change_pct": 10.688,
+      "token_change_pct": 37.647
+    },
+    "k16_to_k16ref": {
+      "rescued": [
+        "concert-b",
+        "spanish-b"
+      ],
+      "lost": [
+        "amendment-b",
+        "order-b"
+      ],
+      "both": 6,
+      "neither": 10,
+      "wall_change_pct": 1.992,
+      "token_change_pct": 2.581
+    }
+  },
+  "repeat_disagreements": {},
+  "row_checks": 100320,
+  "max_error": 1.4079517929310725e-07,
+  "mode": "greedy short cold JSON calls, eight worker threads, 630 fixed expert slots, 40 layers, no MTP. Copy and readback plus vocabulary-logit fingerprinting enabled in all conditions.",
+  "restored": {
+    "before": {
+      "busy": 0,
+      "unloaded": false,
+      "ctx": 135168,
+      "loading": false,
+      "device": "NVIDIA GeForce RTX 4060",
+      "requests": 504,
+      "backend": "cuda",
+      "model": "qwen4-local"
+    },
+    "after": {
+      "busy": 0,
+      "unloaded": false,
+      "ctx": 135168,
+      "loading": false,
+      "device": "NVIDIA GeForce RTX 4060",
+      "requests": 505,
+      "backend": "cuda",
+      "model": "qwen4-local"
+    },
+    "utc": "2026-12-12T21:30:24.407940+00:00"
+  }
+}

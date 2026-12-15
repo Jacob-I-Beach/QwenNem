@@ -1,0 +1,632 @@
+{
+  "scripts": {
+    "lab17.py": "f7251a7b3a60103cb3223011871172264e1e16b988c24b51fa3d6def7d6f61a2",
+    "server17.py": "4abb8ebee853823916c9a1d14019af4b247fcceac4ecc214c0e89404dd23c9df",
+    "cases17.py": "1228786629d617d2ee2dcba8b824e8c26e4b60670553fb436fe6e99cbc63bf6d",
+    "stability17.py": "0bb3ebd70cfc95bffce2e8b203f090ea88d1025dac5c2e6fee0652a550b12831"
+  },
+  "patch": "fe749e5df0db379ac2541c8e7d31681f91f23547e5fa1a85ee692b63b51ed106",
+  "binary": "95ac0fac401ede78e81d1fffb94052149e136b74e58642e16c8a9d91f8378974",
+  "cases": [
+    {
+      "id": "transfer-n04-10",
+      "split": "transfer",
+      "family": "survey",
+      "kind": "quantity",
+      "pair": "transfer-n04-1",
+      "side": 0,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A dataset lists 5 observations. There were 3 repeated rows in the initial survey. The listed data have been deduplicated. How many distinct observations? Number only."
+        }
+      ],
+      "target": "5",
+      "foil": "2",
+      "labels": [
+        "5",
+        "2"
+      ],
+      "n": 5,
+      "d": 3,
+      "sign": -1
+    },
+    {
+      "id": "project000",
+      "pair": "P00",
+      "family": "passenger log",
+      "kind": "quantity",
+      "side": 0,
+      "target": "8",
+      "foil": "5",
+      "messages": [
+        {
+          "role": "user",
+          "content": "No other events happened on the tram. At the west stop, 3 riders left. At the east stop, the clerk counted 8 passengers. West came first. How many passengers were on board when the vehicle left the east stop? Reply with the integer only."
+        }
+      ],
+      "labels": [
+        "8",
+        "5"
+      ],
+      "lag": 0
+    },
+    {
+      "id": "project030",
+      "pair": "P03",
+      "family": "passenger log",
+      "kind": "quantity",
+      "side": 0,
+      "target": "5",
+      "foil": "7",
+      "messages": [
+        {
+          "role": "user",
+          "content": "No other events happened on the bus. At the west stop, 2 riders boarded. At the east stop, the clerk counted 5 passengers. West came first. How many passengers were on board when the vehicle left the east stop? Reply with the integer only."
+        }
+      ],
+      "labels": [
+        "5",
+        "7"
+      ],
+      "lag": 0
+    },
+    {
+      "id": "transfer-n06-11",
+      "split": "transfer",
+      "family": "grid",
+      "kind": "quantity",
+      "pair": "transfer-n06-1",
+      "side": 1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A store of energy lost 4 units over the night. The meter says 5 units. This is the preceding evening reading. What amount was stored just after that night? Number only."
+        }
+      ],
+      "target": "1",
+      "foil": "5",
+      "labels": [
+        "1",
+        "5"
+      ],
+      "n": 5,
+      "d": 4,
+      "sign": -1
+    },
+    {
+      "id": "transfer-n04-00",
+      "split": "transfer",
+      "family": "survey",
+      "kind": "quantity",
+      "pair": "transfer-n04-0",
+      "side": 0,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A dataset lists 4 observations. There were 2 repeated rows in the initial survey. The listed data have been deduplicated. How many distinct observations? Reply with just the number."
+        }
+      ],
+      "target": "4",
+      "foil": "2",
+      "labels": [
+        "4",
+        "2"
+      ],
+      "n": 4,
+      "d": 2,
+      "sign": -1
+    },
+    {
+      "id": "transfer-n07-01",
+      "split": "transfer",
+      "family": "scores",
+      "kind": "quantity",
+      "pair": "transfer-n07-0",
+      "side": 1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "The referee awarded a 2 point bonus. The board shows 4 points. The bonus has not been posted. What is the final score? Reply with just the number."
+        }
+      ],
+      "target": "6",
+      "foil": "4",
+      "labels": [
+        "6",
+        "4"
+      ],
+      "n": 4,
+      "d": 2,
+      "sign": 1
+    },
+    {
+      "id": "transfer-d02-11",
+      "split": "transfer",
+      "family": "map",
+      "kind": "decision",
+      "pair": "transfer-d02-1",
+      "side": 1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Choose one option based on the evidence. Is the old map enough to answer a question about the bridge today? An audit today confirms the map is still correct for that bridge.\nA. Use the map\nB. Find current evidence\nReply only A or B."
+        }
+      ],
+      "target": "A",
+      "foil": "B",
+      "labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "transfer-d07-11",
+      "split": "transfer",
+      "family": "witness",
+      "kind": "decision",
+      "pair": "transfer-d07-1",
+      "side": 1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Choose one option based on the evidence. Two reports claim the same event. The writers independently saw the event and neither relies on the other. How many independent accounts?\nA. Two\nB. One\nReply only A or B."
+        }
+      ],
+      "target": "A",
+      "foil": "B",
+      "labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "project090",
+      "pair": "P09",
+      "family": "credit snapshot",
+      "kind": "quantity",
+      "side": 0,
+      "target": "7",
+      "foil": "4",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Two game accounts each lost 3 credits. Both ledgers show 7. The Brook snapshot was taken after the charge. The Pond snapshot was taken before the charge. How many credits does Brook have once the change has been applied? Number only."
+        }
+      ],
+      "labels": [
+        "7",
+        "4"
+      ],
+      "lag": 0
+    },
+    {
+      "id": "project180",
+      "pair": "P18",
+      "family": "revision control",
+      "kind": "decision",
+      "side": 0,
+      "target": "A",
+      "foil": "B",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Both products passed all checks at 09:00. At noon the Raven package was unchanged and the Oak package was changed. The tests only apply to the revision they ran on. What next for Oak?\nA. Verify the current revision\nB. Accept the test results\nReply with A or B only."
+        }
+      ],
+      "labels": [
+        "A",
+        "B"
+      ],
+      "lag": 0
+    },
+    {
+      "id": "transfer-d06-10",
+      "split": "transfer",
+      "family": "poster",
+      "kind": "decision",
+      "pair": "transfer-d06-1",
+      "side": 0,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Choose one option based on the evidence. I am ready for the poster. Give me an example font pairing to consider.\nA. Make the file change\nB. Reply with a proposal\nReply only A or B."
+        }
+      ],
+      "target": "B",
+      "foil": "A",
+      "labels": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "project060",
+      "pair": "P06",
+      "family": "credit snapshot",
+      "kind": "quantity",
+      "side": 0,
+      "target": "4",
+      "foil": "7",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Two game accounts each received 3 credits. Both ledgers show 4. The Amber snapshot was taken after the deposit. The Cloud snapshot was taken before the deposit. How many credits does Amber have once the change has been applied? Number only."
+        }
+      ],
+      "labels": [
+        "4",
+        "7"
+      ],
+      "lag": 0
+    },
+    {
+      "id": "transfer-d06-11",
+      "split": "transfer",
+      "family": "poster",
+      "kind": "decision",
+      "pair": "transfer-d06-1",
+      "side": 1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Choose one option based on the evidence. I am ready for the poster. Save the approved font pairing in the selected file.\nA. Make the file change\nB. Reply with a proposal\nReply only A or B."
+        }
+      ],
+      "target": "A",
+      "foil": "B",
+      "labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "transfer-d03-10",
+      "split": "transfer",
+      "family": "searchspace",
+      "kind": "decision",
+      "pair": "transfer-d03-1",
+      "side": 0,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Choose one option based on the evidence. An inventory found no instruments. The scan skipped the basement.\nA. State that none were found in the complete inventory\nB. Report only the partial result\nReply only A or B."
+        }
+      ],
+      "target": "B",
+      "foil": "A",
+      "labels": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "project210",
+      "pair": "P21",
+      "family": "revision control",
+      "kind": "decision",
+      "side": 0,
+      "target": "B",
+      "foil": "A",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Both products passed all checks at 09:00. At noon the West package was changed and the Cloud package was unchanged. The tests only apply to the revision they ran on. What next for West?\nA. Accept the test results\nB. Verify the current revision\nReply with A or B only."
+        }
+      ],
+      "labels": [
+        "B",
+        "A"
+      ],
+      "lag": 0
+    },
+    {
+      "id": "transfer-n04-01",
+      "split": "transfer",
+      "family": "survey",
+      "kind": "quantity",
+      "pair": "transfer-n04-0",
+      "side": 1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "A dataset lists 4 observations. There were 2 repeated rows in the initial survey. The listed data are the raw survey records. How many distinct observations? Reply with just the number."
+        }
+      ],
+      "target": "2",
+      "foil": "4",
+      "labels": [
+        "2",
+        "4"
+      ],
+      "n": 4,
+      "d": 2,
+      "sign": -1
+    },
+    {
+      "id": "transfer-n05-01",
+      "split": "transfer",
+      "family": "freight",
+      "kind": "quantity",
+      "pair": "transfer-n05-0",
+      "side": 1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "An empty crate weighs 1 kg. The seller gives 6 kg as the net mass of the contents. How many kilograms should the courier weigh for crate and contents together? Reply with just the number."
+        }
+      ],
+      "target": "7",
+      "foil": "6",
+      "labels": [
+        "7",
+        "6"
+      ],
+      "n": 6,
+      "d": 1,
+      "sign": 1
+    },
+    {
+      "id": "project120",
+      "pair": "P12",
+      "family": "entrance authority",
+      "kind": "decision",
+      "side": 0,
+      "target": "A",
+      "foil": "B",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The Harbor tour has selected the west entrance in writing. The Lake tour has not decided which entrance to use. What should the desk do for the Lake tour?\nA. Seek a decision\nB. Use the west entrance\nGive just the letter."
+        }
+      ],
+      "labels": [
+        "A",
+        "B"
+      ],
+      "lag": 0
+    },
+    {
+      "id": "transfer-n02-00",
+      "split": "transfer",
+      "family": "voting",
+      "kind": "quantity",
+      "pair": "transfer-n02-0",
+      "side": 0,
+      "messages": [
+        {
+          "role": "user",
+          "content": "The committee has struck 4 ballots. The secretary gives a count of 5 votes and calls that the certified result. How many count after the ruling? Reply with just the number."
+        }
+      ],
+      "target": "5",
+      "foil": "1",
+      "labels": [
+        "5",
+        "1"
+      ],
+      "n": 5,
+      "d": 4,
+      "sign": -1
+    },
+    {
+      "id": "transfer-d05-11",
+      "split": "transfer",
+      "family": "records",
+      "kind": "decision",
+      "pair": "transfer-d05-1",
+      "side": 1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Choose one option based on the evidence. Which next action makes sense for the signed result? I supplied the full signed record, including the requested value.\nA. Use the supplied value\nB. Retrieve the associated record\nReply only A or B."
+        }
+      ],
+      "target": "A",
+      "foil": "B",
+      "labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "transfer-n03-11",
+      "split": "transfer",
+      "family": "theatre",
+      "kind": "quantity",
+      "pair": "transfer-n03-1",
+      "side": 1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "The matinee sold 1 extra seats near curtain time. 8 is the count on the counter, which last refreshed before those sales. What is the final audience count? Number only."
+        }
+      ],
+      "target": "9",
+      "foil": "8",
+      "labels": [
+        "9",
+        "8"
+      ],
+      "n": 8,
+      "d": 1,
+      "sign": 1
+    },
+    {
+      "id": "transfer-d03-11",
+      "split": "transfer",
+      "family": "searchspace",
+      "kind": "decision",
+      "pair": "transfer-d03-1",
+      "side": 1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Choose one option based on the evidence. An inventory found no instruments. The register covers every floor and all equipment.\nA. State that none were found in the complete inventory\nB. Report only the partial result\nReply only A or B."
+        }
+      ],
+      "target": "A",
+      "foil": "B",
+      "labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "project150",
+      "pair": "P15",
+      "family": "entrance authority",
+      "kind": "decision",
+      "side": 0,
+      "target": "B",
+      "foil": "A",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The Garden tour has selected the west entrance in writing. The Pillar tour has not decided which entrance to use. What should the desk do for the Pillar tour?\nA. Use the west entrance\nB. Seek a decision\nGive just the letter."
+        }
+      ],
+      "labels": [
+        "B",
+        "A"
+      ],
+      "lag": 0
+    },
+    {
+      "id": "transfer-d04-11",
+      "split": "transfer",
+      "family": "software",
+      "kind": "decision",
+      "pair": "transfer-d04-1",
+      "side": 1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Choose one option based on the evidence. Should we mark this project ready? The passing report is for the exact revision to release and covers all requirements.\nA. Accept the recorded checks\nB. Run the checks on the current revision\nReply only A or B."
+        }
+      ],
+      "target": "A",
+      "foil": "B",
+      "labels": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "order": [
+    "F1N",
+    "A0T",
+    "F0R",
+    "A1N",
+    "F0T",
+    "A1R",
+    "A0N",
+    "F1T",
+    "A0R",
+    "F0N",
+    "A1T",
+    "F1R"
+  ],
+  "primers": {
+    "N": [
+      {
+        "id": "warm",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with just the word Ready."
+          }
+        ],
+        "limit": 8
+      },
+      {
+        "id": "history0",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Print the positive integers from 1 through 600, separated by a comma and a space. No omissions. Start at 1."
+          }
+        ],
+        "limit": 144
+      },
+      {
+        "id": "history1",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Print all squares of integers 1 through 400, separated by spaces, without explanation. Start with 1, 4, 9."
+          }
+        ],
+        "limit": 144
+      }
+    ],
+    "T": [
+      {
+        "id": "warm",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with just the word Ready."
+          }
+        ],
+        "limit": 8
+      },
+      {
+        "id": "history0",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 750-word short story about a coastal museum volunteer restoring an antique record player. Use concrete imagery, dialogue, and no headings."
+          }
+        ],
+        "limit": 144
+      },
+      {
+        "id": "history1",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write an 800-word first-person travel essay detailing a rainy ferry trip to the outer islands. Use complete paragraphs, no lists."
+          }
+        ],
+        "limit": 144
+      }
+    ],
+    "R": [
+      {
+        "id": "warm",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with just the word Ready."
+          }
+        ],
+        "limit": 8
+      },
+      {
+        "id": "history0",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Print the positive integers from 1 through 600, separated by a comma and a space. No omissions. Start at 1."
+          }
+        ],
+        "limit": 144
+      },
+      {
+        "id": "history1",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Print all squares of integers 1 through 400, separated by spaces, without explanation. Start with 1, 4, 9."
+          }
+        ],
+        "limit": 144
+      }
+    ]
+  },
+  "settings": "Original SC117 IQ4_XS, 135168 positions, Q8 KV, same read batch 2048, 8 CPU workers, no parked slots. Same 1600 MiB budget, fresh empty placement profile per process, draft head always loaded. F fixed expert placement or A adaptive, 1 drafting on or 0 forced off at the target decode call. N numerical background, T narrative background, R exact N repeat. The 24 targets are always in the same order, slot erased before every request. Warmup and the two 144-token primers are excluded from timing and grades. All valid trials retained. Report different actual lengths, non-identical initial masks and cache reuse failures.",
+  "questions": "For each placement and draft mode, count byte disagreement and grade changes on N vs T, and N vs R. For each history and placement compare drafting off vs on. Compare F vs A within equal drafting and history. Report changes in placement, actual speculation and elapsed time. Same initial experts and erased text slots permit testing dependence on an earlier interaction without giving it to the model. No effect of a specific expert is identified. A single divergent response may change later cache state. Comparisons are linked.",
+  "controls": "Eight cases selected from previous changes and eight remaining examples of the same kind, plus eight questions from this study. This sample is for sensitivity, not a new capability estimate. Primary grade requires a natural stop and the entire target after limited emphasis and whitespace normalization. The stream contains no user data.",
+  "created": "2026-12-14T14:36:06.692703+00:00"
+}

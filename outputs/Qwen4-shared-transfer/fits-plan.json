@@ -1,0 +1,54 @@
+{
+  "parent": "c7f8bf131cd44efba9ab9cad81e54d463c3890aaf09927d73aaffbde149dee58",
+  "files": {
+    "math16.py": "b4603a89001f80d148fcff484dbacd97188c59d453589085b29050c4f77355da",
+    "gradient16.py": "9e76d1f23d0e12d2fb6eb7904c27cb40ef0908322186032ce1f954322dbd7aae",
+    "fit16.py": "877f7123c3ebf34a19be083c0c6583afc20e092711b9eb4620f18a82738d897f"
+  },
+  "models": {
+    "late": {
+      "layers": [
+        39
+      ],
+      "rank": 8,
+      "budget": 0.036,
+      "project": 0,
+      "paired": 0.0
+    },
+    "contrast": {
+      "layers": [
+        39
+      ],
+      "rank": 8,
+      "budget": 0.036,
+      "project": 3,
+      "paired": 0.12
+    },
+    "inside": {
+      "layers": [
+        35,
+        37,
+        38
+      ],
+      "rank": 4,
+      "budget": 0.046,
+      "project": 3,
+      "paired": 0.12
+    },
+    "together": {
+      "layers": [
+        35,
+        37,
+        38,
+        39
+      ],
+      "rank": 4,
+      "budget": 0.028,
+      "project": 3,
+      "paired": 0.12
+    }
+  },
+  "method": "Learn low-rank shared-expert down projections using native observed state and the first-token margin between correct and incorrect alternatives. Fit and SVD use only training rows. Remove the three strongest common directions of paired means in contrast treatments. Penalize moving both prompts toward one option. Compare one late projection and several earlier ones. Use native updates at original Q8 block precision. Treat these as combinations of interventions. They do not separately identify the contribution of each regularizer.",
+  "ranking": "Rank development results by both partners correctly ranked, then top-1 token hits, then smaller mean pair logistic loss. Report every candidate. Rank applied among learned candidates. Keep no-op base as comparator. Commit that pick before transfer. Generate direction controls by random row reflection with the native norm matched after quantization. Fit only the first 80 observations. Synthetic decision templates and their reversals are grouped. Extra controls require no transfer data.",
+  "created": "2026-12-13T23:44:07.494270+00:00"
+}

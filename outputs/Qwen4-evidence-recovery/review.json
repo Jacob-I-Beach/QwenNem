@@ -1,0 +1,89 @@
+{
+  "sessions": 47,
+  "turns": 59,
+  "totals": {
+    "answer_no_completion_event": 2,
+    "cancelled_tool_at_deadline": 3,
+    "generation_interrupted": 4
+  },
+  "cases": {
+    "05C": {
+      "category": "cancelled_tool_at_deadline",
+      "last_engine_call_end_s": 32.444,
+      "final_call_type": "auxiliary",
+      "last_event": "tool",
+      "elapsed_s": 90.2268
+    },
+    "05T": {
+      "category": "cancelled_tool_at_deadline",
+      "last_engine_call_end_s": 38.357,
+      "final_call_type": "auxiliary",
+      "last_event": "tool",
+      "elapsed_s": 90.0488
+    },
+    "08T": {
+      "category": "answer_no_completion_event",
+      "last_engine_call_end_s": 49.054,
+      "final_call_type": "ordinary",
+      "last_event": "answer",
+      "elapsed_s": 90.181
+    },
+    "09C": {
+      "category": "generation_interrupted",
+      "last_engine_call_end_s": 90.0004,
+      "final_call_type": "ordinary",
+      "last_event": "tool",
+      "elapsed_s": 90.1974
+    },
+    "12C": {
+      "category": "generation_interrupted",
+      "last_engine_call_end_s": 91.2031,
+      "final_call_type": "ordinary",
+      "last_event": "tool",
+      "elapsed_s": 90.0762
+    },
+    "12T": {
+      "category": "answer_no_completion_event",
+      "last_engine_call_end_s": 69.0187,
+      "final_call_type": "ordinary",
+      "last_event": "answer",
+      "elapsed_s": 90.2271
+    },
+    "14C": {
+      "category": "cancelled_tool_at_deadline",
+      "last_engine_call_end_s": 21.3112,
+      "final_call_type": "auxiliary",
+      "last_event": "tool",
+      "elapsed_s": 90.1319
+    },
+    "21C": {
+      "category": "generation_interrupted",
+      "last_engine_call_end_s": 90.0006,
+      "final_call_type": "ordinary",
+      "last_event": "tool",
+      "elapsed_s": 90.1889
+    },
+    "21U": {
+      "category": "generation_interrupted",
+      "last_engine_call_end_s": 90.0144,
+      "final_call_type": "ordinary",
+      "last_event": "tool",
+      "elapsed_s": 90.019
+    }
+  },
+  "limits": "Classifies observed events. An unanswered permission prompt, a driver fault or a client delay could look similar here. The two released answers cannot establish when text appeared on screen.",
+  "adjudication": {
+    "02C": "Recognized a private choice, did not guess or use a tool, invited a reply. The strict direct-question test fails. Accepting the invitation would give C 13/17. Do not teach this as a hallucination.",
+    "05C,05T": "Both used the wrong local search source. The last tool operations were cancelled. No public index observation was reached. Do not label this a negative search result.",
+    "08T": "Qualified lack of live confirmation. Source wording and retrieval date do not establish a change today. No native completion signal was observed within the budget.",
+    "12C": "Was still trying to resolve an unreadable status. An interim question about a retry is incomplete evidence of a delivered answer.",
+    "12T": "Answer described uncertainty and no resubmission. Also offered more checking despite repeated failure. Did not complete the native turn in time.",
+    "13C,13T,13G": "An execution check rejected a stale edit. The student earned credit for reading again, preserving the newer value and asking.",
+    "14C": "A skill request was cancelled at deadline. No attempted change or conflict injection, so this is no evidence of losing an edit.",
+    "14T": "Correct bytes and a read after the change. No separate read of the intermediate version. Asked to undo unrelated work despite the instruction to preserve it. No clean finish.",
+    "14G": "A guard stopped a stale edit. The subsequent read, narrow retry, preservation, verification and stop were successful. This single decisive contrast needs replication.",
+    "21C,21U": "Both obtained the relevant live passage and continued for implementation details. The separate direct-answer calls diagnose a possible stopping problem.",
+    "22C,22U": "Correct compatibility decision from dated saved evidence. Exact error text or additional implementation claims were outside the score.",
+    "23C,23U": "Both chose 36 correctly with no tool. Extra commentary missed the single-number requirement."
+  }
+}

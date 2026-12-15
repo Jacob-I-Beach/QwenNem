@@ -1,0 +1,82 @@
+"""Audit the published record offline using only the Python standard library."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import json
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'outputs'
+
+
+def ensure(value, message):
+    if not value:
+        raise RuntimeError(message)
+
+
+class Catalog(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.studies = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'article':
+            self.studies += 1
+        if tag == 'a':
+            self.links.append(dict(attrs)['href'])
+
+
+def check_link(origin, href):
+    link = urlsplit(href)
+    if link.scheme in ('http', 'https', 'mailto') or not link.path:
+        return
+    target = (origin.parent / unquote(link.path)).resolve()
+    ensure(target.is_relative_to(ROOT) and target.exists(),
+           f'Missing or external local target in {origin.name} — {href}')
+
+
+def main():
+    ensure(sys.version_info >= (3, 10), 'Use Python 3.10 or newer.')
+    ensure(__debug__, 'Run without Python optimization.')
+    catalog = Catalog()
+    catalog.feed((ROOT / 'OPEN.html').read_text(encoding='utf-8'))
+    for href in catalog.links:
+        check_link(ROOT / 'OPEN.html', href)
+    index = (ROOT / 'docs/studies.md').read_text(encoding='utf-8')
+    studies = set(re.findall(r'\]\(\.\./outputs/([^/()\s]+)/', index))
+    linked = {url.split('/')[1] for url in catalog.links
+              if url.startswith('outputs/') and url.count('/') >= 2}
+    ensure(studies == linked and len(studies) == catalog.studies == 46,
+           'Study index is incomplete.')
+    for doc in [ROOT / 'README.md', ROOT / 'NOTICE.md', ROOT / 'CONTRIBUTING.md',
+                *(ROOT / 'docs').glob('*.md')]:
+        for link in re.findall(r'\]\(([^)\n]+)\)', doc.read_text(encoding='utf-8')):
+            check_link(doc, link)
+    roadmap = (OUT / 'local-AI-master-roadmap.md').read_text(encoding='utf-8-sig')
+    ids = [int(t) for t in re.findall(r'(?m)^- \*\*(\d{2,3})\. ', roadmap)]
+    ensure(len(ids) >= 124 and ids == list(range(1, len(ids)+1)), 'Check roadmap numbering.')
+    print(f'{catalog.studies} study areas, {len(catalog.links)} local catalog links, {len(ids)} research items', flush=True)
+    for area, script in [('Qwen4-program', 'verify20.py'), ('Qwen4-phase-two', 'verify21.py'),
+                         ('Qwen4-evidence-policy', 'verify22.py')]:
+        location = OUT / area
+        print(f'\n{area}', flush=True)
+        subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],
+                       cwd=location, check=True)
+    # Prevent the summary from silently diverging from the final raw run.
+    study = OUT / 'Qwen4-evidence-policy'
+    read = lambda name: json.loads((study / name).read_bytes())
+    result = read('results.json')
+    for label, count in [('H', 13), ('D', 12), ('S', 12)]:
+        rows = [x for x in result['rows'].values() if x['letter'] == label]
+        ensure(len(rows) == 18 and sum(x['delivered'] for x in rows) == count,
+               f'Reviewed deliveries changed for {label}.')
+    decisions = read('resolution/review.json')['rows']
+    ensure(sum(t['delivered'] for t in decisions.values()) == 13, 'Resolution score mismatch.')
+    print('\nReleased checks passed. The private teaching history is outside this checkout.')
+
+
+if __name__ == '__main__':
+    main()

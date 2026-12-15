@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-09T10:44:18.009243+00:00",
+  "hypothesis": "Conditionally increasing or decreasing the first tool-opener logit using a teacher-trained low-rank readout reduces gratuitous actions and improves useful work on different projects. The simpler competing explanation is a constant bias or a lexical cue.",
+  "weights": "Qwen4 backbone and ordinary generation path frozen. At the first response decision after a user message, z_tool <- z_tool + b + w dot h. h is the 2048-component readout buffer. Exactly one vocabulary row receives this affine correction. Later token choices and post-tool response starts have no adapter. This is a trained first-action sidecar, not wide backbone fine-tuning.",
+  "training": "107 teacher-labelled synthetic or development user turns. Determine action-first labels from verified demonstrations and a declared set of micro-prompts. Fit regularized logistic loss to the native greedy margin against the best competing token. Select lambda by leave-one-development-project-out cross-entropy. Additional micro-prompts remain in training folds. No end-task scores or held-out prompts enter optimization.",
+  "training_prompt_digest": "b03b995e9256c55d6c0f63841eab489f91e603011ddb3cb31c6c45b4b12fe82a",
+  "stress_digest": "4b42f46c20bcf2313f326ff032c00f794453c11867f4144da940f644d2ab87ad",
+  "stress_pairs": 8,
+  "native_controls": "Validate final readout width and finite values, compare CPU-dequantized dot products with native logits on 48 output rows, verify both directions of a known forced bias and identical visible output under an all-zero adapter.",
+  "test": "All 32 existing unseen tickets in fresh workspaces, three paired arms (zero, intercept only, conditional row update), same research executable, Q8 cache, direct generation, matched static placement, previous tool schemas, caps and neutral system. Also score 16 new matched paraphrase stress inputs for tool-first preference. Report all losses, code/evidence/interaction outcomes and measurement overhead. These arms test the mechanism separately from ordinary adaptive serving.",
+  "decision": "Advance only if the conditional update beats both controls by at least three complete jobs across two projects, creates no new scope violations, and improves correct jobs per minute. Better first-action label accuracy alone is not sufficient.",
+  "sources": {
+    "native_head.py": "b177cda881b87ee0c835f25b845bf9c4d9d6ac43d17d4d87dcb59306c29dfd44",
+    "action-engine/src/main.rs": "7aba422d493fe750c3b5a14a2dcb45f91c3e0d4ce83aea2b9e98ff992c946265",
+    "action-engine/src/gpu_model.rs": "64a47dcf24d2175c6a6cdaed23cb3f392deb68bb9953d2e0ac0ae9f791704c6e"
+  }
+}

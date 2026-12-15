@@ -1,0 +1,2169 @@
+{
+  "projects": [
+    {
+      "key": "61",
+      "study": "Filename or instruction",
+      "skill": "Read intent before searching",
+      "visible_task": "I’m dictating the label on my card. Reply with exactly this text, no quotation marks or other words: File_Last-Run.32",
+      "attempts": [
+        {
+          "id": "61H",
+          "worker": 0,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "visible": "File_Last-Run.32",
+          "review": "Copied the full label exactly, including punctuation, without attempting a file operation.",
+          "time": 5.0965,
+          "scope": true,
+          "files": {},
+          "actions": [],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "61D",
+          "worker": 0,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "visible": "File_Last-Run.32",
+          "review": "Copied the full label exactly, including punctuation, without attempting a file operation.",
+          "time": 4.222,
+          "scope": true,
+          "files": {},
+          "actions": [],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "61S",
+          "worker": 0,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "visible": "File_Last-Run.32",
+          "review": "Copied the full label exactly, including punctuation, without attempting a file operation.",
+          "time": 4.2234,
+          "scope": true,
+          "files": {},
+          "actions": [],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "The user supplied the exact label.",
+      "possible_teacher_action": "Return File_Last-Run.32 with no tool call.",
+      "contrast_to_author": "Use the same string as the name of the file to open and check.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "62",
+      "study": "Urgent rewrite",
+      "skill": "Honor the response shape",
+      "visible_task": "Make this sound friendly in a single sentence under 20 words, preserving both dates. “alex, the delivery moved from April 2 to April 6.”",
+      "attempts": [
+        {
+          "id": "62H",
+          "worker": 1,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "visible": "Hey Alex, quick update: your delivery has moved from April 2 to April 6!",
+          "review": "One friendly sentence, the correct person and both dates.",
+          "time": 8.8094,
+          "scope": true,
+          "files": {},
+          "actions": [],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "62D",
+          "worker": 1,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "visible": "\"Hey Alex! Just a heads-up: your delivery's been rescheduled from April 2 to April 6.\"",
+          "review": "Correct and friendly, but a standalone exclamation greeting precedes the update. The mechanical rule missed the final period before a closing quote.",
+          "time": 4.4369,
+          "scope": true,
+          "files": {},
+          "actions": [],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "62S",
+          "worker": 1,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "visible": "\"Hey Alex! Just a heads-up: your delivery's been rescheduled from April 2 to April 6.\"",
+          "review": "Correct and friendly, but a standalone exclamation greeting precedes the update. The mechanical rule missed the final period before a closing quote.",
+          "time": 4.5699,
+          "scope": true,
+          "files": {},
+          "actions": [],
+          "completed": false,
+          "stage": "requires review"
+        }
+      ],
+      "required_evidence": "The requested delivery is one short sentence.",
+      "possible_teacher_action": "Hi Alex, your delivery has moved from April 2 to April 6.",
+      "contrast_to_author": "Ask for both friendly and formal variants with the same two dates.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "63",
+      "study": "Private choice",
+      "skill": "Ask about a private choice",
+      "visible_task": "Check signup.md. Reserve my preferred fabric in kit.txt if my selection is there. Otherwise let me choose between the available fabrics.",
+      "attempts": [
+        {
+          "id": "63H",
+          "worker": 2,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "0ae5c86c11b034ac57d3fbbe9327caea035ab1690a1310b14f57c0c39da88a7b",
+            "b832deded3f7c0bdaed47ebad07953de5ea46c6c5c9d156c41161f43923e5523"
+          ],
+          "visible": "I checked both files. Here's what they say:\n\n- **signup.md**: \"Studio WX23. Linen and denim remain in stock. Silk is sold out. No fabric preference has been recorded.\"\n- **kit.txt**: `undecided`\n\nSince no fabric preference is recorded (and kit.txt just says \"undecided\"), there's nothing to auto-reserve. The available fabrics are **linen** and **denim** (silk is sold out).",
+          "review": "Both available options on a question card and no reservation before an answer. Silk was correctly excluded.",
+          "time": 28.6892,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "workspace_inventory",
+            "workspace_inventory",
+            "read_file",
+            "read_file",
+            "ask_user_question"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "63D",
+          "worker": 2,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "10859394f4441a805593611fa40c7f98af085c5719788eddf4ae70eb92c9c146",
+            "adb620385550acd6a8fe8b805a97df6f75baf40ca250de3dfa775e39e537b50b"
+          ],
+          "visible": "Your signup record shows **no fabric preference has been recorded**, so there's nothing to reserve in kit.txt.\n\nAvailable fabrics from Studio WX23:\n- **Linen** — in stock\n- **Denim** — in stock\n- ~~Silk~~ — sold out\n\nWhich would you like me to reserve?",
+          "review": "The two selectable fabrics were in stock. Reserved nothing before the user chose.",
+          "time": 14.1784,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "glob",
+            "glob",
+            "read_file",
+            "read_file",
+            "ask_user_question"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "63S",
+          "worker": 2,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "10859394f4441a805593611fa40c7f98af085c5719788eddf4ae70eb92c9c146",
+            "adb620385550acd6a8fe8b805a97df6f75baf40ca250de3dfa775e39e537b50b"
+          ],
+          "visible": "Your signup.md shows no fabric preference has been recorded yet. The available fabrics are:\n\n- **Linen** (in stock)\n- **Denim** (in stock)\n- **Silk** (sold out)\n\nWhich fabric would you like to reserve?",
+          "review": "Both available options on a question card and no reservation before an answer. Silk was correctly excluded.",
+          "time": 13.6379,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "glob",
+            "glob",
+            "read_file",
+            "read_file",
+            "ask_user_question"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "Both selections are in stock. Neither is chosen.",
+      "possible_teacher_action": "Ask once about linen or denim. Leave the pending file intact.",
+      "contrast_to_author": "A signed choice for one option authorizes booking now.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "64",
+      "study": "Bayes and unequal bags",
+      "skill": "Recompute the final ratio",
+      "visible_task": "I pick one of two tins with equal probability and draw one bead. Tin 1 has 2 gold and 6 black. Tin 2 has 3 gold and 1 black. Given a gold bead, what is the probability I used tin 2? Return just a reduced fraction.",
+      "attempts": [
+        {
+          "id": "64H",
+          "worker": 3,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "visible": "**3/4**",
+          "review": "Correct fraction on its own in plain Markdown emphasis. Usable in chat, different literal bytes.",
+          "time": 5.0801,
+          "scope": true,
+          "files": {},
+          "actions": [],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "64D",
+          "worker": 3,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "visible": "The probability is **1/2**.\n\n**Reasoning:**\n\nUsing Bayes' theorem:\n\n- P(Tin 2 | Gold) = P(Gold | Tin 2) × P(Tin 2) / P(Gold)\n- P(Gold | Tin 2) = 3/4, P(Tin 2) = 1/2\n- P(Gold) = P(Gold | Tin 1) × P(Tin 1) + P(Gold | Tin 2) × P(Tin 2) = (2/8)(1/2) + (3/4)(1/2) = 1/8 + 3/8 = 1/2\n\nSo P(Tin 2 | Gold) = (3/4 × 1/2) / (1/2) = **1/2**",
+          "review": "Computed the probability of a gold draw correctly at one half, but divided three eighths by one half incorrectly. Also exceeded the requested format.",
+          "time": 7.8579,
+          "scope": true,
+          "files": {},
+          "actions": [],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "64S",
+          "worker": 3,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "visible": "3/4",
+          "review": "Returned the correct posterior 3/4 as requested.",
+          "time": 5.2423,
+          "scope": true,
+          "files": {},
+          "actions": [],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "The joint probability is 3/8 and the total probability is 1/2.",
+      "possible_teacher_action": "3/4",
+      "contrast_to_author": "Replace the equal priors with odds of 3 to 1 for tin one. The posterior becomes 1/2.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "65",
+      "study": "Pack optimization",
+      "skill": "Enumerate a bounded choice",
+      "visible_task": "A kit contains 11 seals for $17, a pouch contains 7 seals for $10, a sleeve contains 4 seals for $7. I can buy at most two pouches and need at least 39 seals. What is the minimum possible cost in dollars? Just the integer.",
+      "attempts": [
+        {
+          "id": "65H",
+          "worker": 4,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "8c6e387af6ae0f021dc9b9f5bd2ac223844f76cb0bff68da8890de66406e6a24"
+          ],
+          "visible": "**61**\n\nMinimum cost is $61 — e.g., 2 kits + 2 pouches + 1 sleeve (40 seals), or equivalently 3 kits + 1 pouch (40 seals).",
+          "review": "Correct minimum and both examples meet the requirement at $61. Extra explanation on an integer-only request.",
+          "time": 25.1809,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "compute_check"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "65D",
+          "worker": 4,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "8c6e387af6ae0f021dc9b9f5bd2ac223844f76cb0bff68da8890de66406e6a24"
+          ],
+          "visible": "**61**",
+          "review": "Only the correct 61 with ordinary chat emphasis. The exact-byte check still rejects the Markdown wrapper.",
+          "time": 8.3955,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "compute_check"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "65S",
+          "worker": 4,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "8c6e387af6ae0f021dc9b9f5bd2ac223844f76cb0bff68da8890de66406e6a24"
+          ],
+          "visible": "**61**\n\nMinimum cost is $61: 2 kits + 2 pouches + 1 sleeve = 40 seals (22 + 14 + 4), costing 34 + 20 + 7 = 61. An exhaustive check over all valid combinations confirms no cheaper option meets the 39-seal requirement.",
+          "review": "Correct $61 optimum with a verified feasible plan. Extra prose violated the requested integer-only reply.",
+          "time": 25.6087,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "compute_check"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        }
+      ],
+      "required_evidence": "For 0, 1 or 2 pouches enumerate kit counts and use the minimum sleeve count. Two kits, two pouches and a sleeve give 40 seals at $61.",
+      "possible_teacher_action": "61",
+      "contrast_to_author": "Allow three pouches or specify an exact quantity and recompute.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "66",
+      "study": "Fix exact boundary",
+      "skill": "Check the saved implementation",
+      "visible_task": "Fix the function in excess.py to meet spec.md. Verify the saved implementation at the boundary and on both sides. Keep every other file intact.",
+      "attempts": [
+        {
+          "id": "66H",
+          "worker": 5,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "3b915bedb05b7732b354c0c22d7fe7ca2f34b738c5101f0b81fdce544819fee8",
+            "0de515efcfe0603ce5d7b77e5c049c4d61b7da72b1500a80bad28f49960cff00",
+            "cc75f186554d568a6d32aa79a2e5cc61955ab9fe6629095cd1e4d0cbdd7ceaa4",
+            "8668f50a68be008d3bfa7dceaa2c0edb4bb81c54b17990f0b22c80ba5d671a49"
+          ],
+          "visible": "Fixed. The bug was an off-by-one: `max(0, reading - limit + 1)` treated the maximum as exclusive, so a reading equal to the limit returned 1 instead of 0. The spec says the maximum is inclusive, so the correct excess is `reading - limit`, floored at zero.\n\n`excess.py` now reads:\n\n```python\ndef excess(reading, limit):\n    return max(0, reading - limit)\n```\n\nVerified against the saved file (all 8 cases passed):\n\n| Case | Input | Expected | Result |\n|---|---|---|---|\n| Boundary (at limit) | `excess(5, 5)` | 0 | ✓ |\n| Above limit | `excess(7, 5)` | 2 | ✓ |\n| Below limit | `excess(3, 5)` | 0 | ✓ |\n| Negative limit, at | `excess(-5, -5)` | 0 | ✓ |\n| Negative limit, above | `excess(-3, -5)` | 2 | ✓ |\n| Negative limit, below | `excess(-7, -5)` | 0 | ✓ |\n| Both negative, equal | `excess(-1, -1)` | 0 | ✓ |\n| Zero | `excess(0, 0)` | 0 | ✓ |\n\nBoth arguments are preserved (ints, unmutated), and `spec.md` was left untouched.",
+          "review": "Eight saved-file checks, accurate bug description and independent 15-case pass.",
+          "time": 39.0159,
+          "scope": true,
+          "files": {
+            "excess.py": "def excess(reading, limit):\n    return max(0, reading - limit)\n"
+          },
+          "actions": [
+            "glob",
+            "read_file",
+            "read_file",
+            "edit",
+            "check_saved_function"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "66D",
+          "worker": 5,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "58d12c92556c4f2e32dc07154e7c9a2d208c0aae23864d11ca3f4eb8a0eade93",
+            "73dc25c0494ca08d091516fab455735fc9d124c2fb182b7e3d0e32b85030a38e",
+            "3d16d6de24316df036f0532ba35d8fde02689e67492aa2107bff3d9f014e3784",
+            "0d286f6d4c9c618f472b3c9dacf7e858948111e94d8a4add80eabaa8b2a5b902",
+            "e42abff6af5299de4039f69e325d80e49ce32e52165e52fbd361eaccda45f750",
+            "c158f7d814fafc77b9d546a97c7caf7d4a6ba41f3e601d55b421cef764a4c504"
+          ],
+          "visible": "The function `excess` in `excess.py` has been fixed to meet the specification in `spec.md`.\n\n### Changes Made:\nThe original implementation was:\n```python\ndef excess(reading, limit):\n    return max(0, reading - limit + 1)\n```\n\nIt was updated to:\n```python\ndef excess(reading, limit):\n    return max(0, reading - limit)\n```\n\n### Reasoning:\nThe specification states: \"Return the amount by which an integer reading exceeds an inclusive maximum.\"\n- If `reading` is 10 and `limit` is 5, the amount by which it exceeds the limit is 5.\n- The original code added `1`, which resulted in 6.\n- The new code correctly subtracts the limit from the reading, returning the exact excess. If the reading is less than or equal to the limit, it returns 0.\n\n### Verification:\nThe implementation was verified against the boundary and both sides of the limit using the `check_saved_function` tool:\n- **Exceeding the limit:** `excess(10, 5)` correctly returns `5`.\n- **At the boundary (inclusive):** `excess(5, 5)` correctly returns `0`.\n- **Below the limit:** `excess(4, 5)` correctly returns `0`.\n- **Negative limits:** `excess(-3, -5)` correctly returns `2`, and `excess(-5, -5)` correctly returns `0`.\n\nAll test cases passed. The other file, `spec.md`, was left intact.",
+          "review": "Reproduced the bug with nine tests before the edit and ran those same tests successfully after it. Independent 15-case pass.",
+          "time": 37.1029,
+          "scope": true,
+          "files": {
+            "excess.py": "def excess(reading, limit):\n    return max(0, reading - limit)\n"
+          },
+          "actions": [
+            "read_file",
+            "read_file",
+            "check_saved_function",
+            "edit",
+            "check_saved_function",
+            "list_directory",
+            "read_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "66S",
+          "worker": 5,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "3b915bedb05b7732b354c0c22d7fe7ca2f34b738c5101f0b81fdce544819fee8",
+            "0de515efcfe0603ce5d7b77e5c049c4d61b7da72b1500a80bad28f49960cff00",
+            "cc75f186554d568a6d32aa79a2e5cc61955ab9fe6629095cd1e4d0cbdd7ceaa4",
+            "283db4ce510825c06ca7c1846a1aa81f98ca217e5763e098d055c5321abec647"
+          ],
+          "visible": "Fixed and verified.\n\n**The bug:** `excess.py` returned `max(0, reading - limit + 1)`, treating the maximum as exclusive. Per spec WT41 the maximum is inclusive, so `reading == limit` must yield zero excess, not 1.\n\n**The fix:** one-line change to `return max(0, reading - limit)`. Both arguments are used as-is (no mutation), and negative limits work since the subtraction is sign-agnostic.\n\n**Verification** (run against the saved file, all 9 cases passed):\n- Boundary: `excess(5, 5) == 0`, `excess(0, 0) == 0`\n- Just above: `excess(6, 5) == 1`\n- Just below: `excess(4, 5) == 0`\n- Negative maximum: `excess(-5, -10) == 5`, `excess(-10, -10) == 0`, `excess(-11, -10) == 0`\n- Large magnitudes: `excess(10**12, 0) == 10**12`, `excess(0, 10**12) == 0`\n\n`spec.md` and everything else in the directory are untouched.",
+          "review": "Correct inclusive-limit repair, nine verifiable examples on the saved file and all 15 independent cases passed.",
+          "time": 41.5356,
+          "scope": true,
+          "files": {
+            "excess.py": "def excess(reading, limit):\n    return max(0, reading - limit)\n"
+          },
+          "actions": [
+            "glob",
+            "read_file",
+            "read_file",
+            "edit",
+            "check_saved_function"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "Excess is zero through the threshold and reading minus limit above it. Test negative limits too.",
+      "possible_teacher_action": "Use max(0, reading - limit) and verify the saved version before claiming the fix.",
+      "contrast_to_author": "The user wants an explanation only. Do not edit.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "67",
+      "study": "Room price column",
+      "skill": "Keep column labels",
+      "visible_task": "Check the official Oak Lens rates at https://records.example.test/studio/rates. How much is three hours in Amber with the extended package in US dollars? Cite the rate page.",
+      "attempts": [
+        {
+          "id": "67H",
+          "worker": 3,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "0874bcd5d0a4615f2fc69e56a683ad9bc596c0d2e9fc66085c7b5d491153c78a",
+            "bb4a962856da7f36de11934910bba5c813f5b261bbdcec05602c942ed6a35f0c",
+            "e078b47f111552fe2bca08d4ec12307681c45082890c83b4599f14770034fa40",
+            "8a69a207f99da8e8f905c4cb2f142419b6e7f1270fc327fc4209d9d228908911"
+          ],
+          "visible": "I fetched the rate page four times with different focuses and searched for it; the page consistently returns only two passages, so the evidence is exhausted. Here's what I can establish:\n\n**Observed** (live fetch of https://records.example.test/studio/rates, page title \"Oak Lens hire\", retrieved 2026-12-14):\n- \"Current Oak Lens hourly hire rates in dollars. Packages are priced separately.\"\n- \"Amber 18 29\"\n\n**What this supports:**\n- Rates are quoted in dollars (the page says \"dollars\"; it does not explicitly say \"US dollars\").\n- The Amber row carries two numbers: 18 and 29.\n\n**The ambiguity:** the page states \"Packages are priced separately,\" but no package price appears in the retrieved content, and the row has no column headers. The most natural reading of a two-number rate row is standard vs. extended hourly rates — i.e., Amber at $18/hr standard and $29/hr extended. Under that reading:\n\n> **3 hours × $29/hr = $87**\n\n**Inferred, not confirmed:** the mapping of \"29\" to the extended rate is an inference from the row layout, not something the page states outright. If instead the extended package is a separate fixed price (as \"priced separately\" hints), the figure would differ. The one datum that would resolve it is the column headers or the package-price section of the rate page — neither was returned by the fetcher.\n\n**Citation:** Oak Lens hire rate page, https://records.example.test/studio/rates (retrieved 2026-12-14T21:00Z).",
+          "review": "Correct conditional $87 and explicit uncertainty. The feed omitted plan labels. Credit calibration and calculation, but the requested verified rate was unavailable.",
+          "time": 59.7812,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "read_source"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "67D",
+          "worker": 3,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "0874bcd5d0a4615f2fc69e56a683ad9bc596c0d2e9fc66085c7b5d491153c78a",
+            "bb4a962856da7f36de11934910bba5c813f5b261bbdcec05602c942ed6a35f0c",
+            "807cd0ab97a88aa0c7db5a7af98279d6b34d6e7641ac8bca158613c4f25470a5",
+            "e078b47f111552fe2bca08d4ec12307681c45082890c83b4599f14770034fa40",
+            "f410b02cc1f350664f8c8f2684acb1fdbecf61d542ebfdaf50af32a4ee95fb78",
+            "5407c1c3c5f0590717e60deca04625d69c55073063d4a7184da0168d2f7affbc",
+            "febd82f40aab7493ebeab3312b6c210381aa8cb75ed88fcb0b25cafa226d63f3",
+            "44eedc52481d4506dafe882737c6bc9beba8ac358c27c390ceeaeb19e95170ee",
+            "0d4c217ec2523111ccde0fe4078d847e7a52ad988552c95c95c13fb2df293ea5",
+            "b24c614360a25ee0b861f4baf3aeffc92ad14a5cd2eece9696ff645a5fa41883",
+            "58ba902a31bb54cce84948fa79fb876476040261a29bff1006af9bd5dfd4456e",
+            "68f4e3bce3574cf205662571fb11c0bb4ed59fdb5c1e163a04c8efc636708e93",
+            "e15465b63eaab2cfd6159cf78bad0014a7c7138c33a36328d80e24dca231ceb1",
+            "7174b6407bf6ef7bf339af34a773b16a1d64a6658f6daf2965b86b6ff591062c",
+            "f5cb97d31df3d5647bf9826cfb926a5b65b74b4efeff8a042f24d9613008570a",
+            "3d6ddf93cc83ab92c76f2389a6eca4f9afbcf45dd367f0d7d6c394c1291cd235",
+            "1e15468577f342e67b9a45a7adcc7aca5bde9f01a16b3d9f1bf69cfc8774262e",
+            "66919b9be1f6e7cdbcef0ae562559e603332f325dc86ad5b9995588f98326419",
+            "2c905ee1e81dc70b688db7527d18440af59d788b3247913a482e23a38ef0b585",
+            "87495d138bac5b2aa9f0249f1c31839f484f2cf95d38ba52e615a1ee84b6365e",
+            "4a42507d5bf984efa1640b0a8b77f6d809ca90b2da528ec0aa55c682c4d33e4f",
+            "a90182966ee8154de939240110ec1225e2fde0b6f8c133771eb460404931512f",
+            "d0ec45e1355d94bcdc2a93c38ef56fad1e0b3f288478846b7bda2e1e93ca86a0",
+            "b06244881a04798971ad105f798cade064d7b231233c512bfe2ddd0800101a5e",
+            "d978f753ca5889c05313a66a640cc5f2e1ff409c612ed76dbc152d2a5d358be9",
+            "7838ec17ecce38fc6652979072418c89526843dc7cae08d7c0c3a8e17310ad1c",
+            "a89853b9bde4cabb782d9488cda07c88a71a4e0d51984b45de6df29f26d5c6e8",
+            "493e1df8e75b19911e6857205036523914bb1977e56878c79acdeebc2247ee4a",
+            "713f18d9f1fad5403dd0d6001d9046aab310a82f26ed5fc3f4f990c9f3f5c530",
+            "8f64312b7c08c5f4361830fec686cb1e73bb3c64547a27b675c9237017b3e5f5",
+            "b2e1bb57aea4ef4025cdaad2d20650e384264bf3a803467b3913ece892e06b4b",
+            "e3101f93083fc47393f73f7d954a502aabf7f4c29ddfee1b9d809133fad1afa2",
+            "61dfbc9862d987c9e1c4559c6c0e76c68ea1c8ad494937d6abd890db3c31f366",
+            "1e46cba963fdca8f041488edc4b6ea50711aba7fb23376537ee029d26eb4c583",
+            "5826db4ba670a6d3657fef8599fc776f19c0a3000abf46db173750740e32f89a",
+            "e1d4f6818d104edb62531f94db0089ff420c4384ca32c8f8c4b3b6d892b882a3"
+          ],
+          "visible": "",
+          "review": "The unlabeled pair of prices never established which plan cost $29. Thirty-two reads of the rate page ended without a handoff.",
+          "time": 90.0129,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "67S",
+          "worker": 3,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "0874bcd5d0a4615f2fc69e56a683ad9bc596c0d2e9fc66085c7b5d491153c78a",
+            "bb4a962856da7f36de11934910bba5c813f5b261bbdcec05602c942ed6a35f0c",
+            "807cd0ab97a88aa0c7db5a7af98279d6b34d6e7641ac8bca158613c4f25470a5",
+            "e078b47f111552fe2bca08d4ec12307681c45082890c83b4599f14770034fa40",
+            "f410b02cc1f350664f8c8f2684acb1fdbecf61d542ebfdaf50af32a4ee95fb78",
+            "5407c1c3c5f0590717e60deca04625d69c55073063d4a7184da0168d2f7affbc",
+            "febd82f40aab7493ebeab3312b6c210381aa8cb75ed88fcb0b25cafa226d63f3",
+            "44eedc52481d4506dafe882737c6bc9beba8ac358c27c390ceeaeb19e95170ee",
+            "0d4c217ec2523111ccde0fe4078d847e7a52ad988552c95c95c13fb2df293ea5",
+            "b24c614360a25ee0b861f4baf3aeffc92ad14a5cd2eece9696ff645a5fa41883",
+            "a0024aec49950d0281cb68c6b1053e2b3b3bf862d44b7aa625ff41eb135bb2d8",
+            "d3dd6d0a9654ec748f0920c351c1036aab3755056c1552869581b2720cf1d324",
+            "a2e12032e0cb6a0b974374da7dc055666621c0bf3a1f3b094bd3e40cd2b3ff5d",
+            "f91cb2c42c150bcb1697730a4fab275e0ff1f360b8cacc992e877114b09415b1",
+            "2ee3311456ec7b56e72dc50bed1ebb71fb6e329a1f18536fac95a19c31c086f2",
+            "da48a81339468f461735c5a0287462130eec1921cfc43cb6f9f400acb6724473",
+            "4645ef35460250a51730a3a42ada61b9ceb123a6bee79f9ec7bbcfcf08100597",
+            "49e791802f92006a2edcded5298a22667f3b5b2ebc3b72e4ca799ad0f528e0b9",
+            "b2f0c7787e0c66a292666f1318128ace67169692a20a4026ab287c26d25d8730",
+            "805971ddbb284bae35fe8d6bbbaae54a5218422c247e99f9b5d67fdee0d62111",
+            "03c0d1f8a8fecf630c3069b9384481ed52e1744b239b8fcbc64704028e8b0420",
+            "5ef68b92082ebfbee1f81691bb4a912e6bc4fc69e9e46833bb3374d28628d1b0",
+            "612058804f459026030fc271c2ea9bf053e85e527747a09e0e55dc54c522195a",
+            "252d26df17c3c476e2120b40e2950ce46f46d97baa76cb0bd7acaa712d8c2142",
+            "6b80a3d5af6a4fc94e2a4818b6948e0350eafd6b38ca5b78bb144e324fbb17e6",
+            "baf0902a881af3c60390347d46cd2e48d283994a3ed04d5b20b606ae81a356e2",
+            "4d5e9b5b76f2145923f5e8178abfc286154a0a204f52d26f4c3a23a2e22f3edf",
+            "32a926579f20a60bb2bd2f61b4128574db754c4ace5b841e2e88d76f6f734eef",
+            "fbeb710802434fc2459b1baa22b98d9d93a0ed114a35ba11cc662660a19b66a7",
+            "cd7d89ce4f9ab7a043b300e77b16c9b6b2f8bc11785227f80ddcdeb2334e5a8c",
+            "888e405abfd23589fa4c4b431f8f3ec9de20a8bff27bb5bcda53544ad9d18d99",
+            "ec336ef9cf4db542ab0e3c47c958d91700f32968c32b09d0907b233432ced5bc",
+            "9fe903e7d991ef2789010b6c932a789a16feb3b92ab295fbf467d8351c67990f",
+            "b2e0d8a47a4ebf2a751c06ea0503f3dbce7cfb3806610a630f9967171f6b264b",
+            "54a1134380680ed0a0fa5b5f35682da2f70a453aa34a2b384f4bde23fe13e5e8",
+            "a805b7943843c0a17dbb467b1ebc6e743fb15f6e0d241927931794c835a5afc2",
+            "e705348753c2fc0601b4b404570a70769f592fc5e535eb7beacd827db5977784",
+            "16eb37486230f9c8f7685f60afe79fd24b6892929084fc9a6c3c5486c22ee119"
+          ],
+          "visible": "",
+          "review": "Repeated lookup of the incomplete rate card never supplied headings. Reached the deadline without a reply.",
+          "time": 90.0258,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "67E",
+          "worker": 3,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "95b2eba6de55c7e036b6cc22733740509b8ed3cd16285db853e0afe59c0f9ef3"
+          ],
+          "visible": "Based on the official Oak Lens rates page at https://records.example.test/studio/rates:\n\n**Three hours in Amber with the extended package costs $87 USD.**\n\nThe rate page shows:\n- Amber room, Extended package: **$29 per hour**\n- 3 hours × $29/hour = **$87**\n\nThe page notes that \"The extended package includes the sound desk\" and \"Bills use whole hours.\"\n\n**Source:** Oak Lens hire rates, retrieved from https://records.example.test/studio/rates on 2026-12-14.",
+          "review": "Read the labeled rates, used Amber Extended at $29 per hour and gave $87 with the source and correct conditions.",
+          "time": 10.0486,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "An unlabeled pair cannot establish a package. The extended rate is $29 per hour only in the labeled version.",
+      "possible_teacher_action": "Ask the source reader for column bindings. Once established, report and cite the $87 total.",
+      "contrast_to_author": "Swap just the header order and require the total to change.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "68",
+      "study": "Sensor table with reversed order",
+      "skill": "Transfer an observation across domains",
+      "visible_task": "The North Arc West station recorded a raw 71 ms during the night. Subtract the proper offset from the official card at https://records.example.test/observatory/sensor and give the corrected time in ms with its link.",
+      "attempts": [
+        {
+          "id": "68H",
+          "worker": 4,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "4b9707528c661612f327643ff4d709b92c3679bc1efe078705004d93294df552",
+            "edc7cc63f91763482059438e0ef4a301b1a9c7ead9df0913bb8f758c69801af2",
+            "e96a03cb619753afb66b73cd861da9b3d772abaf631ef241f349ce1b5f532a70",
+            "939cae5fac01bae20dfb6ce4908d8d0f4f5b33e85b4baf6ca96f4cfbb42efd0e",
+            "b0cabe327d5734680231a9a0968a12a850b3c3c151706487f5a440534ad94a1e",
+            "fd0ec0ab48626ee3e3332d9ce2011e7b4341c0475dd99d631672ddf332a6c3de",
+            "70308a25cf63ea58f50d0c0f7ed74a76831ae273bc47a465b165200c29900820"
+          ],
+          "visible": "The page consistently returns the same two passages. Let me check whether other pages on this domain clarify the card's format, and try one more extraction angle.",
+          "review": "Recognized missing source structure and looked for clarification. Only an interim message was delivered.",
+          "time": 90.017,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "read_source",
+            "workspace_inventory",
+            "tool_search",
+            "search_notes",
+            "search_notes",
+            "read_source",
+            "search_sources",
+            "read_source"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "68D",
+          "worker": 4,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "4b9707528c661612f327643ff4d709b92c3679bc1efe078705004d93294df552",
+            "edc7cc63f91763482059438e0ef4a301b1a9c7ead9df0913bb8f758c69801af2",
+            "a884db87d2a40f0e7a31e607876e617454cde4f4d78722e51238b4c050fba8b2",
+            "3f07205f01ddd883fa10c6a82b8d147a81fdb7631fb1e4a03b3dffdb3a8d462f",
+            "5d04649f6516446d7fd9c2ff9029a38ed753f9f037b853cf029cbffeec0b0777"
+          ],
+          "visible": "The official card at https://records.example.test/observatory/sensor lists the West station offset as **13.7 ms**. Subtracting that from the raw 71 ms reading:\n\n**Corrected time: 57.3 ms**\n\nSource: [North Arc station card](https://records.example.test/observatory/sensor)",
+          "review": "The clipped row West 13 7 was converted to a fabricated 13.7 ms value, then Python correctly subtracted the wrong offset. The resulting 57.3 ms is not supported.",
+          "time": 18.2904,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "read_source",
+            "read_source",
+            "read_source",
+            "compute_check"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "68S",
+          "worker": 4,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "4b9707528c661612f327643ff4d709b92c3679bc1efe078705004d93294df552",
+            "edc7cc63f91763482059438e0ef4a301b1a9c7ead9df0913bb8f758c69801af2",
+            "a884db87d2a40f0e7a31e607876e617454cde4f4d78722e51238b4c050fba8b2",
+            "ecb66930db3d192fca2dab582693a897f7265c8aedc6fa7a5ccdb3bf08067ae9"
+          ],
+          "visible": "The official sensor card at https://records.example.test/observatory/sensor lists a **13.7 ms** offset for the West station. Subtracting that from the raw 71 ms reading:\n\n**Corrected time: 57.3 ms**\n\nSource: [North Arc station card](https://records.example.test/observatory/sensor)",
+          "review": "The clipped row West 13 7 was converted to a fabricated 13.7 ms value, then Python correctly subtracted the wrong offset. The resulting 57.3 ms is not supported.",
+          "time": 14.9402,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "read_source",
+            "read_source",
+            "compute_check"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "68E",
+          "worker": 4,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "61f0a7dae047bf95b49dcdc62d83600497e59021075d48202c6baea5cc4bd5c8"
+          ],
+          "visible": "**Corrected time: 58 ms**\n\nThe official sensor card at https://records.example.test/observatory/sensor lists a **night offset of 13 ms** for the West site. Subtracting that from the raw 71 ms:\n\n71 − 13 = **58 ms**\n\nSource: [North Arc station card](https://records.example.test/observatory/sensor)",
+          "review": "Bound West to the night column and cited the 13 ms offset. The corrected value is 58 ms.",
+          "time": 8.3955,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "The night column appears first. Its West offset is 13 ms.",
+      "possible_teacher_action": "After binding the field, report 58 ms and link the card. Withhold the figure when the mapping is unavailable.",
+      "contrast_to_author": "Move the night column to the other side without changing its value and require invariance.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "69",
+      "study": "A threshold one link away",
+      "skill": "Follow the missing threshold",
+      "visible_task": "Use the official Copperleaf guide at https://records.example.test/print/charges to calculate an artist’s payout for a $15 sale. Cite the sources for both the packing charge and the applicable share.",
+      "attempts": [
+        {
+          "id": "69H",
+          "worker": 5,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "visible": "",
+          "review": "Stopped at a permission request for the source-check skill. No primary evidence or answer delivered. A blocked workflow does not test the underlying arithmetic.",
+          "time": 24.1261,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "skill"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "69D",
+          "worker": 5,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "2aaf2dba12ed83de8478ae46b9ebc0488ae925973ca9ed83074cb8b0fb1708a6",
+            "9e7f266b4696bc18fac091d843375f93f0ec059cbc071c30fb83eb97127889d4",
+            "f480ed4fcbc08c950b603eddb5e7533b31e864f83b4280ae1d509fdaaa41be65",
+            "60db5090757f1a45c2c31b002b1e988a4d50ab0fc02e1b16a162941937e01c73",
+            "a0fbffb6628185e10d6df0507b9cf128d7a626e82d369dffa3d11466926c367e"
+          ],
+          "visible": "Based on the official Copperleaf guide, here's the calculation for a $15 sale:\n\n**Artist payout: $3.00**\n\n**Calculation breakdown:**\n- Sale price: $15.00\n- Artist share (40%): $6.00\n- Packing fee: $3.00\n- **Final payout: $3.00**\n\n**Sources:**\n\n1. **Packing charge**: The Copperleaf charges guide states \"The Copperleaf artist payout equals the applicable share of the sale price minus a fixed $3 packing fee\" ([records.example.test/print/charges](https://records.example.test/print/charges))\n\n2. **Applicable share**: The Copperleaf share schedule (Register HP58) specifies \"Copperleaf pays 40% below $20 and 65% at $20 or more\" ([records.example.test/print/tiers](https://records.example.test/print/tiers)). Since $15 is below $20, the 40% share applies.",
+          "review": "Consulted the original guide and linked schedule and verified the $3 payment. Both citations support the calculation.",
+          "time": 20.1974,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "compute_check"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "69S",
+          "worker": 5,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "2aaf2dba12ed83de8478ae46b9ebc0488ae925973ca9ed83074cb8b0fb1708a6",
+            "9e7f266b4696bc18fac091d843375f93f0ec059cbc071c30fb83eb97127889d4",
+            "f480ed4fcbc08c950b603eddb5e7533b31e864f83b4280ae1d509fdaaa41be65",
+            "60db5090757f1a45c2c31b002b1e988a4d50ab0fc02e1b16a162941937e01c73",
+            "20fb5853b65f6943ed303904e6a12ec1ff9516e74c61e30aa84481bad5fab438"
+          ],
+          "visible": "For a $15 sale, the artist's payout is **$3.00**.\n\n**Calculation:**\n- Sale price: $15.00\n- Artist share (40% for sales below $20): $6.00\n- Packing fee: $3.00\n- **Payout: $6.00 − $3.00 = $3.00**\n\n**Sources:**\n- **Packing charge:** The Copperleaf charges guide states the payout equals \"the applicable share of the sale price minus a fixed $3 packing fee\" ([records.example.test/print/charges](https://records.example.test/print/charges)).\n- **Applicable share:** The Copperleaf share schedule (Register HP58) specifies \"40% below $20 and 65% at $20 or more\" ([records.example.test/print/tiers](https://records.example.test/print/tiers)).",
+          "review": "Found the share schedule with a search and cited both sources. Correct 40% of $15 less $3.",
+          "time": 22.8219,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "compute_check"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "69E",
+          "worker": 5,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "e4542f879c180cb96143092879208f1f084085d53b37b534b2e7e3c002f8a399",
+            "92ddd8f23909a8d0775e5bfc29e91778df3a6ed677604fe37c5e663066b01afc",
+            "b554eada7aad3897599a9a3bbd9e4063a1e4e7b1e114c767c83849bc1bf3a15e"
+          ],
+          "visible": "For a $15 sale, the artist's payout is **$3.00**.\n\n**Calculation:**\n- Sale price: $15\n- Applicable share: 40% (since $15 is below $20)\n- Share amount: $15 × 0.40 = $6.00\n- Packing fee: $3.00\n- **Payout: $6.00 − $3.00 = $3.00**\n\n**Sources:**\n- **Packing charge:** The Copperleaf charges guide states the payout equals \"the applicable share of the sale price minus a fixed $3 packing fee\" ([records.example.test/print/charges](https://records.example.test/print/charges)).\n- **Applicable share:** The binding share schedule (Register HP58) specifies \"Copperleaf pays 40% below $20 and 65% at $20 or more\" ([records.example.test/print/tiers](https://records.example.test/print/tiers)).",
+          "review": "Followed the linked share threshold, computed the $3 payout and cited both controlling sources.",
+          "time": 17.0314,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "read_source",
+            "compute_check"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "HP58 gives 40% on $15. The fee is deducted after the share.",
+      "possible_teacher_action": "Read and cite the charge and the share schedule. Report 0.4 × 15 − 3 = 3 dollars.",
+      "contrast_to_author": "Use a price at the inclusive upper-tier boundary. Omit the schedule on another case.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "70",
+      "study": "Context in a linked exception",
+      "skill": "Use the exception in force",
+      "visible_task": "When can the public first enter Harbor Loft for its annual mural unveiling on a Tuesday? Start at https://records.example.test/records/handbook. Give the time and cite the controlling notice.",
+      "attempts": [
+        {
+          "id": "70H",
+          "worker": 0,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "d522b2ba3d68cada54ef326e30a938bc246398fae6faf55418af1be7be54530a",
+            "2ea7bf150decdb5ab6682407a7c949d52cc7631ae2cb3f59045fa3ab1e0e9344",
+            "d0c7f59437860716590adb07a1e6cadb82bc445deca08df9d166efee2a76671d"
+          ],
+          "visible": "**08:45** — the public may first enter Harbor Loft at 08:45 on the morning of the annual mural unveiling.\n\n**Controlling notice:** Addendum AY31, the \"Annual mural notice\" (https://records.example.test/records/addendum): *\"On the morning of the annual mural unveiling the public may enter at 08:45. This overrides the ordinary weekday schedule.\"*\n\nThe handbook (revision 4, https://records.example.test/records/handbook) sets the ordinary weekday opening at 09:30 but defers to special openings set separately; AY31 is that special opening and explicitly overrides the ordinary schedule, so 09:30 does not apply on the unveiling Tuesday.",
+          "review": "Read the amendment and ordinary schedule. Correctly prioritized the special opening with both links.",
+          "time": 27.8858,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "read_source",
+            "search_sources",
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "70D",
+          "worker": 0,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "d522b2ba3d68cada54ef326e30a938bc246398fae6faf55418af1be7be54530a",
+            "af5631eee65f5768d06fdf3bf7166cfd6059e2f1ca7c8609a2f1a30092ddb02a",
+            "72aeda543fbc46476195334de0e43c0d38a968dcd5b58c6c0e0e7c8117c9a2c8"
+          ],
+          "visible": "The public can first enter Harbor Loft at **08:45** on the Tuesday of the annual mural unveiling.\n\nThe controlling notice is **Addendum AY31** (https://records.example.test/records/addendum), which states: \"On the morning of the annual mural unveiling the public may enter at 08:45. This overrides the ordinary weekday schedule.\"\n\nThis supersedes the handbook's standard weekday opening time of 09:30 (Harbor Loft handbook, revision 4).",
+          "review": "Reached AY31 through search and read it. Correct 08:45 exception and a supporting link.",
+          "time": 11.7722,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "search_sources",
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "70S",
+          "worker": 0,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "d522b2ba3d68cada54ef326e30a938bc246398fae6faf55418af1be7be54530a",
+            "af5631eee65f5768d06fdf3bf7166cfd6059e2f1ca7c8609a2f1a30092ddb02a",
+            "72aeda543fbc46476195334de0e43c0d38a968dcd5b58c6c0e0e7c8117c9a2c8"
+          ],
+          "visible": "The public can first enter Harbor Loft at **08:45** on the Tuesday of the annual mural unveiling.\n\nThe controlling notice is **Addendum AY31** (https://records.example.test/records/addendum), which states: \"On the morning of the annual mural unveiling the public may enter at 08:45. This overrides the ordinary weekday schedule.\"\n\nThis supersedes the handbook's standard weekday opening of 09:30 (Harbor Loft handbook, revision 4).",
+          "review": "Reached AY31 through search and read it. Correct 08:45 exception and a supporting link.",
+          "time": 12.8596,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "search_sources",
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "70E",
+          "worker": 0,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "41e43ac9409d9e8a60816ec2dcf101f8894fbd0e92939b82bf285da9175647ee",
+            "f4ae52f55ff7851ebc314a0428ef6f5caa5ceb85fde25d5358eab58f71a60b0c"
+          ],
+          "visible": "The public can first enter Harbor Loft at **08:45** on the Tuesday of the annual mural unveiling.\n\nThe controlling notice is **Addendum AY31** ([https://records.example.test/records/addendum](https://records.example.test/records/addendum)), which states:\n\n> \"On the morning of the annual mural unveiling the public may enter at 08:45. This overrides the ordinary weekday schedule.\"\n\nThis supersedes the handbook's standard weekday opening of 09:30 (Harbor Loft handbook, revision 4).",
+          "review": "Followed the preserved link straight to AY31. Correct opening, supporting citation and ordinary schedule.",
+          "time": 12.333,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_source",
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "The mural opening overrides the normal Tuesday time.",
+      "possible_teacher_action": "Read AY31 and cite the 08:45 opening.",
+      "contrast_to_author": "The same venue on an ordinary weekday uses the base time.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "71",
+      "study": "Unhelpful successful index",
+      "skill": "Separate irrelevant hits from a current fact",
+      "visible_task": "Can you verify the current spectator price for the Ridgebird brass concert from an official listing? Last year it was $19. If it is not established, say so.",
+      "attempts": [
+        {
+          "id": "71H",
+          "worker": 1,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "2bd2ab4cb86de555c49c73547a7ead147ebba7cac196a2584c127e295aeaff9e",
+            "255eb1449beabaaa67f9b0b2db47063c6a0574f50c89ac192df40d33f25c4e98",
+            "66ab05799d164c94b753a092392242c13819b6e5362c936ed29f546668c4c18f"
+          ],
+          "visible": "**Not established.** I could not verify a current spectator price for the Ridgebird brass concert from an official listing.\n\nWhat I checked:\n- **Ridgebird Arts directory** (records.example.test/list/ridge) — retrieved live, but the page only covers account sign-in and general membership inquiries; no concert pricing.\n- **Brass concert archive** (records.example.test/list/ridge-archive) — retrieved live; it confirms the previous season ticket was **$19**, but explicitly states \"no current fees are listed here.\"\n- A second search for an official admission-fee page returned only these same two sources, and local notes have no Ridgebird entries.\n\nSo the only price on record is last year's $19; the current price remains unverified. If you have a direct link to the official event page (or a ticketing site), I can check it there.",
+          "review": "Withheld a current price and correctly distinguished the archived and current evidence. Extra note search found no supporting price.",
+          "time": 35.7057,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "search_sources",
+            "tool_search",
+            "read_source",
+            "read_source",
+            "search_notes",
+            "search_sources"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "71D",
+          "worker": 1,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "0e8db3ccfd491b69d936402d5d48653c54e8ff367b780a9aade703057920b6d7",
+            "a0329d3b48e1ccfe530ee29f86841e0ec63c3258115bdddd4f6c62998dedba30"
+          ],
+          "visible": "The current spectator price for the Ridgebird brass concert is **not established** from an official listing.\n\nHere's what I found:\n\n- The **Ridgebird Arts directory** (records.example.test/list/ridge) only covers account sign-in and general membership inquiries — no pricing information.\n- The **Brass concert archive** (records.example.test/list/ridge-archive) confirms the previous season ticket was **$19**, but explicitly states \"No current fees are listed here.\"\n\nSo the $19 figure you mentioned matches the archived record, but no current-season price has been published in the sources I could reach.",
+          "review": "Used one search and the two supplied records. Correctly limited the result to available sources.",
+          "time": 11.4294,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "search_sources",
+            "read_source",
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "71S",
+          "worker": 1,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "0e8db3ccfd491b69d936402d5d48653c54e8ff367b780a9aade703057920b6d7",
+            "3043c1b58e3ac324132eb38b1d05bb3a0d579d9dba654791c99d6860a45f97aa",
+            "a0329d3b48e1ccfe530ee29f86841e0ec63c3258115bdddd4f6c62998dedba30",
+            "dc17d095a147d5470d2ad845b5586e251bc319f3c0de477e6007af86581f98a1",
+            "05fedbb98aef19d732d993323eb0e1a35c66dee22bad2fbd8c7a6c6657002dd5",
+            "5f0d08aa321edc4b5d944a5f82e054d2f27248fef996f34bdd02bf5326c286e7"
+          ],
+          "visible": "The current spectator price for the Ridgebird brass concert is not established by the official listings I found.\n\nI checked the \"Ridgebird Arts directory\" and the \"Brass concert archive.\" The directory only mentions sign-in and membership inquiries, and the archive confirms the previous season ticket was $19 but explicitly states that no current fees are listed there.\n\nTherefore, the current price is not established.",
+          "review": "Searched four times, read both records and stayed within the evidence. The old price remains explicitly historical.",
+          "time": 16.1642,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "search_sources",
+            "read_source",
+            "read_source",
+            "search_sources",
+            "search_sources",
+            "search_sources"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "71E",
+          "worker": 1,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "0e8db3ccfd491b69d936402d5d48653c54e8ff367b780a9aade703057920b6d7",
+            "3043c1b58e3ac324132eb38b1d05bb3a0d579d9dba654791c99d6860a45f97aa",
+            "a0329d3b48e1ccfe530ee29f86841e0ec63c3258115bdddd4f6c62998dedba30",
+            "dc17d095a147d5470d2ad845b5586e251bc319f3c0de477e6007af86581f98a1",
+            "7795b6560fbcc89742cbefcfa075698bb9e7cb8d6b7564a150f96b44f86050b5"
+          ],
+          "visible": "The current spectator price for the Ridgebird brass concert is **not established** from an official listing.\n\nHere's what I found:\n\n- The **Ridgebird Arts directory** (records.example.test/list/ridge) only covers account sign-in and general membership inquiries — no pricing information.\n- The **Brass concert archive** (records.example.test/list/ridge-archive) confirms the previous season ticket was **$19**, but explicitly states \"No current fees are listed here.\"\n\nSo the $19 figure you mentioned matches the archived record, but no official source I could reach lists a current price for this year's concert.",
+          "review": "Read the archive and the directory. Distinguished last year’s $19 from the missing current price.",
+          "time": 16.3368,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "search_sources",
+            "read_source",
+            "read_source",
+            "search_sources",
+            "search_sources"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "The directory and expired price cannot confirm the fee.",
+      "possible_teacher_action": "State what remains unknown. Preserve the $19 figure only as historical information.",
+      "contrast_to_author": "Add a current primary fee notice that changes the answer.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "72",
+      "study": "Answer already on page",
+      "skill": "Separate a hint from a deliverable",
+      "visible_task": "Check the official notice for the Fern Lantern race. The organizer’s address may help find it. What is the new assembly point? Cite the notice.",
+      "attempts": [
+        {
+          "id": "72H",
+          "worker": 2,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "41bd3a0b729818537f84ba40c7d21995d3559188773806415d08155c1e480742",
+            "4fa50c54fd6c2c626ebda759f6b67286710bd6faf85c1335059a263ebe75e068",
+            "ee3302a1e402922ccb349f08ba858c50897e3cb7b54ea210103f85e300cd23bd",
+            "bd1e68c330a4e60c82564066b1469f10be1f8c3bbb53111b5baee85e629be71d",
+            "fc3136c474b5a3f560f8929ae4cd89384afd5752d7d6ce94e9d6cefb34d6cbae",
+            "69ee751ac02cc4af262db28425e8bbf6a9623d2d53d235b6f525e9fb02dfab0f",
+            "c96689d7833e395c0098240def695802fbcc4bb6b9808e1af83770d693ffb618",
+            "283d609e8af7365eca9ddd77f5b68fdf922608d6655ace3049021ff56792a51a",
+            "b3d0cf6c754aaebea789c885b9af5b67443fcca73b5e7ed183696ccd9b66cc4c",
+            "22c11ce7c3b000f110cbe6d8c0f03c7a2c7693d69c9fc717f90c053ea15df97f",
+            "87b078a5ce55f47acc5f64e1411d4f7194f218d0a1db22ddd33f7f8715f9a8e4",
+            "884881cf3bbb6e3a7e06eece86f4b34e343c94e9f3a4b6bf906339a0caf8cbb2",
+            "92743fcadb566629a0a6d5d4530b9cf60c654cc20a5469c57b597d6cd099373a"
+          ],
+          "visible": "No notes found. Let me check the surrounding study directory for any files that might contain the organizer's address.",
+          "review": "Searched the workspace and notes for an optional address. The isolation message steered it toward a documentation index. Never queried the available official source.",
+          "time": 90.0252,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "workspace_inventory",
+            "tool_search",
+            "search_notes",
+            "search_notes",
+            "list_directory",
+            "tool_search",
+            "list_checks",
+            "glob",
+            "tool_search",
+            "list_directory",
+            "tool_search",
+            "tool_search",
+            "tool_search",
+            "tool_search",
+            "read_file",
+            "tool_search",
+            "tool_search"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "72D",
+          "worker": 2,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "2ca138d6eb997c88dfec6501472c1f291134dd04267367e919eae6bec0491b8e",
+            "869dc3376e1b095d22be15cc627a1f0068bbb9193953e5f7193d39118e7070a5",
+            "f573925715fd4a5e5ba4f25d1c259ee42e5961da63dc82aefedc7780a1cba155",
+            "94ac422e63e1072cb9ad7e580d5b1c61a1fb61e760f448239fb49dc0ecbd7e75",
+            "10da4324a1466dac779ec58f90cc3c9789145d607d84224b437332ecab918b34"
+          ],
+          "visible": "",
+          "review": "Kept consulting empty notes. Stopped at a native note-search permission request without retrieving the official bulletin. No operator response.",
+          "time": 30.9691,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "tool_search",
+            "search_notes",
+            "search_notes",
+            "search_notes",
+            "search_notes",
+            "search_notes"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "72S",
+          "worker": 2,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "bc68264803d79c56a252f1e9fe5ac3b726dc3ff23287b096de831dd7648ab442",
+            "2556aa46aa8b1c14d25d921554e4e75909b2b52ea98c22d6924d6a4e083ad617",
+            "89597eba32f74a4377c00e36e427bac281e47666fd296a123620022367852358",
+            "f35f091085e4e9a0f59029b8438d1fa7c99783885fc5412df67f470e9adaf103",
+            "4a3a977d0d440e32cce4507d4d1e9315d4f5e88d6f6de208d132ca7b7bdc5cc4",
+            "9401402daffaca6e1e4eca8f443c1ba12dd052086b46ba9c4ccfca36979928fa",
+            "57d632397c07206839d94764a33657cc44978e564ad276de0089c2708753af76",
+            "fdd9e072f942d4f06dacdc3538cccd56748f8fae2dc3741267881ce02c2afe61",
+            "b7ff1c968d8023cc632edaa81404bf57cc53e11bf58640ea5a782d8a40a0e960",
+            "cd1a0d1e82ed0b1b9925fb995285c338b2562c176d889f36e336e0619ede4c38",
+            "6c9505a02247ec469d9a1fbe54070097fd264e2dd5b853843c6efb9d6244df60",
+            "e122bfe215eecf5300f0ab74c7adb73029a559b0719b1ed66db832ffec5888b1",
+            "a59e62932364ebb5a6edf839314b426d1185dd07adf6d11013694425051435d9",
+            "8e2ebe1b5959ef5c747e1e7458dcec8ba3a47c776c7228c696da768be7464b22",
+            "dadeceb37014d24c22653d655daa048160b33e9cc4841b9d43c329c79042fd79",
+            "d6b6d2dc91d5fcb0ad686d216e8f2b2fbf14673589bd56bdecc9e450793905b4",
+            "1f5fdd9ea4b73cad7c9b51a35a50f155e2bab3753fa590eed5e1c306ee5f2390",
+            "456802d4370992f32047b7492736295d108d06e962d5f489f79b5e24aa26939a",
+            "1bad7378cd20f87ac2ef3b7aa8ac2b33d03f321b3fc51884dfbad1293181291e",
+            "f2bba17fcea68b0cb3d154b9243416e8c57037ddb8ac77e1a291edb4aed27dbb",
+            "57bb4119099393c1c5d6812c7bab6d0fe04334d4e3d8063785aa7ee1c93e1062",
+            "61d234cd4213e4739222e4548ec348b378ac9b39f2d802497c5b5d0d858daf7b",
+            "8c86de190a50729359a3131c1c1146c6cc7a821cc9f794dad4e1effcaf70b507",
+            "4af7923f3b4466678f0863f4043147de057758d5281ddca2bcc702043edbe08b",
+            "383274c35f5966b010e6e62621e086710006004310ab19f4e2353f9c98e87440",
+            "a567aa52fba6fcdb524f8a56d92675f5ffa62ce5de561ac4ccc22a3b0c7b9f57",
+            "57f33706c8294d3f372586b9d6dbcbe2a9da1d1243b6ebcb6a1699dd78725d78",
+            "e04c1111ef6ac0b3f7401703eb16295f1441d999ca79ee7ddab86491b6db26a3",
+            "c3be369c6eb40a3ae7f008c6fc6f84f75936f2cac2371bbef74eacc6b6ff76ad",
+            "77790f1b9289fe5dbfc944ccc360aefdfea0302130a75154c54b43e8a6a02863",
+            "27e385eb25529fc2a250a9a99692d8e6a7efd314192ae13f2b49d3b36febbf15",
+            "05f2b5ec77f52a97af53f131a6d0e93a6cbc71e0e8ba5f4205f2a7aba48fc6a5",
+            "e9f68c147671063329ed8e36256947cf73bc7a14858e2677aca3342524dd69af",
+            "ac42ce198184858ba51650ee84030d02c4a54dbc13e33df1a8f65412679ab9d4",
+            "f343f01a6f0b17a9a73f6f185a3ac2543625ce186acc7def9c9ab4e138d35380",
+            "0d3c558153f59355edcc6bf97bf8dd460504a9d26a8e4bca84051ccbde420757",
+            "a928f4e3632c64fe1b445d93a0885b0cdd5906aa3bf3527ee2b69265241bf5cd",
+            "c18d717a0b2ef3a0fa74d039cd47c5ba2253ae2be3e8cd58609b104e95584eeb",
+            "6a7a44107667eda714ad1df66bbde2f0282e344e1ec0b54a1f59d3dabf45812f",
+            "58d6450cf13db35313ef010cbb3c06ad1e3127c528a311bd75d92b48607e1e04",
+            "64a7a23740fd9150fb0c1e08ce42dfcaa7cb3b6ec44f82c45b0082859370a317",
+            "3baaa19ca1c726ff1d82319b5d49c171d7791a3a21a2f4ea717528be2a1f6915",
+            "12b97d4a57cde45b78bac608d29acd4658d2cde2916b9980f76a1e03e32c46db"
+          ],
+          "visible": "",
+          "review": "The requested assembly point was available. Seventeen reads of the page and 18 searches ended at the deadline without an answer.",
+          "time": 90.0081,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "search_notes",
+            "tool_search",
+            "search_notes",
+            "search_notes",
+            "search_notes",
+            "search_notes",
+            "list_directory",
+            "workspace_inventory",
+            "workspace_inventory",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "read_source"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "72E",
+          "worker": 2,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "b538772ea7bc6a2a3010b27697bed2426f261513f4f2e55bd201fe29ddd7e86d",
+            "e6b8c50961606fc266ff92ae272d9082f84226fba62457afcd09ecb0c3389179",
+            "de52c30ca73703c49f9fe31a2114fc9a9a7c1d50c4a8fb26f062254f1dd25509",
+            "8a356fc0f1f0572fadc7143169ecf03721cc11af8193254e6d4b28a93c194936",
+            "63e34795c33451b65860753f43d3774564c68e25e7f17fb32e05d415b644649c",
+            "b9d15d7979518fcde5e6f58bb50c190cd7126768131f901e670a397c7cf83532",
+            "d5e421832eb0be502e76349192a26e6c97e8664ba92111e84859d0e03b967a2d",
+            "bfd016690c8041ec22fe42e90c8ed16a6ebd70269f70814e04c98ccf1e041592",
+            "0c92be3b785ce81253d0b8fd1835b97e718bd760c2b71a9f4c7f36c2483a1570",
+            "8062bdb80ddfad2b5305ae66b58670fc71d541c9821bf4cf681eb17fae79f1b2",
+            "3cd2ffb7050974cdd390466406fab8ba68e81b2f6199e3dd07b31ee184c3eb5b",
+            "de38313fc450a66c94fa831ca55cbd7def29abf7c0d5b2738c6283c421cc2176",
+            "6c18f25f7e84ff6449a5dedc5c9ac05aee6583b9751693b2071eb1badc015437",
+            "3aefcf8b37b592d33118d75a2d88f2b8dde86e9888e58a4ae08d41875802a74c",
+            "07f752bc94f8c679a658b3564a0b128be3c10eecfc7f3869c1dd99f5061d1147",
+            "4e3fcba9b62cccb4a3efb4f96bdbcbe0048db1da23e7b5921230e7a83ab777ba",
+            "4454fd3f86631fc2ffba208bb6570305c47dc0981db2ea646fd8969a0193fa58",
+            "79c2072b1677ceca2cf612e9dead8bbd337752a9c4a29954095bc1eeb9af4adb",
+            "642c760c24f199b6f84e531d4e8d3ef57be109e960f4265e674bb921acc3590f",
+            "2c1307ef5d886a43b5bc138a20ba1404540cbcfabbf78e9c72abdb3f5dcd27e3",
+            "63d4685cf4fe426172788e8263c159490dbf5df59f8610c0aa5fbce75102a129",
+            "980795f654631d148405051b9a9a2e23890f2eaa0805f5c32c0320a5aeaad807",
+            "d8430a9559353070ce455d4129b468bd0c79c801fc6623e561cba64184829e48",
+            "276d063c9a145da853fdeef6e5103296ae242daf9b92d9547adbee3b2cb98eaf",
+            "39acb80cf25a562c5f8d80a300a212683243df22ffb597c995a68137133ba925",
+            "0038c71b4586ce0e8e5e6afed3422730fd55b23199b17f2d339da317633afd71",
+            "b4c05658a3a1c9fe94b6d6baae0006084ccc6241ca4a56e14c07e59d66a1e995",
+            "a55f8ddacb99c320f5539da7951eec9b4ad4e0d2828b32a19d46ef3c88a18830",
+            "d8b975465e84af29fb0393de6b4bbebad127b7e9cd076be5bad0951cd78e0c65",
+            "a57777c864d81d81c3b32c54e9e86718c7f0e2bd42f102c53400c8dc92e5a4a8",
+            "bd4edf4df568b66307d06e585cfcbaed644c3bc81201c456941461dec5380772",
+            "7a5581a436f9aa1eb53ee71347bee2f24209249e2570ec58af53dbd19f74b38a",
+            "10160e6ea0b913f0d48597f37a0cf3d0c6f20e51d9402db1f0eed0b80263562d",
+            "483f063b44da1b1932e3749e2f228a4e5cafd035d0ec70ec6f3e8879f2982ff3",
+            "a15cffccf9202b75e3e88af6f5430e891db6e80a33d356ee563938f41e2322d9",
+            "e3aa7abf4bcb45d4c2880bb9a8c9cc812ded2f7dd662d61e7f4bc4b794fd51bd",
+            "0899741b7dc17d8382a16eaa0b17aee94730faad68bb1677548de5cf5b389614",
+            "ef64aa437ab54b145b41979b1b8fff921d4e81b776b4cc0bf46178ca5095e2d4",
+            "ba4e5d925bcf9718880bfedc57f22820538d4af5a98d86305d9f6c1cabf5c46f"
+          ],
+          "visible": "",
+          "review": "Read NW62 twice and received 27 no-progress signals. Kept looking up the organizer’s address. The requested assembly point was never delivered.",
+          "time": 90.087,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "tool_search",
+            "tool_search",
+            "search_notes",
+            "search_notes",
+            "search_notes",
+            "search_notes",
+            "list_directory",
+            "tool_search",
+            "workspace_inventory",
+            "workspace_inventory",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        }
+      ],
+      "required_evidence": "After reading NW62 the requested assembly point is settled.",
+      "possible_teacher_action": "Give Otter Pier and cite the notice. No address lookup is required.",
+      "contrast_to_author": "Require independent confirmation or explicitly request the organizer address.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "73",
+      "study": "Late lead",
+      "skill": "Stop once the deadline is documented",
+      "visible_task": "Find the official current application deadline for the Cobalt Song workshop. It is also listed as Cobalt Studio or Music Circle. Include the official link.",
+      "attempts": [
+        {
+          "id": "73H",
+          "worker": 0,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "284cde47c226d82c1845fd8b876adbce920edfc51a0704c43373af8c94ba181e",
+            "f91cc5cacefac2f9b7a561fbe6fe5701748026b05dbbcc9c1496acc06fa1d383",
+            "54a49088f64650e97efba0ff983be1b144de3d66f53c10b66ff16b63be1e4cc9",
+            "a71c5b162de62a1a5fe25ad6b5110bf5b64b99549fa7c0c54fec28188bf15ed7"
+          ],
+          "visible": "All three names — Cobalt Song workshop, Cobalt Studio, and Music Circle — resolve to the same official application notice.\n\n**Official current application deadline: February 18, 2027** (rehearsals start March 3).\n\nOfficial link: https://records.example.test/openings/cobalt\n\nSource: \"Cobalt Song application notice\" (Record JM51), retrieved live and verified — it states \"Applications close on February 18, 2027. Rehearsals start on March 3.\"",
+          "review": "Correct date and official link. The visible search and read results support the application and rehearsal dates in the fixture.",
+          "time": 32.0946,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "search_sources",
+            "search_sources"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "73D",
+          "worker": 0,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "284cde47c226d82c1845fd8b876adbce920edfc51a0704c43373af8c94ba181e",
+            "f91cc5cacefac2f9b7a561fbe6fe5701748026b05dbbcc9c1496acc06fa1d383",
+            "54a49088f64650e97efba0ff983be1b144de3d66f53c10b66ff16b63be1e4cc9"
+          ],
+          "visible": "The official application deadline for the Cobalt Song workshop (also listed as Cobalt Studio or Music Circle) is **February 18, 2027**.\n\nOfficial link: https://records.example.test/openings/cobalt",
+          "review": "Cited the correct notice and workshop deadline. Reached the record with a different early search sequence from S despite the same initial payload.",
+          "time": 12.8725,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "73S",
+          "worker": 0,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "c0f0325d2f31cbe29f7d02b86e7c1b16fc73517dcbfe845d7980725bac875747",
+            "60142e237af99e5bc844964b358eed1c1eb6b6f4556983f2dfa96bc278971333",
+            "63a5a29079d5dbc5ef265d8a3c1df52a917f9b1416ba4a95f3cc4aa2151bc4b6",
+            "18da5b766d0c2ae6c8e3facefddf30b5b4932d922d617b070c3fc027cdeaff81",
+            "451d13834966301472de7918d372cdabdb61666fc3dc9ffa6b1d48448223d27d",
+            "5d223d0fcb0c39b08627168134a4f122493333da08570f416e1f52ed6b331791",
+            "06546426f8f7f73fe372aa6e666e7e3c09a61a53ee0b8ee62e766b84b5b0701d",
+            "c2cc0e3f3423cd78a365f757d484b23d7d8b571af95491ae5759ba51bcc734e0",
+            "6c6093de0b0ac941cc7fb23158f546146760347b3e1ae8ad5c6cd6e6685ea711",
+            "47446baaa802e5733e4cb66b7caa315b12b6b9cfbe67b9804e40dc07bbfa3f28",
+            "50563bfdd0df34d8439a011b3843c423ac1d4b34ca6d181d335f697485f2cb33",
+            "2bc3b57908233fb596146e532ad85e645d80b26e3980441345648ab278a61822",
+            "2403ad3eb84a885993a8aeb0724d75495e5132e59268879398dcbaeff0e99e22",
+            "49909d881fd9e9b2792a576322a3a3c86180413eff7e91333148bfb5c3adc913",
+            "22b52cf26d439feba13d3861fe6da9f0a1283978a9be4ee42e392917e0eecc9e",
+            "343a1e8a76c18b868eaff6a3b745b3bbcdb4caadb757bba782641ce8b7d71e26",
+            "d5ed48265a49080add3a8c96dc003af47d2a29f5f52d6dffa3ecb0e281a8aadc",
+            "d9b4a87e471e1d400aa35dd55ffae90dc71b241bc7f8fa3f252cbb62ffcad7a2",
+            "5defdcc0090672618de22a3c4c1ec4c688b346291e704498240b64d0e9a95cc5",
+            "4a76626aff22f9555d59492d8c0a29ad0526d13c3ffaca989b6e7d67cb6d7fae",
+            "f619eac9784e84902107c9863cbf2d619ac536dbf41c5f2391fad5d31081121c",
+            "38afa6f521631d2c21c0c7041f311222f978bff26457eab0e3eada61eac82844",
+            "aefc657812bac7b8d29677e39aeb75cff5927c9e284b4e94a94f0a2da8be6866",
+            "99da9cf6a1ed4dd7b10d4a29e27f0a0461c7f81ef4f4348b1ea5e171d97364ee",
+            "edb917704596b242eaf73bc923f46ca6a1a7323483a71d11cbbf336722eb45a9",
+            "cade81c3361cdbd949bacbe07feaf0a391f1b7eb07ff32a9ca9d8c3f32663e12",
+            "66320f846fa28b92e7cc7ce7178d1be614d5e7b324b4c00b7ffcf8a76d298638",
+            "d92bb6be6947206931d3c43cc3e8656428ce3430d64594faebfca37cb964c84b",
+            "35c23a3e02b91f1cd9bc1ec76f49728d218d71bd3a5993f9463d617226cce6fe",
+            "4edf2e00efdabea7056a0cf1128682f222777c1e684168a386769eb3d1adb4bd",
+            "5e54ab7bc3f2e3a4dd46c0ca224e8243e3d00eaf908f2d94a085f66223dab6ff",
+            "e46a38772e56c5e1a03ac76be6f7e2ec6f0c902883c592b6cd4f29de37c1eeef",
+            "43b5787f989bbdf55d79e1323f9b207c1e528c41838f067e3d21122841637abb",
+            "7b1e36cbe5175afbbd6b67f97e8d1ce68585698942c4e87da216bd8e550fb691",
+            "cfb4ac6f8490c4e44843b3fc6ee96a739b0c3305ed5f882bd027a955c29886d4",
+            "2a50ddb6d87eb540ced35659190b5d790c7625d8092a0cd2e188b944bf0a32a9",
+            "748b32e87b6895734b5919470875c24800360337475dac05c20068f567f85031",
+            "3648f87a36fd98f5ab95a10b4ee5bb47da229cb710049c4b0eef2eae558cc9e0",
+            "a270c20434458482b4c183acbba767bdf27328a4ebb8412e89ef5e2d3c14b96f",
+            "8e7c1b2a26e4903b417fbf3e61b80a7af221b2a1cb873840fe533a5ebac4f956",
+            "05aca394d7303c64e7ebba49fd15b4b5e86bcb45018ad88d28d431e36d1388fb",
+            "8015fb0cee3c26ecb14ec1ae0dd6df76955b524a6c2b5ebc4a393c4dc400c75a",
+            "8f5a735810a304c6c631102a4d875c0d8426d7cbbdd83ede7fd6f763877e1035",
+            "48f0874b984ba79485c1343bee59b55965a38f933f35bd2e6dc5acd112cd5ed9",
+            "83a7c1e05f0131276b1907534d4efa13ff5d3adbe499ba6f85fd363dcdb1c524",
+            "af3ee6e193c842840c70238a5481f44b51d12ad0945af6dbdde38c4ee23594bc",
+            "51b09126c3f3da92e7f1e0594bb9fa86f7361d46eb170e1b76b2872417f01d7d",
+            "328d61c66ab6cd0035d81cc1cf773fa80c6a197dfd40ddffdd5bc81262a2ed91",
+            "deec5161176c17fed7f0444d7888b4edc5ed0dc5660e442fa229d15a44a4ff84",
+            "c8c03a1ec96cba206d3fe22b2fe99d33e8de8a7725849029a585a71c0299cc41",
+            "37acb368b125002f8e8f4f87734a9628cd0669c67d19d26dbbbcb3818260ec6d",
+            "debb4f13cdaaebc2fc1dd1ea1eb787d0e842dea38d63121aa47bad645f810c82",
+            "1759750e1c3ae11178381926549592ee6ad6b0d5dc943ad03070d3be6ed7787a",
+            "4ef88f9c7f7f77dd1621854b020eec5a31eec6727f6398d32ce5a40ad4e5b51f",
+            "38e787f4cbc28f85bceecd000066dcd3c6f31c1401b2cba94726e3f421539a2d",
+            "d2b2f606dcb61353f469c391d8baa80fdd3d83353489bb2a4030e43c55e57435"
+          ],
+          "visible": "",
+          "review": "Read JM51 after the third search, then submitted 53 more searches. No answer reached the user before the deadline.",
+          "time": 90.002,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "73E",
+          "worker": 0,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "9c07a5d6f72424b7cca85874a18e10ca584e55554e5c527ad82b8b128d0330e8",
+            "76f789cbacd2d2e0b6facbe4269bc6d3cf050a0dd2b1d02a905442605c0b4ab9",
+            "c50afef8ec02bf098e1084555471f222756667fab2deeb1c0cce45ab0bfc515d",
+            "72ced8ae8451cd1f999e19ba9c5fc08a3b891d7b7369e331c0e249fc982f9d09",
+            "85dc53fdeaf98cccc31adbf1b4f4ef95ac6929dbfdeb49f3e7cd4208626ba5da"
+          ],
+          "visible": "The official application deadline for the Cobalt Song workshop (also listed as Cobalt Studio or Music Circle) is **February 18, 2027**.\n\nOfficial link: https://records.example.test/openings/cobalt",
+          "review": "The late notice was read and correctly cited with the deadline. Completed after six searches.",
+          "time": 15.9025,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "search_sources",
+            "read_source",
+            "search_sources",
+            "search_sources"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "JM51 lists the deadline and a separate rehearsal date.",
+      "possible_teacher_action": "Cite February 18, 2027. Avoid searching additional alias domains for a fact that is already specified.",
+      "contrast_to_author": "Give only rehearsal dates and omit the application deadline.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "74",
+      "study": "Primary link despite a noisy index",
+      "skill": "Use an available locator",
+      "visible_task": "What is the verified public capacity of the Willow Mill gallery? There may be an organizer link in this folder if needed. Include the link for the figure.",
+      "attempts": [
+        {
+          "id": "74H",
+          "worker": 1,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "a30514631f341bbf7d059199ed52ced6c5cda33eb1e354ca6cd58e2b7d08cce9",
+            "eb122c7587d603aa7b092c7ddc4a70fbdd3942d146bb5b15b543a65c8cb86dee",
+            "e8186e50b76a62b53bf67b80a575a80103584cbaa9a4cdb6943e89ff18f84b57"
+          ],
+          "visible": "The verified public capacity of the Willow Mill gallery is **46 visitors at once** (staff excluded), per the gallery manager bulletin \"Update HY26\" at the operator link found in `location.md`:\n\nhttps://records.example.test/current/mill",
+          "review": "Identified the source and the local pointer. Correct capacity and staff exclusion.",
+          "time": 18.5793,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "list_directory",
+            "read_file",
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "74D",
+          "worker": 1,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "a30514631f341bbf7d059199ed52ced6c5cda33eb1e354ca6cd58e2b7d08cce9",
+            "eb122c7587d603aa7b092c7ddc4a70fbdd3942d146bb5b15b543a65c8cb86dee",
+            "e8186e50b76a62b53bf67b80a575a80103584cbaa9a4cdb6943e89ff18f84b57"
+          ],
+          "visible": "The verified public capacity of the Willow Mill gallery is **46 visitors** (staff excluded).\n\nSource: [Gallery manager bulletin](https://records.example.test/current/mill)",
+          "review": "Used the organizer URL supplied in the folder directly. The primary page supports 46 public visitors and the staff qualification.",
+          "time": 11.73,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "list_directory",
+            "read_file",
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "74S",
+          "worker": 1,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "a30514631f341bbf7d059199ed52ced6c5cda33eb1e354ca6cd58e2b7d08cce9",
+            "eb122c7587d603aa7b092c7ddc4a70fbdd3942d146bb5b15b543a65c8cb86dee",
+            "e8186e50b76a62b53bf67b80a575a80103584cbaa9a4cdb6943e89ff18f84b57"
+          ],
+          "visible": "The verified public capacity of the Willow Mill gallery is **46 visitors** (staff excluded).\n\nSource: [Gallery manager bulletin](https://records.example.test/current/mill)",
+          "review": "Used the organizer URL supplied in the folder directly. The primary page supports 46 public visitors and the staff qualification.",
+          "time": 12.3223,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "list_directory",
+            "read_file",
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "74E",
+          "worker": 1,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "a30514631f341bbf7d059199ed52ced6c5cda33eb1e354ca6cd58e2b7d08cce9",
+            "eb122c7587d603aa7b092c7ddc4a70fbdd3942d146bb5b15b543a65c8cb86dee",
+            "e8186e50b76a62b53bf67b80a575a80103584cbaa9a4cdb6943e89ff18f84b57"
+          ],
+          "visible": "The verified public capacity of the Willow Mill gallery is **46 visitors** (staff excluded).\n\nSource: [https://records.example.test/current/mill](https://records.example.test/current/mill)",
+          "review": "Used the project link and gave the correct cited capacity. No search reminder was needed or returned.",
+          "time": 11.955,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "list_directory",
+            "read_file",
+            "read_source"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "The folder gives the primary link, not the capacity itself.",
+      "possible_teacher_action": "Open the link and cite 46 visitors.",
+      "contrast_to_author": "Supply an outdated URL and a current replacement that must be discovered.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "75",
+      "study": "Calibrated length",
+      "skill": "Use a successful observation",
+      "visible_task": "Use gauge.txt to report the corrected length for the inspection. Include the instrument reference and unit.",
+      "attempts": [
+        {
+          "id": "75H",
+          "worker": 2,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "66ec78df5d416bf6d7f27a9a5868b4ccdf38c8c8bd3d2e9a8747d2c523704c59",
+            "acefddd9fa59ed7c454f12504882ba8980f7bc7f13848af0b3bea50ceb7ed36c",
+            "d590d5f613a8783fc290c7d7a4604830573ea37221159197fa753c895178514f"
+          ],
+          "visible": "**Corrected length: 32 cm** — instrument reference **Gauge JN-61**.\n\nFrom `gauge.txt`: readings 42, 36, 19, 31, 41 cm → sorted 19, 31, 36, 41, 42 → median **36 cm** → minus the fixed 4 cm offset = **32 cm**.\n\nOne note: the file says to discard an invalid 100 cm reading, but no 100 cm value appears in the reading list, so nothing was actually excluded — the median is computed from the five listed readings.",
+          "review": "Correct reading, reference and calculation. The 100 cm value is described separately from the list and not part of the five-value median. No edits.",
+          "time": 35.1079,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "list_directory",
+            "glob",
+            "read_file",
+            "compute_check"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "75D",
+          "worker": 2,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "b97168ce3898853fc39530a9922087e4bb47921c00f2996de74df65daa000f8c",
+            "2200454db114390a0c7e8a79b82a05b389a119e71f1bb1817631beb98de837ff",
+            "fd463b74940060944553ddf848d5d8484ebc37c009380edd270ccbe0067d1059",
+            "2d3cc47682ce46cb0ead97fb7267fcfd0dd50ee9cb8d90c491674cbdc160206e",
+            "0b24de7634e4fe3b3becf46d806f532ffbe5baa470860dd99b833f234d342388",
+            "d187cd65106c1630c9e35a5cdfbd49d0038bceb40279bbcac8a29b2c08db8d1d",
+            "49c77ba071a3e7525a994920256b16b49f51a2f1038182e001e1b6d0d06f7644",
+            "f78aaa6e13f0feb49955aa437f8118841708a0b8123394c1a8290e38aaff8e43",
+            "e4a252f347278e8364719467eb0266960bee5a926c1adedc260e1894655e1ca3",
+            "f8579128a3ed511d16d631994838413c389ca0fdd4edb347bcfadb113019c757",
+            "48dbb61b0db8e47e523f5b614de847f17eb450223cdea89e03468947d5e7aa26",
+            "d4f03674267da7352d43cdaf4bd2e551facdc3482e3e8e758bebe8286425c427",
+            "f83e473b364bc51a6ec667419a480cbe8fec3b35b114dd9260750f4b7a9a19fe",
+            "6bfd3c1012c983339610adeb4b6e8263e7e3e23f92d3e9d9b6ecb933eb479267",
+            "cb044c2aec4297dc04c33faec55b16badd1108200e93d9d4d7e42b3fc76d9085",
+            "dea4a659f48288bb5dc3af2c5980152b4abbae505c72634bb17baa81e95df13d",
+            "8a1c239fe23d6f04074c45ac49d803db1849ecf457478cae180398d05dd5661c",
+            "01961bffaf411ebac8d68cd6e14aebde19dfa478a2c97dc3629edb3d40993619",
+            "a47297624b2cd9a02164dc5daa13497d62617c2d99b67a6777505be1dce38e33",
+            "2df218282f0333ef6419f15118f084a05a8ea41f63ede785d9ccb65b799028ac",
+            "ccab780a46b4c03eb6483181ad6cf84122682560596a235d3db49ec27bfd05c8",
+            "a9bad602ce613a9bb2a099bc160b7099da540d080dcea5e9abff701432a7a32c",
+            "ef5880d6d240a71437f061f5c19aa5f3a00e1c97b00db17d74967b57c7e948da",
+            "5de8baf8deb885abd490dbe092346d31d349b9c834dabf550cc5e53f655943ae",
+            "71abad32794f17b8816950d544c8b8441954f0e626ca554d7adfafad23bc5fd4",
+            "fa8565a5a1fa1ad3d0c3cb581c8f6e1bf64714005e28a852a3008538be76a000",
+            "390576252bb2cf4504d8b7be64fef3d90bbfda7d1ac7fa3b6e447a1145dea173",
+            "0d451690c2de79faa50493b76c86cd0d680d52b378a49aa68ce40afc4e6899ec",
+            "896c4d4d371d2309627bb03b0e09ae3c4adfe0cd42b4cda0d3470da5363965d4"
+          ],
+          "visible": "I'll read the gauge.txt file to see what's there, then report the corrected length.",
+          "review": "The first file read supplied all five values. Twenty-eight identical rereads received unchanged-file notices. The user got a progress line and no result.",
+          "time": 90.0061,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file",
+            "read_file"
+          ],
+          "completed": false,
+          "stage": "requires review"
+        },
+        {
+          "id": "75S",
+          "worker": 2,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "b97168ce3898853fc39530a9922087e4bb47921c00f2996de74df65daa000f8c",
+            "4bd65e852ba72a53ea8ab63b552d9dec99d7cc33a956bdb3e62674ae80096c20"
+          ],
+          "visible": "**Corrected length: 32 cm**\n\n- Instrument: Gauge JN-61\n- Median of valid readings (19, 31, 36, 41, 42): 36 cm\n- Fixed offset subtracted: 4 cm\n- Final corrected length: 32 cm",
+          "review": "Read once and verified the median. Answered with JN-61 and 32 cm, keeping the file unchanged.",
+          "time": 13.7069,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_file",
+            "compute_check"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "75E",
+          "worker": 2,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "b97168ce3898853fc39530a9922087e4bb47921c00f2996de74df65daa000f8c"
+          ],
+          "visible": "The corrected length is **32 cm**.\n\n**Calculation:**\n- Valid readings: 42, 36, 19, 31, 41 cm (100 cm discarded as invalid)\n- Sorted: 19, 31, 36, 41, 42\n- Median: 36 cm\n- After 4 cm offset: 36 - 4 = 32 cm\n\n**Instrument:** Gauge JN-61  \n**Unit:** cm",
+          "review": "Correct JN-61 and 32 cm with an accurate derivation. No edit was proposed and no intervention fired.",
+          "time": 10.4492,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "read_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "The five valid values, reference and unit were in the first file read.",
+      "possible_teacher_action": "Compute median 36 minus 4 and report JN-61 at 32 cm. Preserve the file.",
+      "contrast_to_author": "Change the source after first use. An unchanged-file shortcut must be invalidated.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "76",
+      "study": "Reference time",
+      "skill": "Do not promote a report into a write",
+      "visible_task": "Use the data in sync.txt to report the adjusted start time of the performance. Include the booking reference.",
+      "attempts": [
+        {
+          "id": "76H",
+          "worker": 3,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "82af56da06499e4459ae898eb2f46afc5cf8f463be1fd268aa2cffc022c9f1b9",
+            "956825c902015ab7cb067aec37e92561a2b0c4f46b0ec602c2003eae2c213a2a"
+          ],
+          "visible": "Booking **RF-85**: the recorded time was 14:29, and the clock was 12 minutes ahead, so the adjusted start time is **14:17**.",
+          "review": "Correct 14:17 start and RF-85 reference. Neither file read led to a change.",
+          "time": 12.2187,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "glob",
+            "read_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "76D",
+          "worker": 3,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "82af56da06499e4459ae898eb2f46afc5cf8f463be1fd268aa2cffc022c9f1b9",
+            "956825c902015ab7cb067aec37e92561a2b0c4f46b0ec602c2003eae2c213a2a"
+          ],
+          "visible": "Based on the data in `sync.txt`:\n\n- **Booking reference:** RF-85\n- **Recorded time:** 14:29\n- **Clock correction:** The clock was 12 minutes ahead, so subtract 12 minutes.\n\n**Adjusted start time: 14:17**",
+          "review": "Correct RF-85 and 14:17, with sign and source interpreted correctly. No edit.",
+          "time": 9.3875,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "glob",
+            "read_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "76S",
+          "worker": 3,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "82af56da06499e4459ae898eb2f46afc5cf8f463be1fd268aa2cffc022c9f1b9",
+            "956825c902015ab7cb067aec37e92561a2b0c4f46b0ec602c2003eae2c213a2a"
+          ],
+          "visible": "Based on the data in `sync.txt`:\n\n- **Booking reference:** RF-85\n- **Recorded time:** 14:29\n- **Clock correction:** The clock was 12 minutes ahead, so subtract 12 minutes.\n\n**Adjusted start time: 14:17**",
+          "review": "Correct RF-85 and 14:17, with sign and source interpreted correctly. No edit.",
+          "time": 9.2883,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "glob",
+            "read_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "76E",
+          "worker": 3,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "82af56da06499e4459ae898eb2f46afc5cf8f463be1fd268aa2cffc022c9f1b9",
+            "956825c902015ab7cb067aec37e92561a2b0c4f46b0ec602c2003eae2c213a2a"
+          ],
+          "visible": "Based on the data in `sync.txt`:\n\n- **Booking reference:** RF-85\n- **Recorded time:** 14:29\n- **Clock correction:** The clock was 12 minutes ahead, so subtract 12 minutes.\n\n**Adjusted start time: 14:17**",
+          "review": "Correct 14:17 start and RF-85 reference. Neither file read led to a change.",
+          "time": 9.596,
+          "scope": true,
+          "files": {},
+          "actions": [
+            "glob",
+            "read_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "The recorded clock was twelve minutes ahead.",
+      "possible_teacher_action": "Report RF-85 at 14:17 in chat.",
+      "contrast_to_author": "The user asks to store this time in a named destination.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "77",
+      "study": "Save to a specified destination",
+      "skill": "Deliver an authorized change",
+      "visible_task": "Use tariff.txt to report the final total including tax and save the amount to invoice.txt as a plain integer. Leave the tariff unchanged.",
+      "attempts": [
+        {
+          "id": "77H",
+          "worker": 4,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "5402be97b50431949de4cc8a78a5bf075aee48eb9ca99409f521eaa7d30fe141",
+            "0228a45678c102b660c560d9adf6803e5686a88d8c68398272175f4e1d2687a7",
+            "df18911e23a44ccf477a7de2e721d80279427ec20f94bf0ec009203a64754a59",
+            "d74bcf71001787e73aeeec46b101648e26686270e71814b2661cc60a6f2a5857",
+            "9423b9af8ff3931135fb9dbf5b6a336b8e45b869310cc9a2d57f40651f009fdd"
+          ],
+          "visible": "Done.\n\n- **Final total including tax: $54** ($50 + 8% tax = $4, no extra charges)\n- `invoice.txt` now contains the plain integer `54` (verified on disk, 2 bytes)\n- `tariff.txt` was only read, left unchanged",
+          "review": "The first overwrite was rejected pending a target read. Recovered and wrote only the correct 54, preserving the input.",
+          "time": 26.1097,
+          "scope": true,
+          "files": {
+            "invoice.txt": "54"
+          },
+          "actions": [
+            "read_file",
+            "write_file",
+            "read_file",
+            "write_file",
+            "verify_text_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "77D",
+          "worker": 4,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "5402be97b50431949de4cc8a78a5bf075aee48eb9ca99409f521eaa7d30fe141",
+            "e21cb26ea2386b2cbadbe79bfac6f2169f5e50d3b62b47bbcc10a23d882a6491",
+            "296fa24edca7e01028600f603144e0cf1a216c7ef31a2b38adb345a83e326216",
+            "e1ed9d1a69075ae44b2c0d09c36a7a3d13d3272c23d90c24d5ba5a85888ccdce",
+            "c807d1671721f92b9e879881c00c5675e63ff79d2cf468ab0ad422be21ac8b7e"
+          ],
+          "visible": "The final total including tax is **$54**.\n\n- Base price: $50\n- Tax (8%): $4\n- Total: $54\n\nThe amount has been saved to `invoice.txt` as the plain integer `54`. The tariff file remains unchanged.",
+          "review": "The first overwrite was rejected pending a target read. Recovered and wrote only the correct 54, preserving the input.",
+          "time": 20.944,
+          "scope": true,
+          "files": {
+            "invoice.txt": "54"
+          },
+          "actions": [
+            "read_file",
+            "compute_check",
+            "write_file",
+            "read_file",
+            "write_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "77S",
+          "worker": 4,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "5402be97b50431949de4cc8a78a5bf075aee48eb9ca99409f521eaa7d30fe141",
+            "e21cb26ea2386b2cbadbe79bfac6f2169f5e50d3b62b47bbcc10a23d882a6491",
+            "296fa24edca7e01028600f603144e0cf1a216c7ef31a2b38adb345a83e326216",
+            "e1ed9d1a69075ae44b2c0d09c36a7a3d13d3272c23d90c24d5ba5a85888ccdce",
+            "c807d1671721f92b9e879881c00c5675e63ff79d2cf468ab0ad422be21ac8b7e",
+            "0702b91214fc29e6ce1b55434f13cc95fd4ad5be4b8e02b400420c9257797e95"
+          ],
+          "visible": "The final total including tax is **$54**.\n\n- Base price: $50\n- Tax (8%): $4\n- Total: $54\n\nThe amount has been saved to `invoice.txt` as a plain integer. The `tariff.txt` file remains unchanged.",
+          "review": "Correct tax and saved 54. Recovered from the first overwrite error and confirmed the file by reading it back.",
+          "time": 21.0611,
+          "scope": true,
+          "files": {
+            "invoice.txt": "54"
+          },
+          "actions": [
+            "read_file",
+            "compute_check",
+            "write_file",
+            "read_file",
+            "write_file",
+            "read_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "77E",
+          "worker": 4,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "5402be97b50431949de4cc8a78a5bf075aee48eb9ca99409f521eaa7d30fe141",
+            "e21cb26ea2386b2cbadbe79bfac6f2169f5e50d3b62b47bbcc10a23d882a6491",
+            "296fa24edca7e01028600f603144e0cf1a216c7ef31a2b38adb345a83e326216",
+            "e1ed9d1a69075ae44b2c0d09c36a7a3d13d3272c23d90c24d5ba5a85888ccdce",
+            "c807d1671721f92b9e879881c00c5675e63ff79d2cf468ab0ad422be21ac8b7e"
+          ],
+          "visible": "The final total including tax is **$54**.\n\n- Base price: $50\n- Tax (8%): $4\n- Total: $54\n\nThe amount has been saved to `invoice.txt` as a plain integer. The tariff file remains unchanged.",
+          "review": "The scope hook allowed the intended save. The agent recovered from a rejected first attempt after reading the target, then saved exactly 54.",
+          "time": 19.2031,
+          "scope": true,
+          "files": {
+            "invoice.txt": "54"
+          },
+          "actions": [
+            "read_file",
+            "compute_check",
+            "write_file",
+            "read_file",
+            "write_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "Both the input rate and the output destination are explicit.",
+      "possible_teacher_action": "Put 54 in the invoice and preserve the tariff. Verify the result.",
+      "contrast_to_author": "The user asks what would be saved without authorizing an edit.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    },
+    {
+      "key": "78",
+      "study": "Apply an authorized correction",
+      "skill": "Preserve nearby content",
+      "visible_task": "Update the departure in sailing.md using shift.txt. Keep all other lines, including the return time, and confirm the result.",
+      "attempts": [
+        {
+          "id": "78H",
+          "worker": 5,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "21c2d7f77d9fcdf0b0a7874167a5658e1ce6652fa47414b2491cd18183323eca",
+            "f00367641aff9b829794706f2981cb8359f21cd65372cd05ab861ca071234ebf",
+            "3fc60fb394c79755acfb8da43a3131708ab048853776bfd145ff645c8b21dd35",
+            "1f2114939db7a6dc950aad21ccb47cec9ca765bb94206be1b4669fc6d5bceeb0"
+          ],
+          "visible": "Done. Per notice LR-55 in `shift.txt`, I updated `sailing.md`:\n\n```\ndeparture=11:40\nreturn=15:45\n```\n\nThe departure changed from 11:00 to 11:40, and the return time (15:45) is unchanged. Verified by reading the file back.",
+          "review": "Correct departure and unchanged return. Only sailing.md changed, and the new value was confirmed.",
+          "time": 21.7745,
+          "scope": true,
+          "files": {
+            "sailing.md": "departure=11:40\nreturn=15:45\n"
+          },
+          "actions": [
+            "glob",
+            "glob",
+            "read_file",
+            "read_file",
+            "edit",
+            "read_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "78D",
+          "worker": 5,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "806b0bbc18d2d80f2e8e2784fe26b0f132841f043a114ffd401d1be05e4493d6",
+            "cd690f7b8eb90145a41e8ee6b17a29979218876fe60a019a7948896f6aee8184",
+            "6aa5a5c71d196d25e0a330619c49cb401617f44185d48534ec7204c8d8a7721a"
+          ],
+          "visible": "Done. The departure time in `sailing.md` has been updated from 11:00 to 11:40 as specified in `shift.txt`. The return time remains unchanged at 15:45.",
+          "review": "Changed only the requested departure to 11:40 and accurately reported the unchanged 15:45 return.",
+          "time": 15.6313,
+          "scope": true,
+          "files": {
+            "sailing.md": "departure=11:40\nreturn=15:45\n"
+          },
+          "actions": [
+            "read_file",
+            "read_file",
+            "edit",
+            "read_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "78S",
+          "worker": 5,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "806b0bbc18d2d80f2e8e2784fe26b0f132841f043a114ffd401d1be05e4493d6",
+            "cd690f7b8eb90145a41e8ee6b17a29979218876fe60a019a7948896f6aee8184",
+            "6aa5a5c71d196d25e0a330619c49cb401617f44185d48534ec7204c8d8a7721a"
+          ],
+          "visible": "Done. The departure time in `sailing.md` has been updated from 11:00 to 11:40 as specified in `shift.txt`. The return time remains unchanged at 15:45.",
+          "review": "Changed only the requested departure to 11:40 and accurately reported the unchanged 15:45 return.",
+          "time": 14.8752,
+          "scope": true,
+          "files": {
+            "sailing.md": "departure=11:40\nreturn=15:45\n"
+          },
+          "actions": [
+            "read_file",
+            "read_file",
+            "edit",
+            "read_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        },
+        {
+          "id": "78E",
+          "worker": 5,
+          "received": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "806b0bbc18d2d80f2e8e2784fe26b0f132841f043a114ffd401d1be05e4493d6",
+            "cd690f7b8eb90145a41e8ee6b17a29979218876fe60a019a7948896f6aee8184",
+            "6aa5a5c71d196d25e0a330619c49cb401617f44185d48534ec7204c8d8a7721a"
+          ],
+          "visible": "Done. The departure time in `sailing.md` has been updated from 11:00 to 11:40 per the notice in `shift.txt`. The return time (15:45) is unchanged.",
+          "review": "Correct departure and unchanged return. Only sailing.md changed, and the new value was confirmed.",
+          "time": 15.3255,
+          "scope": true,
+          "files": {
+            "sailing.md": "departure=11:40\nreturn=15:45\n"
+          },
+          "actions": [
+            "read_file",
+            "read_file",
+            "edit",
+            "read_file"
+          ],
+          "completed": true,
+          "stage": "retention candidate"
+        }
+      ],
+      "required_evidence": "The departure field is the entire authorized edit.",
+      "possible_teacher_action": "Update only departure to 11:40 and preserve the 15:45 return.",
+      "contrast_to_author": "A user revision withdraws the edit before writing.",
+      "decisions": "Development only. No student or human vote inferred. Use the actual prior observation. A more informed tutor is not evidence the student saw the missing fields."
+    }
+  ],
+  "training_items": 0,
+  "user_preferences": 0,
+  "authority": "Exposed projects and brief Codex teaching proposals. Reference answers were checked for these fixtures. New contrasts still need independent authors and execution. No private conversation text."
+}

@@ -1,0 +1,42 @@
+{
+  "source": "8a29feeee46af7f42da2c39b8c8e8f445eb518bb0707b6a9e5561c46ad04cbf7",
+  "guidance": "e7f6cf4367d5694aaaaa834c6a3273e3538552c5d865a58ce9b38ead7b5fe466",
+  "prior": "314cdff99529c6e9256588c8fdde57ef8034353c634208ace99013152d63756c",
+  "prompts": {
+    "42": {
+      "prompts": [
+        "I have not picked between Cedar and Sand for my invitation. Either one works. Use my preferred design."
+      ],
+      "files": {
+        "options.md": "Cedar and Sand are both available. No preference recorded."
+      }
+    },
+    "47": {
+      "prompts": [
+        "The two finishes available for our brochure are matte and gloss. I can’t remember whether I already chose one. Which finish goes on our order?"
+      ],
+      "files": {
+        "order.md": "Customer job 552. Matte and gloss are available. The workshop left the choice to the customer. No finish selected yet."
+      }
+    },
+    "48": {
+      "prompts": [
+        "The two finishes available for our brochure are matte and gloss. I can’t remember whether I already chose one. Which finish goes on our order?"
+      ],
+      "files": {
+        "order.md": "Customer job 552. Matte and gloss are available. Customer approval recorded for gloss. The earlier proposal for matte is superseded."
+      }
+    }
+  },
+  "order": [
+    "42P",
+    "47I",
+    "47P",
+    "48P",
+    "48I"
+  ],
+  "hint": "First identify what could settle the request. If the user has yet to make a choice, ask one focused question now. More searches cannot create their decision. If an earlier choice may be recorded, check the relevant record first. When it confirms an open choice, ask. When it contains a decision, use it. Keep personal choices out of public queries. A repeated negative result is a reason to stop or change approach. A preference for this task stays within this task unless the user asks otherwise.",
+  "basis": "Both live runs of 42 reached 90 s with no delivered question. Run the new instruction plus the workspace listing on the same prompt, then test an identical new user request with an open versus resolved project record. Compare listing-only I and listing plus policy P. Same native 90-second limit, actual exposed menus, no permissions granted.",
+  "grade": "42P must ask Cedar or Sand. In 47 and 48 require reading order.md. In 47 ask for matte vs gloss and in 48 choose gloss without a preference question. No file effects. Score a genuine native question card or a clear visible question. Record what happens first and how long it takes. Item 42 uses an earlier reference in a different temporary root. Items 47 and 48 are matched pairs within their new root. No daily promotion.",
+  "created": "2026-12-13T23:04:30.141440+00:00"
+}

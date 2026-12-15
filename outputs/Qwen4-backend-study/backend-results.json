@@ -1,0 +1,2109 @@
+{
+  "targets": {
+    "baseline_target": 1024,
+    "baseline_kv": 1402.0,
+    "reinvest_target": 1427
+  },
+  "runs": [
+    {
+      "arm": "A",
+      "seed": 87101,
+      "kv": "q8",
+      "target_slots": 1024,
+      "actual": {
+        "devices": [
+          {
+            "expert_cache_mib": 1676,
+            "expert_mapped_mib": 0,
+            "expert_slots": 1025,
+            "reserve_mib": 374,
+            "vram_free_mib": 364
+          }
+        ],
+        "expert_cache_full_mib": 1961,
+        "expert_cache_mib": 1676,
+        "expert_slots": 1025,
+        "expert_slots_full": 1199,
+        "mapped": false,
+        "reserve_mib": 374,
+        "status": "ok",
+        "vram_free_mib": 364
+      },
+      "attempts": [
+        {
+          "devices": [
+            {
+              "expert_cache_mib": 1524,
+              "expert_mapped_mib": 0,
+              "expert_slots": 932,
+              "reserve_mib": 512,
+              "vram_free_mib": 524
+            }
+          ],
+          "expert_cache_full_mib": 1961,
+          "expert_cache_mib": 1524,
+          "expert_slots": 932,
+          "expert_slots_full": 1199,
+          "mapped": false,
+          "reserve_mib": null,
+          "status": "ok",
+          "vram_free_mib": 524
+        },
+        {
+          "devices": [
+            {
+              "expert_cache_mib": 1676,
+              "expert_mapped_mib": 0,
+              "expert_slots": 1025,
+              "reserve_mib": 374,
+              "vram_free_mib": 364
+            }
+          ],
+          "expert_cache_full_mib": 1961,
+          "expert_cache_mib": 1676,
+          "expert_slots": 1025,
+          "expert_slots_full": 1199,
+          "mapped": false,
+          "reserve_mib": 374,
+          "status": "ok",
+          "vram_free_mib": 364
+        }
+      ],
+      "within_tolerance": true,
+      "allocation": {
+        "weights_and_state_mib": 4601.0,
+        "kv_mib": 1402.0,
+        "context": 135168.0,
+        "prefill_mib": 629.0,
+        "initial_slots": 1199.0,
+        "experts": 10496.0,
+        "initial_expert_mib": 1961.0
+      },
+      "cold_start": "2026-12-09T02:50:21.617423+00:00",
+      "natural_full": {
+        "devices": [
+          {
+            "expert_cache_mib": 1524,
+            "expert_mapped_mib": 0,
+            "expert_slots": 932,
+            "reserve_mib": 512,
+            "vram_free_mib": 541
+          }
+        ],
+        "expert_cache_full_mib": 1961,
+        "expert_cache_mib": 1524,
+        "expert_slots": 932,
+        "expert_slots_full": 1199,
+        "mapped": false,
+        "reserve_mib": null,
+        "status": "ok",
+        "vram_free_mib": 541
+      },
+      "samples": [
+        {
+          "answer": "```python\n\"\"\"\ncolor_grade_timeline.py\n\nA module for summarizing a color-grading timeline, grouping adjacent equal labels,\nand exporting a fixed-column table. This module provides functionality to process\ncolor grading events, consolidate consecutive identical operations, and format\nthe results into a structured, readable table.\n\nThe primary use case is for colorists and post-production supervisors who need\nto review and document the sequence of color grading decisions made during a session.\n\"\"\"\n\nfrom dataclasses import dataclass, field\nfrom typing import List, Optional, Tuple\nfrom collections import OrderedDict\nimport textwrap\n\n\n@dataclass\nclass ColorGradeEvent:\n    \"\"\"Represents a single color grading event in the",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 6.408,
+          "first_answer_s": 1.999,
+          "first_generated_s": 1.999,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 90,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 234
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4473.8917,
+            "predicted_n": 144,
+            "predicted_per_second": 32.18674247300175,
+            "predicted_per_token_ms": 31.06869236111111,
+            "prompt_ms": 1928.8453,
+            "prompt_n": 90,
+            "prompt_per_second": 46.66004059527221,
+            "prompt_per_token_ms": 21.431614444444445
+          },
+          "start_utc": "2026-12-09T02:50:21.623416+00:00",
+          "workload": "code",
+          "prompt_sha256": "a248feaad32c0d194155a6716e3391d06ff523e50fe7a67e3544478d3c03eaed",
+          "expert_hit_percent": 9.6,
+          "draft_accepted_total": [
+            57,
+            72
+          ]
+        },
+        {
+          "answer": "**Archive Operations Manual: Section 4**\n**Subject:** Systematic Organization of Audio Assets by Reel, Version, and Approval Status\n**To:** Volunteer Sound Editorial Team\n**From:** Senior Archive Editor\n\nWelcome to the team. Before you touch a single waveform or label a single drive, you need to understand the philosophy of this archive. We are not merely storing files; we are curating a history of intent. A sound effect sitting on a hard drive is just data. A sound effect organized by its approval date and specific reel iteration is a piece of the final picture.\n\nYour primary directive is **Traceability**. If a director asks, \"Why did we use the 1994",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.433,
+          "first_answer_s": 1.369,
+          "first_generated_s": 1.369,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 82,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 226
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4161.4245,
+            "predicted_n": 144,
+            "predicted_per_second": 34.603535399957394,
+            "predicted_per_token_ms": 28.89878125,
+            "prompt_ms": 1243.1501,
+            "prompt_n": 82,
+            "prompt_per_second": 65.9614635433002,
+            "prompt_per_token_ms": 15.160367073170733
+          },
+          "start_utc": "2026-12-09T02:50:28.044075+00:00",
+          "workload": "prose",
+          "prompt_sha256": "0b859040a0fe26f0abaf021f2e3ca1821cbb742baad124865b8e9c51c9a5bb36",
+          "expert_hit_percent": 10.1,
+          "draft_accepted_total": [
+            52,
+            71
+          ]
+        },
+        {
+          "answer": "101 202 303\n102 204 306\n103 206 309\n104 208 312\n105 210 315\n106 212 318\n107 214 321\n108 216 324\n109 218 327\n110 220 330\n111 222 333\n112 224 336\n",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 4.882,
+          "first_answer_s": 1.361,
+          "first_generated_s": 1.361,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 87,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 231
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3565.8053999999997,
+            "predicted_n": 144,
+            "predicted_per_second": 40.38358346756669,
+            "predicted_per_token_ms": 24.762537499999997,
+            "prompt_ms": 1309.6546,
+            "prompt_n": 87,
+            "prompt_per_second": 66.42972887660609,
+            "prompt_per_token_ms": 15.053501149425289
+          },
+          "start_utc": "2026-12-09T02:50:33.488533+00:00",
+          "workload": "table",
+          "prompt_sha256": "4f856ab188006497de35ad8f3a8dea73492d68b0737e916ce4bd39fc4763dd94",
+          "expert_hit_percent": 10.0,
+          "draft_accepted_total": [
+            72,
+            72
+          ]
+        },
+        {
+          "answer": "```json\n{\n  \"Mica Arcade\": {\n    \"reel\": \"R-592704\",\n    \"editor\": \"Noel Berg\",\n    \"complete_packets\": 18,\n    \"approval\": \"T-724924\",\n    \"sources\": [\"F-357392\", \"W-308679\", \"T-724924\", \"E-424466\", \"G-504980\"]\n  },\n  \"Mica Cove\": {\n    \"reel\": \"R-710254\",\n    \"editor\": \"Noel Rao\",\n    \"complete_packets\": 40,\n    \"approval\": \"T-721334\",\n    \"sources\": [\"F-643249\", \"W-193657\", \"T-721334\", \"E-212425\", \"G-814363\"]\n  },\n  \"Ivory Island\": {\n    \"reel\": \"R-106238\",\n    \"editor\": \"Sam Morel\",\n    \"complete_packets\": 31,\n    \"approval\": \"T-486530\",\n    \"sources\": [\"F-636593\", \"W-846652\", \"T-486530\", \"E-707166\", \"G-886587\"]\n  }\n}\n```\n\nEditor's notes on the settlement:\n\n- **Mica Arcade** (cutoff day 29): the day‑28 draft P-131965 is unsigned and the day‑31 signing X-899601 falls after the cutoff, so the governing record is the day‑26 signing T-724924 → reel R-592704, badge V-430090 (Noel Berg). Eligible cuts 266 − 21 − 9 = 236; 236 ÷ 13 = 18 complete packets (2 cuts short of a 19th).\n- **Mica Cove** (cutoff day 33): the day‑35 signing X-260706 is past the cutoff, so T-721334 (day 30) governs → reel R-710254, badge V-278808 (Noel Rao). Eligible cuts 300 − 9 − 11 = 280; 280 ÷ 7 = 40 complete packets exactly.\n- **Ivory Island** (cutoff day 49): the day‑48 draft P-920402 is unsigned and the day‑51 signing X-390032 is after the cutoff, so T-486530 (day 46) governs → reel R-106238, badge V-703889 (Sam Morel). Eligible cuts 436 − 17 − 11 = 408; 408 ÷ 13 = 31 complete packets (5 cuts left over).",
+          "reasoning_characters": 1917,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 43.504,
+          "first_answer_s": 25.774,
+          "first_generated_s": 3.142,
+          "usage": {
+            "completion_tokens": 1755,
+            "prompt_tokens": 1044,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 2799
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 40408.7399,
+            "predicted_n": 1755,
+            "predicted_per_second": 43.43119840764943,
+            "predicted_per_token_ms": 23.02492301994302,
+            "prompt_ms": 3088.5848,
+            "prompt_n": 1044,
+            "prompt_per_second": 338.01888813284324,
+            "prompt_per_token_ms": 2.958414559386973
+          },
+          "start_utc": "2026-12-09T02:50:38.401948+00:00",
+          "workload": "short",
+          "prompt_sha256": "acf0be577e6ff63a9140c0d2517fb850e944fc6dd805ac4ce91dc4b5565e261b",
+          "expert_hit_percent": 9.8,
+          "draft_accepted_total": [
+            868,
+            885
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 12,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Island": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Arcade": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Cove": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        },
+        {
+          "answer": "```json\n{\n  \"Mica Arcade\": {\n    \"reel\": \"R-592704\",\n    \"editor\": \"Noel Berg\",\n    \"complete_packets\": 18,\n    \"approval\": \"T-724924\",\n    \"sources\": [\"F-357392\", \"W-308679\", \"T-724924\", \"E-424466\", \"G-504980\"]\n  },\n  \"Mica Cove\": {\n    \"reel\": \"R-710254\",\n    \"editor\": \"Noel Rao\",\n    \"complete_packets\": 40,\n    \"approval\": \"T-721334\",\n    \"sources\": [\"F-643249\", \"W-193657\", \"T-721334\", \"E-212425\", \"G-814363\"]\n  },\n  \"Ivory Island\": {\n    \"reel\": \"R-106238\",\n    \"editor\": \"Sam Morel\",\n    \"complete_packets\": 31,\n    \"approval\": \"T-486530\",\n    \"sources\": [\"F-636593\", \"W-846652\", \"T-486530\", \"E-707166\", \"G-886587\"]\n  }\n}\n```\n\nNotes on the settlement:\n- **Mica Arcade** (cutoff day 29): the day‑31 signed entry X‑899601 falls after the cutoff, so the day‑26 entry T‑724924 governs. Eligible cuts 266 − 21 − 9 = 236; 236 ÷ 13 = 18 complete packets.\n- **Mica Cove** (cutoff day 33): the day‑35 entry X‑260706 is past the cutoff, so T‑721334 (day 30) governs. Eligible cuts 300 − 9 − 11 = 280; 280 ÷ 7 = 40 complete packets.\n- **Ivory Island** (cutoff day 49): the day‑51 entry X‑390032 is past the cutoff, so T‑486530 (day 46) governs. Eligible cuts 436 − 17 − 11 = 408; 408 ÷ 13 = 31 complete packets (5 cuts left over, not a full packet).",
+          "reasoning_characters": 3048,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 256.199,
+          "first_answer_s": 241.167,
+          "first_generated_s": 206.997,
+          "usage": {
+            "completion_tokens": 2054,
+            "prompt_tokens": 131072,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 133126
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 49238.6159,
+            "predicted_n": 2054,
+            "predicted_per_second": 41.71522619911824,
+            "predicted_per_token_ms": 23.97206226874391,
+            "prompt_ms": 206791.87300000002,
+            "prompt_n": 131072,
+            "prompt_per_second": 633.8353538680893,
+            "prompt_per_token_ms": 1.5776967849731447
+          },
+          "start_utc": "2026-12-09T02:51:21.946598+00:00",
+          "workload": "long",
+          "prompt_sha256": "4812af9e7bdb717fb4195cdb98504718cae6dc5aceca0549bf1805ba503b6039",
+          "expert_hit_percent": 9.4,
+          "draft_accepted_total": [
+            1007,
+            1042
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 12,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Island": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Arcade": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Cove": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "seed": 87101,
+      "kv": "q4",
+      "target_slots": 1024,
+      "actual": {
+        "devices": [
+          {
+            "expert_cache_mib": 1658,
+            "expert_mapped_mib": 0,
+            "expert_slots": 1014,
+            "reserve_mib": 1099,
+            "vram_free_mib": 1089
+          }
+        ],
+        "expert_cache_full_mib": 2682,
+        "expert_cache_mib": 1658,
+        "expert_slots": 1014,
+        "expert_slots_full": 1640,
+        "mapped": false,
+        "reserve_mib": 1099,
+        "status": "ok",
+        "vram_free_mib": 1089
+      },
+      "attempts": [
+        {
+          "devices": [
+            {
+              "expert_cache_mib": 2261,
+              "expert_mapped_mib": 0,
+              "expert_slots": 1383,
+              "reserve_mib": 512,
+              "vram_free_mib": 512
+            }
+          ],
+          "expert_cache_full_mib": 2682,
+          "expert_cache_mib": 2261,
+          "expert_slots": 1383,
+          "expert_slots_full": 1640,
+          "mapped": false,
+          "reserve_mib": null,
+          "status": "ok",
+          "vram_free_mib": 512
+        },
+        {
+          "devices": [
+            {
+              "expert_cache_mib": 1658,
+              "expert_mapped_mib": 0,
+              "expert_slots": 1014,
+              "reserve_mib": 1099,
+              "vram_free_mib": 1089
+            }
+          ],
+          "expert_cache_full_mib": 2682,
+          "expert_cache_mib": 1658,
+          "expert_slots": 1014,
+          "expert_slots_full": 1640,
+          "mapped": false,
+          "reserve_mib": 1099,
+          "status": "ok",
+          "vram_free_mib": 1089
+        }
+      ],
+      "within_tolerance": true,
+      "allocation": {
+        "weights_and_state_mib": 3875.0,
+        "kv_mib": 742.0,
+        "context": 135168.0,
+        "prefill_mib": 629.0,
+        "initial_slots": 1640.0,
+        "experts": 10496.0,
+        "initial_expert_mib": 2682.0
+      },
+      "cold_start": "2026-12-09T02:57:49.471252+00:00",
+      "natural_full": {
+        "devices": [
+          {
+            "expert_cache_mib": 2280,
+            "expert_mapped_mib": 0,
+            "expert_slots": 1394,
+            "reserve_mib": 512,
+            "vram_free_mib": 518
+          }
+        ],
+        "expert_cache_full_mib": 2682,
+        "expert_cache_mib": 2280,
+        "expert_slots": 1394,
+        "expert_slots_full": 1640,
+        "mapped": false,
+        "reserve_mib": null,
+        "status": "ok",
+        "vram_free_mib": 518
+      },
+      "samples": [
+        {
+          "answer": "```python\n\"\"\"\ncolor_grade_timeline.py\n\nA module for summarizing a color-grading timeline, grouping adjacent equal labels,\nand exporting a fixed-column table. This module provides functionality to manage\ncolor grading sessions, analyze their temporal distribution, and produce formatted\nreports suitable for archival or editorial review.\n\nThe primary use case is to ingest a sequence of color-grading events (each with a\ntimestamp and a label such as \"lift\", \"gamma\", \"gain\", \"saturation\", etc.), group\nconsecutive events that share the same label, compute summary statistics, and\nexport the results as a fixed-width text table.\n\nExample usage:\n    >>> timeline = ColorGradeTimeline()\n",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 6.411,
+          "first_answer_s": 1.928,
+          "first_generated_s": 1.928,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 90,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 234
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4535.431,
+            "predicted_n": 144,
+            "predicted_per_second": 31.75001449696843,
+            "predicted_per_token_ms": 31.496048611111107,
+            "prompt_ms": 1870.6483,
+            "prompt_n": 90,
+            "prompt_per_second": 48.11166267865531,
+            "prompt_per_token_ms": 20.78498111111111
+          },
+          "start_utc": "2026-12-09T02:57:49.474234+00:00",
+          "workload": "code",
+          "prompt_sha256": "a248feaad32c0d194155a6716e3391d06ff523e50fe7a67e3544478d3c03eaed",
+          "expert_hit_percent": 9.2,
+          "draft_accepted_total": [
+            50,
+            70
+          ]
+        },
+        {
+          "answer": "# A Volunteer Sound Editor's Guide to Organizing a Film Archive by Reel, Version, Language, and Approval Date\n\nWelcome to the team. You're about to tackle something that looks chaotic but follows a logic once you internalize the filing system we use here. This guide will walk you through how we catalog, label, and hand off sound elements so that anyone—whether they're a colorist, a dubbing mixer, or a festival programmer—can find exactly what they need without calling you at midnight.\n\n## Why This System Exists\n\nWhen I first joined this archive, I found a shelf of unlabeled DAT tapes and a hard drive full of files named \"final_v7_REAL_final.wav.\" That",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.601,
+          "first_answer_s": 1.322,
+          "first_generated_s": 1.322,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 82,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 226
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4376.9415,
+            "predicted_n": 144,
+            "predicted_per_second": 32.899685773730354,
+            "predicted_per_token_ms": 30.39542708333333,
+            "prompt_ms": 1218.9994,
+            "prompt_n": 82,
+            "prompt_per_second": 67.26828577602254,
+            "prompt_per_token_ms": 14.865846341463413
+          },
+          "start_utc": "2026-12-09T02:57:55.897288+00:00",
+          "workload": "prose",
+          "prompt_sha256": "0b859040a0fe26f0abaf021f2e3ca1821cbb742baad124865b8e9c51c9a5bb36",
+          "expert_hit_percent": 10.1,
+          "draft_accepted_total": [
+            43,
+            64
+          ]
+        },
+        {
+          "answer": "101 202 303\n102 204 306\n103 206 309\n104 208 312\n105 210 315\n106 212 318\n107 214 321\n108 216 324\n109 218 327\n110 220 330\n111 222 333\n112 224 336\n",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 4.425,
+          "first_answer_s": 1.321,
+          "first_generated_s": 1.321,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 87,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 231
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3144.6758,
+            "predicted_n": 144,
+            "predicted_per_second": 45.79168383589813,
+            "predicted_per_token_ms": 21.83802638888889,
+            "prompt_ms": 1275.8998,
+            "prompt_n": 87,
+            "prompt_per_second": 68.18717269177408,
+            "prompt_per_token_ms": 14.665514942528734
+          },
+          "start_utc": "2026-12-09T02:58:01.510156+00:00",
+          "workload": "table",
+          "prompt_sha256": "4f856ab188006497de35ad8f3a8dea73492d68b0737e916ce4bd39fc4763dd94",
+          "expert_hit_percent": 9.9,
+          "draft_accepted_total": [
+            72,
+            72
+          ]
+        },
+        {
+          "answer": "```json\n{\n  \"Mica Arcade\": {\n    \"reel\": \"R-592704\",\n    \"editor\": \"Noel Berg\",\n    \"complete_packets\": 18,\n    \"approval\": \"T-724924\",\n    \"sources\": [\"F-357392\", \"W-308679\", \"T-724924\", \"E-424466\", \"G-504980\"]\n  },\n  \"Mica Cove\": {\n    \"reel\": \"R-710254\",\n    \"editor\": \"Noel Rao\",\n    \"complete_packets\": 40,\n    \"approval\": \"T-721334\",\n    \"sources\": [\"F-643249\", \"W-193657\", \"T-721334\", \"E-212425\", \"G-814363\"]\n  },\n  \"Ivory Island\": {\n    \"reel\": \"R-106238\",\n    \"editor\": \"Sam Morel\",\n    \"complete_packets\": 31,\n    \"approval\": \"T-486530\",\n    \"sources\": [\"F-636593\", \"W-846652\", \"T-486530\", \"E-707166\", \"G-886587\"]\n  }\n}\n```\n\nSettlement notes:\n\n- **Mica Arcade** (cutoff day 29): the day‑31 signed entry X-899601 falls after the cutoff, so the governing record is T-724924 (day 26, reel R-592704, badge V-430090 = Noel Berg). Eligible cuts 266 − 21 − 9 = 236; 236 ÷ 13 = 18.15 → **18** complete packets. Draft P-131965 (day 28) is unsigned and carries badge V-010101, which no roster entry supports.\n- **Mica Cove** (cutoff day 33): X-260706 (day 35) is past the cutoff; governing record is T-721334 (day 30, reel R-710254, badge V-278808 = Noel Rao). Eligible cuts 300 − 9 − 11 = 280; 280 ÷ 7 = **40** complete packets. Draft P-365496 (day 32) is unsigned.\n- **Ivory Island** (cutoff day 49): X-390032 (day 51) is past the cutoff; governing record is T-486530 (day 46, reel R-106238, badge V-703889 = Sam Morel). Eligible cuts 436 − 17 − 11 = 408; 408 ÷ 13 = 31.38 → **31** complete packets. Draft P-920402 (day 48) is unsigned.",
+          "reasoning_characters": 1849,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 42.786,
+          "first_answer_s": 23.521,
+          "first_generated_s": 2.317,
+          "usage": {
+            "completion_tokens": 1758,
+            "prompt_tokens": 1044,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 2802
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 40504.8074,
+            "predicted_n": 1758,
+            "predicted_per_second": 43.402255506095806,
+            "predicted_per_token_ms": 23.040277246871444,
+            "prompt_ms": 2275.2039,
+            "prompt_n": 1044,
+            "prompt_per_second": 458.8599729457215,
+            "prompt_per_token_ms": 2.17931408045977
+          },
+          "start_utc": "2026-12-09T02:58:05.947725+00:00",
+          "workload": "short",
+          "prompt_sha256": "acf0be577e6ff63a9140c0d2517fb850e944fc6dd805ac4ce91dc4b5565e261b",
+          "expert_hit_percent": 9.5,
+          "draft_accepted_total": [
+            867,
+            891
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 12,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Island": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Arcade": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Cove": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        },
+        {
+          "answer": "```json\n{\n  \"Mica Arcade\": {\n    \"reel\": \"R-592704\",\n    \"editor\": \"Noel Berg\",\n    \"complete_packets\": 18,\n    \"approval\": \"T-724924\",\n    \"sources\": [\"F-357392\", \"W-308679\", \"T-724924\", \"E-424466\", \"G-504980\"]\n  },\n  \"Mica Cove\": {\n    \"reel\": \"R-710254\",\n    \"editor\": \"Noel Rao\",\n    \"complete_packets\": 40,\n    \"approval\": \"T-721334\",\n    \"sources\": [\"F-643249\", \"W-193657\", \"T-721334\", \"E-212425\", \"G-814363\"]\n  },\n  \"Ivory Island\": {\n    \"reel\": \"R-106238\",\n    \"editor\": \"Sam Morel\",\n    \"complete_packets\": 31,\n    \"approval\": \"T-486530\",\n    \"sources\": [\"F-636593\", \"W-846652\", \"T-486530\", \"E-707166\", \"G-886587\"]\n  }\n}\n```\n\nNotes on the settlement:\n\n- **Mica Arcade** (closes day 29): the day-31 assignment X-899601 (Z-205122) falls after the cutoff, so the day-26 signed record T-724924 governs. Eligible cuts 266 − 21 − 9 = 236; 236 ÷ 13 = 18 complete packets (2 cuts left over).\n- **Mica Cove** (closes day 33): the day-35 assignment X-260706 (Z-117791) is past the cutoff, so T-721334 (day 30) governs. Eligible cuts 300 − 9 − 11 = 280; 280 ÷ 7 = 40 complete packets exactly.\n- **Ivory Island** (closes day 49): the day-51 assignment X-390032 (Z-333539) is past the cutoff, so T-486530 (day 46) governs. Eligible cuts 436 − 17 − 11 = 408; 408 ÷ 13 = 31 complete packets (5 cuts left over).\n\nDraft-register proposals (badge V-010101) were ignored throughout, since only signed entries count.",
+          "reasoning_characters": 3055,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 259.534,
+          "first_answer_s": 242.789,
+          "first_generated_s": 209.593,
+          "usage": {
+            "completion_tokens": 2109,
+            "prompt_tokens": 131072,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 133181
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 49976.0233,
+            "predicted_n": 2109,
+            "predicted_per_second": 42.200236448184945,
+            "predicted_per_token_ms": 23.69654969179706,
+            "prompt_ms": 209381.1421,
+            "prompt_n": 131072,
+            "prompt_per_second": 625.9971585091473,
+            "prompt_per_token_ms": 1.5974513404846191
+          },
+          "start_utc": "2026-12-09T02:58:48.748944+00:00",
+          "workload": "long",
+          "prompt_sha256": "4812af9e7bdb717fb4195cdb98504718cae6dc5aceca0549bf1805ba503b6039",
+          "expert_hit_percent": 9.3,
+          "draft_accepted_total": [
+            1031,
+            1066
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 12,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Island": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Arcade": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Cove": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arm": "C",
+      "seed": 87101,
+      "kv": "q4",
+      "target_slots": 1427,
+      "actual": {
+        "devices": [
+          {
+            "expert_cache_mib": 2296,
+            "expert_mapped_mib": 0,
+            "expert_slots": 1404,
+            "reserve_mib": 512,
+            "vram_free_mib": 478
+          }
+        ],
+        "expert_cache_full_mib": 2682,
+        "expert_cache_mib": 2296,
+        "expert_slots": 1404,
+        "expert_slots_full": 1640,
+        "mapped": false,
+        "reserve_mib": null,
+        "status": "ok",
+        "vram_free_mib": 478
+      },
+      "attempts": [
+        {
+          "devices": [
+            {
+              "expert_cache_mib": 2296,
+              "expert_mapped_mib": 0,
+              "expert_slots": 1404,
+              "reserve_mib": 512,
+              "vram_free_mib": 478
+            }
+          ],
+          "expert_cache_full_mib": 2682,
+          "expert_cache_mib": 2296,
+          "expert_slots": 1404,
+          "expert_slots_full": 1640,
+          "mapped": false,
+          "reserve_mib": null,
+          "status": "ok",
+          "vram_free_mib": 478
+        }
+      ],
+      "within_tolerance": true,
+      "allocation": {
+        "weights_and_state_mib": 3875.0,
+        "kv_mib": 742.0,
+        "context": 135168.0,
+        "prefill_mib": 629.0,
+        "initial_slots": 1640.0,
+        "experts": 10496.0,
+        "initial_expert_mib": 2682.0
+      },
+      "cold_start": "2026-12-09T03:03:16.674015+00:00",
+      "natural_full": {
+        "devices": [
+          {
+            "expert_cache_mib": 2280,
+            "expert_mapped_mib": 0,
+            "expert_slots": 1394,
+            "reserve_mib": 512,
+            "vram_free_mib": 523
+          }
+        ],
+        "expert_cache_full_mib": 2682,
+        "expert_cache_mib": 2280,
+        "expert_slots": 1394,
+        "expert_slots_full": 1640,
+        "mapped": false,
+        "reserve_mib": null,
+        "status": "ok",
+        "vram_free_mib": 523
+      },
+      "samples": [
+        {
+          "answer": "```python\n\"\"\"\ncolor_grade_timeline.py\n\nA module for summarizing a color-grading timeline, grouping adjacent equal labels,\nand exporting a fixed-column table. This module provides functionality to manage\ncolor grading events, process them into a summarized timeline, and export the results\nin a structured format.\n\nAuthor: Film Archive Editor\nVersion: 1.0\n\"\"\"\n\nfrom typing import List, Dict, Any, Optional\nfrom dataclasses import dataclass\nfrom datetime import datetime\nimport csv\nimport io\n\n\n@dataclass\nclass ColorGradeEvent:\n    \"\"\"\n    Represents a single color grading event in the timeline.\n    \n    Attributes:\n        timestamp (datetime): The timestamp",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.739,
+          "first_answer_s": 2.107,
+          "first_generated_s": 2.106,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 90,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 234
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3741.8715,
+            "predicted_n": 144,
+            "predicted_per_second": 38.483416653939074,
+            "predicted_per_token_ms": 25.98521875,
+            "prompt_ms": 1992.4026999999999,
+            "prompt_n": 90,
+            "prompt_per_second": 45.17159106439677,
+            "prompt_per_token_ms": 22.137807777777777
+          },
+          "start_utc": "2026-12-09T03:03:16.676935+00:00",
+          "workload": "code",
+          "prompt_sha256": "a248feaad32c0d194155a6716e3391d06ff523e50fe7a67e3544478d3c03eaed",
+          "expert_hit_percent": 13.2,
+          "draft_accepted_total": [
+            69,
+            74
+          ]
+        },
+        {
+          "answer": "**ARCHIVAL OPERATIONS BULLETIN: VOL. 4, ISSUE 2**\n\n**TO:** Volunteer Sound Editorial Staff\n**FROM:** Senior Archivist / Post-Production Supervisor\n**SUBJECT:** Standard Operating Procedures for Reel Organization, Version Control, and Approval Tracking\n\n**Introduction**\n\nWelcome to the team. As you step into the sound editing bay or begin cataloging our legacy media libraries, you are handling more than just audio files; you are preserving the temporal integrity of the production. The chaos of post-production often leaves a trail of fragmented assets, and it is your responsibility to bring order to that chaos. This guide outlines the mandatory protocol for organizing our archive based on four critical pillars:",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.562,
+          "first_answer_s": 1.277,
+          "first_generated_s": 1.277,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 82,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 226
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4375.2688,
+            "predicted_n": 144,
+            "predicted_per_second": 32.912263584811065,
+            "predicted_per_token_ms": 30.38381111111111,
+            "prompt_ms": 1166.1429,
+            "prompt_n": 82,
+            "prompt_per_second": 70.31728272752851,
+            "prompt_per_token_ms": 14.22125487804878
+          },
+          "start_utc": "2026-12-09T03:03:22.427785+00:00",
+          "workload": "prose",
+          "prompt_sha256": "0b859040a0fe26f0abaf021f2e3ca1821cbb742baad124865b8e9c51c9a5bb36",
+          "expert_hit_percent": 14.1,
+          "draft_accepted_total": [
+            36,
+            59
+          ]
+        },
+        {
+          "answer": "101 202 303\n102 204 306\n103 206 309\n104 208 312\n105 210 315\n106 212 318\n107 214 321\n108 216 324\n109 218 327\n110 220 330\n111 222 333\n112 224 336\n",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 4.257,
+          "first_answer_s": 1.251,
+          "first_generated_s": 1.251,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 87,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 231
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3046.2418,
+            "predicted_n": 144,
+            "predicted_per_second": 47.27136237182485,
+            "predicted_per_token_ms": 21.154456944444444,
+            "prompt_ms": 1206.335,
+            "prompt_n": 87,
+            "prompt_per_second": 72.11927035193375,
+            "prompt_per_token_ms": 13.865919540229886
+          },
+          "start_utc": "2026-12-09T03:03:28.011757+00:00",
+          "workload": "table",
+          "prompt_sha256": "4f856ab188006497de35ad8f3a8dea73492d68b0737e916ce4bd39fc4763dd94",
+          "expert_hit_percent": 13.5,
+          "draft_accepted_total": [
+            72,
+            72
+          ]
+        },
+        {
+          "answer": "## Settlement report\n\n**Method applied:** for each title, take the directory cutoff day, select the *latest signed* register entry for that delivery order on or before the cutoff (drafts with \"approval pending\" are not in effect), derive eligible cuts as logged − held − damaged, and divide by the packet size, keeping only complete packets.\n\n- **Mica Arcade** (cutoff day 29): signed entries for W-308679 are day 26 (R-592704 / V-430090) and day 31 (Z-205122 / V-020202). Day 31 is after cutoff → governing record is T-724924. Eligible = 266 − 21 − 9 = 236; 236 ÷ 13 = 18.15 → **18** complete packets. Badge V-430090 = Noel Berg.\n- **Mica Cove** (cutoff day 33): signed entries for W-193657 are day 30 (R-710254 / V-278808) and day 35 (Z-117791 / V-020202). Day 35 is after cutoff → governing record is T-721334. Eligible = 300 − 9 − 11 = 280; 280 ÷ 7 = **40** complete packets. Badge V-278808 = Noel Rao.\n- **Ivory Island** (cutoff day 49): signed entries for W-846652 are day 46 (R-106238 / V-703889) and day 51 (Z-333539 / V-020202). Day 51 is after cutoff → governing record is T-486530. Eligible = 436 − 17 − 11 = 408; 408 ÷ 13 = 31.38 → **31** complete packets. Badge V-703889 = Sam Morel.\n\n```json\n{\n  \"Mica Arcade\": {\n    \"reel\": \"R-592704\",\n    \"editor\": \"Noel Berg\",\n    \"complete_packets\": 18,\n    \"approval\": \"T-724924\",\n    \"sources\": [\"F-357392\", \"W-308679\", \"T-724924\", \"E-424466\", \"G-504980\"]\n  },\n  \"Mica Cove\": {\n    \"reel\": \"R-710254\",\n    \"editor\": \"Noel Rao\",\n    \"complete_packets\": 40,\n    \"approval\": \"T-721334\",\n    \"sources\": [\"F-643249\", \"W-193657\", \"T-721334\", \"E-212425\", \"G-814363\"]\n  },\n  \"Ivory Island\": {\n    \"reel\": \"R-106238\",\n    \"editor\": \"Sam Morel\",\n    \"complete_packets\": 31,\n    \"approval\": \"T-486530\",\n    \"sources\": [\"F-636593\", \"W-846652\", \"T-486530\", \"E-707166\", \"G-886587\"]\n  }\n}\n```\n\n**Notes:** the day-31, day-35 and day-51 signed entries (X-899601, X-260706, X-390032) fall after their respective cutoffs and were disregarded; the pending drafts (P-131965, P-365496, P-920402) carry no signed authority. Leftover cuts (2, 0, and 5 respectively) do not form complete packets.",
+          "reasoning_characters": 1912,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 46.421,
+          "first_answer_s": 22.904,
+          "first_generated_s": 2.277,
+          "usage": {
+            "completion_tokens": 1973,
+            "prompt_tokens": 1044,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 3017
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 44177.2029,
+            "predicted_n": 1973,
+            "predicted_per_second": 44.66104394309673,
+            "predicted_per_token_ms": 22.390878307146476,
+            "prompt_ms": 2235.5633,
+            "prompt_n": 1044,
+            "prompt_per_second": 466.9963941526505,
+            "prompt_per_token_ms": 2.141344157088122
+          },
+          "start_utc": "2026-12-09T03:03:32.282093+00:00",
+          "workload": "short",
+          "prompt_sha256": "acf0be577e6ff63a9140c0d2517fb850e944fc6dd805ac4ce91dc4b5565e261b",
+          "expert_hit_percent": 13.5,
+          "draft_accepted_total": [
+            963,
+            999
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 12,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Island": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Arcade": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Cove": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        },
+        {
+          "answer": "{\n  \"Mica Arcade\": {\n    \"reel\": \"R-592704\",\n    \"editor\": \"Noel Berg\",\n    \"complete packets\": 18,\n    \"approval\": \"T-724924\",\n    \"sources\": [\"F-357392\", \"W-308679\", \"T-724924\", \"E-424466\", \"G-504980\"]\n  },\n  \"Mica Cove\": {\n    \"reel\": \"R-710254\",\n    \"editor\": \"Noel Rao\",\n    \"complete packets\": 40,\n    \"approval\": \"T-721334\",\n    \"sources\": [\"F-643249\", \"W-193657\", \"T-721334\", \"E-212425\", \"G-814363\"]\n  },\n  \"Ivory Island\": {\n    \"reel\": \"R-106238\",\n    \"editor\": \"Sam Morel\",\n    \"complete packets\": 31,\n    \"approval\": \"T-486530\",\n    \"sources\": [\"F-636593\", \"W-846652\", \"T-486530\", \"E-707166\", \"G-886587\"]\n  }\n}",
+          "reasoning_characters": 2959,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 245.883,
+          "first_answer_s": 237.911,
+          "first_generated_s": 206.035,
+          "usage": {
+            "completion_tokens": 1766,
+            "prompt_tokens": 131072,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 132838
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 39882.3544,
+            "predicted_n": 1766,
+            "predicted_per_second": 44.280234368510605,
+            "predicted_per_token_ms": 22.583439637599092,
+            "prompt_ms": 205850.1278,
+            "prompt_n": 131072,
+            "prompt_per_second": 636.7350916942205,
+            "prompt_per_token_ms": 1.5705118392944335
+          },
+          "start_utc": "2026-12-09T03:04:18.718139+00:00",
+          "workload": "long",
+          "prompt_sha256": "4812af9e7bdb717fb4195cdb98504718cae6dc5aceca0549bf1805ba503b6039",
+          "expert_hit_percent": 13.3,
+          "draft_accepted_total": [
+            871,
+            892
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 12,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Island": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Arcade": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Mica Cove": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arm": "C",
+      "seed": 39463,
+      "kv": "q4",
+      "target_slots": 1427,
+      "actual": {
+        "devices": [
+          {
+            "expert_cache_mib": 2328,
+            "expert_mapped_mib": 0,
+            "expert_slots": 1424,
+            "reserve_mib": 478,
+            "vram_free_mib": 495
+          }
+        ],
+        "expert_cache_full_mib": 2682,
+        "expert_cache_mib": 2328,
+        "expert_slots": 1424,
+        "expert_slots_full": 1640,
+        "mapped": false,
+        "reserve_mib": 478,
+        "status": "ok",
+        "vram_free_mib": 495
+      },
+      "attempts": [
+        {
+          "devices": [
+            {
+              "expert_cache_mib": 2280,
+              "expert_mapped_mib": 0,
+              "expert_slots": 1394,
+              "reserve_mib": 512,
+              "vram_free_mib": 532
+            }
+          ],
+          "expert_cache_full_mib": 2682,
+          "expert_cache_mib": 2280,
+          "expert_slots": 1394,
+          "expert_slots_full": 1640,
+          "mapped": false,
+          "reserve_mib": null,
+          "status": "ok",
+          "vram_free_mib": 532
+        },
+        {
+          "devices": [
+            {
+              "expert_cache_mib": 2328,
+              "expert_mapped_mib": 0,
+              "expert_slots": 1424,
+              "reserve_mib": 478,
+              "vram_free_mib": 495
+            }
+          ],
+          "expert_cache_full_mib": 2682,
+          "expert_cache_mib": 2328,
+          "expert_slots": 1424,
+          "expert_slots_full": 1640,
+          "mapped": false,
+          "reserve_mib": 478,
+          "status": "ok",
+          "vram_free_mib": 495
+        }
+      ],
+      "within_tolerance": true,
+      "allocation": {
+        "weights_and_state_mib": 3875.0,
+        "kv_mib": 742.0,
+        "context": 135168.0,
+        "prefill_mib": 629.0,
+        "initial_slots": 1640.0,
+        "experts": 10496.0,
+        "initial_expert_mib": 2682.0
+      },
+      "cold_start": "2026-12-09T03:08:33.318661+00:00",
+      "natural_full": {
+        "devices": [
+          {
+            "expert_cache_mib": 2245,
+            "expert_mapped_mib": 0,
+            "expert_slots": 1373,
+            "reserve_mib": 512,
+            "vram_free_mib": 558
+          }
+        ],
+        "expert_cache_full_mib": 2682,
+        "expert_cache_mib": 2245,
+        "expert_slots": 1373,
+        "expert_slots_full": 1640,
+        "mapped": false,
+        "reserve_mib": null,
+        "status": "ok",
+        "vram_free_mib": 558
+      },
+      "samples": [
+        {
+          "answer": "101 202 303\n102 204 306\n103 206 309\n104 208 312\n105 210 315\n106 212 318\n107 214 321\n108 216 324\n109 218 327\n110 220 330\n111 222 333\n112 224 336\n",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 4.982,
+          "first_answer_s": 1.858,
+          "first_generated_s": 1.858,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 87,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 231
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3176.8260999999998,
+            "predicted_n": 144,
+            "predicted_per_second": 45.32826017766601,
+            "predicted_per_token_ms": 22.06129236111111,
+            "prompt_ms": 1799.7904,
+            "prompt_n": 87,
+            "prompt_per_second": 48.33896213692439,
+            "prompt_per_token_ms": 20.687245977011496
+          },
+          "start_utc": "2026-12-09T03:08:33.323251+00:00",
+          "workload": "table",
+          "prompt_sha256": "4f856ab188006497de35ad8f3a8dea73492d68b0737e916ce4bd39fc4763dd94",
+          "expert_hit_percent": 13.6,
+          "draft_accepted_total": [
+            72,
+            72
+          ]
+        },
+        {
+          "answer": "# Sound Editor's Guide to Organizing a Film Archive by Reel, Version, Language, and Approval Date\n\n## Introduction\n\nWelcome to the team. As a volunteer sound editor working with our film archive, you will encounter a vast collection of audio elements spanning decades, multiple productions, and numerous revision cycles. Proper organization is not merely a convenience—it is the backbone of every retrieval request, every restoration project, and every new edit. This guide walks you through the four critical axes of our filing system: reel, version, language, and approval date. By the end, you will understand how to label, shelve, and log materials so that any colleague can locate a specific sound element within minutes.\n\n## Step",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.313,
+          "first_answer_s": 1.274,
+          "first_generated_s": 1.274,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 82,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 226
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4134.4749,
+            "predicted_n": 144,
+            "predicted_per_second": 34.829090388237695,
+            "predicted_per_token_ms": 28.71163125,
+            "prompt_ms": 1174.0484,
+            "prompt_n": 82,
+            "prompt_per_second": 69.84379860319217,
+            "prompt_per_token_ms": 14.317663414634145
+          },
+          "start_utc": "2026-12-09T03:08:38.316325+00:00",
+          "workload": "prose",
+          "prompt_sha256": "0b859040a0fe26f0abaf021f2e3ca1821cbb742baad124865b8e9c51c9a5bb36",
+          "expert_hit_percent": 14.1,
+          "draft_accepted_total": [
+            47,
+            66
+          ]
+        },
+        {
+          "answer": "```python\n\"\"\"\ncolor_grade_timeline.py\n\nA module for summarizing a color-grading timeline, grouping adjacent equal labels,\nand exporting a fixed-column table. This module provides functionality to manage\ncolor grading events, process them into a summarized timeline, and output the results\nin a structured, fixed-column format.\n\nThe primary use case is for colorists and post-production supervisors who need to\ntrack and report on color grading sessions, shot-by-shot adjustments, or scene-level\ngrading decisions.\n\"\"\"\n\nfrom dataclasses import dataclass, field\nfrom typing import List, Optional\nfrom collections import OrderedDict\n\n\n@dataclass\nclass GradingEvent:\n    \"\"\"\n    Represents a single color",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.022,
+          "first_answer_s": 1.342,
+          "first_generated_s": 1.342,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 90,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 234
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3761.4899,
+            "predicted_n": 144,
+            "predicted_per_second": 38.28270281943333,
+            "predicted_per_token_ms": 26.121457638888888,
+            "prompt_ms": 1238.6482,
+            "prompt_n": 90,
+            "prompt_per_second": 72.65985612379689,
+            "prompt_per_token_ms": 13.762757777777779
+          },
+          "start_utc": "2026-12-09T03:08:43.641669+00:00",
+          "workload": "code",
+          "prompt_sha256": "a248feaad32c0d194155a6716e3391d06ff523e50fe7a67e3544478d3c03eaed",
+          "expert_hit_percent": 13.3,
+          "draft_accepted_total": [
+            54,
+            72
+          ]
+        },
+        {
+          "answer": "```json\n{\n  \"Tidal Valley\": {\n    \"reel\": \"R-572820\",\n    \"editor\": \"Sam Chen\",\n    \"complete_packets\": 32,\n    \"approval\": \"T-654914\",\n    \"sources\": [\"F-819552\", \"W-336161\", \"T-654914\", \"E-386113\", \"G-192682\"]\n  },\n  \"Moss Bridge\": {\n    \"reel\": \"R-430538\",\n    \"editor\": \"Suri Berg\",\n    \"complete_packets\": 74,\n    \"approval\": \"T-372105\",\n    \"sources\": [\"F-940146\", \"W-533511\", \"T-372105\", \"E-648863\", \"G-263933\"]\n  },\n  \"Ivory Bridge\": {\n    \"reel\": \"R-645725\",\n    \"editor\": \"Jules Chen\",\n    \"complete_packets\": 40,\n    \"approval\": \"T-505819\",\n    \"sources\": [\"F-738786\", \"W-762671\", \"T-505819\", \"E-665914\", \"G-821145\"]\n  }\n}\n```\n\n**Settlement notes**\n\n- **Tidal Valley** (cutoff day 51): signed entries for W-336161 are T-654914 (day 48) and X-201676 (day 53). Only T-654914 is in effect at the cutoff; X-201676 lands after it. Draft P-841786 (day 50) is unsigned and disregarded. Eligible cuts 530 − 32 − 11 = 487; 487 ÷ 15 = 32 complete packets (7 cut remainder).\n- **Moss Bridge** (cutoff day 33): signed entries for W-533511 are T-372105 (day 30) and X-612573 (day 35); the day-35 record is past the cutoff. Draft P-585238 (day 32) is unsigned. Eligible cuts 492 − 26 − 17 = 449; 449 ÷ 6 = 74 complete packets (5 cut remainder).\n- **Ivory Bridge** (cutoff day 34): signed entries for W-762671 are T-505819 (day 31) and X-824677 (day 36); the day-36 record is past the cutoff. Draft P-620318 (day 33) is unsigned. Eligible cuts 566 − 16 − 22 = 528; 528 ÷ 13 = 40 complete packets (8 cut remainder).\n- Badge V-010101 appears only on pending drafts, so it never governs; V-020202 appears only on post-cutoff signed records, so it never governs either.",
+          "reasoning_characters": 1933,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 41.234,
+          "first_answer_s": 23.206,
+          "first_generated_s": 2.238,
+          "usage": {
+            "completion_tokens": 1754,
+            "prompt_tokens": 1043,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 2797
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 39030.091400000005,
+            "predicted_n": 1754,
+            "predicted_per_second": 44.93968466597031,
+            "predicted_per_token_ms": 22.252047548460663,
+            "prompt_ms": 2197.8119,
+            "prompt_n": 1043,
+            "prompt_per_second": 474.56290504205566,
+            "prompt_per_token_ms": 2.107202205177373
+          },
+          "start_utc": "2026-12-09T03:08:48.704305+00:00",
+          "workload": "short",
+          "prompt_sha256": "d7d2484c41398f41d5d6e2bbed7b899a57ca654ed90132a4d555435571893031",
+          "expert_hit_percent": 13.7,
+          "draft_accepted_total": [
+            861,
+            888
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 12,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Bridge": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Moss Bridge": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Tidal Valley": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        },
+        {
+          "answer": "```json\n{\n  \"Tidal Valley\": {\n    \"reel\": \"R-572820\",\n    \"editor\": \"Sam Chen\",\n    \"complete_packets\": 32,\n    \"approval\": \"T-654914\",\n    \"sources\": [\"F-819552\", \"W-336161\", \"T-654914\", \"E-386113\", \"G-192682\"]\n  },\n  \"Moss Bridge\": {\n    \"reel\": \"R-941514\",\n    \"editor\": \"not in roster\",\n    \"complete_packets\": 13,\n    \"approval\": \"T-285993\",\n    \"sources\": [\"F-940146\", \"W-533511\", \"T-285993\", \"E-411310\", \"not in roster\"]\n  },\n  \"Ivory Bridge\": {\n    \"reel\": \"R-645725\",\n    \"editor\": \"Jules Chen\",\n    \"complete_packets\": 40,\n    \"approval\": \"T-505819\",\n    \"sources\": [\"F-738786\", \"W-762671\", \"T-505819\", \"E-665914\", \"G-256783\"]\n  }\n}\n```\n\nNotes on the settlement:\n\n- Tidal Valley closes day 51; the day-53 assignment (X-201676, reel Z-723057) is after cutoff, so the day-48 entry T-654914 governs. Eligible cuts 530 − 32 − 11 = 487; 487 ÷ 15 = 32 complete packets.\n- Moss Bridge closes day 33; the day-35 assignment (X-612573) is after cutoff, so T-285993 governs. Eligible cuts 219 − 9 − 15 = 195; 195 ÷ 14 = 13 complete packets. Duty badge V-459843 has no roster entry in the archive, so the editor is unattributed rather than guessed.\n- Ivory Bridge closes day 34; the day-36 assignment (X-824677) is after cutoff, so T-505819 governs. Eligible cuts 566 − 16 − 22 = 528; 528 ÷ 13 = 40 complete packets.",
+          "reasoning_characters": 2979,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 252.69,
+          "first_answer_s": 238.128,
+          "first_generated_s": 206.097,
+          "usage": {
+            "completion_tokens": 2054,
+            "prompt_tokens": 131072,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 133126
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 46627.6687,
+            "predicted_n": 2054,
+            "predicted_per_second": 44.05109792675523,
+            "predicted_per_token_ms": 22.70090978578384,
+            "prompt_ms": 205919.0919,
+            "prompt_n": 131072,
+            "prompt_per_second": 636.5218435581106,
+            "prompt_per_token_ms": 1.5710379936218262
+          },
+          "start_utc": "2026-12-09T03:09:29.957031+00:00",
+          "workload": "long",
+          "prompt_sha256": "8d10256ed555c532d01a14b58a841b6af722f046b87a0243b27d92e45b648acc",
+          "expert_hit_percent": 13.3,
+          "draft_accepted_total": [
+            1006,
+            1040
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 7,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Bridge": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": false
+                },
+                "all": false
+              },
+              "Moss Bridge": {
+                "fields": {
+                  "approval": false,
+                  "editor": false,
+                  "packets": false,
+                  "reel": false,
+                  "sources": false
+                },
+                "all": false
+              },
+              "Tidal Valley": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "seed": 39463,
+      "kv": "q4",
+      "target_slots": 1024,
+      "actual": {
+        "devices": [
+          {
+            "expert_cache_mib": 1658,
+            "expert_mapped_mib": 0,
+            "expert_slots": 1014,
+            "reserve_mib": 1104,
+            "vram_free_mib": 1106
+          }
+        ],
+        "expert_cache_full_mib": 2682,
+        "expert_cache_mib": 1658,
+        "expert_slots": 1014,
+        "expert_slots_full": 1640,
+        "mapped": false,
+        "reserve_mib": 1104,
+        "status": "ok",
+        "vram_free_mib": 1106
+      },
+      "attempts": [
+        {
+          "devices": [
+            {
+              "expert_cache_mib": 2261,
+              "expert_mapped_mib": 0,
+              "expert_slots": 1383,
+              "reserve_mib": 512,
+              "vram_free_mib": 517
+            }
+          ],
+          "expert_cache_full_mib": 2682,
+          "expert_cache_mib": 2261,
+          "expert_slots": 1383,
+          "expert_slots_full": 1640,
+          "mapped": false,
+          "reserve_mib": null,
+          "status": "ok",
+          "vram_free_mib": 517
+        },
+        {
+          "devices": [
+            {
+              "expert_cache_mib": 1658,
+              "expert_mapped_mib": 0,
+              "expert_slots": 1014,
+              "reserve_mib": 1104,
+              "vram_free_mib": 1106
+            }
+          ],
+          "expert_cache_full_mib": 2682,
+          "expert_cache_mib": 1658,
+          "expert_slots": 1014,
+          "expert_slots_full": 1640,
+          "mapped": false,
+          "reserve_mib": 1104,
+          "status": "ok",
+          "vram_free_mib": 1106
+        }
+      ],
+      "within_tolerance": true,
+      "allocation": {
+        "weights_and_state_mib": 3875.0,
+        "kv_mib": 742.0,
+        "context": 135168.0,
+        "prefill_mib": 629.0,
+        "initial_slots": 1640.0,
+        "experts": 10496.0,
+        "initial_expert_mib": 2682.0
+      },
+      "cold_start": "2026-12-09T03:13:51.146465+00:00",
+      "natural_full": {
+        "devices": [
+          {
+            "expert_cache_mib": 2261,
+            "expert_mapped_mib": 0,
+            "expert_slots": 1383,
+            "reserve_mib": 512,
+            "vram_free_mib": 519
+          }
+        ],
+        "expert_cache_full_mib": 2682,
+        "expert_cache_mib": 2261,
+        "expert_slots": 1383,
+        "expert_slots_full": 1640,
+        "mapped": false,
+        "reserve_mib": null,
+        "status": "ok",
+        "vram_free_mib": 519
+      },
+      "samples": [
+        {
+          "answer": "101 202 303\n102 204 306\n103 206 309\n104 208 312\n105 210 315\n106 212 318\n107 214 321\n108 216 324\n109 218 327\n110 220 330\n111 222 333\n112 224 336\n",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.101,
+          "first_answer_s": 1.942,
+          "first_generated_s": 1.942,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 87,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 231
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3211.9366999999997,
+            "predicted_n": 144,
+            "predicted_per_second": 44.83276398317564,
+            "predicted_per_token_ms": 22.30511597222222,
+            "prompt_ms": 1884.7647,
+            "prompt_n": 87,
+            "prompt_per_second": 46.159608146311314,
+            "prompt_per_token_ms": 21.663962068965517
+          },
+          "start_utc": "2026-12-09T03:13:51.149428+00:00",
+          "workload": "table",
+          "prompt_sha256": "4f856ab188006497de35ad8f3a8dea73492d68b0737e916ce4bd39fc4763dd94",
+          "expert_hit_percent": 9.9,
+          "draft_accepted_total": [
+            72,
+            72
+          ]
+        },
+        {
+          "answer": "# A Volunteer Sound Editor's Guide to Organizing a Film Archive by Reel, Version, Language, and Approval Date\n\nWelcome to the team. You're about to tackle something that looks chaotic but follows a logic once you internalize the filing system we use here. This guide will walk you through how we catalog, label, and hand off sound elements so that anyone—whether they're a colorist, a dubbing mixer, or a festival programmer—can find exactly what they need without calling you at midnight.\n\n## Why This System Exists\n\nWhen I first joined this archive, I found a shelf of unlabeled DAT tapes and a hard drive full of files named \"final_v7_REAL_final.wav.\" That",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.011,
+          "first_answer_s": 1.311,
+          "first_generated_s": 1.311,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 82,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 226
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3793.4179,
+            "predicted_n": 144,
+            "predicted_per_second": 37.96048940455519,
+            "predicted_per_token_ms": 26.34317986111111,
+            "prompt_ms": 1213.2478,
+            "prompt_n": 82,
+            "prompt_per_second": 67.58718210739801,
+            "prompt_per_token_ms": 14.795704878048781
+          },
+          "start_utc": "2026-12-09T03:13:56.263274+00:00",
+          "workload": "prose",
+          "prompt_sha256": "0b859040a0fe26f0abaf021f2e3ca1821cbb742baad124865b8e9c51c9a5bb36",
+          "expert_hit_percent": 10.1,
+          "draft_accepted_total": [
+            43,
+            64
+          ]
+        },
+        {
+          "answer": "```python\n\"\"\"\ncolor_grade_timeline.py\n\nA module for summarizing a color-grading timeline, grouping adjacent equal labels,\nand exporting a fixed-column table. This module provides functionality to manage\ncolor grading sessions, analyze their temporal distribution, and produce formatted\nreports suitable for archival or editorial review.\n\nThe primary use case is to ingest a sequence of color-grading events (each with a\ntimestamp and a label such as \"lift\", \"gamma\", \"gain\", \"saturation\", etc.), group\nconsecutive events that share the same label, compute summary statistics, and\nexport the results as a fixed-width text table.\n\nExample usage:\n    >>> timeline = ColorGradeTimeline()\n",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.024,
+          "first_answer_s": 1.33,
+          "first_generated_s": 1.33,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 90,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 234
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3734.8538,
+            "predicted_n": 144,
+            "predicted_per_second": 38.555726063494106,
+            "predicted_per_token_ms": 25.93648472222222,
+            "prompt_ms": 1283.6140999999998,
+            "prompt_n": 90,
+            "prompt_per_second": 70.11453052751602,
+            "prompt_per_token_ms": 14.262378888888886
+          },
+          "start_utc": "2026-12-09T03:14:01.286427+00:00",
+          "workload": "code",
+          "prompt_sha256": "a248feaad32c0d194155a6716e3391d06ff523e50fe7a67e3544478d3c03eaed",
+          "expert_hit_percent": 9.2,
+          "draft_accepted_total": [
+            50,
+            70
+          ]
+        },
+        {
+          "answer": "```json\n{\n  \"Tidal Valley\": {\n    \"reel\": \"R-572820\",\n    \"editor\": \"Sam Chen\",\n    \"complete_packets\": 32,\n    \"approval\": \"T-654914\",\n    \"sources\": [\"F-819552\", \"W-336161\", \"T-654914\", \"E-386113\", \"G-192682\"]\n  },\n  \"Moss Bridge\": {\n    \"reel\": \"R-430538\",\n    \"editor\": \"Suri Berg\",\n    \"complete_packets\": 74,\n    \"approval\": \"T-372105\",\n    \"sources\": [\"F-940146\", \"W-533511\", \"T-372105\", \"E-648863\", \"G-263933\"]\n  },\n  \"Ivory Bridge\": {\n    \"reel\": \"R-645725\",\n    \"editor\": \"Jules Chen\",\n    \"complete_packets\": 40,\n    \"approval\": \"T-505819\",\n    \"sources\": [\"F-738786\", \"W-762671\", \"T-505819\", \"E-665914\", \"G-821145\"]\n  }\n}\n```\n\n**Settlement notes**\n\n- **Tidal Valley** (order W-336161, cutoff day 51): signed entries are T-654914 (day 48) and X-201676 (day 53). Only the day-48 entry is in effect at cutoff, so reel R-572820 / badge V-277674 (Sam Chen, G-192682) governs; the day-53 assignment to Z-723057 is too late. Eligible cuts 530 − 32 − 11 = 487; 487 ÷ 15 = 32 complete packets (7 cuts left over, not countable).\n- **Moss Bridge** (order W-533511, cutoff day 33): signed entries are T-372105 (day 30) and X-612573 (day 35); the day-30 entry governs, giving reel R-430538 / badge V-893985 (Suri Berg, G-263933). Eligible cuts 492 − 26 − 17 = 449; 449 ÷ 6 = 74 complete packets (5 left over).\n- **Ivory Bridge** (order W-762671, cutoff day 34): signed entries are T-505819 (day 31) and X-824677 (day 36); the day-31 entry governs, giving reel R-645725 / badge V-703452 (Jules Chen, G-821145). Eligible cuts 566 − 16 − 22 = 528; 528 ÷ 13 = 40 complete packets (8 left over).\n- Draft registers P-841786, P-585238 and P-620318 (all badge V-010101) are approval-pending and were disregarded; no signed record carries badge V-010101.",
+          "reasoning_characters": 1963,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 42.696,
+          "first_answer_s": 23.279,
+          "first_generated_s": 2.299,
+          "usage": {
+            "completion_tokens": 1850,
+            "prompt_tokens": 1043,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 2893
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 40475.4714,
+            "predicted_n": 1850,
+            "predicted_per_second": 45.70669435118673,
+            "predicted_per_token_ms": 21.87863318918919,
+            "prompt_ms": 2194.1606,
+            "prompt_n": 1043,
+            "prompt_per_second": 475.35262459821763,
+            "prompt_per_token_ms": 2.1037014381591566
+          },
+          "start_utc": "2026-12-09T03:14:06.324800+00:00",
+          "workload": "short",
+          "prompt_sha256": "d7d2484c41398f41d5d6e2bbed7b899a57ca654ed90132a4d555435571893031",
+          "expert_hit_percent": 9.6,
+          "draft_accepted_total": [
+            910,
+            940
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 12,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Bridge": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Moss Bridge": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Tidal Valley": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        },
+        {
+          "answer": "{\n  \"Tidal Valley\": {\n    \"reel\": \"R-572820\",\n    \"editor\": \"Sam Chen\",\n    \"complete_packets\": 32,\n    \"approval\": \"T-654914\",\n    \"sources\": [\"F-819552\", \"W-336161\", \"T-654914\", \"E-386113\", \"G-192682\"]\n  },\n  \"Moss Bridge\": {\n    \"reel\": \"R-430538\",\n    \"editor\": \"Suri Berg\",\n    \"complete_packets\": 74,\n    \"approval\": \"T-372105\",\n    \"sources\": [\"F-940146\", \"W-533511\", \"T-372105\", \"E-648863\", \"G-263933\"]\n  },\n  \"Ivory Bridge\": {\n    \"reel\": \"R-645725\",\n    \"editor\": \"Jules Chen\",\n    \"complete_packets\": 40,\n    \"approval\": \"T-505819\",\n    \"sources\": [\"F-738786\", \"W-762671\", \"T-505819\", \"E-665914\", \"G-821145\"]\n  }\n}",
+          "reasoning_characters": 2930,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 248.231,
+          "first_answer_s": 240.26,
+          "first_generated_s": 207.669,
+          "usage": {
+            "completion_tokens": 1765,
+            "prompt_tokens": 131072,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 132837
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 40598.8659,
+            "predicted_n": 1765,
+            "predicted_per_second": 43.474120788186845,
+            "predicted_per_token_ms": 23.00219031161473,
+            "prompt_ms": 207473.3843,
+            "prompt_n": 131072,
+            "prompt_per_second": 631.7533231658958,
+            "prompt_per_token_ms": 1.5828963035583496
+          },
+          "start_utc": "2026-12-09T03:14:49.035401+00:00",
+          "workload": "long",
+          "prompt_sha256": "8d10256ed555c532d01a14b58a841b6af722f046b87a0243b27d92e45b648acc",
+          "expert_hit_percent": 9.3,
+          "draft_accepted_total": [
+            871,
+            891
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 12,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Bridge": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Moss Bridge": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Tidal Valley": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arm": "A",
+      "seed": 39463,
+      "kv": "q8",
+      "target_slots": 1024,
+      "actual": {
+        "devices": [
+          {
+            "expert_cache_mib": 1676,
+            "expert_mapped_mib": 0,
+            "expert_slots": 1025,
+            "reserve_mib": 397,
+            "vram_free_mib": 415
+          }
+        ],
+        "expert_cache_full_mib": 1961,
+        "expert_cache_mib": 1676,
+        "expert_slots": 1025,
+        "expert_slots_full": 1199,
+        "mapped": false,
+        "reserve_mib": 397,
+        "status": "ok",
+        "vram_free_mib": 415
+      },
+      "attempts": [
+        {
+          "devices": [
+            {
+              "expert_cache_mib": 1558,
+              "expert_mapped_mib": 0,
+              "expert_slots": 953,
+              "reserve_mib": 512,
+              "vram_free_mib": 513
+            }
+          ],
+          "expert_cache_full_mib": 1961,
+          "expert_cache_mib": 1558,
+          "expert_slots": 953,
+          "expert_slots_full": 1199,
+          "mapped": false,
+          "reserve_mib": null,
+          "status": "ok",
+          "vram_free_mib": 513
+        },
+        {
+          "devices": [
+            {
+              "expert_cache_mib": 1676,
+              "expert_mapped_mib": 0,
+              "expert_slots": 1025,
+              "reserve_mib": 397,
+              "vram_free_mib": 415
+            }
+          ],
+          "expert_cache_full_mib": 1961,
+          "expert_cache_mib": 1676,
+          "expert_slots": 1025,
+          "expert_slots_full": 1199,
+          "mapped": false,
+          "reserve_mib": 397,
+          "status": "ok",
+          "vram_free_mib": 415
+        }
+      ],
+      "within_tolerance": true,
+      "allocation": {
+        "weights_and_state_mib": 4601.0,
+        "kv_mib": 1402.0,
+        "context": 135168.0,
+        "prefill_mib": 629.0,
+        "initial_slots": 1199.0,
+        "experts": 10496.0,
+        "initial_expert_mib": 1961.0
+      },
+      "cold_start": "2026-12-09T03:19:05.547393+00:00",
+      "natural_full": {
+        "devices": [
+          {
+            "expert_cache_mib": 1542,
+            "expert_mapped_mib": 0,
+            "expert_slots": 943,
+            "reserve_mib": 512,
+            "vram_free_mib": 535
+          }
+        ],
+        "expert_cache_full_mib": 1961,
+        "expert_cache_mib": 1542,
+        "expert_slots": 943,
+        "expert_slots_full": 1199,
+        "mapped": false,
+        "reserve_mib": null,
+        "status": "ok",
+        "vram_free_mib": 535
+      },
+      "samples": [
+        {
+          "answer": "101 202 303\n102 204 306\n103 206 309\n104 208 312\n105 210 315\n106 212 318\n107 214 321\n108 216 324\n109 218 327\n110 220 330\n111 222 333\n112 224 336\n",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.1,
+          "first_answer_s": 1.93,
+          "first_generated_s": 1.93,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 87,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 231
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3220.7895,
+            "predicted_n": 144,
+            "predicted_per_second": 44.70953472743251,
+            "predicted_per_token_ms": 22.36659375,
+            "prompt_ms": 1850.3049,
+            "prompt_n": 87,
+            "prompt_per_second": 47.01927774173867,
+            "prompt_per_token_ms": 21.267872413793103
+          },
+          "start_utc": "2026-12-09T03:19:05.550239+00:00",
+          "workload": "table",
+          "prompt_sha256": "4f856ab188006497de35ad8f3a8dea73492d68b0737e916ce4bd39fc4763dd94",
+          "expert_hit_percent": 10.0,
+          "draft_accepted_total": [
+            72,
+            72
+          ]
+        },
+        {
+          "answer": "**Archive Operations Manual: Section 4**\n**Subject:** Systematic Organization of Audio Assets by Reel, Version, and Approval Status\n**To:** Volunteer Sound Editorial Team\n**From:** Senior Archive Editor\n\nWelcome to the team. Before you touch a single waveform or label a single drive, you need to understand the philosophy of this archive. We are not merely storing files; we are curating a history of intent. A sound effect sitting on a hard drive is just data. A sound effect organized by its approval date and specific reel iteration is a piece of the final picture.\n\nYour primary directive is **Traceability**. If a director asks, \"Why did we use the 1994",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.415,
+          "first_answer_s": 1.326,
+          "first_generated_s": 1.326,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 82,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 226
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4190.1395,
+            "predicted_n": 144,
+            "predicted_per_second": 34.366397586524265,
+            "predicted_per_token_ms": 29.098190972222223,
+            "prompt_ms": 1220.1261,
+            "prompt_n": 82,
+            "prompt_per_second": 67.20616828047527,
+            "prompt_per_token_ms": 14.879586585365853
+          },
+          "start_utc": "2026-12-09T03:19:10.663526+00:00",
+          "workload": "prose",
+          "prompt_sha256": "0b859040a0fe26f0abaf021f2e3ca1821cbb742baad124865b8e9c51c9a5bb36",
+          "expert_hit_percent": 10.1,
+          "draft_accepted_total": [
+            52,
+            71
+          ]
+        },
+        {
+          "answer": "```python\n\"\"\"\ncolor_grade_timeline.py\n\nA module for summarizing a color-grading timeline, grouping adjacent equal labels,\nand exporting a fixed-column table. This module provides functionality to process\ncolor grading events, consolidate consecutive identical operations, and format\nthe results into a structured, readable table.\n\nThe primary use case is for colorists and post-production supervisors who need\nto review and document the sequence of color grading decisions made during a session.\n\"\"\"\n\nfrom dataclasses import dataclass, field\nfrom typing import List, Optional, Tuple\nfrom collections import OrderedDict\nimport textwrap\n\n\n@dataclass\nclass ColorGradeEvent:\n    \"\"\"Represents a single color grading event in the",
+          "reasoning_characters": 0,
+          "finish": "length",
+          "tools": [],
+          "wall_s": 5.115,
+          "first_answer_s": 1.4,
+          "first_generated_s": 1.4,
+          "usage": {
+            "completion_tokens": 144,
+            "prompt_tokens": 90,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 234
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3757.8867,
+            "predicted_n": 144,
+            "predicted_per_second": 38.31940968310726,
+            "predicted_per_token_ms": 26.096435416666665,
+            "prompt_ms": 1351.8938999999998,
+            "prompt_n": 90,
+            "prompt_per_second": 66.5732717634128,
+            "prompt_per_token_ms": 15.021043333333331
+          },
+          "start_utc": "2026-12-09T03:19:16.092665+00:00",
+          "workload": "code",
+          "prompt_sha256": "a248feaad32c0d194155a6716e3391d06ff523e50fe7a67e3544478d3c03eaed",
+          "expert_hit_percent": 9.6,
+          "draft_accepted_total": [
+            57,
+            72
+          ]
+        },
+        {
+          "answer": "```json\n{\n  \"Tidal Valley\": {\n    \"reel\": \"R-572820\",\n    \"editor\": \"Sam Chen\",\n    \"complete_packets\": 32,\n    \"approval\": \"T-654914\",\n    \"sources\": [\"F-819552\", \"W-336161\", \"T-654914\", \"E-386113\", \"G-192682\"]\n  },\n  \"Moss Bridge\": {\n    \"reel\": \"R-430538\",\n    \"editor\": \"Suri Berg\",\n    \"complete_packets\": 74,\n    \"approval\": \"T-372105\",\n    \"sources\": [\"F-940146\", \"W-533511\", \"T-372105\", \"E-648863\", \"G-263933\"]\n  },\n  \"Ivory Bridge\": {\n    \"reel\": \"R-645725\",\n    \"editor\": \"Jules Chen\",\n    \"complete_packets\": 40,\n    \"approval\": \"T-505819\",\n    \"sources\": [\"F-738786\", \"W-762671\", \"T-505819\", \"E-665914\", \"G-821145\"]\n  }\n}\n```\n\nSettlement notes:\n\n- **Tidal Valley** (order W-336161, cutoff day 51): signed entries are T-654914 (day 48) and X-201676 (day 53). Only T-654914 is in effect at the cutoff, so reel R-572820 / badge V-277674 (Sam Chen, G-192682). The day-50 draft P-841786 (Z-723057, V-010101) is unapproved and disregarded. Eligible cuts 530 − 32 − 11 = 487; 487 ÷ 15 = 32 complete packets (7 cuts left over).\n- **Moss Bridge** (order W-533511, cutoff day 33): signed entries are T-372105 (day 30) and X-612573 (day 35); the governing record is T-372105 → reel R-430538 / badge V-893985 (Suri Berg, G-263933). Draft P-585238 is pending. Eligible cuts 492 − 26 − 17 = 449; 449 ÷ 6 = 74 complete packets (5 left over).\n- **Ivory Bridge** (order W-762671, cutoff day 34): signed entries are T-505819 (day 31) and X-824677 (day 36); the governing record is T-505819 → reel R-645725 / badge V-703452 (Jules Chen, G-821145). Draft P-620318 is pending. Eligible cuts 566 − 16 − 22 = 528; 528 ÷ 13 = 40 complete packets (8 left over).\n\nPartial packets are not counted, and no unsigned (V-010101) proposal was allowed to displace a signed assignment.",
+          "reasoning_characters": 2199,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 44.008,
+          "first_answer_s": 24.395,
+          "first_generated_s": 2.313,
+          "usage": {
+            "completion_tokens": 1915,
+            "prompt_tokens": 1043,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 2958
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 41765.0259,
+            "predicted_n": 1915,
+            "predicted_per_second": 45.851761341778555,
+            "predicted_per_token_ms": 21.809413002610967,
+            "prompt_ms": 2228.2147,
+            "prompt_n": 1043,
+            "prompt_per_second": 468.0877475586172,
+            "prompt_per_token_ms": 2.136351581975072
+          },
+          "start_utc": "2026-12-09T03:19:21.224072+00:00",
+          "workload": "short",
+          "prompt_sha256": "d7d2484c41398f41d5d6e2bbed7b899a57ca654ed90132a4d555435571893031",
+          "expert_hit_percent": 9.7,
+          "draft_accepted_total": [
+            939,
+            973
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 12,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Bridge": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Moss Bridge": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Tidal Valley": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        },
+        {
+          "answer": "```json\n{\n  \"Tidal Valley\": {\n    \"reel\": \"R-572820\",\n    \"editor\": \"Sam Chen\",\n    \"complete_packets\": 32,\n    \"approval\": \"T-654914\",\n    \"sources\": [\"F-819552\", \"W-336161\", \"T-654914\", \"E-386113\", \"G-192682\"]\n  },\n  \"Moss Bridge\": {\n    \"reel\": \"R-430538\",\n    \"editor\": \"Suri Berg\",\n    \"complete_packets\": 74,\n    \"approval\": \"T-372105\",\n    \"sources\": [\"F-940146\", \"W-533511\", \"T-372105\", \"E-648863\", \"G-263933\"]\n  },\n  \"Ivory Bridge\": {\n    \"reel\": \"R-645725\",\n    \"editor\": \"Jules Chen\",\n    \"complete_packets\": 40,\n    \"approval\": \"T-505819\",\n    \"sources\": [\"F-738786\", \"W-762671\", \"T-505819\", \"E-665914\", \"G-821145\"]\n  }\n}\n```\n\nNotes on the settlement:\n\n- **Tidal Valley** closes day 51. The day-53 assignment (X-201676, reel Z-723057) is after the cutoff, so the day-48 signed record T-654914 governs. Eligible cuts 530 − 32 − 11 = 487; 487 ÷ 15 = 32 complete packets (7 cut remainder).\n- **Moss Bridge** closes day 33. The day-35 assignment (X-612573, reel Z-467600) is after the cutoff, so the day-30 signed record T-372105 governs. Eligible cuts 492 − 26 − 17 = 449; 449 ÷ 6 = 74 complete packets (5 cut remainder).\n- **Ivory Bridge** closes day 34. The day-36 assignment (X-824677, reel Z-672062) is after the cutoff, so the day-31 signed record T-505819 governs. Eligible cuts 566 − 16 − 22 = 528; 528 ÷ 13 = 40 complete packets (8 cut remainder).\n\nDraft register entries (badge V-010101, approval pending) were disregarded throughout, as only signed assignments count.",
+          "reasoning_characters": 2942,
+          "finish": "stop",
+          "tools": [],
+          "wall_s": 251.93,
+          "first_answer_s": 235.518,
+          "first_generated_s": 202.943,
+          "usage": {
+            "completion_tokens": 2117,
+            "prompt_tokens": 131072,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 133189
+          },
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 49021.9821,
+            "predicted_n": 2117,
+            "predicted_per_second": 43.18470835556035,
+            "predicted_per_token_ms": 23.156344874822864,
+            "prompt_ms": 202749.2355,
+            "prompt_n": 131072,
+            "prompt_per_second": 646.4734610552946,
+            "prompt_per_token_ms": 1.5468539085388184
+          },
+          "start_utc": "2026-12-09T03:20:05.437806+00:00",
+          "workload": "long",
+          "prompt_sha256": "8d10256ed555c532d01a14b58a841b6af722f046b87a0243b27d92e45b648acc",
+          "expert_hit_percent": 9.4,
+          "draft_accepted_total": [
+            1039,
+            1070
+          ],
+          "grade": {
+            "strict": 0,
+            "out_of": 3,
+            "fields": 12,
+            "field_total": 15,
+            "by_title": {
+              "Ivory Bridge": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Moss Bridge": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              },
+              "Tidal Valley": {
+                "fields": {
+                  "approval": true,
+                  "editor": true,
+                  "packets": false,
+                  "reel": true,
+                  "sources": true
+                },
+                "all": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "completed_utc": "2026-12-09T03:24:19.138221+00:00"
+}

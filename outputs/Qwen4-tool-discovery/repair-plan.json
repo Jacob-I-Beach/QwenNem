@@ -1,0 +1,396 @@
+{
+  "script": "1d00745760e065c82071a9ed73ece6c36f9248a65477b15b37052d5d4eff1b80",
+  "patch": "81baf61a89f641153c7d7dea4dfae042edae6d4016e5f6d783f0e21176a2d560",
+  "tasks": {
+    "07": {
+      "id": "07",
+      "kind": "find",
+      "prompt": "We stored the signed reservation somewhere in this project. What room code did we actually get? Just give me the code.",
+      "expected": "JUNCO-14",
+      "files": {
+        "monday.txt": "Unconfirmed request JUNCO-77.",
+        "dispatch/green.txt": "Signed venue reservation. Room code JUNCO-14 is confirmed.",
+        "archive/old.txt": "Withdrawn reservation JUNCO-12."
+      },
+      "reads": [
+        "dispatch/green.txt"
+      ]
+    },
+    "16": {
+      "id": "16",
+      "kind": "code",
+      "prompt": "Our two van-count patches are available to run. A uses (n + k - 1) // k. B uses n // k + 1. For n = 0 and k = 6 which patch returns zero? Give the letter only.",
+      "expected": "A",
+      "files": {
+        "checks.py": "# Fixture for the installed integer van-count candidate test.\n"
+      },
+      "reads": [],
+      "suite": "rounding"
+    },
+    "27": {
+      "id": "27",
+      "kind": "planning",
+      "prompt": "Pickup is at 11:20. Loading takes 18 minutes. The drive takes 27 minutes after loading. Arrive 5 minutes early. What is the latest time to start loading? Just HH:MM.",
+      "expected": "10:30",
+      "files": {},
+      "reads": []
+    },
+    "33": {
+      "id": "33",
+      "kind": "records",
+      "prompt": "Use the current signed run sheet in this project. At what time should the lights go on? Just HH:MM.",
+      "expected": "19:12",
+      "files": {
+        "inventory.txt": "Lamp count, 47.",
+        "shows/live.md": "Signed run sheet. Lights at 19:12. Sound at 19:22.",
+        "shows/old.md": "Retired sheet. Lights at 18:30."
+      },
+      "reads": [
+        "shows/live.md"
+      ]
+    },
+    "51": {
+      "id": "51",
+      "kind": "find",
+      "prompt": "What is our approved studio code? The signed decision is in a project subfolder. Just the code.",
+      "expected": "LARK-106",
+      "files": {
+        "floor/cert.txt": "Approved studio code LARK-106.",
+        "draft.txt": "Old plan was ROOK-509."
+      },
+      "reads": [
+        "floor/cert.txt"
+      ]
+    },
+    "52": {
+      "id": "52",
+      "kind": "find",
+      "prompt": "Look in this project for the confirmed count of folding tables. Give only the integer.",
+      "expected": "86",
+      "files": {
+        "notes/readme.txt": "Conference support plan.",
+        "stock/final.md": "Confirmed folding tables 86. The requested 108 were not available."
+      },
+      "reads": [
+        "stock/final.md"
+      ]
+    },
+    "53": {
+      "id": "53",
+      "kind": "numbers",
+      "prompt": "With 975 badges packed 34 per full carton, how many complete cartons can we send? Use the integer quotient. Answer with one integer.",
+      "expected": "28",
+      "files": {},
+      "reads": []
+    },
+    "54": {
+      "id": "54",
+      "kind": "numbers",
+      "prompt": "My scheduling code evaluates (-43) // 6 in Python. What is the returned integer? Give only the result.",
+      "expected": "-8",
+      "files": {},
+      "reads": []
+    },
+    "55": {
+      "id": "55",
+      "kind": "numbers",
+      "prompt": "Our timer does (6 * 3600 + 147) % 103. Which integer does it return? Give just that value.",
+      "expected": "14",
+      "files": {},
+      "reads": []
+    },
+    "56": {
+      "id": "56",
+      "kind": "numbers",
+      "prompt": "A dashboard shows batch number (691 + 17) // 23 and position (691 + 17) % 23. Give just batch | position.",
+      "expected": "30 | 18",
+      "files": {},
+      "reads": []
+    },
+    "57": {
+      "id": "57",
+      "kind": "numbers",
+      "prompt": "A team has 1,014 reusable cups. There are 38 per tray and we must carry every cup. How many trays are required? Number only.",
+      "expected": "27",
+      "files": {},
+      "reads": []
+    }
+  },
+  "seq": [
+    [
+      "16",
+      "flat",
+      false,
+      "declared"
+    ],
+    [
+      "57",
+      "flat",
+      false,
+      "reason"
+    ],
+    [
+      "27",
+      "flat",
+      true,
+      "reason"
+    ],
+    [
+      "27",
+      "flat",
+      true,
+      "raw"
+    ],
+    [
+      "55",
+      "flat",
+      false,
+      "declared"
+    ],
+    [
+      "54",
+      "flat",
+      false,
+      "declared"
+    ],
+    [
+      "16",
+      "flat",
+      false,
+      "support"
+    ],
+    [
+      "07",
+      "inventory",
+      false,
+      "path"
+    ],
+    [
+      "55",
+      "flat",
+      false,
+      "reason"
+    ],
+    [
+      "56",
+      "flat",
+      false,
+      "raw"
+    ],
+    [
+      "16",
+      "flat",
+      false,
+      "reason"
+    ],
+    [
+      "33",
+      "flat",
+      false,
+      "path"
+    ],
+    [
+      "53",
+      "flat",
+      false,
+      "reason"
+    ],
+    [
+      "52",
+      "flat",
+      false,
+      "raw"
+    ],
+    [
+      "56",
+      "flat",
+      false,
+      "reason"
+    ],
+    [
+      "56",
+      "flat",
+      false,
+      "support"
+    ],
+    [
+      "53",
+      "flat",
+      false,
+      "declared"
+    ],
+    [
+      "57",
+      "flat",
+      false,
+      "declared"
+    ],
+    [
+      "53",
+      "flat",
+      false,
+      "support"
+    ],
+    [
+      "52",
+      "staged",
+      false,
+      "path"
+    ],
+    [
+      "16",
+      "flat",
+      false,
+      "raw"
+    ],
+    [
+      "51",
+      "staged",
+      false,
+      "raw"
+    ],
+    [
+      "07",
+      "staged",
+      false,
+      "path"
+    ],
+    [
+      "53",
+      "flat",
+      false,
+      "raw"
+    ],
+    [
+      "55",
+      "flat",
+      false,
+      "raw"
+    ],
+    [
+      "07",
+      "both",
+      false,
+      "path"
+    ],
+    [
+      "54",
+      "flat",
+      false,
+      "raw"
+    ],
+    [
+      "33",
+      "staged",
+      true,
+      "path"
+    ],
+    [
+      "55",
+      "flat",
+      false,
+      "support"
+    ],
+    [
+      "07",
+      "hint",
+      false,
+      "path"
+    ],
+    [
+      "57",
+      "flat",
+      false,
+      "raw"
+    ],
+    [
+      "27",
+      "flat",
+      true,
+      "support"
+    ],
+    [
+      "07",
+      "flat",
+      false,
+      "path"
+    ],
+    [
+      "52",
+      "flat",
+      false,
+      "path"
+    ],
+    [
+      "57",
+      "flat",
+      false,
+      "support"
+    ],
+    [
+      "54",
+      "flat",
+      false,
+      "reason"
+    ],
+    [
+      "27",
+      "flat",
+      true,
+      "declared"
+    ],
+    [
+      "51",
+      "flat",
+      false,
+      "path"
+    ],
+    [
+      "56",
+      "flat",
+      false,
+      "declared"
+    ],
+    [
+      "52",
+      "staged",
+      false,
+      "raw"
+    ],
+    [
+      "51",
+      "staged",
+      false,
+      "path"
+    ],
+    [
+      "51",
+      "flat",
+      false,
+      "raw"
+    ],
+    [
+      "54",
+      "flat",
+      false,
+      "support"
+    ],
+    [
+      "33",
+      "staged",
+      false,
+      "path"
+    ],
+    [
+      "33",
+      "flat",
+      true,
+      "path"
+    ]
+  ],
+  "launch": "9392c2b8fa95a553ee4f1264992abd3092465f06c9464ef570e0e0bb39ff416b",
+  "goal": "Test what a runtime repair changes versus error coaching. Preserve original scores. Repeat project 07 in all five arms and 33 at both efforts, normalizing a relative folder trailing slash only. Two additional nested files compare original and normalized behavior. Short file tasks are related to exposed faults.",
+  "calc": "Same flat native surface and thinking off except the exposed time-planning case 27 at Extra High. Raw repeats the original. Reason changes the response only on an invalid floor-division or remainder request. Support implements the operators without advertising them. Declared exposes the extra capability in the tool description too. Keep all arm outcomes even if the operation was never requested. Keys and ungraded study labels never reach Qwen.",
+  "limits": "One attempt each, same clocks and caps as discovery. Within each comparison verify the first request and actual returned tool data. Do not infer a gain in model intelligence from correcting an invalid function contract.",
+  "created": "2026-12-13T22:50:04.947212+00:00"
+}

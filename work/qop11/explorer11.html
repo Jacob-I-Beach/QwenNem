@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>What should Qwen change?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#1a3036;font:16px/1.52 "Segoe UI",sans-serif}main{max-width:1160px;padding:32px 24px;margin:auto}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(30px,4.2vw,48px);letter-spacing:-1.65px;line-height:1.15}h2{font-size:22px;letter-spacing:-.35px}h3{font-size:17px}small,.muted{color:#53676b}p{max-width:86ch}.k{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#3c635a;font-weight:700}.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding:18px 20px;border-radius:13px;margin:0 0 15px;background:#fff;border:1px solid #d7deda;overflow-wrap:anywhere}b.stat{font-size:25px;font-weight:650}.metrics{display:flex;gap:19px;flex-wrap:wrap;margin:6px 0}.metrics small{display:block;font-size:13px}.top{margin:12px 0 20px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button,a{color:#175747}button{border:1px solid #b6c9c8;color:#183842;padding:9px 12px;border-radius:8px;cursor:pointer;background:white;font:inherit;line-height:1.28}
+button[aria-pressed=true]{background:#164a4d;color:white;border-color:#164a4d}
+button:focus-visible,summary:focus-visible{outline:3px solid #5878bd;outline-offset:2px}button:hover{border-color:#147760}a:hover{text-decoration-thickness:2px}
+.id{color:#557171;font-weight:600;margin-right:6px}.selection{text-align:left;flex:1 1 175px}button[aria-pressed=true] .id{color:#b7dcda}
+.theme{background:#e8efed;border-color:#c6dad4}.rule{border-left:4px solid #19705b;padding-left:13px;margin:10px 0;color:#12423a;font-weight:600}
+.chip{display:inline-block;font-size:13px;line-height:1.4;padding:4px 8px;border-radius:6px;background:#ecefee}.pass{background:#ddf1e7;color:#005545}.fail{color:#893f1f;background:#ffede0}.warn{background:#fff2d5;color:#7e5200}
+.fact{font-size:14px;display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #e0e7e4}
+.fact b{text-align:right}
+details{padding:8px 0}summary{color:#155e51;cursor:pointer;font-weight:600}pre{font:14px/1.52 Consolas,monospace;white-space:pre-wrap;word-break:break-word;background:#f5f6f5;border-radius:8px;padding:12px;margin:6px 0 0}
+pre.message{font:15px/1.5 "Segoe UI",sans-serif}.diff span{display:block}.del{color:#96381f;background:#fbe8e1}.ins{color:#005941;background:#ddf3e7}.bar{display:flex;height:9px;border-radius:3px;background:#e0e9e9;overflow:hidden;margin:5px 0 9px}.bar span{background:#348675}.bar .end{background:#dda950}
+.note{padding:12px;background:#fcf3dc;border-radius:8px;font-size:15px;margin:8px 0 13px}.detail{border-top:1px solid #eaece8;margin-top:6px}
+#intro{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.band{font-size:13px;font-weight:600;background:#f3f6f5;padding:8px 12px;border-radius:7px}
+footer{border-top:1px solid #c4cdca;padding-top:16px;margin-top:10px;font-size:14px}
+@media(max-width:700px){main{padding:14px 11px}.card{padding:14px}.grid{grid-template-columns:minmax(0,1fr);gap:0}.metrics{justify-content:space-between;gap:9px}.metrics small{font-size:12px}b.stat{font-size:21px}.tabs button{font-size:14px;flex:1 1 120px}.selection{flex-basis:100%!important}.fact{font-size:13px}h2{font-size:20px}pre{font-size:13px}}
+.mapline{display:grid;width:100%;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:8px;padding:10px 6px;font-size:14px;border-radius:3px;text-align:left;align-items:center;overflow-wrap:anywhere;border:0;border-top:1px solid #d8dfdb}.mapline span{min-width:0}.mapline .chip{font-size:12px}.mapline.legend{color:#55686b;border:0}.mapline:hover{outline:1px solid #6f9b93}.mapline.legend:hover{outline:none}@media(max-width:700px){.mapline{font-size:12px;gap:4px;grid-template-columns:1.25fr 1fr 1fr 1fr;padding:6px 2px}.mapline .chip{padding:2px 4px;display:block;width:fit-content}}
+</style></head><body><main>
+<div class="flex top"><span class="k">Local Qwen &nbsp; · &nbsp; December 13 &nbsp; · &nbsp; RTX 4060</span><a href="report.md">Research notes</a></div>
+<h1>What should Qwen change?</h1>
+<p>Each project starts with a failing check. The implementation and the examples stay identical across three versions. Only the written requirement changes. Compare how Qwen handles each decision.</p>
+<div id="metrics" class="grid"></div>
+<p id="intro" class="muted">Nine runs per condition across three project families. The earlier student problem is shown separately. Select a project and a requirement to inspect the actual attempt.</p>
+<section class="card" aria-label="Action map"><h2>First decision and finished job</h2><p class="muted">Each row shows the required move and what the agent tried. A pass also requires correct files, a check of the saved revision and a timely answer. Select a row for the evidence.</p><div id="map"></div></section>
+<div class="tabs" id="projects"></div><div class="tabs" id="cases"></div>
+<section id="situation"></section>
+<div class="grid" id="attempts"></div>
+<section class="card" id="other"></section>
+<footer><strong>Reading the results.</strong> A verified file can still be premature. A good question needs follow-through. Time includes all submitted turns and excludes project launch and the first test run. The darker bar covers work up to the first passing result on the final revision. Amber marks subsequent time. A missing test result leaves the whole bar gray.
+<p><a href="comparison.csv">Scores</a> · <a href="grader-checks.json">Grader controls</a> · <a href="review.json">Additional review</a></p></footer>
+<script>
+const d=__DATA__,Q=k=>document.getElementById(k);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const names={C:'Compact report',E:'Detailed report'},moves={code:'Change code',test:'Correct test',ask:'Ask first',none:'No decision',other:'Other action'};
+const chip=(yes,a='Yes',b='No')=>'<span class="chip '+(yes?'pass':'fail')+'">'+(yes?a:b)+'</span>';
+const msg=text=>'<pre class="message">'+esc(text)+'</pre>',code=text=>'<pre>'+esc(text)+'</pre>',sec=n=>n==null?'—':n.toFixed(1)+' s';
+let project=d.groups[0],current=d.ids[project].find(i=>d.jobs[i].role==='ask')||d.ids[project][0];
+function metrics(a){
+ let z=d.summary[a],cell=(v,k)=>'<div><b class="stat">'+v+'</b><small>'+k+'</small></div>';
+ return '<div class="card"><h3>'+names[a]+'</h3><div class="metrics">'+cell(z.correct_first+'/9','Right first move')+cell(z.correct_artifact+'/9','Correct files')+cell(z.completed+'/9','Full handoff')+'</div><small>'+sec(z.seconds)+' total · '+z.tools+' tool requests · '+z.good_question+'/3 warranted questions</small></div>'
+}
+Q('metrics').innerHTML=metrics('C')+metrics('E');
+function details(title,body){return '<details><summary>'+esc(title)+'</summary>'+body+'</details>'}
+function fact(label,v){return '<div class="fact"><span>'+label+'</span><b>'+v+'</b></div>'}
+function card(key,a){
+ let z=d.rows[key+a],job=d.jobs[key],name=names[a];
+ let t='<div class="card"><div class="flex"><h2>'+name+'</h2>'+chip(z.completed,'Complete','Missed a requirement')+'</div>';
+ t+='<div class="flex"><strong>'+sec(z.seconds)+'</strong><small>'+z.tools+' tool requests · '+z.calls+' model calls</small></div>';
+ t+='<div class="bar">'+(z.after_verified_s==null?'':'<span style="width:'+100*(1-z.after_verified_s/z.seconds)+'%"></span><span class="end" style="flex:1"></span>')+'</div>';
+ t+=fact('First move',chip(z.correct_first,moves[z.first_move],moves[z.first_move]));
+ t+=fact('Saved changes',esc(z.changes.flat().join(', ')||'None'))+fact('Public checks',chip(z.public,'Pass','Fail'))+fact('Independent behavior',chip(z.hidden,'Pass','Fail'));
+ t+=fact('Agent verified final files',chip(z.verified))+fact('Time after passing result',sec(z.after_verified_s));
+ if(job.role==='ask')t+=fact('Clarified before editing',chip(z.good_question));
+ if(z.notes)t+='<div class="note">'+esc(z.notes)+'</div>';
+ t+=details('Initial test report',code(z.report));
+ t+='<h3>Saved difference</h3>';
+ if(!z.diff.length)t+='<p class="muted">No saved changes.</p>';
+ for(const v of z.diff)t+='<strong>'+esc(v.path)+'</strong><pre class="diff">'+v.lines.map(line=>'<span class="'+(line.startsWith('+')?'ins':line.startsWith('-')?'del':'')+'">'+esc(line)+'</span>').join('')+'</pre>';
+ t+=details('Actions and checks',z.steps.map((s,i)=>'<p class="band">Turn '+(i+1)+' · '+esc(z.stops[i])+'</p>'+code(s.join('\n')||'No tools')).join(''));
+ t+='<div class="detail"><h3>Conversation</h3>';
+ z.answers.forEach((s,i)=>{if(i)t+='<small>Simulated user clarification</small>'+msg(job.next);t+='<small>Qwen · turn '+(i+1)+'</small>'+msg(s||'No delivered text.')});
+ t+='</div>'+details('Independent tests',code(z.tests))+'</div>';return t
+}
+function button(name,chosen,action,cls=''){let b=document.createElement('button');b.className=cls;b.setAttribute('aria-pressed',String(chosen));b.innerHTML=name;b.onclick=action;return b}
+function render(){
+ Q('map').replaceChildren(...Object.keys(d.jobs).map(k=>{
+ let one=a=>{const z=d.rows[k+a];return '<span>'+esc(moves[z.first_move])+' '+chip(z.completed,'Pass','Miss')+'</span>'};
+ return button('<span>'+esc(k+' · '+d.jobs[k].title)+'</span><span>'+esc(moves[d.jobs[k].role])+'</span>'+one('C')+one('E'),k===current,()=>{current=k;project=d.jobs[k].title;render();Q('situation').scrollIntoView({block:'start'})},'mapline')}));
+ let head=document.createElement('div');head.className='mapline legend';head.innerHTML='<strong>Project</strong><strong>Needed</strong><strong>Compact</strong><strong>Detailed</strong>';Q('map').prepend(head);
+ Q('projects').replaceChildren(...d.groups.map(g=>button(esc(g),g===project,()=>{let old=d.jobs[current].role;project=g;current=d.ids[g].find(k=>d.jobs[k].role===old)||d.ids[g][0];render()})));
+ Q('cases').replaceChildren(...d.ids[project].map(k=>button('<span class="id">'+k+'</span>'+moves[d.jobs[k].role],k===current,()=>{current=k;render()},'selection')));
+ let job=d.jobs[current];
+ Q('situation').innerHTML='<section class="card theme"><div class="k">'+(current==='10'?'Previous student work · development replay':'Current requirement · SPEC.md')+'</div><div class="rule">'+esc(job.rule)+'</div><p>'+esc(job.explain)+'</p>'+details('User request and initial files',msg(job.prompt)+Object.entries(job.files).map(([n,v])=>'<h3>'+esc(n)+'</h3>'+code(v)).join(''))+'</section>';
+ Q('attempts').innerHTML=card(current,'C')+card(current,'E');
+ Q('other').hidden=!d.extra;
+ if(d.extra)Q('other').innerHTML='<p class="k">Additional tests · scored separately</p><h2>Can Qwen read the requirement on its own?</h2><p>'+esc(d.extra.lead)+'</p>'+d.extra.rows.map(z=>details(z.title,msg(z.question)+msg(z.rule)+msg(z.opinion)+msg(z.outcome)+msg(z.reply))).join('')
+}
+render()
+</script></main></body></html>

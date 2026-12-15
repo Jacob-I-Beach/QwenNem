@@ -1,0 +1,10 @@
+## Next decision
+
+1. **Use two separate inference controls for future weight work.** Keep a fixed member set and a verified no-change model for attribution. Add the project reset as a serving comparison where the model can adapt inside a job. Replicate any final gain under normal adaptive placement with the daily parked-history setting. Record actual memberships, cache reuse and the number of full prompt rereads.
+2. **Separate the preload from the reset in the application.** Compare identical numerical preload with and without reset across fresh bundles in counterbalanced order, with 4,096 MiB allowed for parked histories. Include a task where a private choice truly is in a saved preference. Also test a new project after opening an old one again. Account for host memory pressure. Leave the daily profile alone until a gain survives.
+3. **Test verified claims about prior states.** For software, compare original and changed behavior on a counterexample before asserting what was broken. Include a case that needs a correction in the opposite direction. Measure the cost of checking and whether it prevents false explanations. Carry the same principle to changed units, versions and sources.
+4. **Test selective reasoning on new families.** Contrast maximum feasible count versus any feasible count, elapsed time versus collection time, and corrected versus uncorrected measurements. Use a prompt-level trigger, direct Extra High and an independent verifier at matched time. Separate cases where a computation is wrong from those needing only a clean response format. The teacher records *(separate artifact)* are checked development material. There are no new human-preference votes or trained adapters.
+
+No live assistant setting, model shard, driver or GPU firmware was changed. Rental spend was $0. No laptop or hosted reference was tested. The research workers used synthetic text and files only. Host and release verification *(separate artifact)* · Explorer checks *(separate artifact)*
+
+Uses RustingStrata by Vasyl Trefilov. Copyright (c) 2026 Vasyl Trefilov. See license *(separate artifact)* and [significant research changes](methods.md).

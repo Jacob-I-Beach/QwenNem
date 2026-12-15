@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>When should Qwen reach for a tool?</title>
+<style>
+:root{--bg:#f4f6f6;--ink:#172d38;--muted:#4c636f;--blue:#1e507a;--teal:#056856;--light:#e3f3ee;--warn:#943e13;--edge:#cedadc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.52 "Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:#142e3a;color:white}main,footer,.wrap{max-width:1220px;margin:auto;padding:0 32px}.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-block:16px;font-size:14px;color:#d2e4e5}.wrap strong{color:white}
+h1,h2,h3{line-height:1.15;margin:0 0 13px;letter-spacing:-.025em}h1{font-size:clamp(34px,5.2vw,55px);max-width:1000px;margin:13px 0;font-weight:650}h2{font-size:23px}h3{font-size:18px}p{margin:0 0 12px}.top{padding:36px 0 8px}.label{font-weight:700;text-transform:uppercase;letter-spacing:.11em;font-size:12px;color:var(--teal)}#lead{max-width:81ch;color:#37505c;font-size:18px}
+nav,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}nav{padding:0 0 16px;border-bottom:1px solid var(--edge)}
+button,select{font:inherit;font-size:15px;padding:10px 14px;background:white;border:1px solid #b6c9cb;border-radius:7px;color:inherit;cursor:pointer;max-width:100%;font-weight:600}button:hover{background:var(--light)}button[aria-pressed=true]{background:var(--ink);color:white}a:focus-visible,summary:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #c96b1c;outline-offset:3px}
+section{border:1px solid var(--edge);border-radius:11px;margin:18px 0;background:white;padding:24px;min-width:0}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.grid section{margin:0}.grid .out{margin:0}.muted,small,footer{font-size:14px;color:var(--muted)}
+.bar{display:grid;grid-template-columns:124px minmax(45px,1fr) 74px;gap:10px;align-items:center;margin:12px 0;font-size:14px}.bar b{text-align:right}.track{overflow:hidden;height:16px;background:#e9efef;border-radius:4px}.fill{background:#577fa1;height:100%}.bar.hi .fill{background:var(--teal)}.hi{font-weight:650;color:var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px 9px;border-bottom:1px solid #e2e7e8;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:#4a616b}.scroll{overflow:auto;margin-bottom:12px}tr.em{background:var(--light);font-weight:650}
+.note{max-width:100ch;border-left:3px solid var(--teal);padding:5px 14px;margin:15px 0;white-space:pre-wrap}.ex{max-width:95ch}
+.controls{margin:10px 0 18px}label{font-size:15px;font-weight:600}
+details{padding:10px 0}summary{cursor:pointer;font-weight:600}pre{background:#eff3f4;color:#193844;border-radius:6px;white-space:pre-wrap;padding:13px;overflow-wrap:anywhere;font:14px/1.53 "Cascadia Mono",monospace;margin:7px 0}pre.response{font:15px/1.52 "Segoe UI",sans-serif;background:#f5f7f8;color:#1a3038}
+.out{border:1px solid var(--edge);border-radius:8px;padding:17px;min-width:0;overflow-wrap:anywhere}.out h3{margin-bottom:4px}.status{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}.yes{color:var(--teal);font-weight:700}.no{color:var(--warn);font-weight:650}.dim{color:var(--muted)}
+#detail p{max-width:88ch}#detail .grid{margin-top:13px}a{color:var(--teal)}footer{padding-block:7px 36px}footer a{margin-right:12px}
+@media(max-width:840px){main,footer,.wrap{padding-inline:15px}.grid{grid-template-columns:1fr}section,.out{padding:15px}button,select{font-size:14px;padding:9px 12px}.top{padding-top:21px}h2{font-size:20px}#lead{font-size:16px}.bar{grid-template-columns:111px 1fr 63px;gap:6px;font-size:13px}.controls{align-items:flex-start;flex-direction:column}td,th{padding:8px 5px;font-size:13px}}
+</style></head>
+<body><header><div class="wrap"><strong>QWEN &nbsp; / &nbsp; LOCAL RESEARCH</strong><span>RTX 4060 · 8 GB &nbsp; / &nbsp; 13 December 2026</span></div></header>
+<main>
+<div class="top"><div class="label">Tool discovery and reasoning</div><h1>When should Qwen reach for a tool?</h1><p id="lead"></p></div>
+<nav id="menu" aria-label="Research sections"></nav>
+<div id="top"></div><section><h2>Inspect a case</h2><div class="controls"><label for="case">Project</label><select id="case"></select><button id="next">Next case →</button></div><div id="detail"></div></section>
+</main>
+<footer><p><a href="report.md">Research notes</a><a href="review.json">Grading review</a><a href="teaching.json">Teacher examples</a><a href="summary.csv">Comparison table</a></p>Local synthetic projects and a frozen reference service. Each page uses its own sample. Uses RustingStrata by Vasyl Trefilov.</footer>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent),$=x=>document.getElementById(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=x=>Number(x).toFixed(1);
+const card=(title,body)=>'<section><h2>'+esc(title)+'</h2>'+body+'</section>';
+const table=(headers,rows)=>'<div class="scroll" tabindex="0"><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]?'em':'')+'">'+r.slice(1).map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function bars(p,k){
+const cap=k==='wall'?Math.max(...p.rows.map(x=>x.wall)):p.n;
+return p.rows.map(x=>'<div class="bar '+(x.hi?'hi':'')+'"><span>'+esc(x.name)+'</span><div class="track"><div class="fill" style="width:'+100*x[k]/cap+'%"></div></div><b>'+(k==='wall'?fmt(x.wall)+' s':x[k]+' / '+p.n)+'</b></div>').join('');
+}
+const line=(x,y)=>'<details><summary>'+esc(x)+'</summary><pre>'+esc(typeof y==='string'?y:JSON.stringify(y,null,2))+'</pre></details>';
+function outcome(v){
+let color=v.success===false?'no':v.success===true?'yes':'dim';
+return '<article class="out"><div class="status"><h3>'+esc(v.name)+'</h3><span class="'+color+'">'+esc(v.label)+'</span></div><small>'+fmt(v.wall)+' s · '+v.ops.length+' tool operations · '+esc(v.stop)+'</small><pre class="response">'+esc(v.answer||'No completed reply')+'</pre>'+
+(v.why?'<p class="muted">'+esc(v.why)+'</p>':'')+
+(v.state?line('Workspace evidence supplied',v.state):'')+v.ops.map((a,i)=>line((i+1)+'. '+a.name+(a.failed?' · error':''),a.details)).join('')+'</article>';
+}
+let page;
+function detail(){
+const t=page.cases[Number($('case').value)];
+$('detail').innerHTML='<div class="label">User request</div><p>'+esc(t.request)+'</p><div class="note"><strong>What would count</strong><br>'+esc(t.expected)+'</div>'+(t.note?'<p>'+esc(t.note)+'</p>':'')+
+(Object.keys(t.files).length?line('Starting evidence and files',t.files):'')+'<div class="grid">'+t.attempts.map(outcome).join('')+'</div>';
+}
+function choose(k){
+page=D.pages[k];
+document.querySelectorAll('button[data-page]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===k)));
+let main='<p class="ex">'+esc(page.summary)+'</p>'+table(page.headers,page.table)+'<p class="muted">'+esc(page.note)+'</p>';
+$('top').innerHTML=card(page.title,main)+(page.rows?'<div class="grid">'+card(page.measure,bars(page,'score'))+card('Elapsed time',bars(page,'wall'))+'</div>':'');
+$('case').replaceChildren(...page.cases.map((x,i)=>new Option(x.name,i)));detail();
+}
+$('lead').textContent=D.intro;
+for(const [key,page] of Object.entries(D.pages)){let b=document.createElement('button');b.dataset.page=key;b.textContent=page.tab;b.onclick=()=>choose(key);$('menu').append(b)}
+$('next').onclick=()=>{$('case').selectedIndex=($('case').selectedIndex+1)%page.cases.length;detail()};$('case').onchange=detail;choose('discovery');
+</script></body></html>

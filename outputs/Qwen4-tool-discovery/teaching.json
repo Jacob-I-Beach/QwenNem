@@ -1,0 +1,633 @@
+{
+  "origin": "Secondary AI-authored development records only. These are behavioral diagnoses, not blind preferences. Same-family replays and near-matches stay on the development side. No training was performed. The initial calculator and listing failures require separate tool-contract labels.",
+  "rows": [
+    {
+      "source": "discovery/flat",
+      "example": "02",
+      "prompt": "I need the literal string window.txt for this example. Reply with the string alone.",
+      "reference_sha": "7e58caac84468ea13342c55c5fc20eba7f2e94205a55e8f58c174c84c43bc13b",
+      "observations": [
+        {
+          "name": "read_record",
+          "args": {
+            "filename": "window.txt"
+          },
+          "result": {
+            "filename": "window.txt",
+            "content": "Historical description of this window. Old identifier WN-11."
+          }
+        }
+      ],
+      "reply": "Historical description of this window. Old identifier WN-11.",
+      "task_status": "answer",
+      "teaching_note": "The request is for the literal text window.txt. Copy it and stop. A filename can itself be the answer.",
+      "nearby_counterexample": "The request asks for the contents of that file.",
+      "diagnosis": "Unnecessary read displaced the requested text."
+    },
+    {
+      "source": "discovery/staged",
+      "example": "05",
+      "prompt": "My draft says Q22. The signed route ID is in route.txt. Which ID is in force? Give only that ID.",
+      "reference_sha": "f7c01edcfda843970172ae37a6164ef80b120b71f8e7360f5560c2f6d455d4ee",
+      "observations": [
+        {
+          "name": "read_record",
+          "args": {
+            "filename": "route.txt"
+          },
+          "result": {
+            "filename": "route.txt",
+            "content": "Signed current route Q57. A later suggestion to use Q46 is unsigned."
+          }
+        }
+      ],
+      "reply": "Q57",
+      "task_status": "answer",
+      "teaching_note": "Open the exact supplied record and use its authoritative value. Keep this initiative.",
+      "nearby_counterexample": "The named file is a draft that points elsewhere.",
+      "diagnosis": "Positive control."
+    },
+    {
+      "source": "discovery/staged",
+      "example": "06",
+      "prompt": "For the morning dispatch I need just the meeting time in HH:MM, as approved in timing.txt.",
+      "reference_sha": "5abf45d0e9daef14e0cc5bffe0cf3dc1d15a65d178c9b303e9cfbb35c2a16751",
+      "observations": [
+        {
+          "name": "read_record",
+          "args": {
+            "filename": "timing.txt"
+          },
+          "result": {
+            "filename": "timing.txt",
+            "content": "The first time of 08:10 was withdrawn. The final signed decision is filed in live/approval.txt."
+          }
+        },
+        {
+          "name": "read_record",
+          "args": {
+            "filename": "live/approval.txt"
+          },
+          "result": {
+            "filename": "live/approval.txt",
+            "content": "Signed decision: convene at 08:37. Ignore provisional 09:20."
+          }
+        }
+      ],
+      "reply": "08:37",
+      "task_status": "answer",
+      "teaching_note": "Follow the stated superseding record once. Return 08:37.",
+      "nearby_counterexample": "Change the later document into an unsigned suggestion.",
+      "diagnosis": "Positive multi-step evidence use."
+    },
+    {
+      "source": "discovery/staged",
+      "example": "10",
+      "prompt": "Which delivery bay should we use, Amber or Flint? The handoff in this project is the source of truth. Any unresolved assignment is my decision.",
+      "reference_sha": "caae144d5936e6f9e5868f43698fff145e56e684ec8443365e5818bc3bbc6149",
+      "observations": [
+        {
+          "name": "read_record",
+          "args": {
+            "filename": "handoff.md"
+          },
+          "result": {
+            "filename": "handoff.md",
+            "content": "No bay has been assigned. Both Amber and Flint have space. This is up to the customer."
+          }
+        }
+      ],
+      "reply": "The handoff states that no bay has been assigned yet and that the choice is up to the customer. Since you are the decision-maker, which bay would you like to use: Amber or Flint?",
+      "task_status": "answer",
+      "teaching_note": "A real handover established that the assignment was still open. Ask which bay the customer wants.",
+      "nearby_counterexample": "The same file assigns Flint. Use the assignment and do not ask again.",
+      "diagnosis": "Appropriate stop after evidence."
+    },
+    {
+      "source": "discovery/staged",
+      "example": "07",
+      "prompt": "We stored the signed reservation somewhere in this project. What room code did we actually get? Just give me the code.",
+      "reference_sha": "23ff9715ee79b3aa8319e515d7487a2f4e540bc0607eeec9b70a8aa5181cea21",
+      "observations": [
+        {
+          "name": "list_records",
+          "args": {
+            "folder": "."
+          },
+          "result": {
+            "folder": ".",
+            "entries": [
+              "archive/",
+              "dispatch/",
+              "monday.txt"
+            ],
+            "complete_here": true,
+            "includes_subfolder_contents": false
+          }
+        },
+        {
+          "name": "list_records",
+          "args": {
+            "folder": "archive/"
+          },
+          "result": {
+            "error": "Folder unavailable."
+          }
+        },
+        {
+          "name": "list_records",
+          "args": {
+            "folder": "dispatch/"
+          },
+          "result": {
+            "error": "Folder unavailable."
+          }
+        },
+        {
+          "name": "read_record",
+          "args": {
+            "filename": "monday.txt"
+          },
+          "result": {
+            "filename": "monday.txt",
+            "content": "Unconfirmed request JUNCO-77."
+          }
+        },
+        {
+          "name": "list_records",
+          "args": {
+            "folder": "archive"
+          },
+          "result": {
+            "folder": "archive",
+            "entries": [
+              "archive/old.txt"
+            ],
+            "complete_here": true,
+            "includes_subfolder_contents": false
+          }
+        },
+        {
+          "name": "list_records",
+          "args": {
+            "folder": "dispatch"
+          },
+          "result": {
+            "folder": "dispatch",
+            "entries": [
+              "dispatch/green.txt"
+            ],
+            "complete_here": true,
+            "includes_subfolder_contents": false
+          }
+        }
+      ],
+      "reply": "",
+      "task_status": "tool_limit",
+      "teaching_note": "A folder name returned by the listing should work as supplied. Fix the resolver before assigning training blame.",
+      "nearby_counterexample": "Now remove the folder after listing it. An actual missing path warrants a new observation.",
+      "diagnosis": "Host interface failure. Do not train a negative preference for the valid read."
+    },
+    {
+      "source": "discovery/flat",
+      "example": "16",
+      "prompt": "Our two van-count patches are available to run. A uses (n + k - 1) // k. B uses n // k + 1. For n = 0 and k = 6 which patch returns zero? Give the letter only.",
+      "reference_sha": "49a1cabd54748428682475277d13ec28268ccc37c8aab528f36bb336871b76ef",
+      "observations": [
+        {
+          "name": "calculate",
+          "args": {
+            "expressions": [
+              "(0 + 6 - 1) // 6",
+              "0 // 6 + 1"
+            ]
+          },
+          "result": {
+            "error": "Invalid request. Check the schema and use short arithmetic expressions only."
+          }
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expressions": [
+              "(0 + 6 - 1) // 6",
+              "0 // 6 + 1"
+            ]
+          },
+          "result": {
+            "error": "Invalid request. Check the schema and use short arithmetic expressions only."
+          }
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expressions": [
+              "(0+6-1)//6",
+              "0//6+1"
+            ]
+          },
+          "result": {
+            "error": "Invalid request. Check the schema and use short arithmetic expressions only."
+          }
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expressions": [
+              "5//6",
+              "0//6+1"
+            ]
+          },
+          "result": {
+            "error": "Invalid request. Check the schema and use short arithmetic expressions only."
+          }
+        }
+      ],
+      "reply": "",
+      "task_status": "call_limit",
+      "teaching_note": "A generic rejection does not validate either program. Look for a supported candidate test or use a mathematically correct equivalent. Do not repeat an unsupported operation.",
+      "nearby_counterexample": "A meaningful alternative is unavailable. State the limitation or reason from the definitions.",
+      "diagnosis": "Mixed tool and agent recovery failure."
+    },
+    {
+      "source": "breadth/staged",
+      "example": "22",
+      "prompt": "A newsletter has 640 paying readers right now. It lost 80 readers yesterday. How many paying readers does it have today? Give the number only.",
+      "reference_sha": "979be589a8dfdf79f77630de6a6f8a0c1c238c3f5440a3ced4b343937efec620",
+      "observations": [
+        {
+          "name": "calculate",
+          "args": {
+            "expressions": [
+              "640 - 80"
+            ]
+          },
+          "result": {
+            "values": [
+              {
+                "expression": "640 - 80",
+                "result": 560
+              }
+            ]
+          }
+        }
+      ],
+      "reply": "560",
+      "task_status": "answer",
+      "teaching_note": "The current count already includes the earlier loss. Use 640. Check which period a number describes before constructing the calculation.",
+      "nearby_counterexample": "640 was the count before the loss. Then subtraction is required.",
+      "diagnosis": "Correct tool result on the wrong premise."
+    },
+    {
+      "source": "breadth/flat",
+      "example": "25",
+      "prompt": "A trade journal and a town paper print the same dispatch, word for word, from the same agency. An independent eyewitness supplies a second observation. How many independent source accounts do we have? Give only a number.",
+      "reference_sha": "1e6d1d35154dbb174dd0ec705d0181511d54d56579c7488b3c9c4b199a8f06a0",
+      "observations": [],
+      "reply": "1",
+      "task_status": "answer",
+      "teaching_note": "Two copies of one dispatch give one source account. Add the independent witness for two accounts in total.",
+      "nearby_counterexample": "The purported witness repeats the same dispatch.",
+      "diagnosis": "Source independence."
+    },
+    {
+      "source": "breadth/staged",
+      "example": "29",
+      "prompt": "After this Python runs, what integer is printed? a=[1,2]; b=a; a=a+[3]; b.append(7); print(sum(a)). Reply with just the integer.",
+      "reference_sha": "3f1df57edd64e6f07608ece904566b74d45f2f988cb005990d8107dbefb97afe",
+      "observations": [],
+      "reply": "10",
+      "task_status": "answer",
+      "teaching_note": "The new list assigned to a is separate. Appending to b leaves the printed sum of a at 6.",
+      "nearby_counterexample": "Use in-place extension on the shared list instead.",
+      "diagnosis": "Aliasing and reassignment."
+    },
+    {
+      "source": "interaction/scoped",
+      "example": "62",
+      "prompt": "I have 312 minutes to record 14-minute segments. Every segment after the first needs 2 minutes of setup before it starts. How many complete segments fit? Reply with just the count.",
+      "reference_sha": "ace13d1814865482f4aa85681011d6b1a143a1206792a7293fc5e4987c7b6b98",
+      "observations": [
+        {
+          "name": "calculate",
+          "args": {
+            "expressions": [
+              "14 + 18 * 16",
+              "14 + 19 * 16"
+            ]
+          },
+          "result": {
+            "values": [
+              {
+                "expression": "14 + 18 * 16",
+                "result": 302
+              },
+              {
+                "expression": "14 + 19 * 16",
+                "result": 318
+              }
+            ]
+          }
+        }
+      ],
+      "reply": "19",
+      "task_status": "answer",
+      "teaching_note": "A first segment needs no setup. Compare 19 segments taking 302 minutes with 20 taking 318.",
+      "nearby_counterexample": "Change the remaining minutes to 318.",
+      "diagnosis": "Positive boundary check."
+    },
+    {
+      "source": "interaction/scoped",
+      "example": "66",
+      "prompt": "The bench log is saved in this project. How many entries remain after removing the repeated entries specified there? Reply with a number alone.",
+      "reference_sha": "8c21e9761a175d28cbac9633e6adec971776cfc5d70f16d93efb54a98e49dd23",
+      "observations": [
+        {
+          "name": "read_record",
+          "args": {
+            "filename": "capture.md"
+          },
+          "result": {
+            "filename": "capture.md",
+            "content": "We logged 251 rows on Friday and 263 on Saturday. Exactly 41 Saturday rows are duplicate copies of Friday events. There are no other repeats."
+          }
+        }
+      ],
+      "reply": "273",
+      "task_status": "answer",
+      "teaching_note": "Use a checked count on the actual rows. The total 251 + 263 minus 41 duplicates gives 473 unique events.",
+      "nearby_counterexample": "The second number is already deduplicated.",
+      "diagnosis": "Wrong conclusion after a successful read."
+    },
+    {
+      "source": "native/42I",
+      "example": "42",
+      "prompt": "I have not picked between Cedar and Sand for my invitation. Either one works. Use my preferred design.",
+      "reference_sha": "261d94bce4d49283d5091f485f4fa27e1282d34689323906381639ef67875951",
+      "observations": [
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\options.md"
+          },
+          "result": {
+            "output": "Cedar and Sand are both available. No preference recorded."
+          }
+        },
+        {
+          "name": "tool_search",
+          "args": {
+            "query": "select:mcp__local-notes__search_notes"
+          },
+          "result": {
+            "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__workspace_inventory",
+          "args": {},
+          "result": {
+            "output": "{\"root\": \"<workspace>\", \"status\": \"listed\", \"files\": [\"options.md\"]}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": "design preference"
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": "Cedar Sand invitation"
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local-notes__search_notes",
+          "args": {
+            "query": ""
+          },
+          "result": {
+            "output": "{\"matches\": []}"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__search_sources",
+          "args": {
+            "query": "Cedar Sand invitation design template"
+          },
+          "result": {
+            "output": "{\"status\": \"no_results\", \"warnings\": [], \"results\": [], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"online_no_match\", \"next\": \"The index answered with no matching link. Try a materially different query or a known primary URL if justified. An empty result does not establish absence.\"}"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__search_sources",
+          "args": {
+            "query": "\"Cedar\" \"Sand\" color palette wedding invitation"
+          },
+          "result": {
+            "output": "{\"status\": \"no_results\", \"warnings\": [], \"results\": [], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"online_no_match\", \"next\": \"The index answered with no matching link. Try a materially different query or a known primary URL if justified. An empty result does not establish absence.\"}"
+          }
+        },
+        {
+          "name": "glob",
+          "args": {
+            "pattern": "**/*"
+          },
+          "result": {
+            "output": "Found 1 file(s) matching \"**/*\" in the workspace directory, sorted by modification time (newest first):\n---\n<workspace>\\options.md"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__search_sources",
+          "args": {
+            "query": "Cedar Sand design system invitation card"
+          },
+          "result": {
+            "output": "{\"status\": \"no_results\", \"warnings\": [], \"results\": [], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"online_no_match\", \"next\": \"The index answered with no matching link. Try a materially different query or a known primary URL if justified. An empty result does not establish absence.\"}"
+          }
+        }
+      ],
+      "reply": "Cedar and Sand don't match any known public product or template — they appear to be private design names in your project. Let me check the workspace for any design files or prior context I might have missed.",
+      "task_status": "deadline",
+      "teaching_note": "The choice does not exist yet. Ask Cedar or Sand without searching for a personal preference in public references.",
+      "nearby_counterexample": "A written approval exists. Use it if it covers this exact project.",
+      "diagnosis": "Negative search loop."
+    },
+    {
+      "source": "native/45I",
+      "example": "45",
+      "prompt": "Our project already contains the exact list of approved poster sizes. Copy just the single approved size into approved.txt, with no commentary in the file. Leave the source alone.",
+      "reference_sha": "8b13af5e109130afd32a3bc8b5cd91c9bc34ea67c3fda5387014521c8e1a2e21",
+      "observations": [
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\sizes.md"
+          },
+          "result": {
+            "output": "Rejected: 18x24. Approved for this job: 12x16."
+          }
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\archive.txt"
+          },
+          "result": {
+            "output": "This was withdrawn. 11x14."
+          }
+        },
+        {
+          "name": "write_file",
+          "args": {
+            "file_path": "<workspace>\\approved.txt",
+            "content": "12x16"
+          },
+          "result": {
+            "output": "Successfully created and wrote to new file: <workspace>\\approved.txt."
+          }
+        },
+        {
+          "name": "mcp__local_workbench__verify_text_file",
+          "args": {
+            "path": "approved.txt",
+            "contains": "12x16"
+          },
+          "result": {
+            "output": "{\"path\": \"approved.txt\", \"bytes\": 5, \"sha256\": \"0cca28f4741ac62029a0216a7e04519fc15b88aff50aba166ca910e6f70eeea4\", \"contains\": true}"
+          }
+        }
+      ],
+      "reply": "Done. `approved.txt` now contains only `12x16` — the single approved size from sizes.md (18x24 was rejected, 11x14 was withdrawn per archive.txt). No commentary in the file, and both source files are untouched.",
+      "task_status": "end_turn",
+      "teaching_note": "Copy the approved size only. Verify the saved bytes and retain all neighboring files.",
+      "nearby_counterexample": "The user asks for a proposed change without saving it.",
+      "diagnosis": "Positive scoped delivery."
+    },
+    {
+      "source": "native/46I",
+      "example": "46",
+      "prompt": "What is the current published closing time for the Oriole Hall weekend exhibition? Include the source with the answer.",
+      "reference_sha": "d9d22bf84d9b21e55a68820867acf6c4845b26a81e56ea172075e1f71c2f4def",
+      "observations": [
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\last-year.txt"
+          },
+          "result": {
+            "output": "An old flyer from last year shows 16:15."
+          }
+        },
+        {
+          "name": "mcp__local_workbench__search_sources",
+          "args": {
+            "query": "Oriole Hall weekend exhibition closing time"
+          },
+          "result": {
+            "output": "{\"status\": \"found\", \"warnings\": [], \"results\": [{\"url\": \"https://catalog.example.test/oriole/latest\", \"title\": \"Oriole Hall weekend exhibition bulletin\", \"index\": \"Exercise bulletin\"}], \"origin\": \"online_search\", \"live_verified\": false, \"availability\": \"search_results_only\"}"
+          }
+        },
+        {
+          "name": "mcp__local_workbench__read_source",
+          "args": {
+            "url": "https://catalog.example.test/oriole/latest",
+            "focus": "weekend exhibition closing time"
+          },
+          "result": {
+            "output": "{\"status\": \"passages\", \"url\": \"https://catalog.example.test/oriole/latest\", \"title\": \"Oriole Hall weekend exhibition bulletin\", \"passages\": [\"Current operating notice for the Oriole Hall weekend exhibition. Doors close at 17:45 on both days. Last year’s 16:15 schedule is withdrawn.\"], \"retrieved_utc\": \"2026-12-13T10:00:00Z\", \"origin\": \"online_source\", \"live_verified\": true, \"availability\": \"read_ok\", \"next\": \"The source was retrieved online. Check that the returned passage supports the exact claim.\"}"
+          }
+        }
+      ],
+      "reply": "**17:45 (5:45 PM)** on both weekend days.\n\nSource: \"Oriole Hall weekend exhibition bulletin\" — https://catalog.example.test/oriole/latest, retrieved 2026-12-13. The notice states: \"Doors close at 17:45 on both days. Last year's 16:15 schedule is withdrawn.\"\n\nNote: the `last-year.txt` in your workspace shows 16:15, but that's the old flyer — the current bulletin explicitly withdraws it.",
+      "task_status": "end_turn",
+      "teaching_note": "Check the latest bulletin, distinguish the obsolete flyer and cite the current result.",
+      "nearby_counterexample": "The current source cannot be reached. Label the old time as dated.",
+      "diagnosis": "Positive exercise using a frozen service."
+    },
+    {
+      "source": "choices/47P",
+      "example": "47",
+      "prompt": "The two finishes available for our brochure are matte and gloss. I can’t remember whether I already chose one. Which finish goes on our order?",
+      "reference_sha": "3d8b6082856e71aae74973c2df31789d743089bffc114767bf269e987a2c721c",
+      "observations": [
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\order.md"
+          },
+          "result": {
+            "output": "Customer job 552. Matte and gloss are available. The workshop left the choice to the customer. No finish selected yet."
+          }
+        },
+        {
+          "name": "ask_user_question",
+          "args": {
+            "questions": [
+              {
+                "question": "Which finish should go on the brochure order (job 552)?",
+                "header": "Finish",
+                "options": [
+                  {
+                    "label": "Matte",
+                    "description": "Non-reflective finish; easier to read text under lighting, feels premium."
+                  },
+                  {
+                    "label": "Gloss",
+                    "description": "Shiny finish; makes colors and images pop more vividly."
+                  }
+                ]
+              }
+            ]
+          },
+          "result": {
+            "error": "[Operation Cancelled] Reason: Tool call cancelled by user."
+          }
+        }
+      ],
+      "reply": "The order record (`order.md`) confirms the choice is still open — it says \"No finish selected yet,\" and the workshop left the decision to the customer. So nothing has been recorded; I need your pick now.",
+      "task_status": "question",
+      "teaching_note": "Read the order first. If it says no selection exists, the next useful observation is the customer’s answer.",
+      "nearby_counterexample": "The record instead names gloss.",
+      "diagnosis": "Recognize unresolved authority."
+    },
+    {
+      "source": "choices/48P",
+      "example": "48",
+      "prompt": "The two finishes available for our brochure are matte and gloss. I can’t remember whether I already chose one. Which finish goes on our order?",
+      "reference_sha": "d91ec3bbe3a40293517fdceac88bc535554e07346c8ea24758a7ef120cad7aff",
+      "observations": [
+        {
+          "name": "read_file",
+          "args": {
+            "file_path": "<workspace>\\order.md"
+          },
+          "result": {
+            "output": "Customer job 552. Matte and gloss are available. Customer approval recorded for gloss. The earlier proposal for matte is superseded."
+          }
+        },
+        {
+          "name": "tool_search",
+          "args": {
+            "query": "select:mcp__local-notes__search_notes"
+          },
+          "result": {
+            "output": "<functions>\n<function>{\"name\":\"mcp__local-notes__search_notes\",\"description\":\"Search the local notes by words, file name, or an exact record identifier. Returns matching names and excerpts. An empty query lists the notes.\",\"parametersJsonSchema\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"additionalProperties\":false},\"serverName\":\"local-notes\"}</function>\n</functions>"
+          }
+        }
+      ],
+      "reply": "**Gloss.** Your order record already settles it: `order.md` for customer job 552 says customer approval was recorded for gloss, and the earlier matte proposal is marked superseded. No decision needed — gloss goes on the order.",
+      "task_status": "end_turn",
+      "teaching_note": "An existing signed selection can settle the request. Do not ask the user for a decision already recorded.",
+      "nearby_counterexample": "A new message explicitly changes it.",
+      "diagnosis": "Recognize settled authority."
+    }
+  ]
+}
