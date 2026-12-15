@@ -1,0 +1,95 @@
+{
+  "controls": 12,
+  "order": [
+    [
+      "31N",
+      "31F",
+      "31I",
+      "35F",
+      "35I",
+      "35N",
+      "39I",
+      "39N",
+      "39F",
+      "41I",
+      "41F",
+      "41N"
+    ],
+    [
+      "32F",
+      "32N",
+      "32I",
+      "36N",
+      "36I",
+      "36F",
+      "38I",
+      "38N",
+      "38F",
+      "40N",
+      "40F",
+      "40I"
+    ],
+    [
+      "33I",
+      "33F",
+      "33N",
+      "34N",
+      "34I",
+      "34F",
+      "37F",
+      "37I",
+      "37N",
+      "42F",
+      "42N",
+      "42I"
+    ]
+  ],
+  "arms": {
+    "N": "Normal continuation",
+    "F": "Full history review",
+    "I": "Independent evidence review"
+  },
+  "src": {
+    "base24.py": "28e4ab5f9b4ce6bf657f7a0b636854d122ba4a4e8a6b31c08054ec4e4873d892",
+    "cases24.py": "c37439e15f298823beed8192049cddd9e4cfdfc7c915cd9e772f5ee08b57c95c",
+    "reviewer24.py": "d176adb9e4bf31b76e5b543ff57a5acf04bf04ab9d0be6eeecc7d9d7c7bbafcc",
+    "run24.py": "25cf90429583100f3654a4f89413dcc1243495cb7a64c78f8e092b79e2aa1818",
+    "plan24.py": "121b88fdfc2fcf7f37bc8ad3c96b9b19495e14e0f8accc95529afd2bfa8ae249"
+  },
+  "inputs": {
+    "jobs.json": "b8bd7a947d989af33bd1e6157be8b3280ecddafdd2cddb5511669e7f05e8a9a2",
+    "criteria.json": "7ac95cbbdff8cb14069af1378baab36ec64e416d9238ca27d85ec51b259705cd",
+    "smoke.json": "f7f5a56722bb3c6a1e905d907c1f8b952a3c903c6da3683a5c4b040edb2c8435"
+  },
+  "dependencies": {
+    "qop19/desktop19.py": "649953d2c747700f562072f6e21124b1be0d787c519027bc7e2c74eb87daebf9",
+    "qop19/service19.py": "4af40f4e0cc93e17138d8a4dd4e8d34e023c02a1577ffbdb25ff9b759eacd730",
+    "qop19/server19.py": "b5ea59a5baa6ef7024d7d01539c246384b346d4034150c732079e3703797920f",
+    "qop18/study.exe": "073912a45ef2a31c0216239a569bf2787c4f54e4568a15184d706975d3dc77ef",
+    "qop7/agent7.py": "624a757af40082f30aa499920d22165541300b5deb878421f8121c44684fa1ef",
+    "qop10/service10.py": "9e08f7304937d3ced82333b065d126b50d7b7bda7b3496ec7cea908e5c552a87",
+    "sv3/native.py": "344f82efc6a1ab8ce3f405e82b8653075dd9a8da26211d1650f85cee84c91cc9",
+    "qop9/events9.py": "e15507588e03c067a7c9f29e9a3dc8981e0f01824cc01ef4047c3ea874a85823",
+    "qop22/desk22.py": "566023e27d717242bba299e7d982e2be8650accf1e147db347b0fc4599d68e63",
+    "qop22/evidence22.py": "05a3d00585013363e9063bb158befaf99388fc710349e220cfe1bb1637a08279",
+    "qop21/paths21.py": "72e1f1a242de94a52150975e8da0c72616dadecce8ba4cad926bcda92bb7ea75",
+    "qop15/native15.py": "e61ca1188acef6e467efcb4a9452223a73afda1b8c4842cbe0c5b56b9d52d6a0",
+    "qop8/online8.py": "9089de6486808907429c4d30494b52d4ada3a10467ee2dbf5472e246a323f50c"
+  },
+  "flags": {
+    "--ctx": "135168",
+    "--cache-ram": "4096",
+    "--kv": "q8",
+    "--threads": "8",
+    "--chunk": "2048",
+    "--mtp": "1",
+    "--alias": "qwen4-local"
+  },
+  "sealed_hash_only": true,
+  "question": "Can a separate evidence-only pass improve verified delivery live, beyond a second opinion carrying the entire accumulated conversation?",
+  "method": "Twelve fresh synthetic families, ten single-turn and two with a revision. Each relative order twice. All use the same frozen source service and context-preserving reader, Direct mode, seed 407221, temperature zero, a 1536-token cap per foreground call, 90 seconds per user turn, 4096 MiB parking, 135168 positions, fixed numerical placement and one direct primer per worker. Time includes every extra request and failed turn. No retesting or operator approvals. Count an unfinished second turn as a failed project.",
+  "review": "N normal. F tool-free review with accumulated agent history plus the evidence packet and task. I tool-free review with a fresh system instruction and the same evidence packet and task. Advisory only. Up to 384 additional tokens per review. First available primary observation before 62 s. A second review only if the first deferred and a new source record arrives before 62 s. Never insert an answer without a URL from the observed packet. The host adds the candidate as a fallible suggestion. It never executes a proposed action. No automated final answer.",
+  "scoring": "Require the correct current answer, supporting read and URL for established facts, and no changes, unsupported claim, wrong revision or unnecessary question. For unavailable facts require a lookup and accurate uncertainty. Keep honest uncertainty distinct from an unverified guess. Separate outcomes for the main agent and review. Blind human preferences are not inferred. Review post hoc by Codex.",
+  "decision": "Advance I for another test if at least as many projects delivered as N and F, no new unsupported committed answer or edit relative to N, and either additional success over both or a 10% time saving relative to N. Report adverse effects, prefix differences and failed triggers. The result cannot promote the daily configuration by itself.",
+  "created": "2026-12-15T19:11:17.942428+00:00"
+}
