@@ -2,7 +2,9 @@
 
 Updated December 16, 2026. [Master roadmap and all 124 items](local-AI-master-roadmap.md)
 
-**Sampling, December 16.** [Results](Qwen4-sampling/report.md) · [Audit](Qwen4-sampling/review-audit.md). Greedy 10/12, thinking sampler 29/36 across three seeds. Per set 468 vs 605 seconds. Main 90 s, deadline retests at 150. Keep daily SC117 unchanged. Optional foreground preview. R5 on hold.
+**Web, December 16.** [CPU study](Qwen4-web-research/report.md). Staged only. Six public texts indexed. Targets 1→9/12 using specialist directories. General search weak. No Qwen trials. Next compare supported answers, independent sources, coverage and effort in isolated sessions.
+
+**Sampling.** [Results](Qwen4-sampling/report.md) · [Audit](Qwen4-sampling/review-audit.md). Greedy 10/12, thinking sampler 29/36 across three seeds. Per set 468 vs 605 seconds. Main 90 s, deadline retests at 150. Keep daily SC117 unchanged. Optional foreground preview. R5 on hold.
 
 **Integrated.** [Comparison](Qwen4-integrated/report.md). Original/R4/integrated 24/24/19 of 32 in 1082/988/1053 s. Six integrated deadlines. Test the pending-write interlock and saved-function checker separately.
 

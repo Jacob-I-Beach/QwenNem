@@ -4,7 +4,13 @@ Can an 8 GB GPU run a private general assistant that reads a long project, verif
 
 This repository collects research on a local Qwen agent running on an RTX 4060 with 32 GB of system memory. It includes the experimental code, synthetic tasks, per-run evidence, offline viewers and research roadmap. The main outcome is **correct work delivered per minute**, alongside errors, unintended changes and interruptions.
 
-[Browse the 53 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
+[Browse the 54 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
+
+## Web retrieval before model inference
+
+A separate CPU-only reader opened six public documents together and exposed all 3,148 indexed blocks through local navigation. Specialist directories improved the target count from 1 to 9 of 12 selected searches. Three general targets remained missing. No model ran and the everyday application still uses its existing tools.
+
+[Report](outputs/Qwen4-web-research/report.md) · [Interactive comparison](outputs/Qwen4-web-research/explorer.html) · [Methods](outputs/Qwen4-web-research/methods.md) · [Offline audit](outputs/Qwen4-web-research/README.md)
 
 ## Qwen4 sampling on the desktop
 
@@ -85,7 +91,7 @@ To explore the results interactively, open [OPEN.html](OPEN.html) in a browser f
 | Directory | What to use it for |
 |---|---|
 | [outputs](outputs) | Read reports, inspect frozen inputs, review results and open the offline viewers. |
-| [work](work) | Trace the original research drivers and analysis programs. Start with [the sampling trial](work/qop30), [the integration trial](work/qop29), [Student R4](work/qop28), [Student R3](work/qop27), [Student R2](work/qop26), [selective assessment](work/qop25), [the live reviewer](work/qop24) or [the effort selector](work/qop21/policy21.py). |
+| [work](work) | Trace the original research drivers and analysis programs. Start with [web retrieval](work/qop31), [the sampling trial](work/qop30), [the integration trial](work/qop29), [Student R4](work/qop28), [Student R3](work/qop27), [Student R2](work/qop26), [selective assessment](work/qop25), [the live reviewer](work/qop24) or [the effort selector](work/qop21/policy21.py). |
 | [Local agent](outputs/Qwen4-local) | Study the Windows host, scoped tools, desktop bridge and launch scripts. |
 | [App reference](app-reference) | Review the example configuration, working instructions and skills. |
 | [Curriculum](outputs/Qwen4-training-data/curriculum-map.md) | Explore 108 coverage targets and the candidate data sources. |
