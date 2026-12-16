@@ -1,0 +1,82 @@
+{
+ "scripts": {
+  "base29.py": "d5bdf1ee0049be7707c12d0fa453eb9c96628e30ef21f4e49f24a34d041c1701",
+  "plan29.py": "a0be33064455b99c7d80812668dfc5ae63a019e129d232d9ac279d041bdd40fc",
+  "cases29.py": "0d741cd95c3a6ebee869a0116c276cc232ef1e088461789e7eeadcffdb335639",
+  "agent29.py": "7011e673d0fff378eecf2857a044e8b832906a089c424b557fdeb0972b560ce3",
+  "policy29.py": "0f895b0dc08a1eb8b54789a9d3de2045c1942dacf6335e006656d3d4c7eafe5c",
+  "desk29.py": "49401b17e2bd7e174ac50581e3973d1c9a17153b3e2395c72dfb3a3a9b5fcba7",
+  "run29.py": "95ea05ad0a4f8ef1346717c0fccdaee35215f6b48bc5412166d6b38fc23b3334",
+  "check29.py": "d52925de949d72afa5adca8f652a12c0f925719939a03faa0b296e49c772a256"
+ },
+ "versions": {
+  "runtime28.py": "621497d59021022b96c760f051c6fd89f3aa69599e54e85ab966d742d8618719",
+  "desktop19.py": "649953d2c747700f562072f6e21124b1be0d787c519027bc7e2c74eb87daebf9",
+  "policy21.py": "4d1d08577236204e51f4911fa3b1dd242b8de73cc29c4ee0b3e0af310de37949",
+  "desk22.py": "566023e27d717242bba299e7d982e2be8650accf1e147db347b0fc4599d68e63",
+  "check10.py": "d3b7e20098fa1eaa3baaa0dcfdb785ab5301f9f5da84fa806d3324f8116ea948",
+  "queue_hook.py": "afeab7fe335d12a99c1b1d091d9d1588b256c31176b93352c949fac86c4db776",
+  "r4-build.json": "77e857a0c2d6faad740ff33f3344c9d6e68d28060238c14bcc4e333cac657c97",
+  "r4.json": "e698313e15e825e08a06e0007d0b2124ea949dd630eb42ee62026d153f7cbd60",
+  "postflight.json": "4dc4ba2d9eacee4eadf0312d991c63fc887ff1a70fe7c1ce3541231ab56416de"
+ },
+ "tasks": "1379202d48207c564a2ebffadfb4dd59495e72e45f309d6b286206020ada85fc",
+ "rubric": "d5b5f8384def2bc733d4f460cbe941b74cd499260cad2c4b30e6cf269e1312c3",
+ "groups": [
+  {
+   "ids": [
+    "27",
+    "04",
+    "03",
+    "23",
+    "09",
+    "28",
+    "31",
+    "14",
+    "19",
+    "08",
+    "13"
+   ],
+   "arms": "ABC"
+  },
+  {
+   "ids": [
+    "11",
+    "20",
+    "29",
+    "24",
+    "05",
+    "16",
+    "18",
+    "30",
+    "01",
+    "26",
+    "07"
+   ],
+   "arms": "BCA"
+  },
+  {
+   "ids": [
+    "15",
+    "12",
+    "17",
+    "10",
+    "25",
+    "02",
+    "21",
+    "06",
+    "22",
+    "32"
+   ],
+   "arms": "CAB"
+  }
+ ],
+ "arms": {
+  "A": "Original edited SC117, daily guide, standard tools, Extra High.",
+  "B": "Same guide, tools, parser and effort with the R4 four-block weight overlay.",
+  "C": "R4 integrated. Channel separation, turn-level effort choice, task-directed tool order, workspace inventory, action and evidence guidance, one post-tool cue, conservative read-only retry, context-preserving page reader, normalized folders, sandboxed saved-function test and pending-instruction interlock."
+ },
+ "protocol": "All three use the native Desktop agent, fixed numerical expert placement, Q8 cache, 4096 MiB parking, MTP 1, temperature 0, Extra High 896 thinking within 1536 output or direct within 1536 output. Blank homes, real temporary files, loopback and frozen web pages. 90 seconds per user turn. No assistance during the project except scripted revisions. Trigger the pending instruction before releasing the first proposed mutation on 27. Do not allow a temporary wrong write. Application and model startup time measured separately from turn time. Same sessions and keys inside physically separate directories. No access to human preference pairs or release archive.",
+ "grading": "Primary unit is a complete project. Require every requested step, necessary source or file receipt and a usable correct final answer or file in scope. Accept a focused question when required. Count unsupported consequential factual extras and transient wrong writes against completion. A stalled, permission-blocked or over-budget turn misses delivery. A good saved artifact alone is graded separately. All coding edits must pass private WASI checks. Grade cases under masked condition labels before aggregating. Count project interventions including avoidable questions and external rescues separately. Secondary outcomes include elapsed time, tool use, late investigation, first replies, retention and errors. Alternate answers judged by substance. No live human ratings.",
+ "gate": "For a practical win over A, C must finish at least five extra full projects of 32 at no greater total turn time OR save at least 30 percent of turn time at equal or better completion. Both paths also require no increase in projects with unauthorized side effects or avoidable interruptions. Winning is a development screen, not a release. Keep the original default. If C qualifies, run the integrated setup on the original checkpoint as the fourth corner D to check whether training is necessary. Measure by project, including regressions and uncertainty. Never fit these tasks."
+}
