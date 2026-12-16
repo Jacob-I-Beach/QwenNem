@@ -2,7 +2,9 @@
 
 Updated December 16, 2026. [Master roadmap and all 124 items](local-AI-master-roadmap.md)
 
-**R4, December 16.** [Report](Qwen4-student-r4/report.md) · [Viewer](Qwen4-student-r4/explorer.html). R3/two/four blocks, both record orders 48/54/55, independent lookups 56/55/57 of 64. All seven R4 lookup misses searched locally first on public questions. Desktop 4→5/5 exposed, R3→R4. Keep SC117. R4 hit 61 vs 52/64 with the needed tool listed first vs second. Two read-only retries recovered empty or malformed handoffs. Test balanced supervision on unrelated tools. [Teacher audition](Qwen4-student-r4/teachers.md). $0 rental.
+**Integrated, December 16.** [Comparison](Qwen4-integrated/report.md) · [Viewer](Qwen4-integrated/explorer.html). Original/R4/integrated 24/24/19 of 32, 1082/988/1053 s. Six integrated deadlines. Keep SC117. Hold R5. Test the smallest useful fixes for repeated reads, interruption handling and saved-code checks. No paid calls.
+
+**R4.** [Report](Qwen4-student-r4/report.md) · [Teachers](Qwen4-student-r4/teachers.md). R3/two/four blocks 48/54/55 of 64 in both orders, retrieval 56/55/57. R4 correct tool first vs second in menu 61 vs 52. Two read-only retries recovered incomplete handoffs.
 
 **R3.** [Report](Qwen4-student-r3/report.md). Original/complete/answer-only 47/53/25 of 64. Both orders 54/52/52. Four teachers supplied 51 queries.
 
@@ -12,7 +14,7 @@ Updated December 16, 2026. [Master roadmap and all 124 items](local-AI-master-ro
 
 **Live review.** [Study](Qwen4-live-assessment/report.md). Normal/history/short 8/11/11 of 12 in 269/281/233 s. One timeout dominated.
 
-**Adaptive, December 14.** [Results](Qwen4-evidence-policy/report.md) · [Explorer](Qwen4-evidence-policy/explorer.html). High/direct/choose 13/12/12 of 18 in 585/419/503 s. Reader 2→4/4, search 2/4 each. Cited 3/4 old timeouts. Write hold rescued one, missed wording controls.
+**Adaptive, December 14.** [Results](Qwen4-evidence-policy/report.md). High/direct/choose 13/12/12 of 18 in 585/419/503 s. Reader 2→4/4. Keep daily unchanged.
 
 **Phase 2 · December 14.** [Policies](Qwen4-phase-two/report.md) · [Inspect](Qwen4-phase-two/explorer.html). High, choose-once and escalation 18/20/18 of 24 in 657/449/576 s. Literal 18/19/17. All 22 relaxed. Ten switches gained zero, lost two exact. All changed a source on a report request. Search reminder 3→5/6. Scope 6/6 both, four old-task replays over-edited. Keep daily unchanged.
 

@@ -12,7 +12,7 @@
 
 **V1 completed.** [Scoreboard](Qwen4-program/versions.json) · Audit kit *(separate artifact)*. Agent handoffs 40/48 in 1,617 seconds. The five format misses and three deadlines include a correct 90% result never delivered, an unavailable source and a missed authorized edit. Preserve corrections, both approval conditions and diagnostic history. Use fresh comparisons.
 
-**2. Operating judgment.** Replicate the best decision policy on new work. Test tool feedback, foreground priority, memory continuity, revision-aware evidence and the two-compaction project. Use AI graders for evidence and the user for preferences. Do not penalize initiative merely for using a tool.
+**2. Operating judgment.** [Matched 32-project test](Qwen4-integrated/report.md). Integrated R4 missed the threshold. Preserve the control, hold R5 and test reliable delivery beyond favorable tool order. Memory continuity and two compactions remain open.
 
 **Selective review, December 15.** [Earlier](Qwen4-live-assessment/report.md) · [Results](Qwen4-selective-assessment/report.md). C matched S with zero vs five calls. Prioritize stalls, scope and honest uncertainty. No deployment.
 

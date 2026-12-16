@@ -4,7 +4,13 @@ Can an 8 GB GPU run a private general assistant that reads a long project, verif
 
 This repository collects research on a local Qwen agent running on an RTX 4060 with 32 GB of system memory. It includes the experimental code, synthetic tasks, per-run evidence, offline viewers and research roadmap. The main outcome is **correct work delivered per minute**, alongside errors, unintended changes and interruptions.
 
-[Browse the 51 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
+[Browse the 52 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
+
+## Integrated assistant comparison
+
+On 32 new Desktop projects, the original checkpoint and R4 each finished 24. R4 took 16 minutes 28 seconds, compared with 18 minutes 2 seconds for the original. Integrated R4 finished 19 despite having the fastest median. Six timeouts accounted for more than half its total time. The original remains the daily setup. R5 is on hold.
+
+[Findings](outputs/Qwen4-integrated/report.md) · [Interactive comparison](outputs/Qwen4-integrated/explorer.html) · [Methods](outputs/Qwen4-integrated/methods.md) · [Local verification](outputs/Qwen4-integrated/README.md)
 
 ## Student R4
 
@@ -73,7 +79,7 @@ To explore the results interactively, open [OPEN.html](OPEN.html) in a browser f
 | Directory | What to use it for |
 |---|---|
 | [outputs](outputs) | Read reports, inspect frozen inputs, review results and open the offline viewers. |
-| [work](work) | Trace the original research drivers and analysis programs. Start with [Student R4](work/qop28), [Student R3](work/qop27), [Student R2](work/qop26), [selective assessment](work/qop25), [the live reviewer](work/qop24) or [the effort selector](work/qop21/policy21.py). |
+| [work](work) | Trace the original research drivers and analysis programs. Start with [the integration trial](work/qop29), [Student R4](work/qop28), [Student R3](work/qop27), [Student R2](work/qop26), [selective assessment](work/qop25), [the live reviewer](work/qop24) or [the effort selector](work/qop21/policy21.py). |
 | [Local agent](outputs/Qwen4-local) | Study the Windows host, scoped tools, desktop bridge and launch scripts. |
 | [App reference](app-reference) | Review the example configuration, working instructions and skills. |
 | [Curriculum](outputs/Qwen4-training-data/curriculum-map.md) | Explore 108 coverage targets and the candidate data sources. |

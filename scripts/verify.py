@@ -49,7 +49,7 @@ def main():
     studies = set(re.findall(r'\]\(\.\./outputs/([^/()\s]+)/', index))
     linked = {url.split('/')[1] for url in catalog.links
               if url.startswith('outputs/') and url.count('/') >= 2}
-    ensure(studies == linked and len(studies) == catalog.studies == 51,
+    ensure(studies == linked and len(studies) == catalog.studies == 52,
            'Study index is incomplete.')
     for doc in [ROOT / 'README.md', ROOT / 'NOTICE.md', ROOT / 'CONTRIBUTING.md',
                 *(ROOT / 'docs').glob('*.md')]:
@@ -65,7 +65,8 @@ def main():
                          ('Qwen4-selective-assessment', 'verify25.py'),
                          ('Qwen4-student-r2', 'verify26.py'),
                          ('Qwen4-student-r3', 'verify27.py'),
-                         ('Qwen4-student-r4', 'verify28.py')]:
+                         ('Qwen4-student-r4', 'verify28.py'),
+                         ('Qwen4-integrated', 'verify29.py')]:
         location = OUT / area
         print(f'\n{area}', flush=True)
         subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],
