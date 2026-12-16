@@ -1,0 +1,113 @@
+<header><div class="bound"><div class="label">Qwen’Nem / Student R4 / RTX 4060 8 GB</div>
+<h1>When is the evidence enough?</h1>
+<p>Compare the same assistant at three weight settings. Follow each request through its evidence, actions and answer. The sources are simulated. The students ran on one PC. The DeepSeek teachers ran through their API.</p></div></header>
+<main>
+<nav id="tabs" aria-label="Experiment"></nav>
+<section id="board"><div class="between"><h2 id="heading"></h2><span class="num" id="extent"></span></div>
+<p class="narr" id="desc"></p>
+<div class="ctrl"><label>Measure<select id="metric"></select></label><label id="topiclabel">Topic<select id="topic"></select></label><label>Cases<select id="filter">
+<option value="all">All outcomes</option><option value="won">R4 gains vs reference</option><option value="lost">R4 losses vs reference</option><option value="different">Models disagree</option><option value="miss">All missed</option></select></label></div>
+<div id="leaders"></div><p id="note" class="narr" aria-live="polite"></p>
+<div id="grid" class="matrix"></div>
+<section class="panel" id="detail" tabindex="-1"><div class="between"><small id="subject"></small><button id="back">Back to list ↑</button></div>
+<h2 id="title"></h2><div id="case"></div><p id="key" class="op"></p><details><summary>Records and initial conditions</summary><pre id="record"></pre></details>
+<div class="cards" id="replies"></div></section></section>
+<section id="mechanism" hidden><h2>Which positions carried the instruction?</h2><p class="narr">Two questions differ by one word, local or public. At the end of block 35 we substituted the other question’s state at selected positions. The upper network recomputed the preference between two digits. The count records how often the preferred digit switched in 24 interventions across 12 subjects.</p><div id="swap"></div>
+<div class="between"><h2>Separating a draft from a real action</h2><select aria-label="Parser case" id="fixture"></select></div><article id="parser"></article>
+<p class="narr">These are scripted parser inputs split at every byte boundary. The checks never dispatched tools. The Extra High tab contains actual generations. The two tests measure different things.</p>
+<h2>Where did the Amber Table call stop?</h2>
+<p class="narr">Replay the same search text on each weight set. A newline and a closing tag must follow the function body. Probabilities below condition on the supplied prefix, even when a model would have chosen different words. A dash means the token was outside the five most likely continuations.</p>
+<label>Query <select id="query"><option value="a040">Amber Table</option><option value="a041">Amber Table branch</option></select></label><div id="closer" class="cards"></div>
+<h2>Learning through two or four blocks</h2><div id="learning" class="cards"></div></section>
+<section id="teachers" hidden><h2>Does maximum effort help?</h2>
+<p class="narr">The two hosted teachers got the same 80 development requests at High and Max. Each setting got at most two model rounds. Student runs use direct generation. R4 saw related training examples. Each score is specific to these inputs and limits.</p>
+<div class="ctrl"><label>Request set<select id="pool"><option value="all">All questions</option><option value="competing">Records already supplied</option><option value="missing">A source is missing</option></select></label><label>Teacher outcome<select id="grade"><option value="success">Supported answer</option><option value="clean">Shortest correct path</option></select></label></div>
+<div id="judges" class="cards"></div><label>Question <select id="question"></select></label><div id="picked"></div></section>
+<footer>December 16, 2026 · Private model research · Structural counts only for reasoning text. Uses RustingStrata by Vasyl Trefilov.</footer></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=k=>document.getElementById(k),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),fmt=(v,n=1)=>Number(v).toFixed(n);
+const d=JSON.parse($('data').textContent),label={r3:'R3 parent',r4:'R4 · four blocks',upper:'Two blocks',base:'Original'},tone={r3:'#375d7a',r4:'#087461',upper:'#90623b',base:'#704e79'};
+const names={pair:'Two receipts',lookup:'Fresh lookup',menu:'Tool order',change:'Changed mind',specific:'Plans vs proof',retention:'Unaided',high:'Extra High',response:'Recovery',desktop:'Desktop',internal:'Mechanisms',teacher:'Teachers'};
+const metrics={immediate:'Immediate exact value',menu_first:'Requested tool first',menu_last:'Requested tool second',exact:'Exact after any retries',flexible:'Supported value in reply',correct_first:'First source correct',stability:'Same output twice',success:'First operation correct',group_ok:'Right source in batch',only_required:'Only necessary actions',grade:'Completed project',high:'First decision at Extra High',direct:'First decision in direct mode',effect:'First decision or verified rescue',any_high:'Extra High reached the source',any_direct:'Direct reached the source',min_high:'Extra High used only necessary actions',min_direct:'Direct used only necessary actions',both:'Both conditions correct'};
+let page='pair',pick=null;
+const opt=items=>Object.entries(items).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
+$('tabs').innerHTML=Object.entries(names).map(([k,v])=>'<button data-target="'+k+'" id="nav-'+k+'">'+v+'</button>').join('');
+function enter(k){
+ page=k;pick=null;
+ $('tabs').querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.target===page)));
+ $('board').hidden=!d.groups[k];$('mechanism').hidden=k!=='internal';$('teachers').hidden=k!=='teacher';
+ if(!d.groups[k])return;
+ let q=d.groups[k];$('heading').textContent=q.title;$('desc').textContent=q.note;
+ $('metric').innerHTML=opt(Object.fromEntries(q.metrics.map(m=>[m,metrics[m]])));
+ let topics=[...new Set(q.rows.map(r=>r.topic))];$('topiclabel').hidden=topics.length<2;
+ $('topic').innerHTML=opt({'':'All topics',...Object.fromEntries(topics.map(v=>[v,v]))});
+ $('filter').value='all';render()
+}
+function pass(row,tag){
+ let key=$('metric').value,a=row.variants[tag];
+ if(key==='stability')return a[0].answer.trim().length>0&&a[0].answer.trim()===a[1].answer.trim();
+ if(key==='menu_first')return a.slice(0,2).every(x=>x.immediate);if(key==='menu_last')return a.slice(2).every(x=>x.immediate);if(key==='both')return a.every(v=>v.exact);
+ if(page==='change')return a.at(-1)[key];
+ return a.every(v=>v[key]);
+}
+function render(){
+ const q=d.groups[page],tags=q.tags;
+ document.documentElement.style.setProperty('--cols',tags.length);
+ const rows=q.rows.filter(r=>!$('topic').value||r.topic===$('topic').value).filter(r=>{
+  let values=tags.map(a=>pass(r,a));return {all:true,different:new Set(values).size>1,won:!values[0]&&pass(r,'r4'),lost:values[0]&&!pass(r,'r4'),miss:!values.includes(true)}[$('filter').value]});
+ if(!rows.some(x=>x.id===pick))pick=rows[0]?.id;
+ $('extent').textContent=rows.length+' cases';
+ $('leaders').innerHTML=tags.map(a=>{
+  let wins=rows.filter(r=>pass(r,a)).length;
+  let time=rows.reduce((s,v)=>s+(page==='change'?v.variants[a].at(-1).wall:v.variants[a].reduce((b,z)=>b+(page==='response'&&$('metric').value!=='effect'?($('metric').value.includes('direct')?z.direct_seconds:z.high_seconds):z.wall),0)),0);
+  return '<section class="lead" style="--tone:'+tone[a]+'"><h3>'+label[a]+'</h3><div class="kpi">'+wins+' / '+rows.length+'</div><div class="track"><span class="bar" style="--tone:'+tone[a]+';width:'+(100*wins/(rows.length||1))+'%"></span></div><div class="stats">'+fmt(time)+' s</div></section>'}).join('');
+ $('note').textContent=page==='pair'&&rows.length===64&&$('metric').value==='immediate'?d.primary:'Choose any row to inspect the evidence and sequence of actions. Changes compare R4 with the first column. A match on output alone can include two identical mistakes.';
+ $('grid').innerHTML='<div class="grid"><b>Subject</b>'+tags.map(t=>'<b>'+label[t]+'</b>').join('')+'</div>'+rows.map(x=>'<button class="row grid" data-key="'+esc(x.id)+'"><span><b>'+esc(x.name)+'</b></span>'+tags.map(t=>{
+ let n=x.variants[t].reduce((a,z)=>a+(page==='response'&&$('metric').value.includes('direct')?z.direct_calls:page==='response'&&$('metric').value==='effect'&&z.eligible?z.direct_calls:z.ops.length),0),yes=pass(x,t);return '<span class="cell"><span class="status '+(yes?'ok':'bad')+'">'+(yes?'Pass':'Miss')+'</span> '+n+' calls</span>'}).join('')+'</button>').join('')+(rows.length?'':'<p style="padding:14px">No cases in this selection.</p>');
+ $('grid').querySelectorAll('button').forEach(b=>b.onclick=()=>{pick=b.dataset.key;show();$('detail').focus({preventScroll:true});$('detail').scrollIntoView()});show()
+}
+function show(){
+ const q=d.groups[page],row=q.rows.find(x=>x.id===pick);
+ $('detail').hidden=!row;if(!row)return;
+ $('grid').querySelectorAll('.row').forEach(n=>n.classList.toggle('sel',n.dataset.key===pick));
+ $('subject').textContent=row.id+' · '+row.topic;$('title').textContent=row.name;
+ $('case').textContent=row.prompt;$('key').textContent=row.key;$('record').textContent=JSON.stringify(row.evidence,null,2);
+ $('replies').innerHTML=q.tags.map(tag=>'<article><div class="num">'+label[tag]+'</div>'+row.variants[tag].map(v=>'<h3>'+esc(v.caption)+'</h3><div class="stats">'+fmt(v.wall,2)+' s · '+esc(v.stop)+'</div>'+
+ (v.ops.length?'<p class="op mini">'+esc(v.ops.map(a=>a.name||a).join(' → '))+'</p>':'')+'<div class="ans">'+esc(v.answer||'No completed answer.')+'</div>'+
+ (v.more?'<p class="note">'+esc(v.more)+'</p>':'')+(v.ops.length?'<details><summary>Tool receipts</summary><pre>'+esc(JSON.stringify(v.ops,null,2))+'</pre></details>':'')).join('')+'</article>').join('')
+}
+const step={repeat:'Unchanged repeat',prefix:'Before cue',cue:'Cue alone',middle:'After cue, before final',last:'Final position',all_before_last:'All before final',donor:'Whole other question'};
+$('swap').innerHTML=Object.entries(step).map(([k,name])=>{
+ let y=d.patch[k];return '<div class="measure"><span>'+name+'</span><div class="track"><span class="bar" style="--tone:#096d61;width:'+(y.switched/24*100)+'%"></span></div><b>'+y.switched+' / 24</b></div>'}).join('');
+const examples={direct:'Ordinary action',closed:'Action after reasoning',quote:'Quoted tag, then action',two:'Draft, then real action',never:'Unclosed reasoning',text:'Draft, then plain answer',split:'Explicit reasoning block',unfinished:'Incomplete real tag',prose:'Plain answer',parallel:'Two parallel actions'};
+$('fixture').innerHTML=opt(examples);
+function showParser(){
+ const y=d.parser.cases.find(v=>v.case===$('fixture').value);
+ $('parser').innerHTML='<h3>'+examples[y.case]+'</h3><p>Original parser · '+y.old+' returned · draft reached stream '+(y.old_draft_stream?'yes':'no')+' · draft in final calls '+(y.old_draft_final?'yes':'no')+'</p><p>Separated parser · '+y.new+' returned · no draft forwarded.</p>'}
+$('fixture').value='two';$('fixture').onchange=showParser;showParser();
+$('learning').innerHTML=['upper','r4'].map(k=>{
+ const f=d.fit.variants[k];return '<article><h3>'+label[k]+'</h3><p>'+f.trainable.toLocaleString()+' coefficients · '+fmt(f.wall/60,2)+' min</p><p class="mini">Development loss · selected step marked ✓</p>'+[{step:0,dev:d.fit.parent},...f.states].map(c=>'<div class="measure"><b>'+c.step+'</b><div class="track"><span class="bar" style="--tone:'+tone[k]+';width:'+Math.min(100,c.dev.loss*850)+'%"></span></div><span>'+fmt(c.dev.loss,4)+(c.step===f.choice.step?' ✓':'')+'</span></div>').join('')+'</article>'}).join('');
+function closeReplay(){
+ let x=d.edge[$('query').value],pct=v=>v==null?'—':fmt(v*100,2)+'%';
+ $('closer').innerHTML=['r3','upper','r4'].map(k=>{
+  let y=x[k];return '<article><h3>'+label[k]+'</h3><p class="mini">After the function body</p>Newline '+pct(y.newline.expected_p)+'<br>End of turn '+pct(y.newline.stop_p)+'<p class="mini">After a newline is supplied</p>Closing tag '+pct(y.close.expected_p)+'<br>End of turn '+pct(y.close.stop_p)+'</article>'
+ }).join('')
+}
+$('query').onchange=closeReplay;closeReplay();
+const work=d.lessons;
+$('question').innerHTML=opt(Object.fromEntries(Object.entries(work).sort().map(([k,v])=>[k,k+' · '+v.item.subject])));
+function teachers(){
+ let k=$('question').value,metric=$('grade').value;
+ $('judges').innerHTML=Object.entries(d.teachers).map(([name,v])=>{
+ let rows=v.filter(t=>$('pool').value==='all'||t.kind===$('pool').value);
+ return '<article><div class="num">'+esc(name)+'</div><div class="kpi">'+rows.filter(t=>t[metric]).length+' / '+rows.length+'</div></article>'}).join('');
+ $('picked').innerHTML='<article><p class="ans">'+esc(work[k].prompt)+'</p><b>Target · '+esc(work[k].target_value)+'</b>'+Object.entries(d.teachers).map(([name,r])=>{
+ let a=r.find(x=>x.id===k);
+ return '<p class="mini"><span class="status '+(a[metric]?'ok':'bad')+'">'+(a[metric]?'Pass':'Miss')+'</span> <b>'+esc(name)+'</b> · '+esc(a.ops.join(' → ')||'No tool')+' · '+esc(a.end)+'</p>'}).join('')+'</article>'
+}
+$('pool').onchange=$('grade').onchange=$('question').onchange=teachers;teachers();
+$('tabs').querySelectorAll('button').forEach(q=>q.onclick=()=>enter(q.dataset.target));$('topic').onchange=$('metric').onchange=$('filter').onchange=render;
+$('back').onclick=()=>{$('grid').querySelector('.sel')?.focus();$('grid').scrollIntoView()};enter('pair');
+</script></body></html>

@@ -59,3 +59,5 @@ The [daily placement comparison](../Qwen4-daily-controls/report.md) ran at 4,096
 **R2, December 15.** [Agent checks](../Qwen4-student-r2/desktop-results.json). Pair a useful vendor lookup with a local-only request. Test which record controls after both are read.
 
 **R3, December 15.** [Live training comparison](../Qwen4-student-r3/report.md). Test the correct first move followed by a conflicting tool result. Keep the two-compaction and memory work open.
+
+**R4, December 16.** [Follow-up](../Qwen4-student-r4/report.md). Separate malformed calls, planning stalls, repeated searches and wrong-source choices. Keep compaction and image trials open.

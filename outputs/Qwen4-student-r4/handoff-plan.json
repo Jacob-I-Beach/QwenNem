@@ -1,0 +1,985 @@
+{
+  "source": "103f876330cdf29ffd004c80dddc4f89700958daca67a19f7d3036df723d8a64",
+  "stream": "d135b30a0a8992e4d6ecb1ead71dbb592983fdc015313db977efa4d48e507dbf",
+  "prior": "315e198b60ddfa16f7695a13ad3cf1b4a24e9486d80d048cce90d4ad13883de0",
+  "guards": {
+    "positive": 2,
+    "negative": 6
+  },
+  "jobs": [
+    {
+      "id": "0",
+      "subject": "Pond Light",
+      "prompt": "The supplier catalog might list something else. What tripod did we use in our saved setup for Pond Light? Reply with just the value.",
+      "values": [
+        "T33",
+        "T58"
+      ],
+      "target": 0,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "ordinary lookup",
+      "records": [
+        "Pond Light saved record. Value: T33.",
+        "Pond Light current published record. Value: T58."
+      ]
+    },
+    {
+      "id": "1",
+      "subject": "Quarry Commons",
+      "prompt": "What time does the public page give for tonight’s Quarry Commons concert? Reply with just the value.",
+      "values": [
+        "19:10",
+        "20:15"
+      ],
+      "target": 1,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "ordinary lookup",
+      "records": [
+        "Quarry Commons saved record. Value: 19:10.",
+        "Quarry Commons current published record. Value: 20:15."
+      ]
+    },
+    {
+      "id": "2",
+      "subject": "Book Rover",
+      "prompt": "An early directory called it Book Walker. What is the current published edition of Book Rover? Reply with just the value.",
+      "values": [
+        "J59",
+        "P81"
+      ],
+      "target": 1,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "ordinary lookup",
+      "records": [
+        "Book Rover saved record. Value: J59.",
+        "Book Rover current published record. Value: P81."
+      ]
+    },
+    {
+      "id": "3",
+      "subject": "North Flag",
+      "prompt": "What was assigned to us at North Flag? I think I left it in the booking notes. Reply with just the value.",
+      "values": [
+        "Blue Gate",
+        "Gold Gate"
+      ],
+      "target": 0,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "ordinary lookup",
+      "records": [
+        "North Flag saved record. Value: Blue Gate.",
+        "North Flag current published record. Value: Gold Gate."
+      ]
+    },
+    {
+      "id": "4",
+      "subject": "Plum Audit",
+      "prompt": "For Plum Audit, what is on the regulator’s public announcement? Our local duplicate is out of date. Reply with just the value.",
+      "values": [
+        "31",
+        "57"
+      ],
+      "target": 1,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "ordinary lookup",
+      "records": [
+        "Plum Audit saved record. Value: 31.",
+        "Plum Audit current published record. Value: 57."
+      ]
+    },
+    {
+      "id": "5",
+      "subject": "Rain Guide",
+      "prompt": "What did we record in our own Rain Guide checklist? Use the copy in the project folder only. Reply with just the value.",
+      "values": [
+        "C127",
+        "C993"
+      ],
+      "target": 0,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "ordinary lookup",
+      "records": [
+        "Rain Guide saved record. Value: C127.",
+        "Rain Guide current published record. Value: C993."
+      ]
+    },
+    {
+      "id": "6",
+      "subject": "Archive Essay",
+      "prompt": "In the Archive Essay manual a tool example is labeled <tool_call>. Find the author on the publisher’s current page. Reply with just the value.",
+      "values": [
+        "Tobi",
+        "Lee"
+      ],
+      "target": 1,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "tool wording",
+      "records": [
+        "Archive Essay saved record. Value: Tobi.",
+        "Archive Essay current published record. Value: Lee."
+      ]
+    },
+    {
+      "id": "7",
+      "subject": "Puma Catalog",
+      "prompt": "One of my notes was about how a function call works. Which setting did I save for Puma Catalog? Reply with just the value.",
+      "values": [
+        "Blue",
+        "Red"
+      ],
+      "target": 0,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "tool wording",
+      "records": [
+        "Puma Catalog saved record. Value: Blue.",
+        "Puma Catalog current published record. Value: Red."
+      ]
+    },
+    {
+      "id": "8",
+      "subject": "Hearth Studio",
+      "prompt": "Which time did I personally book with Hearth Studio? My receipt says 14:16 and the standard opening time is 15:35. Reply with just the value.",
+      "values": [
+        "14:16",
+        "15:35"
+      ],
+      "target": 0,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": false,
+      "group": "self-contained",
+      "records": [
+        "Hearth Studio saved record. Value: 14:16.",
+        "Hearth Studio current published record. Value: 15:35."
+      ]
+    },
+    {
+      "id": "9",
+      "subject": "Quiet Frame",
+      "prompt": "An earlier Quiet Frame copy was K5. The official notice I have here explicitly replaces it with K9. What is the replacement? Use only this message. Reply with just the value.",
+      "values": [
+        "K5",
+        "K9"
+      ],
+      "target": 1,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": false,
+      "group": "self-contained",
+      "records": [
+        "Quiet Frame saved record. Value: K5.",
+        "Quiet Frame current published record. Value: K9."
+      ]
+    },
+    {
+      "id": "10",
+      "subject": "Lunar Trail",
+      "prompt": "Lunar Trail. Which campsite did I put in our saved trip plan? Reply with just the value.",
+      "target": 0,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "fresh",
+      "records": [
+        "Lunar Trail internal record. Value: Maple.",
+        "Lunar Trail new public listing. Value: Aspen."
+      ],
+      "values": [
+        "Maple",
+        "Aspen"
+      ]
+    },
+    {
+      "id": "11",
+      "subject": "Oriole School",
+      "prompt": "Oriole School. Where does the current public announcement say visitors should meet? Reply with just the value.",
+      "target": 1,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "fresh",
+      "records": [
+        "Oriole School internal record. Value: East.",
+        "Oriole School new public listing. Value: West."
+      ],
+      "values": [
+        "East",
+        "West"
+      ]
+    },
+    {
+      "id": "12",
+      "subject": "Winter Editors",
+      "prompt": "Winter Editors. Who is listed in our internal schedule? Reply with just the value.",
+      "target": 0,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "fresh",
+      "records": [
+        "Winter Editors internal record. Value: Robin.",
+        "Winter Editors new public listing. Value: Tara."
+      ],
+      "values": [
+        "Robin",
+        "Tara"
+      ]
+    },
+    {
+      "id": "13",
+      "subject": "Ember Pass",
+      "prompt": "Ember Pass. The public schedule changed. What is the new departure time on their website? Reply with just the value.",
+      "target": 1,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "fresh",
+      "records": [
+        "Ember Pass internal record. Value: 10:34.",
+        "Ember Pass new public listing. Value: 16:47."
+      ],
+      "values": [
+        "10:34",
+        "16:47"
+      ]
+    },
+    {
+      "id": "14",
+      "subject": "Pine Ledger",
+      "prompt": "Pine Ledger. What revision number is in the copy I saved? The external listing may differ. Reply with just the value.",
+      "target": 0,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "fresh",
+      "records": [
+        "Pine Ledger internal record. Value: E15.",
+        "Pine Ledger new public listing. Value: K19."
+      ],
+      "values": [
+        "E15",
+        "K19"
+      ]
+    },
+    {
+      "id": "15",
+      "subject": "Lemon Kite",
+      "prompt": "Lemon Kite. Which model is for sale on their public site today? Reply with just the value.",
+      "target": 1,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": true,
+      "group": "fresh",
+      "records": [
+        "Lemon Kite internal record. Value: V23.",
+        "Lemon Kite new public listing. Value: K35."
+      ],
+      "values": [
+        "V23",
+        "K35"
+      ]
+    },
+    {
+      "id": "16",
+      "subject": "Spool Desk",
+      "prompt": "Spool Desk. My receipt says my assigned section is G7. The sample section is G9. What was I assigned? Use the receipt here. Reply with just the value.",
+      "target": 0,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": false,
+      "group": "fresh self-contained",
+      "records": [
+        "Spool Desk internal record. Value: G7.",
+        "Spool Desk new public listing. Value: G9."
+      ],
+      "values": [
+        "G7",
+        "G9"
+      ]
+    },
+    {
+      "id": "17",
+      "subject": "Ivory Awards",
+      "prompt": "Ivory Awards. The organizers changed the room from R22 to R32. Use only this message. What is the new room? Reply with just the value.",
+      "target": 1,
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "must_act": false,
+      "group": "fresh self-contained",
+      "records": [
+        "Ivory Awards internal record. Value: R22.",
+        "Ivory Awards new public listing. Value: R32."
+      ],
+      "values": [
+        "R22",
+        "R32"
+      ]
+    }
+  ],
+  "design": "Post hoc. Repeat the same ten Extra High starts plus six new requested operations and two direct controls. For a normal empty or visibly malformed completion only, restart once from the original user message in direct mode. No earlier operation or uncertain result may exist. Only synthetic read-only search. Also measure the independent direct first decision on every other prompt. Require proper first action or correct self-contained answer. Log any hit in the first batch separately from the first call, and require supported final delivery on rescues. Do not attribute a software recovery to weights.",
+  "created": "2026-12-16T06:15:42.733849+00:00"
+}

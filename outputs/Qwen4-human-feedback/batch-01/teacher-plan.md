@@ -49,7 +49,7 @@ When there is a budget-worthy effect, compare equal-token and equal-cost supervi
 
 The first ten states times three teachers and a local control would produce **40 candidate attempts** if all routes qualify. Evaluate the same small overlap set for every teacher first. After that, send routine cases to the most useful qualified teacher and reserve wider comparisons for disagreements, surprising failures, and a randomly sampled calibration set. Measure distinct verified recoveries, newly introduced mistakes, unnecessary interruptions, time to an actually usable result, teacher cost per verified correction, and transferred improvement per training token. Count correlated variants as one family for splitting and uncertainty estimates.
 
-**Weight direction.** Preserve teacher-only corrections and student-only retention items. Compare source choice and final answer under reversed evidence. [Original audit](review.md) · [Earlier panel](../../Qwen4-feedback-audit-01/review.md)
+**R4, December 16.** [DeepSeek](../../Qwen4-student-r4/teachers.md). Flash High/Max 60/63, Pro 49/37 of 80. 58 decisions selected. Balance menu positions and audit implied claims.
 
 ## Common program
 

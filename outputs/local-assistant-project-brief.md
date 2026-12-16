@@ -1,14 +1,16 @@
 # Local Qwen research · current findings and open questions
 
-Updated December 15, 2026. [Master roadmap and all 124 items](local-AI-master-roadmap.md)
+Updated December 16, 2026. [Master roadmap and all 124 items](local-AI-master-roadmap.md)
 
-**R3, December 15.** [Report](Qwen4-student-r3/report.md) · [Viewer](Qwen4-student-r3/explorer.html). Original/complete/answer-only 47/53/25 supported lookups of 64, 50/59/32 correct first moves. R3 saves 36 seconds but gains 13 and loses 7, uncertain net. By meaning 52/54/27. Both orders 54/52/52. Keep SC117 default. Teach controlling-source choice after rival evidence. [Four teachers](Qwen4-student-r3/teachers.md) contributed 51 verified queries. No GPU rental.
+**R4, December 16.** [Report](Qwen4-student-r4/report.md) · [Viewer](Qwen4-student-r4/explorer.html). R3/two/four blocks, both record orders 48/54/55, independent lookups 56/55/57 of 64. All seven R4 lookup misses searched locally first on public questions. Desktop 4→5/5 exposed, R3→R4. Keep SC117. R4 hit 61 vs 52/64 with the needed tool listed first vs second. Two read-only retries recovered empty or malformed handoffs. Test balanced supervision on unrelated tools. [Teacher audition](Qwen4-student-r4/teachers.md). $0 rental.
 
-**R2.** [Study](Qwen4-student-r2/report.md) · [Inspect](Qwen4-student-r2/explorer.html). 835,584 coefficients, 24 projections, 12 blocks. Residual approximation. Dev 33→36/40, strict 27→26/36, recovered 27 each. Desktop 4/5 both. First tool 40→47/64.
+**R3.** [Report](Qwen4-student-r3/report.md). Original/complete/answer-only 47/53/25 of 64. Both orders 54/52/52. Four teachers supplied 51 queries.
 
-**Selective review.** [Results](Qwen4-selective-assessment/report.md) · [Inspect](Qwen4-selective-assessment/explorer.html). N/E/C/S 13/16/16/16 of 16 in 369/276/209/217 s. Two extras each. Calls 0/21/0/5. Two loops drove savings. Adaptive N/X/C/S 7/6/8/7 of 8. Keep compaction and memory priority open.
+**R2.** [Trial](Qwen4-student-r2/report.md). Residual approximation, 24 projections. Strict 27→26/36, recovered 27 each. Desktop 4/5 both. First tool 40→47/64.
 
-**Live review.** [Earlier](Qwen4-live-assessment/report.md) · [Inspect](Qwen4-live-assessment/explorer.html). Normal/history/short 8/11/11 of 12 in 269/281/233 s. One timeout drove savings. Shared eight 103/177/136 s.
+**Selective review.** [Study](Qwen4-selective-assessment/report.md). N/E/C/S 13/16/16/16 of 16 in 369/276/209/217 s. Calls 0/21/0/5. Two loops dominated. Adaptive 7/6/8/7 of 8.
+
+**Live review.** [Study](Qwen4-live-assessment/report.md). Normal/history/short 8/11/11 of 12 in 269/281/233 s. One timeout dominated.
 
 **Adaptive, December 14.** [Results](Qwen4-evidence-policy/report.md) · [Explorer](Qwen4-evidence-policy/explorer.html). High/direct/choose 13/12/12 of 18 in 585/419/503 s. Reader 2→4/4, search 2/4 each. Cited 3/4 old timeouts. Write hold rescued one, missed wording controls.
 
@@ -16,7 +18,7 @@ Updated December 15, 2026. [Master roadmap and all 124 items](local-AI-master-ro
 
 **Phase 1 baseline.** 32 questions. Direct and Extra High 31/32 correct meanings and 12/11 exact. Three contradictory direct openings. Cold 131,072 join and warm follow-ups correct at 190.04/1.00/1.14 s. Desktop 37/48 mechanical, 40 reviewed, 38 supported, 18/24 pairs. Four saved repairs passed. No inferred votes.
 
-**Program.** [Audit](Qwen4-program/audit-plan.md) · [Results](Qwen4-program/report.md) · [Explorer](Qwen4-program/explorer.html) · [Teaching](Qwen4-program/teaching-v1/README.md). Preserve SC117 and reserve.
+**Program.** [Audit](Qwen4-program/audit-plan.md) · [V1](Qwen4-program/report.md). Preserve SC117 and reserve.
 
 **Goal.** A private general agent matching identified GPT‑5.x or Opus 4.x releases across unfamiliar domains and exceeding them where shown. Preserve original GPT‑5, Opus 4 and GPT‑4.1 references. Find portable methods for other local models and future hardware. Develop on RTX 4060 8 GB, independently validate HP OMEN RTX 5060 8 GB with 32 GB RAM alone. Require 128K synthesis, citations and correct actions. Count first-pass delivery, correct jobs/min, latency, interventions and side effects. [Scope](Qwen4-tool-discovery/general-agent.md)
 

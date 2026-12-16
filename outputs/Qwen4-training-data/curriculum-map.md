@@ -92,3 +92,5 @@ Track the 108 subjects as coverage. Test transferable decisions across unfamilia
 **R2, December 15.** [Learning](../Qwen4-student-r2/learning.json). 160 supervised positions in 80 pairs plus 40 development positions. Five related templates. Withhold all exposed source families from later exams.
 
 **R3, December 15.** [176 trajectories](../Qwen4-student-r3/course-plan.json) reuse 32 subjects. 5,593 vs 678 supervised tokens per epoch. Quarantine both teacher and exam families from later release tests.
+
+**R4, December 16.** [128 dialogues](../Qwen4-student-r4/training.json), 2,130 target tokens per pass. Hold out every exposed family. [576 rewrites](../Qwen4-student-r4/revised-examples.json) cover 24 subjects. Untrained.

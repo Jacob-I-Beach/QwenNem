@@ -1,6 +1,6 @@
 # Research library
 
-Browse the 50 study areas by topic. For a first pass, read the [unified baseline](../outputs/Qwen4-program/report.md), [reasoning trial](../outputs/Qwen4-phase-two/report.md), [adaptive replication](../outputs/Qwen4-evidence-policy/report.md), [live assessment](../outputs/Qwen4-live-assessment/report.md), [selective assessment](../outputs/Qwen4-selective-assessment/report.md), [Student R2](../outputs/Qwen4-student-r2/report.md) and [Student R3](../outputs/Qwen4-student-r3/report.md) in that order. Select **files** to inspect the directory. Download or clone the repository to use [the offline explorer](../OPEN.html).
+Browse the 51 study areas by topic. For a first pass, read the [unified baseline](../outputs/Qwen4-program/report.md), [reasoning trial](../outputs/Qwen4-phase-two/report.md), [adaptive replication](../outputs/Qwen4-evidence-policy/report.md), [live assessment](../outputs/Qwen4-live-assessment/report.md), [selective assessment](../outputs/Qwen4-selective-assessment/report.md), [Student R2](../outputs/Qwen4-student-r2/report.md), [Student R3](../outputs/Qwen4-student-r3/report.md) and [Student R4](../outputs/Qwen4-student-r4/report.md) in that order. Select **files** to inspect the directory. Download or clone the repository to use [the offline explorer](../OPEN.html).
 
 ## Guides and data
 
@@ -16,6 +16,7 @@ Browse the 50 study areas by topic. For a first pass, read the [unified baseline
 
 | Study | Supporting records |
 |---|---|
+| [Student R4 evidence and actions](../outputs/Qwen4-student-r4/report.md) | [files](../outputs/Qwen4-student-r4) · [Explorer](../outputs/Qwen4-student-r4/explorer.html) · [Mechanisms](../outputs/Qwen4-student-r4/authority.md) · [Teachers](../outputs/Qwen4-student-r4/teachers.md) |
 | [Student R3 full decisions](../outputs/Qwen4-student-r3/report.md) | [files](../outputs/Qwen4-student-r3) · [Explorer](../outputs/Qwen4-student-r3/explorer.html) · [Methods](../outputs/Qwen4-student-r3/methods.md) · [Teachers](../outputs/Qwen4-student-r3/teachers.md) |
 | [Student R2 weight trial](../outputs/Qwen4-student-r2/report.md) | [files](../outputs/Qwen4-student-r2) · [Explorer](../outputs/Qwen4-student-r2/explorer.html) · [Methods](../outputs/Qwen4-student-r2/methods.md) · [64 scenarios](../outputs/Qwen4-student-r2/breadth/summary.json) |
 | [Selective evidence assessment](../outputs/Qwen4-selective-assessment/report.md) | [files](../outputs/Qwen4-selective-assessment) · [Explorer](../outputs/Qwen4-selective-assessment/explorer.html) · [Methods](../outputs/Qwen4-selective-assessment/methods.md) · [Results](../outputs/Qwen4-selective-assessment/results.json) |
