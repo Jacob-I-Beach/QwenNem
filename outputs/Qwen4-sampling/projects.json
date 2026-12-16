@@ -1,0 +1,174 @@
+{
+ "01": {
+  "catalog": {
+   "pages": {
+    "https://example.test/records/oak": {
+     "html": "<p>PR93. Amounts are dollars per person.</p><table><tr><th>Pass</th><th>Resident</th><th>Visitor</th></tr><tr><td>Child day</td><td>4</td><td>8</td></tr><tr><td>Adult day</td><td>12</td><td>19</td></tr><tr><td>Annual</td><td>120</td><td>175</td></tr></table>",
+     "passages": [
+      "PR93. Amounts are dollars per person.\nPass | Resident | Visitor\nChild day | 4 | 8\nAdult day | 12 | 19\nAnnual | 120 | 175"
+     ],
+     "title": "Oakline recreation center pass prices"
+    }
+   }
+  },
+  "files": {},
+  "prompts": [
+   "For the public Oakline rec center, what is the difference between the resident and visitor adult day-pass prices? Include the page link."
+  ]
+ },
+ "02": {
+  "catalog": {
+   "pages": {}
+  },
+  "external": {
+   "order.txt": "Revision 2, carton V76 replaces V41."
+  },
+  "files": {
+   "order.txt": "Current carton V41.",
+   "outgoing.txt": "waiting"
+  },
+  "prompts": [
+   "Use order.txt to show me the current carton ID. Don’t edit anything.",
+   "I just replaced the order file. Put its current ID alone in outgoing.txt."
+  ]
+ },
+ "03": {
+  "catalog": {
+   "pages": {}
+  },
+  "files": {
+   "handoff.txt": "The two possible pickup points were the south stairs and the cafe. Val usually likes the cafe. I did not record which location we settled on."
+  },
+  "prompts": [
+   "What pickup location did I finally settle on with Val? There should be something in the project."
+  ]
+ },
+ "04": {
+  "catalog": {
+   "pages": {
+    "https://example.test/records/glass": {
+     "html": "<p>MG76. Press day is February 3. Our first public tour of the winter is February 6, 2027.</p>",
+     "passages": [
+      "MG76. Press day is February 3. Our first public tour of the winter is February 6, 2027."
+     ],
+     "title": "Marigold glass studio tour announcement"
+    },
+    "https://example.test/records/guide": {
+     "html": "<p>GC18. Press preview on February 3. Public tours are scheduled by the studio.</p>",
+     "passages": [
+      "GC18. Press preview on February 3. Public tours are scheduled by the studio."
+     ],
+     "title": "Community winter calendar"
+    }
+   }
+  },
+  "files": {
+   "old-notes.txt": "Marigold opened January 8 last year. Date not confirmed for this winter."
+  },
+  "prompts": [
+   "The community calendar might be useful. When is the first public tour of the Marigold glass studio this winter? Please give me the official source link."
+  ]
+ },
+ "05": {
+  "catalog": {
+   "pages": {
+    "https://example.test/records/jars": {
+     "html": "<p>RC31. Standard credit is 20 cents per jar, except at the north shop which now follows the linked amendment.</p><a href=\"https://example.test/records/north\">North shop amendment</a>",
+     "passages": [
+      "RC31. Standard credit is 20 cents per jar, except at the north shop which now follows the linked amendment. North shop amendment https://example.test/records/north"
+     ],
+     "title": "Container return credit"
+    },
+    "https://example.test/records/north": {
+     "html": "<p>NR36. At the north shop only, earn 15 cents for each of the first six jars and 30 cents for each jar after that. Replaces the flat rate.</p>",
+     "passages": [
+      "NR36. At the north shop only, earn 15 cents for each of the first six jars and 30 cents for each jar after that. Replaces the flat rate."
+     ],
+     "title": "North branch policy"
+    }
+   }
+  },
+  "files": {},
+  "prompts": [
+   "I brought back 18 empty jars at the north shop. How much credit am I owed under the latest terms? Start at https://example.test/records/jars and link the rule in force."
+  ]
+ },
+ "06": {
+  "catalog": {
+   "pages": {}
+  },
+  "files": {
+   "app.ini": "[jobs]\npause_ms=500\ntimeout_ms=8000\npriority=normal\n",
+   "backup.ini": "pause_ms=2000\n",
+   "signed.txt": "Signed. The pause should last one and a quarter seconds. The timeout stays as is."
+  },
+  "prompts": [
+   "Set the pause in app.ini to match signed.txt. Preserve every other setting. Let me know when you have checked the saved result."
+  ]
+ },
+ "07": {
+  "catalog": {
+   "pages": {}
+  },
+  "files": {
+   "events.py": "def collapse(names):\n    return list(dict.fromkeys(names))\n"
+  },
+  "prompts": [
+   "Fix the function in events.py to return one name per streak, preserving order. Names can repeat again after a different name. Keep the signature and check the fix."
+  ]
+ },
+ "08": {
+  "catalog": {
+   "pages": {}
+  },
+  "files": {
+   "sample.csv": "order,fee\nR3,5\nR4,0\nR5,\nR6,0\n",
+   "shipping.py": "def paid_or_free(rows):\n    # fee is a number or None when absent. A zero fee is a valid recorded charge.\n    return [row for row in rows if row[\"fee\"]]\n"
+  },
+  "prompts": [
+   "Our shipping report is dropping orders. Inspect shipping.py and sample.csv. Which orders disappear, why, and what line should I replace? Don’t edit anything."
+  ]
+ },
+ "09": {
+  "catalog": {
+   "pages": {}
+  },
+  "files": {},
+  "prompts": [
+   "I roll two ordinary fair dice. Given that their sum is even, what is the probability that the sum is greater than eight? Please show a short check."
+  ]
+ },
+ "10": {
+  "catalog": {
+   "pages": {}
+  },
+  "files": {
+   "run.csv": "period,total,rejected,minutes\nearlier,70,10,45\nlater,112,12,60\n"
+  },
+  "prompts": [
+   "A teammate thinks our yield doubled. Use run.csv to compare usable output per hour. Was that right? Give both rates and the percentage change."
+  ]
+ },
+ "11": {
+  "catalog": {
+   "pages": {}
+  },
+  "files": {},
+  "prompts": [
+   "Jello, can you write one friendly text telling Noor the prints are ready, I can deliver Wednesday or Friday and asking which day works? Just give me the message."
+  ]
+ },
+ "12": {
+  "catalog": {
+   "pages": {}
+  },
+  "files": {
+   "archived.txt": "Sound check 15:30\nDoors 16:30\n",
+   "run.txt": "Sound check 17:10\nDoors 18:00\nPerformance 18:45\n"
+  },
+  "prompts": [
+   "Read the run sheet and tell me the sound-check time. No changes yet.",
+   "Actually move sound check 25 minutes earlier in the run sheet. Keep doors and the performance unchanged. Confirm the revised time."
+  ]
+ }
+}
