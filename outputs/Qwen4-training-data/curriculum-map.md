@@ -86,3 +86,5 @@ Track the 108 subjects as coverage. Test transferable decisions across unfamilia
 **Phase 2 · December 14.** [Decision records](../Qwen4-phase-two/development.json) cover ten newly exposed cases. No new training rows or human votes are claimed. Keep all 24 projects, six search variants and three file families on the development side of the split.
 
 **Adaptive replication, December 14.** [Development only](../Qwen4-evidence-policy/development.json). The new 18 tasks and every related variant are exposed. Separate access to evidence from the ability to use it. No votes or weight update.
+
+**Selective review, December 15.** [Six development proposals](../Qwen4-selective-assessment/development.json). Preserve both stop and read-on examples. All related tasks are exposed. Zero new fits or votes.

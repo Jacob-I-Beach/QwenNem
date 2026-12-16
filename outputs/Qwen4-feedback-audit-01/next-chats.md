@@ -54,4 +54,4 @@ The [daily placement comparison](../Qwen4-daily-controls/report.md) ran at 4,096
 
 **December 14.** [First live comparison](../Qwen4-phase-two/report.md).
 
-**Live review, December 15.** [Review](../Qwen4-live-assessment/report.md). Next test when to trigger a second opinion. Keep multi-turn evidence, profile memory, foreground priority and media continuity active.
+**Selective review, December 15.** [Earlier](../Qwen4-live-assessment/report.md) · [Latest](../Qwen4-selective-assessment/report.md). Compare stale searches with necessary new sources. Keep compaction, memory priority and image continuity open.

@@ -83,3 +83,5 @@ Calibration ballot *(separate artifact)* · 32 past comparisons and three revers
 **Adaptive replication, December 14.** [Grading](Qwen4-evidence-policy/methods.md). Credit honest uncertainty separately from verified delivery. Automated checks missed a second sentence before a closing quote. Score visible tool effects and recovered errors.
 
 **Live review, December 15.** [Teacher design](Qwen4-live-assessment/teacher-guide.md). Separate answer quality, decision trajectories and human preference. Test skeptical, favorable and evidence-changing follow-ups. Record prior exposure.
+
+**Selective review, December 15.** [Evidence](Qwen4-selective-assessment/report.md). A missing price on one listing cannot settle publication elsewhere. Score the extra claim separately. Check repeated baseline outcomes.

@@ -4,9 +4,15 @@ Can an 8 GB GPU run a private general assistant that reads a long project, verif
 
 This repository collects research on a local Qwen agent running on an RTX 4060 with 32 GB of system memory. It includes the experimental code, synthetic tasks, per-run evidence, offline viewers and research roadmap. The main outcome is **correct work delivered per minute**, alongside errors, unintended changes and interruptions.
 
-[Browse the 47 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
+[Browse the 48 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
 
-## Live evidence assessment
+## Does a separate review earn its time?
+
+The [selective assessment study](outputs/Qwen4-selective-assessment/report.md) ran 16 new synthetic evidence projects four ways on the same RTX 4060. Ordinary Qwen delivered 13 in 369 seconds. Immediate review delivered all 16 in 276 seconds. Selective review cut the number of reviewer calls from 21 to five and finished in 217 seconds. A short reminder delivered the same 16 in 209 seconds without a second model call. All four conditions made extra unsupported claims on two projects.
+
+Two search loops explain most of the time advantage. See the [interactive results](outputs/Qwen4-selective-assessment/explorer.html), [controls and methods](outputs/Qwen4-selective-assessment/methods.md) and [eight further adaptive projects](outputs/Qwen4-selective-assessment/adaptive/results.json). The first experiment uses fixed expert placement. Keep the follow-up separate. The daily model is unchanged.
+
+## Earlier live evidence assessment
 
 Can a short, separate call help an agent finish from the evidence it already has? On 12 new synthetic projects, ordinary continuation delivered 8, review with history delivered 11, and independent evidence review delivered 11. The independent version took 233 seconds against 269 for ordinary continuation. One avoided timeout drove the advantage. On the eight common successes it added 33 seconds. The daily assistant remains unchanged.
 
@@ -43,7 +49,7 @@ To explore the results interactively, open [OPEN.html](OPEN.html) in a browser f
 | Directory | What to use it for |
 |---|---|
 | [outputs](outputs) | Read reports, inspect frozen inputs, review results and open the offline viewers. |
-| [work](work) | Trace the original research drivers and analysis programs. Start with [the live reviewer](work/qop24) or [the effort selector](work/qop21/policy21.py). |
+| [work](work) | Trace the original research drivers and analysis programs. Start with [selective assessment](work/qop25), [the live reviewer](work/qop24) or [the effort selector](work/qop21/policy21.py). |
 | [Local agent](outputs/Qwen4-local) | Study the Windows host, scoped tools, desktop bridge and launch scripts. |
 | [App reference](app-reference) | Review the example configuration, working instructions and skills. |
 | [Curriculum](outputs/Qwen4-training-data/curriculum-map.md) | Explore 108 coverage targets and the candidate data sources. |

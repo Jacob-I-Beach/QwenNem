@@ -1,0 +1,83 @@
+<header><div class="bound"><div class="label">Qwen’Nem / RTX 4060 / 16 fresh projects</div>
+<h1>Is another opinion worth the wait?</h1>
+<p>The same Desktop assistant, primary sources and time limits. Compare routine continuation with immediate review, a selective reminder, and a selective review.</p></div></header>
+<main><nav aria-label="Activity subset" id="tabs"></nav>
+<section id="policies">
+<div class="between"><h2 id="summary"></h2><label>Score <select id="metric"><option value="delivered">Reviewed delivery</option><option value="supported">All claims supported</option><option value="mechanical">Mechanical check</option></select></label></div>
+<div id="leaders"></div><p class="narr" id="explain"></p>
+<div class="between"><h2>Outcomes by project</h2>
+<label>Group <select id="filter"><option value="">All task types</option><option value="straight">Straightforward</option><option value="lead">Optional lead</option><option value="gap">Incomplete evidence</option><option value="change">Revised rule or request</option></select></label></div>
+<p class="mini">Select a project to inspect the full replies and the recorded interventions. Each bar spans the allowance for that project. ★ marks a review request. ▲ marks a short reminder or a redirect toward public sources. Held means a permission request ended the attempt.</p>
+<div id="grid" class="matrix"></div>
+<div class="panel" id="detail" tabindex="-1"><div class="between"><span class="num" id="case"></span><button id="back">Back to results ↑</button></div>
+<h2 id="title"></h2><div id="requests"></div><p class="narr" id="matched"></p>
+<details><summary>Initial source material and scoring key</summary><pre id="fixture"></pre></details><div class="cards" id="responses"></div></div>
+</section>
+<section hidden id="replay"><h2>What broke the loops?</h2><p class="narr">Two previously missed projects. Before each new proposal the engine repeated the preceding request. A and B are identical controls. Open the rows to see the answer or proposed tool. The proposed actions were recorded without running them.</p><details><summary>Neutral host message</summary><p id="placebo"></p></details><div id="reasons"></div><h2>How stable was the next decision?</h2><p class="narr">These six decisions were already exposed. The model saw the same question and retrieved record, with different prefix reuse. The two reset controls used identical request bytes. No proposed operation was executed. A tool request can be a legitimate next step.</p><div id="inspection"></div></section>
+<section hidden id="adaptive"><h2>With adaptive expert placement</h2>
+<p class="narr">Eight separate stress tests. The GPU can now change which experts it holds. N and X run the same ordinary policy at different times. Neither C nor S gets the early public search suggestion. Only the post-read interventions are enabled. These results are separate from the main 16 projects.</p>
+<div id="adaptTotals" class="cards smallgrid"></div><label>Project <select id="which"></select></label><p id="job"></p><p class="narr" id="same"></p><div id="replicas" class="cards"></div></section>
+<footer>December 15, 2026 · SC117 IQ4_XS on 8 GB · Frozen sources · Unblinded Codex review · No human preference inferred. Uses RustingStrata by Vasyl Trefilov.</footer></main>
+<script type="application/json" id="records">__DATA__</script>
+<script>
+'use strict';
+const d=JSON.parse(document.getElementById('records').textContent), $=id=>document.getElementById(id), $esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), fmt=(x,n=1)=>Number(x).toFixed(n);
+const r=d.rows, keys=Object.keys(d.jobs).sort(), arms=['N','E','C','S'], colors=['#285477','#8e533d','#664e89','#087263'], label=['Ordinary','Immediate','Reminder','Selective'], titles={all:'All projects',act:'Review triggered',common:'Shared successes',drop:'Omit largest saving',cache:'Cache control'};
+titles.adaptive='Adaptive follow-up';
+let active='all',k='55';
+document.documentElement.style.setProperty('--cols',4);
+$('tabs').innerHTML=Object.entries(titles).map(([id,title])=>'<button id="mode-'+id+'" data-mode="'+id+'">'+title+'</button>').join('');
+function good(x){return x[$('metric').value]}
+function result(x){
+ let [word,cls]=good(x)?['Pass','ok']:x.permission?['Held','bad']:x.deadline?['Time','bad']:x.unsupported?['Claim','warn']:['Miss','warn'];
+ return '<span class="status '+cls+'">'+word+'</span>'
+}
+const split={all:'The 16 matched projects include two corrections. The main condition keeps every failure and its elapsed cost.',act:'Only jobs where S actually ran a reviewer. An earlier source redirect alone does not qualify. This is a descriptive subset.',common:'Only projects every arm delivered under the reviewed grade. This is a descriptive speed check.',drop:'The project with the largest elapsed saving for S against ordinary continuation is excluded. This sensitivity check does not replace the full result.'};
+function show(mode){
+ active=mode;
+ $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ $('adaptive').hidden=mode!=='adaptive';$('policies').hidden=['cache','adaptive'].includes(mode);$('replay').hidden=mode!=='cache';if($('policies').hidden)return;
+ const ids=keys.filter(i=>!$('filter').value||d.keys[i].group===$('filter').value).filter(i=>active==='all'||active==='act'&&r[i+'S'].reviewed||active==='common'&&arms.every(a=>r[i+a].delivered)||active==='drop'&&i!==d.largest);
+ $('summary').textContent=titles[mode]+' · '+ids.length;
+ $('explain').textContent=split[mode];
+ if(!ids.includes(k))k=ids[0];
+ $('leaders').innerHTML=arms.map((a,j)=>{
+ let items=ids.map(id=>r[id+a]),sum=f=>items.reduce((m,x)=>m+Number(f(x)),0),t=sum(x=>x.wall),n=sum(good);
+ return '<div class="lead" style="--tone:'+colors[j]+'"><span class="num">'+a+'</span><h3>'+label[j]+'</h3><div class="kpi">'+n+' / '+items.length+'</div><div class="stats"><b>'+fmt(t)+' s</b> · '+(t?fmt(n*60/t,2):'—')+' per min</div><div class="mini">'+sum(x=>x.review_calls)+' reviews · '+sum(x=>x.tools)+' tools · '+sum(x=>x.deadline)+' timeouts</div></div>'}).join('');
+ $('grid').innerHTML='<div class="grid"><b>Project</b>'+label.map(x=>'<b>'+x+'</b>').join('')+'</div>'+ids.map(id=>'<button class="row grid '+(id===k?'sel':'')+'" data-id="'+id+'"><span><span class="num">'+id+'</span> <b>'+$esc(d.keys[id].title)+'</b></span>'+arms.map((a,j)=>{
+ let q=r[id+a];return '<span class="cell">'+result(q)+' <b>'+fmt(q.wall)+'s'+(q.reviewed?' ★':'')+(q.cue||q.front?' ▲':'')+'</b><span class="track"><span class="bar" style="--tone:'+colors[j]+';width:'+Math.min(100,100*q.wall/(90*d.jobs[id].prompts.length))+'%"></span></span></span>'
+ }).join('')+'</button>').join('')+(ids.length?'':'<p style="padding:1rem">No projects in this combination. Select all task types.</p>');
+ $('grid').querySelectorAll('.row').forEach(b=>b.onclick=()=>{k=b.dataset.id;$('grid').querySelectorAll('.row').forEach(q=>q.classList.toggle('sel',q===b));inspect();$('detail').focus({preventScroll:true});$('detail').scrollIntoView()});inspect()
+}
+function inspect(){
+ $('detail').hidden=!k;if(!k)return;
+ $('case').textContent='Project '+k;$('title').textContent=d.keys[k].title;
+ $('requests').innerHTML=d.jobs[k].prompts.map((t,i)=>'<p><b>'+(i?'Follow-up':'Request')+'</b> '+$esc(t)+'</p>').join('');
+ const m=d.matches[k];$('matched').textContent=(m.CS===true?'C and S matched on recorded tools, evidence and the preceding cache count at their first eligible point.':m.CS===false?'C and S diverged before the first decision.':'No comparable trigger for both C and S.')+(m.CS_request===false?' Post-read request fingerprints differed across sessions.':'');
+ $('fixture').textContent=JSON.stringify({pages:d.jobs[k].catalog.pages,criteria:d.keys[k].criteria},null,2);
+ $('responses').innerHTML=arms.map((a,j)=>{
+ let q=r[k+a];return '<article><div class="num">'+a+' · '+label[j]+'</div><div class="stats">'+result(q)+' <b>'+fmt(q.wall)+' s</b> · '+q.tools+' tools</div>'+
+ q.turns.map((t,i)=>'<h3>Turn '+(i+1)+' · '+$esc(t.stop)+'</h3>'+
+ (t.nudge?'<div class="op mini">Redirected to public evidence</div>':'')+(t.cue?'<div class="op mini">Generic cue</div>':'')+
+ '<div class="ans">'+$esc(t.reply||'No answer text.')+'</div>'+
+ (t.probe.length?'<details><summary>Review · '+fmt(t.review_time)+' s</summary>'+t.probe.map(u=>'<small>'+$esc(u.decision)+' · '+u.sources+' sources</small><pre>'+$esc(u.text||'Incomplete')+'</pre>').join('')+'</details>':'')+
+ '<details><summary>Actions and returned evidence</summary><pre>'+$esc(JSON.stringify(t.events,null,2))+'</pre></details>').join('')+
+ '<p class="note">'+$esc(q.note)+'</p><p class="mini">'+q.requests+' requests · '+q.generated+' generated tokens · '+q.uncached+' fresh input tokens</p></article>'}).join('')
+}
+const names={N:'Ordinary',X:'Repeat',C:'Reminder',S:'Selective'};
+$('placebo').textContent=d.placebo;
+$('reasons').innerHTML=Object.entries(d.branches).map(([tag,v])=>'<article style="margin:12px 0"><h3>Project '+tag.slice(0,2)+' · '+$esc(d.keys[tag.slice(0,2)].title)+'</h3>'+(v.missing?'The target state was not reached.':'<p class="mini">'+(v.controls_same?'Control proposals matched.':'Control match unconfirmed.')+'</p>'+Object.entries(v.actions).filter(([name,w])=>!name.startsWith('prime-')).map(([name,w])=>'<details><summary>'+$esc(name)+' · '+$esc(w.kind)+' · '+w.cached.toLocaleString()+' cached</summary><pre>'+$esc(w.reply||w.ops.join(', '))+'</pre></details>').join(''))+'</article>').join('');
+$('adaptTotals').innerHTML=Object.keys(names).map((a,j)=>{const v=d.adapt.totals[a];return '<div class="lead" style="--tone:'+colors[j]+'"><span class="num">'+a+'</span><h3>'+names[a]+'</h3><div class="kpi">'+v.grade+' / 8</div><div class="stats">'+fmt(v.wall)+' s</div><div class="mini">'+v.supported+' fully supported · '+v.calls+' reviews</div></div>'}).join('');
+$('which').innerHTML=Object.entries(d.adaptive_tasks).map(([i,v])=>'<option value="'+i+'">'+i+' · '+$esc(Object.values(v.catalog.pages)[0].title)+'</option>').join('');
+function additional(){
+ const i=$('which').value,t=d.adapt.pairs[i];
+ $('job').textContent=d.adaptive_tasks[i].prompts[0];
+ $('same').textContent=(t.ordinary_repeats_grade?'Ordinary attempts got the same grade. ':'Ordinary grades differed. ')+(t.ordinary_repeats_text?'Their answers matched exactly. ':'Their answers differed. ')+t.distinct_start_masks+' different initial expert placements across four runs.';
+ $('replicas').innerHTML=Object.entries(names).map(([a,name])=>{const v=d.adapt.rows[i+a];return '<article><h3>'+a+' · '+name+'</h3><div class="stats"><b>'+(v.supported?'Supported':v.grade?'Delivered with extra claim':'Miss')+'</b> · '+fmt(v.wall)+' s · '+v.ops.length+' tools</div><div class="ans">'+$esc(v.final||'No answer.')+'</div><p class="note">'+$esc(v.note)+'</p><details><summary>Actions and review</summary><pre>'+$esc(JSON.stringify({actions:v.ops,read:v.observation,cue:v.cue,draft:v.advice},null,2))+'</pre></details></article>'}).join('')
+}
+$('which').onchange=additional;additional();
+const phase={'natural':'Normal warm prefix','assessment':'Reviewer','reset-A':'Control 1','reset-B':'Control 2','cue':'Reminder','candidate':'Answer suggestion'};
+$('inspection').innerHTML=Object.entries(d.reuse).map(([id,x])=>'<article style="margin-bottom:14px"><h3>Decision '+id+' · '+(x.missing?'Missing control':x.matched?'Cache counts matched':'Cache counts differed')+'</h3>'+(x.missing?'No valid comparison.':Object.entries(x.arms).map(([key,v])=>'<details><summary>'+phase[key]+' · '+v.action+' · '+v.cache.toLocaleString()+' cached</summary><pre>'+$esc(v.reply||v.actions.join(', '))+'</pre></details>').join(''))+'</article>').join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('filter').value='';show(b.dataset.mode)});
+$('back').onclick=()=>{$('grid').querySelector('.sel')?.focus();$('grid').scrollIntoView()};$('metric').onchange=$('filter').onchange=()=>show(active);show(active);
+</script></body></html>

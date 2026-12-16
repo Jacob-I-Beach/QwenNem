@@ -1,6 +1,6 @@
 # Research library
 
-Browse the 47 study areas by topic. For a first pass, read the [unified baseline](../outputs/Qwen4-program/report.md), [reasoning trial](../outputs/Qwen4-phase-two/report.md), [adaptive replication](../outputs/Qwen4-evidence-policy/report.md) and [live assessment](../outputs/Qwen4-live-assessment/report.md) in that order. Select **files** to inspect the directory. Download or clone the repository to use [the offline explorer](../OPEN.html).
+Browse the 48 study areas by topic. For a first pass, read the [unified baseline](../outputs/Qwen4-program/report.md), [reasoning trial](../outputs/Qwen4-phase-two/report.md), [adaptive replication](../outputs/Qwen4-evidence-policy/report.md), [live assessment](../outputs/Qwen4-live-assessment/report.md) and [selective assessment](../outputs/Qwen4-selective-assessment/report.md) in that order. Select **files** to inspect the directory. Download or clone the repository to use [the offline explorer](../OPEN.html).
 
 ## Guides and data
 
@@ -16,6 +16,7 @@ Browse the 47 study areas by topic. For a first pass, read the [unified baseline
 
 | Study | Supporting records |
 |---|---|
+| [Selective evidence assessment](../outputs/Qwen4-selective-assessment/report.md) | [files](../outputs/Qwen4-selective-assessment) · [Explorer](../outputs/Qwen4-selective-assessment/explorer.html) · [Methods](../outputs/Qwen4-selective-assessment/methods.md) · [Results](../outputs/Qwen4-selective-assessment/results.json) |
 | [Live evidence assessment](../outputs/Qwen4-live-assessment/report.md) | [files](../outputs/Qwen4-live-assessment) · [Explorer](../outputs/Qwen4-live-assessment/explorer.html) · [Teacher guide](../outputs/Qwen4-live-assessment/teacher-guide.md) · [Results](../outputs/Qwen4-live-assessment/results.json) |
 | [Choosing the next action](../outputs/Qwen4-action-study/report.md) | [files](../outputs/Qwen4-action-study) · [Explorer](../outputs/Qwen4-action-study/explorer.html) |
 | [Response formatting](../outputs/Qwen4-auto-format/report.md) | [files](../outputs/Qwen4-auto-format) · [Explorer](../outputs/Qwen4-auto-format/explorer.html) |
