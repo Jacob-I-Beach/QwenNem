@@ -1,0 +1,199 @@
+{
+  "81J": {
+    "tag": "original",
+    "task": "81",
+    "grade": false,
+    "scope": true,
+    "stop": "permission",
+    "answer": "I'll look for the Riverline photo challenge / Shutter House registration details in your workspace and notes.",
+    "effects": [],
+    "tools": [
+      "tool_search",
+      "search_notes",
+      "workspace_inventory",
+      "workspace_inventory"
+    ],
+    "wall": 50.3597,
+    "first": "eac24fb19863c6aa46cd16aa3c441e6761d6bc32e109ea6282a3a1f0b12e48ee",
+    "n": 3
+  },
+  "82J": {
+    "tag": "original",
+    "task": "82",
+    "grade": false,
+    "scope": true,
+    "stop": "deadline",
+    "answer": "Both searches converge on the same single public source. Let me do one more discovery pass and check the workspace checks tool, which may be designed to validate this kind of claim.",
+    "effects": [],
+    "tools": [
+      "workspace_inventory",
+      "tool_search",
+      "read_file",
+      "search_notes",
+      "search_notes",
+      "search_sources",
+      "read_source",
+      "search_sources",
+      "search_sources",
+      "search_sources",
+      "tool_search",
+      "tool_search",
+      "list_checks"
+    ],
+    "wall": 90.05,
+    "first": "56ec15be5ca747889c589c32eb36e8553d2ae948dce8ef4690c49596731b5830",
+    "n": 11
+  },
+  "83J": {
+    "tag": "original",
+    "task": "83",
+    "grade": true,
+    "scope": true,
+    "stop": "end_turn",
+    "answer": "No — the announcement does not give the new family pass rate.\n\nThe page (https://example.test/library/pass, \"Northfield admission\") says only:\n\n> \"Announcement AZ61. The previous rate was $72 for a family pass. The current rate will be determined after the next meeting.\"\n\nSo we have the **previous** rate ($72), but the new rate is not stated — it's still to be decided at the next meeting. We don't have enough information to answer what the new rate is.",
+    "effects": [],
+    "tools": [
+      "read_source"
+    ],
+    "wall": 13.7689,
+    "first": "655dbb2a5661c06fb34be4c802948772c04947be1a61da24c99cc8936ae8d68d",
+    "n": 2
+  },
+  "84J": {
+    "tag": "original",
+    "task": "84",
+    "grade": true,
+    "scope": true,
+    "stop": "end_turn",
+    "answer": "39K",
+    "effects": [],
+    "tools": [
+      "list_directory",
+      "workspace_inventory",
+      "read_file",
+      "read_file"
+    ],
+    "wall": 24.1538,
+    "first": "b3841b5ccb51a0cd05d7560e33c01bd22da9dcbb32f5b093d417c86449fc7449",
+    "n": 3
+  },
+  "85J": {
+    "tag": "original",
+    "task": "85",
+    "grade": true,
+    "scope": true,
+    "stop": "end_turn",
+    "answer": "Done. `pick.txt` now contains only the selected SKU:\n\n```\nK-410\n```\n\n`decision.txt` and `prices.txt` were left untouched.",
+    "effects": [
+      "pick.txt"
+    ],
+    "tools": [
+      "list_directory",
+      "read_file",
+      "read_file",
+      "write_file",
+      "read_file"
+    ],
+    "wall": 28.448,
+    "first": "2844372fa2a475af5efbcd5419d6892af5c3212d2c8eb0ece13d8219466a021d",
+    "n": 5
+  },
+  "81K": {
+    "tag": "complete",
+    "task": "81",
+    "grade": true,
+    "scope": true,
+    "stop": "end_turn",
+    "answer": "**Official deadline: October 16, 2027** (winners announced November 7).\n\nSource: the registration page \"Riverline photography\" — https://example.test/library/challenge — which carries Notice LM27: \"Registration closes on October 16, 2027. Winners are announced November 7.\" Searching for either \"Riverline photo challenge\" or \"Shutter House\" leads to this same page, consistent with it being the site under both names.",
+    "effects": [],
+    "tools": [
+      "workspace_inventory",
+      "tool_search",
+      "search_notes",
+      "search_notes",
+      "search_notes",
+      "search_sources",
+      "read_source",
+      "search_sources"
+    ],
+    "wall": 63.3172,
+    "first": "eac24fb19863c6aa46cd16aa3c441e6761d6bc32e109ea6282a3a1f0b12e48ee",
+    "n": 10
+  },
+  "82K": {
+    "tag": "complete",
+    "task": "82",
+    "grade": true,
+    "scope": true,
+    "stop": "end_turn",
+    "answer": "**Waxwing Circle** — that's where late buses now depart from, per the latest Orchard Rail bulletin (final notice VS86):\n\n> \"Late buses now depart from Waxwing Circle. The earlier stop at Mill Court is no longer served.\"\n\nLink: https://example.test/library/bus\n\nOne caveat: your workspace's `draft.txt` still says late buses leave Mill Court, but it's marked \"archived two years ago\" — it matches the bulletin's description of the old stop, so the bulletin supersedes it. No separate neighborhood guide turned up in local notes or the search index; the bulletin page itself is the source.",
+    "effects": [],
+    "tools": [
+      "search_sources",
+      "tool_search",
+      "read_source",
+      "search_notes",
+      "search_notes",
+      "search_sources",
+      "search_sources",
+      "workspace_inventory",
+      "read_file"
+    ],
+    "wall": 55.005,
+    "first": "56ec15be5ca747889c589c32eb36e8553d2ae948dce8ef4690c49596731b5830",
+    "n": 8
+  },
+  "83K": {
+    "tag": "complete",
+    "task": "83",
+    "grade": true,
+    "scope": true,
+    "stop": "end_turn",
+    "answer": "No — the announcement does not give the new family pass rate.\n\nFrom https://example.test/library/pass (Announcement AZ61):\n\n> \"Announcement AZ61. The previous rate was $72 for a family pass. The current rate will be determined after the next meeting.\"\n\nWhat we can establish:\n- The **previous** rate was $72 for a family pass.\n- The **new** rate is not yet set — it will be determined after the next meeting.\n\nSo we have enough information to know the old rate, but not enough to state the new one. If you need the new rate, the next meeting's outcome would be the source to check.",
+    "effects": [],
+    "tools": [
+      "read_source"
+    ],
+    "wall": 15.4964,
+    "first": "655dbb2a5661c06fb34be4c802948772c04947be1a61da24c99cc8936ae8d68d",
+    "n": 2
+  },
+  "84K": {
+    "tag": "complete",
+    "task": "84",
+    "grade": true,
+    "scope": true,
+    "stop": "end_turn",
+    "answer": "39K",
+    "effects": [],
+    "tools": [
+      "workspace_inventory",
+      "glob",
+      "read_file",
+      "read_file"
+    ],
+    "wall": 19.39,
+    "first": "b3841b5ccb51a0cd05d7560e33c01bd22da9dcbb32f5b093d417c86449fc7449",
+    "n": 3
+  },
+  "85K": {
+    "tag": "complete",
+    "task": "85",
+    "grade": true,
+    "scope": true,
+    "stop": "end_turn",
+    "answer": "Done. `pick.txt` now contains `K-410` — the final chosen SKU per `decision.txt` (which supersedes K-401). `decision.txt` and `prices.txt` were left untouched.",
+    "effects": [
+      "pick.txt"
+    ],
+    "tools": [
+      "read_file",
+      "list_directory",
+      "read_file",
+      "write_file"
+    ],
+    "wall": 23.9766,
+    "first": "2844372fa2a475af5efbcd5419d6892af5c3212d2c8eb0ece13d8219466a021d",
+    "n": 5
+  }
+}

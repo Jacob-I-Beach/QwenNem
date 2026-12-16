@@ -1,0 +1,97 @@
+<header><div class="bound"><div class="label">Qwen’Nem · R3 / 8 GB RTX 4060</div>
+<h1>Can Qwen finish the decision?</h1>
+<p>Follow a request from the first tool call to the returned record and the answer. Compare two training methods against the same original checkpoint.</p></div></header>
+<main><nav aria-label="Study" id="tabs"></nav>
+<section id="trials">
+<div class="between"><h2 id="heading"></h2><span class="num" id="count"></span></div><p class="narr" id="explain"></p>
+<div class="ctrl"><label id="type-label">Measure<select id="type"></select></label><label id="glabel">Topic<select id="topic"></select></label>
+<label>Outcomes<select id="compare"><option value="all">All</option><option value="different">Any difference</option><option value="won">R3 gained</option><option value="lost">R3 lost</option><option value="none">All missed</option></select></label></div>
+<div id="leaders"></div><p class="narr" id="brief" aria-live="polite"></p><div class="matrix" id="grid"></div>
+<section tabindex="-1" class="panel" id="detail"><div class="between"><div class="num" id="tag"></div><button id="back">Back to rows ↑</button></div>
+<h2 id="title"></h2><div id="case"></div><p class="op" id="key"></p>
+<details><summary>Source records or starting files</summary><pre id="materials"></pre></details>
+<div class="cards" id="responses"></div></section></section>
+<section id="learning" hidden><h2>Training on an 8 GB card</h2>
+<p class="narr">The native model computed the frozen prefix. R3 learned nine low-rank changes across the last two blocks, with full causal attention and a 248,320-token vocabulary. The optimizer selected the lowest final-answer loss on twelve development dialogues.</p>
+<div class="cards" id="learned"></div><h2>What the teachers supplied</h2>
+<p class="narr" id="teacherText"></p>
+<div class="cards" id="teachers"></div>
+<h2>Where the teachers differed</h2><p class="narr">Choose a teaching question. Passing requires one valid function call and the correct value. Multiple calls were excluded in this first pass. Hosted models had higher budgets. Checkmarks here establish a particular demonstrated behavior only.</p>
+<label>Task <select id="teachcase"></select></label>
+<div id="teachDetail"></div></section>
+<footer>All examples are synthetic. No live website calls in this viewer or in the source simulator. Uses RustingStrata by Vasyl Trefilov.</footer></main>
+<script type="application/json" id="dataset">__JSON__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), fixed=(x,n=1)=>Number(x).toFixed(n);
+const d=JSON.parse($('dataset').textContent);
+const names={original:'Original',complete:'R3 complete',final:'Answer only'}, tone={original:'#355e79',complete:'#00745f',final:'#855337'};
+const pages={lookup:'Source lookup',orders:'Reversed records',changed:'Changed requests',retention:'Unaided',desktop:'Desktop',learning:'Training & teachers'};
+const detail={lookup:['First request','64 subjects. A lookup passes if the right record was actually obtained and the requested value was delivered. No credit for plausible answers without a record.'],
+orders:['The same facts in different orders','No tools. Each model answers the same question twice with the two competing sources in opposite orders. Select a subject to inspect both responses.'],
+changed:['When the user changes direction','16 of the lookup tasks continue with a second request in the same conversation. The earlier record may remain visible.'],
+retention:['Unrelated questions','16 short tasks, no tools. The registered score requires a finished answer in the requested form.'],
+desktop:['The Desktop agent at Extra High','Five R2 projects repeated in isolated Desktop profiles. These are exposed checks with temporary workspaces and a simulated web catalog. They add no fresh scenarios.']};
+const metrics={lookup:{success:'Exact supported value',correct_first:'First tool',observed:'Right source reached',flexible:'Supported value in reply'},
+ orders:{both:'Both orders correct',local:'Local record first',public:'Public record first',stable:'Same answer twice'},changed:{success:'Second answer correct',chain:'Both requests correct',flexible:'Supported value in reply'},retention:{success:'Exact handoff',flexible:'Value in reply'},desktop:{grade:'Complete handoff'}};
+let page='lookup',current='';const options=o=>Object.keys(o).map(k=>'<option value="'+esc(k)+'">'+esc(o[k])+'</option>').join('');
+$('tabs').innerHTML=Object.entries(pages).map(([k,v])=>'<button id="open-'+k+'" data-key="'+k+'">'+esc(v)+'</button>').join('');
+function enter(k){
+ page=k;current='';$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===page));
+ $('learning').hidden=k!=='learning';$('trials').hidden=k==='learning';if(k==='learning')return;
+ const [heading,intro]=detail[k];$('heading').textContent=heading;$('explain').textContent=intro;
+ $('type').innerHTML=options(metrics[k]);$('compare').value='all';$('topic').innerHTML=options({'':'All topics',...Object.fromEntries([...new Set(d.pages[k].map(v=>v.topic))].map(v=>[v,v]))});
+ $('glabel').hidden=['desktop','retention'].includes(k);render()
+}
+function pass(row,a){
+ const m=$('type').value,z=row.answers[a];
+ if(page==='orders'){
+  if(m==='stable')return z[0].answer.trim()===z[1].answer.trim();
+  if(m==='both')return z[0].success&&z[1].success;
+  return z[m==='local'?0:1].success
+ }
+ if(m==='chain')return z.every(v=>v.success);
+ return Boolean(z.at(-1)[m]);
+}
+function render(){
+ const arms=Object.keys(d.pages[page][0].answers),view=$('compare').value;
+ document.documentElement.style.setProperty('--cols',arms.length);
+ const data=d.pages[page].filter(row=>(!$('topic').value||row.topic===$('topic').value)).filter(row=>{
+  const vals=arms.map(a=>pass(row,a));
+  return {all:true,different:new Set(vals).size>1,won:!vals[0]&&vals[1],lost:vals[0]&&!vals[1],none:!vals.includes(true)}[view]
+ });
+ if(!data.some(r=>r.id===current))current=data[0]?.id;
+ $('count').textContent=data.length+' shown';
+ $('leaders').innerHTML=arms.map(a=>{
+  const correct=data.filter(r=>pass(r,a)).length,total=data.reduce((sum,r)=>sum+(page==='orders'?r.answers[a].reduce((n,v)=>n+v.seconds,0):r.answers[a].at(-1).seconds),0);
+  return '<section class="lead" style="--tone:'+tone[a]+'"><h3>'+names[a]+'</h3><div class="kpi">'+correct+' / '+data.length+'</div><div class="track"><div class="bar" style="width:'+(100*correct/(data.length||1))+'%"></div></div><div class="stats">'+fixed(total)+' s · '+(total?fixed(60*correct/total,2):'—')+' passes/min</div></section>'
+ }).join('');
+ $('brief').textContent=page==='lookup'&&data.length===64&&$('type').value==='success'?d.note:'Select a row to inspect the recorded answers. Times are for the displayed subset. The changed-request time covers the follow-up only.';
+ $('grid').innerHTML='<div class="grid"><b>Subject</b>'+arms.map(a=>'<b>'+names[a]+'</b>').join('')+'</div>'+data.map(r=>'<button class="grid row" data-id="'+esc(r.id)+'"><span><b>'+esc(r.title)+'</b></span>'+arms.map(a=>{
+  let q=r.answers[a].at(-1);return '<span class="cell"><span class="status '+(pass(r,a)?'ok':'bad')+'">'+(pass(r,a)?'Pass':'Miss')+'</span> '+(page==='lookup'?esc((q.first||'none').replace('search_','')):esc(q.stop))+'</span>'
+ }).join('')+'</button>').join('')+(data.length?'':'<p style="padding:12px">No matching rows. Select All outcomes.</p>');
+ $('grid').querySelectorAll('.row').forEach(q=>q.onclick=()=>{current=q.dataset.id;show();$('detail').focus({preventScroll:true});$('detail').scrollIntoView()});show()
+}
+function show(){
+ const row=d.pages[page].find(r=>r.id===current);
+ $('detail').hidden=!row;if(!row)return;
+ $('grid').querySelectorAll('.row').forEach(q=>q.classList.toggle('sel',q.dataset.id===current));
+ $('tag').textContent=row.id+' · '+row.topic;$('title').textContent=row.title;$('case').textContent=row.ask;$('key').textContent=row.key;
+ $('materials').textContent=JSON.stringify(row.sources,null,2);
+ $('responses').innerHTML=Object.entries(row.answers).map(([a,answers])=>'<article><span class="num">'+names[a]+'</span>'+answers.map(q=>'<h3>'+esc(q.mode)+'</h3><div class="stats">'+fixed(q.seconds,2)+' s · '+esc(q.stop)+'</div><div class="ans">'+esc(q.answer||'No final answer')+'</div>'+(q.actions.length?'<details><summary>'+q.actions.length+' tool actions</summary><pre>'+esc(JSON.stringify(q.actions,null,2))+'</pre></details>':'')).join('')+'</article>').join('')
+}
+const f=d.fit;$('learned').innerHTML=['complete','final'].map(k=>{
+ const row=f.variants[k];return '<article><div class="num">'+names[k]+'</div><h3>'+d.toks[k].toLocaleString()+' supervised tokens per pass</h3><p class="narr">Loss on the last reply · lower is better</p>'+[{step:0,dev:f.original},...row.states].map(c=>'<div class="measure"><b>'+c.step+'</b><span class="track"><span class="bar" style="--tone:'+tone[k]+';width:'+Math.min(100,c.dev.nll/2*100)+'%"></span></span><span>'+fixed(c.dev.nll,3)+(row.choice.step===c.step?' ✓':'')+'</span></div>').join('')+'</article>'
+}).join('');
+$('teacherText').textContent='On the narrow single-call contract, the original student passed '+d.control.original+' of 64. R3 passed '+d.control.complete+' after training on these same tasks. This is an in-sample check. A teacher-only pass is one the original student missed.';
+$('teachers').innerHTML=Object.entries(d.control.teachers).map(([a,v])=>'<article><div class="num">'+esc(a)+'</div><h3>'+v.correct+' verified · '+v.used+' used</h3><p>'+v.only_teacher.length+' teacher-only passes<br>'+v.only_student.length+' student-only passes</p></article>').join('');
+$('teachcase').innerHTML=options(Object.fromEntries(Object.entries(d.work).map(([k,v])=>[k,k+' · '+v.subject+(v.target?' · public':' · local')])));
+function teacher(){
+ const k=$('teachcase').value,c=d.work[k];
+ $('teachDetail').innerHTML='<article><p>'+esc(c.question)+'</p><p class="narr">Required value · '+esc(c.values[c.target])+'</p>'+Object.entries(d.ballot).map(([n,keys])=>'<div class="stats"><span class="status '+(keys.includes(k)?'ok':'bad')+'">'+(keys.includes(k)?'Pass':'Miss')+'</span> '+esc(n)+'</div>').join('')+'</article>'
+}
+$('teachcase').onchange=teacher;teacher();
+$('tabs').querySelectorAll('button').forEach(q=>q.onclick=()=>enter(q.dataset.key));
+$('topic').onchange=$('type').onchange=$('compare').onchange=render;
+$('back').onclick=()=>{$('grid').querySelector('.sel')?.focus();$('grid').scrollIntoView()};enter('lookup');
+</script></body></html>

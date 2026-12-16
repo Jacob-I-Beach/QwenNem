@@ -90,3 +90,5 @@ Track the 108 subjects as coverage. Test transferable decisions across unfamilia
 **Selective review, December 15.** [Six development proposals](../Qwen4-selective-assessment/development.json). Preserve both stop and read-on examples. All related tasks are exposed. Zero new fits or votes.
 
 **R2, December 15.** [Learning](../Qwen4-student-r2/learning.json). 160 supervised positions in 80 pairs plus 40 development positions. Five related templates. Withhold all exposed source families from later exams.
+
+**R3, December 15.** [176 trajectories](../Qwen4-student-r3/course-plan.json) reuse 32 subjects. 5,593 vs 678 supervised tokens per epoch. Quarantine both teacher and exam families from later release tests.

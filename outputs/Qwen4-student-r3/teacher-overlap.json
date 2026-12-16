@@ -1,0 +1,234 @@
+{
+  "original": 29,
+  "complete": 44,
+  "both": 27,
+  "gains": [
+    "t001",
+    "t010",
+    "t011",
+    "t041",
+    "t081",
+    "t100",
+    "t111",
+    "t121",
+    "t131",
+    "t181",
+    "t191",
+    "t221",
+    "t231",
+    "t250",
+    "t260",
+    "t261",
+    "t291"
+  ],
+  "losses": [
+    "t130",
+    "t190"
+  ],
+  "any_teacher_only": [
+    "t010",
+    "t011",
+    "t021",
+    "t031",
+    "t041",
+    "t051",
+    "t061",
+    "t071",
+    "t091",
+    "t100",
+    "t101",
+    "t111",
+    "t121",
+    "t150",
+    "t151",
+    "t161",
+    "t171",
+    "t181",
+    "t191",
+    "t201",
+    "t221",
+    "t231",
+    "t241",
+    "t250",
+    "t251",
+    "t260",
+    "t261",
+    "t291",
+    "t311"
+  ],
+  "original_only": [
+    "t030"
+  ],
+  "teachers": {
+    "deepseek-v4-pro": {
+      "correct": 35,
+      "agreed_success": 24,
+      "only_teacher": [
+        "t010",
+        "t011",
+        "t061",
+        "t101",
+        "t121",
+        "t151",
+        "t161",
+        "t191",
+        "t250",
+        "t260",
+        "t291"
+      ],
+      "only_student": [
+        "t020",
+        "t030",
+        "t141",
+        "t190",
+        "t211"
+      ],
+      "used": 13,
+      "used_on_original_miss": [
+        "t061",
+        "t101",
+        "t151",
+        "t191",
+        "t250"
+      ],
+      "used_on_recovered": [
+        "t191",
+        "t250"
+      ]
+    },
+    "deepseek-flash": {
+      "correct": 27,
+      "agreed_success": 19,
+      "only_teacher": [
+        "t010",
+        "t011",
+        "t100",
+        "t111",
+        "t150",
+        "t151",
+        "t250",
+        "t260"
+      ],
+      "only_student": [
+        "t030",
+        "t090",
+        "t141",
+        "t180",
+        "t211",
+        "t220",
+        "t230",
+        "t281",
+        "t290",
+        "t301"
+      ],
+      "used": 13,
+      "used_on_original_miss": [
+        "t010",
+        "t111",
+        "t150",
+        "t260"
+      ],
+      "used_on_recovered": [
+        "t010",
+        "t111",
+        "t260"
+      ]
+    },
+    "ministral": {
+      "correct": 47,
+      "agreed_success": 23,
+      "only_teacher": [
+        "t010",
+        "t011",
+        "t021",
+        "t041",
+        "t061",
+        "t071",
+        "t091",
+        "t111",
+        "t121",
+        "t150",
+        "t151",
+        "t161",
+        "t171",
+        "t181",
+        "t201",
+        "t221",
+        "t231",
+        "t241",
+        "t250",
+        "t251",
+        "t260",
+        "t261",
+        "t291",
+        "t311"
+      ],
+      "only_student": [
+        "t030",
+        "t190",
+        "t210",
+        "t211",
+        "t270",
+        "t301"
+      ],
+      "used": 12,
+      "used_on_original_miss": [
+        "t021",
+        "t041",
+        "t091",
+        "t121",
+        "t171",
+        "t181",
+        "t241",
+        "t251",
+        "t291"
+      ],
+      "used_on_recovered": [
+        "t041",
+        "t121",
+        "t181",
+        "t291"
+      ]
+    },
+    "qwen": {
+      "correct": 35,
+      "agreed_success": 23,
+      "only_teacher": [
+        "t010",
+        "t011",
+        "t031",
+        "t051",
+        "t061",
+        "t100",
+        "t150",
+        "t191",
+        "t231",
+        "t250",
+        "t260",
+        "t291"
+      ],
+      "only_student": [
+        "t030",
+        "t080",
+        "t090",
+        "t160",
+        "t170",
+        "t270"
+      ],
+      "used": 13,
+      "used_on_original_miss": [
+        "t011",
+        "t031",
+        "t051",
+        "t100",
+        "t231"
+      ],
+      "used_on_recovered": [
+        "t011",
+        "t100",
+        "t231"
+      ]
+    }
+  },
+  "scope": "Identical question and tool/acceptance contract, different model runtimes and response budgets. Passing this grader establishes a verified single-query path. Several legitimate calls may fail. The R3 check reuses its training tasks and is not an independent test of general intelligence, distillation gain, or teacher superiority."
+}

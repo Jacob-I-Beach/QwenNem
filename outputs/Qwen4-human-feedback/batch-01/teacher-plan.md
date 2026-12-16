@@ -24,7 +24,7 @@ Each candidate gets the same per-case request and observation backend. The revie
 | DeepSeek V4 Pro | The published service table identifies the Pro release as V4-Pro-0813. Its thinking interface exposes a separate reasoning field and documents history handling for tool calls. The official Open Platform terms expressly include training and distillation among permitted uses subject to their terms. [Versions](https://api-docs.deepseek.com/quick_start/pricing/) · [Thinking and tools](https://api-docs.deepseek.com/guides/thinking_mode/) · [Terms §4.2](https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html) | Record the served model, effort and actual fields. Keep Flash as a separate cost/quality comparison if justified. The official terms apply to that official route. |
 | Qwen4-Max | Model Studio documents a default full-thinking response and an optional summary plus encrypted continuation. A reasoning field can contain a summary, depending on the request. [Model](https://www.alibabacloud.com/help/en/model-studio/qwen4-max) · [Response formats](https://www.alibabacloud.com/help/en/model-studio/cot-summary) | Keep summary, emitted text, encrypted continuation and missing fields separately labeled. Confirm the route's permitted training use. No self-hosted Max checkpoint is assumed. |
 
-**I would start transport validation with the official DeepSeek route** because both the emitted reasoning interface and the intended training use have public documentation. I would audition all eligible candidates and the unchanged local student on the common set before giving any teacher a specialty. A stronger reputation earns an audition. A successful lesson must improve the exported student on unseen work.
+**R3, December 15.** [Audition](../../Qwen4-student-r3/teachers.md). Official DeepSeek Pro and Flash and local Qwen3 and Ministral tested on synthetic exercises. Qualify each teacher by task-specific recoveries. Check the terms before new teachers.
 
 An API can expose emitted reasoning and ordinary actions without providing weights, internal activations or expert routing. Collecting activations requires separate instrumented inference with compatible weights and a runtime that exposes the internal tensors. A rendered thinking panel alone cannot establish which representations caused the answer. [Research on faithfulness of reasoning text](https://arxiv.org/abs/2305.04388)
 
@@ -49,7 +49,7 @@ When there is a budget-worthy effect, compare equal-token and equal-cost supervi
 
 The first ten states times three teachers and a local control would produce **40 candidate attempts** if all routes qualify. Evaluate the same small overlap set for every teacher first. After that, send routine cases to the most useful qualified teacher and reserve wider comparisons for disagreements, surprising failures, and a randomly sampled calibration set. Measure distinct verified recoveries, newly introduced mistakes, unnecessary interruptions, time to an actually usable result, teacher cost per verified correction, and transferred improvement per training token. Count correlated variants as one family for splitting and uncertainty estimates.
 
-**The next weight experiment should wait for evidence of a model decision problem under working tools.** The strongest candidate from this batch is the unsupported technical ranking after an ambiguous excerpt. If both the local student and teachers need a structured reader, repair that observation path first. If the student alone still skips a decisive lookup, the verified alternate continuation becomes a sound teaching candidate. In either case, preserve the everyday corrections and conversational strengths the user explicitly praised. [Batch review](review.md) · [Nine-chat baseline](../../Qwen4-feedback-audit-01/report.md)
+**Weight direction.** Preserve teacher-only corrections and student-only retention items. Compare source choice and final answer under reversed evidence. [Original audit](review.md) · [Earlier panel](../../Qwen4-feedback-audit-01/review.md)
 
 ## Common program
 
@@ -59,7 +59,7 @@ Use [the audit decisions](../../Qwen4-program/audit-plan.md). Include an earlier
 
 **Adaptive replication, December 14.** [Evidence](../../Qwen4-evidence-policy/development.json). Contrast an optional clue with a requested deliverable. Include partial price rows, reversed headers, changed observations and proper abstention. Withhold new families.
 
-**Live review, December 15.** [Teacher route](../../Qwen4-live-assessment/teacher-guide.md). Check actual endpoint, plaintext vs summary and training rights separately. Compare shared observations and independent runs. No hosted teacher trial yet.
+**Live review.** [Initial teacher design](../../Qwen4-live-assessment/teacher-guide.md). Keep shared observations and independent runs separate.
 
 **Selective review, December 15.** [Teaching](../../Qwen4-selective-assessment/development.json). At the same evidence compare a neutral note, reminder and expert correction. Verify an actual gain after reminders fail.
 

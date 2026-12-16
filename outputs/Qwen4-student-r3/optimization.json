@@ -1,0 +1,20 @@
+{
+  "fit": "832c3635c5d1c5456344a477d0be093f03fcd68a2305bf755e95e3c8b61fc543",
+  "model": "5f17e4691f135b273a66f3ffeb36cf46d72ebe405501c4395c28f89495a9921e",
+  "parent": "8a4f6041185c3699d55ed797014d66a9a8873882b5311e8e1ea593ec531db596",
+  "rank": 12,
+  "seed": 38039,
+  "checks": [
+    11,
+    22,
+    33,
+    44
+  ],
+  "objectives": [
+    "complete",
+    "final"
+  ],
+  "decision": "Minimum final-reply loss averaged over 12 development dialogues, then earlier step. Four fixed checkpoints per arm. Never compare or choose on any transfer score.",
+  "details": "44 AdamW updates per run with 8 independent dialogues per update, identical initial factors, identical shuffles. LR left .00076, right .0015. Frobenius cap .018 per projection. BF16 frozen base and FP32 residuals and factors. Cache the frozen output of recurrent block before its first trainable projection. Recompute all affected activations on every pass, including router probabilities, all selected experts, shared experts, causal attention and output. Freeze all weights below block 38.",
+  "created": "2026-12-16T02:54:38.192374+00:00"
+}
