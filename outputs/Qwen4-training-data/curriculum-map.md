@@ -88,3 +88,5 @@ Track the 108 subjects as coverage. Test transferable decisions across unfamilia
 **Adaptive replication, December 14.** [Development only](../Qwen4-evidence-policy/development.json). The new 18 tasks and every related variant are exposed. Separate access to evidence from the ability to use it. No votes or weight update.
 
 **Selective review, December 15.** [Six development proposals](../Qwen4-selective-assessment/development.json). Preserve both stop and read-on examples. All related tasks are exposed. Zero new fits or votes.
+
+**R2, December 15.** [Learning](../Qwen4-student-r2/learning.json). 160 supervised positions in 80 pairs plus 40 development positions. Five related templates. Withhold all exposed source families from later exams.

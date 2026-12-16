@@ -50,8 +50,10 @@ The research conversations have been expanded into the [matched reader trial](..
 
 The [daily placement comparison](../Qwen4-daily-controls/report.md) ran at 4,096 MiB. Project reset is experimental. Carry forward the genuine two-compaction, explicit preference override and image continuity studies. Use [the current order](../Qwen4-program/audit-plan.md) when a past note describes a study as pending.
 
-**V1 result.** [2026-12-14](../Qwen4-program/report.md). Next use new tasks to compare the three effort policies during limited evidence, conflicting records, verified completion and clear authorization. Keep two-compaction, foreground priority and image continuity separate.
+**V1 result.** [Program](../Qwen4-program/report.md). Keep compaction, memory and image continuity separate.
 
 **December 14.** [First live comparison](../Qwen4-phase-two/report.md).
 
 **Selective review, December 15.** [Earlier](../Qwen4-live-assessment/report.md) · [Latest](../Qwen4-selective-assessment/report.md). Compare stale searches with necessary new sources. Keep compaction, memory priority and image continuity open.
+
+**R2, December 15.** [Agent checks](../Qwen4-student-r2/desktop-results.json). Pair a useful vendor lookup with a local-only request. Test which record controls after both are read.

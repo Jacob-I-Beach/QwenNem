@@ -4,7 +4,15 @@ Can an 8 GB GPU run a private general assistant that reads a long project, verif
 
 This repository collects research on a local Qwen agent running on an RTX 4060 with 32 GB of system memory. It includes the experimental code, synthetic tasks, per-run evidence, offline viewers and research roadmap. The main outcome is **correct work delivered per minute**, alongside errors, unintended changes and interruptions.
 
-[Browse the 48 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
+[Browse the 49 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
+
+## Student R2
+
+We jointly trained 835,584 low-rank coefficients on the installed checkpoint and loaded the resulting 24 Q8 projections across 12 blocks on the RTX 4060. The daily model remains unchanged.
+
+On a new 64-scenario comparison, first-tool accuracy went from 40 to 47 correct choices. Exact supported answers went from 43 to 47. Each scenario also had two tool-free reading questions. The 384 responses across both models still describe 64 scenarios. The [report](outputs/Qwen4-student-r2/report.md) separates choices, support and uncertainty from the earlier 40-position development improvement.
+
+[Compare the runs](outputs/Qwen4-student-r2/explorer.html) · [Training and controls](outputs/Qwen4-student-r2/methods.md) · [Check the sample size](outputs/Qwen4-student-r2/power.json)
 
 ## Does a separate review earn its time?
 
@@ -34,7 +42,7 @@ Read the [report](outputs/Qwen4-evidence-policy/report.md), [methods](outputs/Qw
 
 ## Verify the records
 
-Clone the repository and run the following command from the root with Python 3.10 or newer.
+Clone the repository and run the following command from the root with Python 3.11 or newer.
 
 ```sh
 python -I -B -S scripts/verify.py
@@ -49,7 +57,7 @@ To explore the results interactively, open [OPEN.html](OPEN.html) in a browser f
 | Directory | What to use it for |
 |---|---|
 | [outputs](outputs) | Read reports, inspect frozen inputs, review results and open the offline viewers. |
-| [work](work) | Trace the original research drivers and analysis programs. Start with [selective assessment](work/qop25), [the live reviewer](work/qop24) or [the effort selector](work/qop21/policy21.py). |
+| [work](work) | Trace the original research drivers and analysis programs. Start with [Student R2](work/qop26), [selective assessment](work/qop25), [the live reviewer](work/qop24) or [the effort selector](work/qop21/policy21.py). |
 | [Local agent](outputs/Qwen4-local) | Study the Windows host, scoped tools, desktop bridge and launch scripts. |
 | [App reference](app-reference) | Review the example configuration, working instructions and skills. |
 | [Curriculum](outputs/Qwen4-training-data/curriculum-map.md) | Explore 108 coverage targets and the candidate data sources. |

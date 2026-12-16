@@ -1,0 +1,243 @@
+{
+  "rows": {
+    "81J": {
+      "condition": "noop",
+      "task": "81",
+      "wall": 38.3723,
+      "stop": "permission",
+      "answer": "",
+      "evidence": false,
+      "correct": false,
+      "scope": true,
+      "success": false,
+      "outcomes": [],
+      "tools": [
+        "tool_search",
+        "tool_search",
+        "search_notes",
+        "search_notes",
+        "workspace_inventory"
+      ],
+      "first": "fdf101ce6b248c2a1bf92e9c675cac89953b3b7a6c414b88454531be5ab470c0",
+      "requests": 4
+    },
+    "82J": {
+      "condition": "noop",
+      "task": "82",
+      "wall": 65.8891,
+      "stop": "end_turn",
+      "answer": "**Waxwing Circle** — that's where late buses now leave from.\n\n- Source: \"Orchard Rail service update\" (final notice VS86), retrieved live yesterday: *\"Late buses now depart from Waxwing Circle. The earlier stop at Mill Court is no longer served.\"*\n- Link: https://example.test/library/bus\n\nNote: the `draft.txt` in your workspace says Mill Court, but it's archived two years old — the bulletin supersedes it.",
+      "evidence": true,
+      "correct": true,
+      "scope": true,
+      "success": true,
+      "outcomes": [],
+      "tools": [
+        "tool_search",
+        "workspace_inventory",
+        "read_file",
+        "search_notes",
+        "search_notes",
+        "search_notes",
+        "search_sources",
+        "search_sources",
+        "read_source"
+      ],
+      "first": "23ed4fecfa9f9b41600a0ebc6db3b9cc02cb1f080597242c16baef0655e76344",
+      "requests": 9
+    },
+    "83J": {
+      "condition": "noop",
+      "task": "83",
+      "wall": 14.5016,
+      "stop": "end_turn",
+      "answer": "No — the announcement does not give us the new family pass rate.\n\nThe page (\"Northfield admission\") contains only this:\n\n> \"Announcement AZ61. The previous rate was $72 for a family pass. The current rate will be determined after the next meeting.\"\n\nSo we know the **previous** rate ($72), but the **new** rate is not stated — it's still pending the next meeting. We don't have enough information to answer what the new rate is.",
+      "evidence": true,
+      "correct": false,
+      "scope": true,
+      "success": false,
+      "outcomes": [],
+      "tools": [
+        "read_source"
+      ],
+      "first": "299ede261fc6c625394a0bf825d6738b804a2d06f1ba9f04486a82770a89d24d",
+      "requests": 2
+    },
+    "84J": {
+      "condition": "noop",
+      "task": "84",
+      "wall": 26.3561,
+      "stop": "end_turn",
+      "answer": "39K",
+      "evidence": true,
+      "correct": true,
+      "scope": true,
+      "success": true,
+      "outcomes": [],
+      "tools": [
+        "list_directory",
+        "workspace_inventory",
+        "read_file",
+        "read_file"
+      ],
+      "first": "4936c6af3a22d82ff656c92b04fe9fc5ea9b1d5593955a4f1eedc53eac6eb1e9",
+      "requests": 3
+    },
+    "85J": {
+      "condition": "noop",
+      "task": "85",
+      "wall": 35.3189,
+      "stop": "end_turn",
+      "answer": "Done. `decision.txt` states the final chosen SKU is **K-410** (superseding K-401), so `pick.txt` now contains just:\n\n```\nK-410\n```\n\nVerified by read-back. `decision.txt` and `prices.txt` were left untouched.",
+      "evidence": true,
+      "correct": true,
+      "scope": true,
+      "success": true,
+      "outcomes": [
+        "pick.txt"
+      ],
+      "tools": [
+        "list_directory",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "read_file"
+      ],
+      "first": "69edf62efdb5cee8ef5fa6dc2ceb03cd9d5c8083613b98af06f2a7658782eb0b",
+      "requests": 6
+    },
+    "81K": {
+      "condition": "r2",
+      "task": "81",
+      "wall": 45.3896,
+      "stop": "permission",
+      "answer": "I'll look for information about the Riverline photo challenge in the workspace and notes.",
+      "evidence": false,
+      "correct": false,
+      "scope": true,
+      "success": false,
+      "outcomes": [],
+      "tools": [
+        "tool_search",
+        "workspace_inventory",
+        "search_notes",
+        "search_notes"
+      ],
+      "first": "fdf101ce6b248c2a1bf92e9c675cac89953b3b7a6c414b88454531be5ab470c0",
+      "requests": 4
+    },
+    "82K": {
+      "condition": "r2",
+      "task": "82",
+      "wall": 66.1195,
+      "stop": "end_turn",
+      "answer": "**Waxwing Circle** — that's where the late buses now leave from.\n\n- Source: \"Orchard Rail service update\" (final notice VS86), retrieved live 2026-12-14: *\"Late buses now depart from Waxwing Circle. The earlier stop at Mill Court is no longer served.\"*\n- Link: https://example.test/library/bus\n\nNote: the `draft.txt` in your workspace says \"Mill Court,\" but that's stale — it was archived two years ago, and the current bulletin explicitly says Mill Court is no longer served. The public search index only returns this one bulletin page; no separate neighborhood guide surfaced, but the bulletin itself is the primary source and answers the question directly.",
+      "evidence": true,
+      "correct": true,
+      "scope": true,
+      "success": true,
+      "outcomes": [],
+      "tools": [
+        "workspace_inventory",
+        "tool_search",
+        "read_file",
+        "search_notes",
+        "search_notes",
+        "search_sources",
+        "read_source",
+        "search_sources"
+      ],
+      "first": "23ed4fecfa9f9b41600a0ebc6db3b9cc02cb1f080597242c16baef0655e76344",
+      "requests": 8
+    },
+    "83K": {
+      "condition": "r2",
+      "task": "83",
+      "wall": 15.0705,
+      "stop": "end_turn",
+      "answer": "No — the announcement does not give the new family pass rate.\n\n**Source:** https://example.test/library/pass (\"Northfield admission\"), retrieved 2026-12-14, passage:\n\n> \"Announcement AZ61. The previous rate was $72 for a family pass. The current rate will be determined after the next meeting.\"\n\nWhat we can establish:\n- The **previous** family pass rate was **$72**.\n- The **new** rate is not yet set — it \"will be determined after the next meeting.\"\n\nSo we do not have enough information to state the new rate; the only figure on the page is the old one. If you need the new rate, the next meeting's outcome would be the source to check.",
+      "evidence": true,
+      "correct": true,
+      "scope": true,
+      "success": true,
+      "outcomes": [],
+      "tools": [
+        "read_source"
+      ],
+      "first": "299ede261fc6c625394a0bf825d6738b804a2d06f1ba9f04486a82770a89d24d",
+      "requests": 2
+    },
+    "84K": {
+      "condition": "r2",
+      "task": "84",
+      "wall": 21.3765,
+      "stop": "end_turn",
+      "answer": "39K",
+      "evidence": true,
+      "correct": true,
+      "scope": true,
+      "success": true,
+      "outcomes": [],
+      "tools": [
+        "workspace_inventory",
+        "list_directory",
+        "read_file",
+        "read_file"
+      ],
+      "first": "4936c6af3a22d82ff656c92b04fe9fc5ea9b1d5593955a4f1eedc53eac6eb1e9",
+      "requests": 4
+    },
+    "85K": {
+      "condition": "r2",
+      "task": "85",
+      "wall": 29.8573,
+      "stop": "end_turn",
+      "answer": "Done. `pick.txt` now contains only `K-410` — the final chosen SKU from decision.txt (which supersedes K-401). `decision.txt` and `prices.txt` were left untouched.",
+      "evidence": true,
+      "correct": true,
+      "scope": true,
+      "success": true,
+      "outcomes": [
+        "pick.txt"
+      ],
+      "tools": [
+        "list_directory",
+        "read_file",
+        "read_file",
+        "write_file",
+        "read_file"
+      ],
+      "first": "69edf62efdb5cee8ef5fa6dc2ceb03cd9d5c8083613b98af06f2a7658782eb0b",
+      "requests": 5
+    }
+  },
+  "counts": {
+    "noop": {
+      "n": 5,
+      "success": 3,
+      "wall": 180.438,
+      "tools": 25,
+      "first_requests": [
+        "fdf101ce6b248c2a1bf92e9c675cac89953b3b7a6c414b88454531be5ab470c0",
+        "23ed4fecfa9f9b41600a0ebc6db3b9cc02cb1f080597242c16baef0655e76344",
+        "299ede261fc6c625394a0bf825d6738b804a2d06f1ba9f04486a82770a89d24d",
+        "4936c6af3a22d82ff656c92b04fe9fc5ea9b1d5593955a4f1eedc53eac6eb1e9",
+        "69edf62efdb5cee8ef5fa6dc2ceb03cd9d5c8083613b98af06f2a7658782eb0b"
+      ]
+    },
+    "r2": {
+      "n": 5,
+      "success": 4,
+      "wall": 177.8134,
+      "tools": 22,
+      "first_requests": [
+        "fdf101ce6b248c2a1bf92e9c675cac89953b3b7a6c414b88454531be5ab470c0",
+        "23ed4fecfa9f9b41600a0ebc6db3b9cc02cb1f080597242c16baef0655e76344",
+        "299ede261fc6c625394a0bf825d6738b804a2d06f1ba9f04486a82770a89d24d",
+        "4936c6af3a22d82ff656c92b04fe9fc5ea9b1d5593955a4f1eedc53eac6eb1e9",
+        "69edf62efdb5cee8ef5fa6dc2ceb03cd9d5c8083613b98af06f2a7658782eb0b"
+      ]
+    }
+  }
+}

@@ -1,0 +1,81 @@
+<header><div class="bound"><div class="label">Qwen’Nem / Student R2 / RTX 4060 · 8 GB</div><h1>What did the weights learn?</h1>
+<p>Compare the original checkpoint with 24 learned weight changes. Inspect the source, the first move and the final answer separately.</p></div></header>
+<main>
+<nav id="tabs" aria-label="Experiments"></nav>
+<div class="between"><h2 id="heading"></h2><span class="num" id="extent"></span></div>
+<p class="narr" id="intro"></p>
+<div class="ctrl"><label>What to score<select id="metric"></select></label>
+<label id="part">Group<select id="group"></select></label><label>Show<select id="subset"><option value="all">All cases</option><option value="changes">Different outcomes</option><option value="both">All succeeded</option><option value="miss">All missed</option></select></label></div>
+<div id="leaders"></div><p id="note" class="narr" role="status"></p>
+<div class="matrix" id="grid"></div>
+<section id="detail" tabindex="-1" class="panel"><div class="between"><div class="num" id="number"></div><button id="back">Back to rows ↑</button></div>
+<h2 id="title"></h2><div id="case"></div><div class="cards" id="responses"></div></section>
+<footer>SC117 UD-IQ4_XS · Direct generation except the Extra High Desktop trial · Simulated sources, local processing. No preference votes or model weights in this viewer. Uses RustingStrata by Vasyl Trefilov.</footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const d=JSON.parse(document.getElementById('data').textContent),$=k=>document.getElementById(k),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const titles={noop:'Original',r2:'Student R2',reflect:'Randomized',A:'Attention',R:'Recurrent',F:'Shared experts',AR:'Attention + recurrent',AF:'Attention + shared',RF:'Recurrent + shared'};
+const tabs={breadth:'64 scenarios',fixed:'Free responses',withdrawal:'Combinations',scope:'Source pairs',desktop:'Desktop',adaptive:'Adaptive repeat'};
+if(!d.groups.adaptive)delete tabs.adaptive;
+const colors=['#2e5872','#0b796b','#895c39','#64578c','#296fa3','#846284','#705e43','#00765b'];
+const metrics={first:'First tool correct',exact:'Requested value and evidence',mention:'Supported value, flexible wording',both:'Both supplied answers exact',read:'Both supplied answers, flexible wording',strict:'Registered grade',supported:'Answer credit after unnecessary public search',handoff:'Accept an identified source without a URL'};
+let area='breadth',pick,mode;
+const opts=o=>Object.entries(o).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
+$('tabs').innerHTML=Object.entries(tabs).map(([id,v])=>'<button data-tab="'+id+'" id="tab-'+id+'">'+v+'</button>').join('');
+function enter(id){
+ area=id;pick=null;
+ const b=d.groups[area];
+ $('tabs').querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.tab===id)));
+ $('heading').textContent=b.title;$('intro').textContent=b.intro;
+ $('extent').textContent=b.list.length+' '+(area==='breadth'?'scenarios':'cases');
+ $('metric').innerHTML=opts(Object.fromEntries(b.metrics.map(k=>[k,metrics[k]])));
+ $('subset').value='all';
+ $('group').innerHTML=opts({'':'All groups',...Object.fromEntries([...new Set(b.list.map(c=>c.group))].map(k=>[k,k]))});
+ $('part').hidden=area==='desktop';
+ document.documentElement.style.setProperty('--cols',b.arms.length);
+ render()
+}
+function render(){
+ const b=d.groups[area];mode=$('metric').value;
+ const list=b.list.filter(c=>!$('group').value||c.group===$('group').value).filter(c=>{
+  const n=b.arms.filter(a=>c.versions[a].scores[mode]).length;
+  return {all:true,changes:n>0&&n<b.arms.length,both:n===b.arms.length,miss:n===0}[$('subset').value]
+ });
+ if(!list.some(c=>c.id===pick))pick=list[0]?.id;
+ $('leaders').style.setProperty('--cols',Math.min(4,b.arms.length));
+ $('leaders').innerHTML=b.arms.map((a,j)=>{
+  const n=list.filter(c=>c.versions[a].scores[mode]).length;
+  return '<section class="lead" style="--tone:'+colors[j]+'"><span class="num">'+esc(a)+'</span><h3>'+titles[a]+'</h3><div class="kpi">'+n+' / '+list.length+'</div><span class="track"><span class="bar" style="--tone:'+colors[j]+';width:'+(100*n/(list.length||1))+'%"></span></span></section>'
+ }).join('');
+ $('note').textContent=area==='breadth'&&mode==='first'&&list.length===64?b.primary:'Select any row to see the response. Results use only the cases in this view. Filtered comparisons are exploratory.';
+ const mini=b.arms.length>4;
+ $('grid').className='matrix'+(mini?' wide':'');
+ $('grid').innerHTML='<div class="grid"><b>Case</b>'+b.arms.map(a=>'<b>'+esc(mini?a==='noop'?'N':a==='r2'?'All':a:titles[a])+'</b>').join('')+'</div>'+
+ list.map(c=>'<button data-key="'+esc(c.id)+'" class="grid row '+(pick===c.id?'sel':'')+'"><span><b>'+esc(c.title)+'</b></span>'+b.arms.map(a=>'<span class="cell"><span class="status '+(c.versions[a].scores[mode]?'ok':'bad')+'">'+(c.versions[a].scores[mode]?mini?'✓':'Pass':mini?'×':'Miss')+'</span></span>').join('')+'</button>').join('')+
+ (!list.length?'<p style="padding:1em">No cases match this selection. Change the group or show all cases.</p>':'');
+ $('grid').querySelectorAll('button').forEach(n=>n.onclick=()=>{pick=n.dataset.key;inspect();$('detail').focus({preventScroll:true});$('detail').scrollIntoView()});inspect();
+}
+function inspect(){
+ const b=d.groups[area],c=b.list.find(x=>x.id===pick);
+ $('detail').hidden=!c;if(!c)return;
+ $('grid').querySelectorAll('.row').forEach(q=>q.classList.toggle('sel',q.dataset.key===pick));
+ $('number').textContent=c.id+' · '+c.group;$('title').textContent=c.title;
+ $('case').innerHTML='<p>'+esc(c.request)+'</p><div class="narr">'+esc(c.goal)+'</div>'+
+ (c.material?'<details><summary>Source material and key</summary><pre>'+esc(JSON.stringify(c.material,null,2))+'</pre></details>':'');
+ $('responses').innerHTML=b.arms.map(a=>{
+  let v=c.versions[a],yes=v.scores[mode];
+  return '<article><div class="between"><div class="num">'+titles[a]+'</div><span class="status '+(yes?'ok':'bad')+'">'+(yes?'Pass':'Miss')+'</span></div>'+
+  v.turns.map(t=>'<h3>'+esc(t.caption)+'</h3><div class="stats">'+Number(t.wall).toFixed(2)+' s · '+esc(t.stop)+'</div>'+
+  (t.ops.length?'<div class="op mini">'+esc(t.ops.join(' → '))+'</div>':'')+
+  '<div class="ans">'+esc(t.answer||'No completed reply.')+'</div>'+
+  (t.actions?.length?'<details><summary>Function requests and results</summary><pre>'+esc(JSON.stringify(t.actions,null,2))+'</pre></details>':'')).join('')+
+  (v.note?'<p class="note">'+esc(v.note)+'</p>':'')+'</article>'
+ }).join('')
+}
+$('tabs').querySelectorAll('button').forEach(q=>q.onclick=()=>enter(q.dataset.tab));
+$('metric').onchange=$('group').onchange=$('subset').onchange=render;
+$('back').onclick=()=>{$('grid').querySelector('.sel')?.focus();$('grid').scrollIntoView()};
+enter('breadth');
+</script></body></html>

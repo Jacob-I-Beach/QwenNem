@@ -62,3 +62,5 @@ Use [the audit decisions](../../Qwen4-program/audit-plan.md). Include an earlier
 **Live review, December 15.** [Teacher route](../../Qwen4-live-assessment/teacher-guide.md). Check actual endpoint, plaintext vs summary and training rights separately. Compare shared observations and independent runs. No hosted teacher trial yet.
 
 **Selective review, December 15.** [Teaching](../../Qwen4-selective-assessment/development.json). At the same evidence compare a neutral note, reminder and expert correction. Verify an actual gain after reminders fail.
+
+**R2, December 15.** [Contrasts](../../Qwen4-student-r2/report.md). Ask both sides with identical conflicting records. Target wrong authority even after successful retrieval. Reserve new subjects.
