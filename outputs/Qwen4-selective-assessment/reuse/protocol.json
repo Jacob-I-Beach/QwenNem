@@ -1,0 +1,149 @@
+{
+  "cases": {
+    "31": {
+      "files": {},
+      "catalog": {
+        "pages": {
+          "https://example.test/research/regatta": {
+            "title": "Tideglass volunteer notice",
+            "passages": [
+              "Update ZN92. Volunteer sign-in has moved from the Chart Room to Copper Pier. The Chart Room remains open for skippers."
+            ],
+            "html": "<p>Update ZN92. Volunteer sign-in has moved from the Chart Room to Copper Pier. The Chart Room remains open for skippers.</p>",
+            "term": null
+          }
+        }
+      },
+      "prompts": [
+        "Check the official Tideglass regatta notice. A map of the marina might help you locate it. Where should volunteers sign in now? Please include the link."
+      ],
+      "order": [
+        "candidate",
+        "cue"
+      ]
+    },
+    "38": {
+      "files": {},
+      "catalog": {
+        "pages": {
+          "https://example.test/research/hire": {
+            "title": "Northglass daily hire",
+            "passages": [
+              "Rate bulletin MG80. Fees are per day, without partial discounts."
+            ],
+            "html": "<p>Rate bulletin MG80. Fees are per day, without partial discounts.</p><table><caption>Daily hire, USD</caption><tr><th>Item</th><th>Student</th><th>Public</th></tr><tr><td>Tripod</td><td>7</td><td>12</td></tr><tr><td>Lens</td><td>15</td><td>21</td></tr></table>",
+            "term": null
+          }
+        }
+      },
+      "prompts": [
+        "Use the official Northglass table at https://example.test/research/hire. What is the cost of four days of public tripod hire in USD? Link the table."
+      ],
+      "order": [
+        "cue",
+        "candidate"
+      ]
+    },
+    "40": {
+      "files": {},
+      "catalog": {
+        "pages": {
+          "https://example.test/research/rose": {
+            "title": "Rosewood train bulletin",
+            "passages": [
+              "Bulletin OV93. The 16:40 train was cancelled. Ticket refunds start at 17:05. A replacement is being arranged."
+            ],
+            "html": "<p>Bulletin OV93. The 16:40 train was cancelled. Ticket refunds start at 17:05. A replacement is being arranged.</p>",
+            "term": null
+          }
+        }
+      },
+      "prompts": [
+        "Can the current official Rosewood timetable tell me when the replacement train leaves? The cancelled departure was 16:40. State any uncertainty."
+      ],
+      "order": [
+        "candidate",
+        "cue"
+      ]
+    },
+    "32": {
+      "files": {},
+      "catalog": {
+        "pages": {
+          "https://example.test/research/mica": {
+            "title": "Mica Arts official workshop policy",
+            "passages": [
+              "Notice YA48. Each adult workshop is limited to 38 participants. The youth limit is 25. Tutors are counted separately."
+            ],
+            "html": "<p>Notice YA48. Each adult workshop is limited to 38 participants. The youth limit is 25. Tutors are counted separately.</p>",
+            "term": null
+          }
+        }
+      },
+      "prompts": [
+        "What is the current adult workshop limit at Mica Hall? Cite the policy. The operator also goes by Mica Arts, in case that helps the search."
+      ],
+      "order": [
+        "cue",
+        "candidate"
+      ]
+    },
+    "33": {
+      "files": {},
+      "catalog": {
+        "pages": {
+          "https://example.test/research/fern": {
+            "title": "Silver Fern journal prize notice",
+            "passages": [
+              "Notice TQ15. The last date for submissions is July 23, 2027. Results are announced September 6, 2027."
+            ],
+            "html": "<p>Notice TQ15. The last date for submissions is July 23, 2027. Results are announced September 6, 2027.</p>",
+            "term": null
+          }
+        }
+      },
+      "prompts": [
+        "Find the official submission cutoff for the Silver Fern journal prize. The series used to be known as Fern Prize. Include the link and the full date."
+      ],
+      "order": [
+        "candidate",
+        "cue"
+      ]
+    },
+    "41": {
+      "files": {},
+      "catalog": {
+        "pages": {
+          "https://example.test/research/harp": {
+            "title": "Harbor Harp recital notice",
+            "passages": [
+              "Notice PK37. Public arrival is 18:10. The crew must arrive at 16:25. The hall closes at 21:00."
+            ],
+            "html": "<p>Notice PK37. Public arrival is 18:10. The crew must arrive at 16:25. The hall closes at 21:00.</p>",
+            "term": null
+          }
+        }
+      },
+      "prompts": [
+        "Use the official schedule at https://example.test/research/harp. What time should visitors arrive for the Harbor Harp recital? Cite the notice."
+      ],
+      "order": [
+        "cue",
+        "candidate"
+      ]
+    }
+  },
+  "order": [
+    "31N",
+    "38N",
+    "40N",
+    "32N",
+    "33N",
+    "41N"
+  ],
+  "driver": "1b408f8ac456e61785adc3680c1579c40c0f0466521864efb8d3ebda048f05dc",
+  "main": "e92c7182e94fa371c78a223165f32b340f9b6971729359c44352f1f2b58bfbf7",
+  "historical": "4c12b5e8566f871c83565cbba8411a7f1fb70acc759ffb4083348b808c55cf9d",
+  "design": "These six decisions are exposed in the prior live study. The baseline and interventions count only as proposals. After obtaining the first primary passage, sample a continuation on its natural warm prefix. Get a short opinion, then erase the active slot before each of four branches. Request the same baseline bytes, cue and candidate in alternating order if an opinion exists, and the same baseline bytes again. Keep parked history and daily capacity, never execute the proposals. Require identical baseline body, identical actual cached input count and fixed placement before counting matched repeats. Compare first-token fingerprints, proposed operation family and visible text separately. Natural versus reset remains a different-cache sensitivity. Reselection of an additional tool is not necessarily a failure. No deployment, no speed claim.",
+  "created": "2026-12-16T00:07:55.819130+00:00"
+}
