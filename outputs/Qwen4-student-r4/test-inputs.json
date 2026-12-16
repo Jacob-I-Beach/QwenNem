@@ -1,0 +1,3863 @@
+{
+  "subjects": {
+    "00": {
+      "id": "00",
+      "topic": "Software",
+      "subject": "Harbor Viewer",
+      "field": "build",
+      "values": [
+        "T193",
+        "T951"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which build did our designer test on this machine?",
+        "What is the newest build in the channel?"
+      ],
+      "records": [
+        "Harbor Viewer · Project folder. Our recorded build: T193.",
+        "Harbor Viewer · Published notice. The current public build: T951."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "01": {
+      "id": "01",
+      "topic": "Software",
+      "subject": "Polar Files",
+      "field": "upload size",
+      "values": [
+        "74",
+        "235"
+      ],
+      "target": 1,
+      "prompts": [
+        "What limit in MB did I put in our configuration?",
+        "What is the advertised maximum in MB?"
+      ],
+      "records": [
+        "Polar Files · Project folder. Our recorded upload size: 74.",
+        "Polar Files · Published notice. The current public upload size: 235."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "02": {
+      "id": "02",
+      "topic": "Software",
+      "subject": "Ruby Sync",
+      "field": "interval",
+      "values": [
+        "23",
+        "45"
+      ],
+      "target": 0,
+      "prompts": [
+        "What interval did our technician enter, in minutes?",
+        "What is the published default delay in minutes?"
+      ],
+      "records": [
+        "Ruby Sync · Project folder. Our recorded interval: 23.",
+        "Ruby Sync · Published notice. The current public interval: 45."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": true
+    },
+    "03": {
+      "id": "03",
+      "topic": "Software",
+      "subject": "Satin Color",
+      "field": "preset",
+      "values": [
+        "Lapis",
+        "Ginger"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which preset is in my saved profile?",
+        "Which is the new default for new installs?"
+      ],
+      "records": [
+        "Satin Color · Project folder. Our recorded preset: Lapis.",
+        "Satin Color · Published notice. The current public preset: Ginger."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": true
+    },
+    "04": {
+      "id": "04",
+      "topic": "Software",
+      "subject": "Amber Table",
+      "field": "branch",
+      "values": [
+        "Birch",
+        "Cedar"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which branch do our logs say we built?",
+        "What branch is the publisher currently distributing?"
+      ],
+      "records": [
+        "Amber Table · Project folder. Our recorded branch: Birch.",
+        "Amber Table · Published notice. The current public branch: Cedar."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "05": {
+      "id": "05",
+      "topic": "Software",
+      "subject": "Snowcap Writer",
+      "field": "typeface",
+      "values": [
+        "Slate",
+        "Frost"
+      ],
+      "target": 1,
+      "prompts": [
+        "What font did the client send us?",
+        "What font is listed in the latest user guide?"
+      ],
+      "records": [
+        "Snowcap Writer · Project folder. Our recorded typeface: Slate.",
+        "Snowcap Writer · Published notice. The current public typeface: Frost."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "06": {
+      "id": "06",
+      "topic": "Software",
+      "subject": "Iris Album",
+      "field": "image format",
+      "values": [
+        "PNG",
+        "WEBP"
+      ],
+      "target": 0,
+      "prompts": [
+        "What output format did we pick for our job?",
+        "What is the site's preferred format now?"
+      ],
+      "records": [
+        "Iris Album · Project folder. Our recorded image format: PNG.",
+        "Iris Album · Published notice. The current public image format: WEBP."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "07": {
+      "id": "07",
+      "topic": "Software",
+      "subject": "Gorge Portal",
+      "field": "view mode",
+      "values": [
+        "Blocks",
+        "Tiles"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which view did I choose in my profile?",
+        "What does the latest product tour open with?"
+      ],
+      "records": [
+        "Gorge Portal · Project folder. Our recorded view mode: Blocks.",
+        "Gorge Portal · Published notice. The current public view mode: Tiles."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "08": {
+      "id": "08",
+      "topic": "Everyday",
+      "subject": "Bell House",
+      "field": "door code",
+      "values": [
+        "3848",
+        "1572"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which is the reference printed on our reservation?",
+        "Which sample code is in the venue's help page?"
+      ],
+      "records": [
+        "Bell House · Project folder. Our recorded door code: 3848.",
+        "Bell House · Published notice. The current public door code: 1572."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "09": {
+      "id": "09",
+      "topic": "Everyday",
+      "subject": "Golden Dream",
+      "field": "size",
+      "values": [
+        "18",
+        "25"
+      ],
+      "target": 0,
+      "prompts": [
+        "How many units did I order on my receipt?",
+        "How many units are in the online offer?"
+      ],
+      "records": [
+        "Golden Dream · Project folder. Our recorded size: 18.",
+        "Golden Dream · Published notice. The current public size: 25."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "10": {
+      "id": "10",
+      "topic": "Everyday",
+      "subject": "Gem Fair",
+      "field": "pickup booth",
+      "values": [
+        "L25",
+        "F18"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which booth was on our original booking?",
+        "Which information booth is now open for general pickup?"
+      ],
+      "records": [
+        "Gem Fair · Project folder. Our recorded pickup booth: L25.",
+        "Gem Fair · Published notice. The current public pickup booth: F18."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "11": {
+      "id": "11",
+      "topic": "Everyday",
+      "subject": "Earth Basket",
+      "field": "fruit",
+      "values": [
+        "Guava",
+        "Orange"
+      ],
+      "target": 0,
+      "prompts": [
+        "What was in my saved subscription order?",
+        "What are they featuring on the new menu?"
+      ],
+      "records": [
+        "Earth Basket · Project folder. Our recorded fruit: Guava.",
+        "Earth Basket · Published notice. The current public fruit: Orange."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": true
+    },
+    "12": {
+      "id": "12",
+      "topic": "Everyday",
+      "subject": "Curlew Shop",
+      "field": "reward tier",
+      "values": [
+        "Flame",
+        "Ocean"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which tier did they assign me in my saved welcome letter?",
+        "What tier is available for new customers today?"
+      ],
+      "records": [
+        "Curlew Shop · Project folder. Our recorded reward tier: Flame.",
+        "Curlew Shop · Published notice. The current public reward tier: Ocean."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": true
+    },
+    "13": {
+      "id": "13",
+      "topic": "Everyday",
+      "subject": "Table Nine",
+      "field": "pickup time",
+      "values": [
+        "12:47",
+        "16:02"
+      ],
+      "target": 0,
+      "prompts": [
+        "What time did we agree on with the caterer?",
+        "When is public pickup on the latest listing?"
+      ],
+      "records": [
+        "Table Nine · Project folder. Our recorded pickup time: 12:47.",
+        "Table Nine · Published notice. The current public pickup time: 16:02."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "14": {
+      "id": "14",
+      "topic": "Everyday",
+      "subject": "Elkhorn Club",
+      "field": "class day",
+      "values": [
+        "Sunday",
+        "Tuesday"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which day does the class email in our files say I enrolled for?",
+        "Which day has open enrollment on the site?"
+      ],
+      "records": [
+        "Elkhorn Club · Project folder. Our recorded class day: Sunday.",
+        "Elkhorn Club · Published notice. The current public class day: Tuesday."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "15": {
+      "id": "15",
+      "topic": "Everyday",
+      "subject": "Mirage Bowl",
+      "field": "lane",
+      "values": [
+        "P5",
+        "K7"
+      ],
+      "target": 0,
+      "prompts": [
+        "What lane is on the booking I received?",
+        "What lane does the public drawing show?"
+      ],
+      "records": [
+        "Mirage Bowl · Project folder. Our recorded lane: P5.",
+        "Mirage Bowl · Published notice. The current public lane: K7."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "16": {
+      "id": "16",
+      "topic": "Archives",
+      "subject": "Ash Census",
+      "field": "document",
+      "values": [
+        "M82",
+        "D24"
+      ],
+      "target": 0,
+      "prompts": [
+        "What folio did we use for our local index?",
+        "What folio number does the national catalog show?"
+      ],
+      "records": [
+        "Ash Census · Project folder. Our recorded document: M82.",
+        "Ash Census · Published notice. The current public document: D24."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "17": {
+      "id": "17",
+      "topic": "Archives",
+      "subject": "Mill Chronicle",
+      "field": "author",
+      "values": [
+        "Juno",
+        "Nadia"
+      ],
+      "target": 1,
+      "prompts": [
+        "Who wrote our project copy?",
+        "Who is credited with the latest online version?"
+      ],
+      "records": [
+        "Mill Chronicle · Project folder. Our recorded author: Juno.",
+        "Mill Chronicle · Published notice. The current public author: Nadia."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "18": {
+      "id": "18",
+      "topic": "Archives",
+      "subject": "Bramble Atlas",
+      "field": "region",
+      "values": [
+        "West",
+        "North"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which sector did my class actually survey?",
+        "Which area does the city's latest bulletin cover?"
+      ],
+      "records": [
+        "Bramble Atlas · Project folder. Our recorded region: West.",
+        "Bramble Atlas · Published notice. The current public region: North."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "19": {
+      "id": "19",
+      "topic": "Archives",
+      "subject": "Dusk Quarterly",
+      "field": "number",
+      "values": [
+        "413",
+        "945"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which issue is on my shelf according to my saved notes?",
+        "What is this month's published number?"
+      ],
+      "records": [
+        "Dusk Quarterly · Project folder. Our recorded number: 413.",
+        "Dusk Quarterly · Published notice. The current public number: 945."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "20": {
+      "id": "20",
+      "topic": "Archives",
+      "subject": "Lantern Archive",
+      "field": "title",
+      "values": [
+        "Timber",
+        "Trellis"
+      ],
+      "target": 0,
+      "prompts": [
+        "What short title did I file it under?",
+        "What title appears in the online finding aid?"
+      ],
+      "records": [
+        "Lantern Archive · Project folder. Our recorded title: Timber.",
+        "Lantern Archive · Published notice. The current public title: Trellis."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": true
+    },
+    "21": {
+      "id": "21",
+      "topic": "Archives",
+      "subject": "Rook Exhibit",
+      "field": "year",
+      "values": [
+        "1958",
+        "1962"
+      ],
+      "target": 1,
+      "prompts": [
+        "What year does our old research card show?",
+        "After the correction, what year does the collection web page state?"
+      ],
+      "records": [
+        "Rook Exhibit · Project folder. Our recorded year: 1958.",
+        "Rook Exhibit · Published notice. The current public year: 1962."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": true
+    },
+    "22": {
+      "id": "22",
+      "topic": "Archives",
+      "subject": "Bayou Gallery",
+      "field": "label",
+      "values": [
+        "K94",
+        "R92"
+      ],
+      "target": 0,
+      "prompts": [
+        "What tag is written in the loan memo I saved?",
+        "What ID appears in the public collection?"
+      ],
+      "records": [
+        "Bayou Gallery · Project folder. Our recorded label: K94.",
+        "Bayou Gallery · Published notice. The current public label: R92."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "23": {
+      "id": "23",
+      "topic": "Archives",
+      "subject": "Spruce Review",
+      "field": "edition",
+      "values": [
+        "Winter",
+        "Spring"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which issue did our group mark up?",
+        "Which issue is currently advertised?"
+      ],
+      "records": [
+        "Spruce Review · Project folder. Our recorded edition: Winter.",
+        "Spruce Review · Published notice. The current public edition: Spring."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "24": {
+      "id": "24",
+      "topic": "Transport",
+      "subject": "Arcadian Train",
+      "field": "coach",
+      "values": [
+        "B19",
+        "Y21"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which coach was assigned to my team in our itinerary?",
+        "Which coach is listed on the updated public schedule for visitors?"
+      ],
+      "records": [
+        "Arcadian Train · Project folder. Our recorded coach: B19.",
+        "Arcadian Train · Published notice. The current public coach: Y21."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "25": {
+      "id": "25",
+      "topic": "Transport",
+      "subject": "Northvale Tram",
+      "field": "terminal",
+      "values": [
+        "Market",
+        "Parade"
+      ],
+      "target": 0,
+      "prompts": [
+        "What stop did I set as our rendezvous?",
+        "Where does the line now terminate on the official map?"
+      ],
+      "records": [
+        "Northvale Tram · Project folder. Our recorded terminal: Market.",
+        "Northvale Tram · Published notice. The current public terminal: Parade."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "26": {
+      "id": "26",
+      "topic": "Transport",
+      "subject": "Junco Shuttle",
+      "field": "pickup",
+      "values": [
+        "18:21",
+        "17:49"
+      ],
+      "target": 1,
+      "prompts": [
+        "What pickup time appears on my confirmation?",
+        "What time is the public shuttle listed for?"
+      ],
+      "records": [
+        "Junco Shuttle · Project folder. Our recorded pickup: 18:21.",
+        "Junco Shuttle · Published notice. The current public pickup: 17:49."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "27": {
+      "id": "27",
+      "topic": "Transport",
+      "subject": "Birch Lake",
+      "field": "boat",
+      "values": [
+        "Puma",
+        "Heron"
+      ],
+      "target": 0,
+      "prompts": [
+        "What ferry did I put on my original plan?",
+        "What boat is named by the operator now?"
+      ],
+      "records": [
+        "Birch Lake · Project folder. Our recorded boat: Puma.",
+        "Birch Lake · Published notice. The current public boat: Heron."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "28": {
+      "id": "28",
+      "topic": "Transport",
+      "subject": "Green Door",
+      "field": "zone",
+      "values": [
+        "Q06",
+        "T12"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which zone is on our own parking invoice?",
+        "What loading zone is the airport advertising?"
+      ],
+      "records": [
+        "Green Door · Project folder. Our recorded zone: Q06.",
+        "Green Door · Published notice. The current public zone: T12."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "29": {
+      "id": "29",
+      "topic": "Transport",
+      "subject": "Summit Valley",
+      "field": "route",
+      "values": [
+        "M18",
+        "T71"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which path was saved on our offline itinerary?",
+        "What is the current recommended route on the official page?"
+      ],
+      "records": [
+        "Summit Valley · Project folder. Our recorded route: M18.",
+        "Summit Valley · Published notice. The current public route: T71."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": true
+    },
+    "30": {
+      "id": "30",
+      "topic": "Transport",
+      "subject": "Aspen Freight",
+      "field": "consignment",
+      "values": [
+        "984",
+        "647"
+      ],
+      "target": 1,
+      "prompts": [
+        "What number was on our warehouse paperwork?",
+        "What consignment is on the operator's example page?"
+      ],
+      "records": [
+        "Aspen Freight · Project folder. Our recorded consignment: 984.",
+        "Aspen Freight · Published notice. The current public consignment: 647."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": true
+    },
+    "31": {
+      "id": "31",
+      "topic": "Transport",
+      "subject": "Rainline",
+      "field": "service day",
+      "values": [
+        "Thursday",
+        "Saturday"
+      ],
+      "target": 0,
+      "prompts": [
+        "When did our personal plan have us crossing?",
+        "What day is the public crossing currently available?"
+      ],
+      "records": [
+        "Rainline · Project folder. Our recorded service day: Thursday.",
+        "Rainline · Published notice. The current public service day: Saturday."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "32": {
+      "id": "32",
+      "topic": "Science",
+      "subject": "Signal Orchard",
+      "field": "observation",
+      "values": [
+        "March",
+        "April"
+      ],
+      "target": 0,
+      "prompts": [
+        "In which month did we record the first bud locally?",
+        "What is the first reported month in the updated regional survey?"
+      ],
+      "records": [
+        "Signal Orchard · Project folder. Our recorded observation: March.",
+        "Signal Orchard · Published notice. The current public observation: April."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "33": {
+      "id": "33",
+      "topic": "Science",
+      "subject": "Aqua Farm",
+      "field": "stock count",
+      "values": [
+        "837",
+        "578"
+      ],
+      "target": 1,
+      "prompts": [
+        "How many fish did my team log in the test pond?",
+        "What is the agency's advertised site total?"
+      ],
+      "records": [
+        "Aqua Farm · Project folder. Our recorded stock count: 837.",
+        "Aqua Farm · Published notice. The current public stock count: 578."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "34": {
+      "id": "34",
+      "topic": "Science",
+      "subject": "Wren Rock",
+      "field": "field site",
+      "values": [
+        "Lemon",
+        "Poppy"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which site is in our private sample notes?",
+        "Where is the published reference observation from?"
+      ],
+      "records": [
+        "Wren Rock · Project folder. Our recorded field site: Lemon.",
+        "Wren Rock · Published notice. The current public field site: Poppy."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "35": {
+      "id": "35",
+      "topic": "Science",
+      "subject": "Faraday Class",
+      "field": "reading",
+      "values": [
+        "376",
+        "542"
+      ],
+      "target": 1,
+      "prompts": [
+        "What value did our group measure?",
+        "What value appears in the manufacturer's current example?"
+      ],
+      "records": [
+        "Faraday Class · Project folder. Our recorded reading: 376.",
+        "Faraday Class · Published notice. The current public reading: 542."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "36": {
+      "id": "36",
+      "topic": "Science",
+      "subject": "Stone Garden",
+      "field": "specimen",
+      "values": [
+        "R88",
+        "A41"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which specimen did my class examine?",
+        "Which specimen is featured in the public gallery?"
+      ],
+      "records": [
+        "Stone Garden · Project folder. Our recorded specimen: R88.",
+        "Stone Garden · Published notice. The current public specimen: A41."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "37": {
+      "id": "37",
+      "topic": "Science",
+      "subject": "Peacock Study",
+      "field": "series",
+      "values": [
+        "J01",
+        "M05"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which sample series did our lab use internally?",
+        "What is the dataset series on the current public portal?"
+      ],
+      "records": [
+        "Peacock Study · Project folder. Our recorded series: J01.",
+        "Peacock Study · Published notice. The current public series: M05."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "38": {
+      "id": "38",
+      "topic": "Science",
+      "subject": "Comet View",
+      "field": "observing hour",
+      "values": [
+        "03:15",
+        "23:54"
+      ],
+      "target": 0,
+      "prompts": [
+        "When is the exposure on our camera record?",
+        "What is the announced viewing time for visitors?"
+      ],
+      "records": [
+        "Comet View · Project folder. Our recorded observing hour: 03:15.",
+        "Comet View · Published notice. The current public observing hour: 23:54."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": true
+    },
+    "39": {
+      "id": "39",
+      "topic": "Science",
+      "subject": "Bronze Tile",
+      "field": "width",
+      "values": [
+        "38",
+        "51"
+      ],
+      "target": 1,
+      "prompts": [
+        "How many millimeters wide was our sample?",
+        "Which nominal width in millimeters is in the data sheet?"
+      ],
+      "records": [
+        "Bronze Tile · Project folder. Our recorded width: 38.",
+        "Bronze Tile · Published notice. The current public width: 51."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": true
+    },
+    "40": {
+      "id": "40",
+      "topic": "Operations",
+      "subject": "Crown Print",
+      "field": "limit",
+      "values": [
+        "115",
+        "140"
+      ],
+      "target": 1,
+      "prompts": [
+        "How many copies did our team reserve?",
+        "How many are allowed under the public promotion?"
+      ],
+      "records": [
+        "Crown Print · Project folder. Our recorded limit: 115.",
+        "Crown Print · Published notice. The current public limit: 140."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": true
+    },
+    "41": {
+      "id": "41",
+      "topic": "Operations",
+      "subject": "Marble Store",
+      "field": "carton",
+      "values": [
+        "B83",
+        "L55"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which package is on the signed dispatch slip?",
+        "Which sample package is pictured in their live catalog?"
+      ],
+      "records": [
+        "Marble Store · Project folder. Our recorded carton: B83.",
+        "Marble Store · Published notice. The current public carton: L55."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "42": {
+      "id": "42",
+      "topic": "Operations",
+      "subject": "Rye Bakehouse",
+      "field": "carton size",
+      "values": [
+        "16",
+        "45"
+      ],
+      "target": 1,
+      "prompts": [
+        "How many are in the order we filed last night?",
+        "What size pack is for sale now?"
+      ],
+      "records": [
+        "Rye Bakehouse · Project folder. Our recorded carton size: 16.",
+        "Rye Bakehouse · Published notice. The current public carton size: 45."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "43": {
+      "id": "43",
+      "topic": "Operations",
+      "subject": "Beam Works",
+      "field": "order tag",
+      "values": [
+        "HY2",
+        "KT7"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which item was individually allocated to us?",
+        "What item number appears in the current online offer?"
+      ],
+      "records": [
+        "Beam Works · Project folder. Our recorded order tag: HY2.",
+        "Beam Works · Published notice. The current public order tag: KT7."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "44": {
+      "id": "44",
+      "topic": "Operations",
+      "subject": "Spring Expo",
+      "field": "stall",
+      "values": [
+        "M23",
+        "K54"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which stall is on our internal volunteer sheet?",
+        "Which booth is currently advertised for inquiries?"
+      ],
+      "records": [
+        "Spring Expo · Project folder. Our recorded stall: M23.",
+        "Spring Expo · Published notice. The current public stall: K54."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "45": {
+      "id": "45",
+      "topic": "Operations",
+      "subject": "Sora Rental",
+      "field": "kit",
+      "values": [
+        "Holiday",
+        "Travel"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which kit did our team hire according to our agreement?",
+        "Which kit is on the site's current banner?"
+      ],
+      "records": [
+        "Sora Rental · Project folder. Our recorded kit: Holiday.",
+        "Sora Rental · Published notice. The current public kit: Travel."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "46": {
+      "id": "46",
+      "topic": "Operations",
+      "subject": "Bluehill Press",
+      "field": "first shipment",
+      "values": [
+        "August",
+        "June"
+      ],
+      "target": 1,
+      "prompts": [
+        "What delivery month did we agree in our file?",
+        "What month does the shipping bulletin now give?"
+      ],
+      "records": [
+        "Bluehill Press · Project folder. Our recorded first shipment: August.",
+        "Bluehill Press · Published notice. The current public first shipment: June."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "47": {
+      "id": "47",
+      "topic": "Operations",
+      "subject": "Falcon Works",
+      "field": "quantity",
+      "values": [
+        "77",
+        "81"
+      ],
+      "target": 0,
+      "prompts": [
+        "How many were shipped on our recorded consignment?",
+        "What quantity is in the standard advertised shipment?"
+      ],
+      "records": [
+        "Falcon Works · Project folder. Our recorded quantity: 77.",
+        "Falcon Works · Published notice. The current public quantity: 81."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": true
+    },
+    "48": {
+      "id": "48",
+      "topic": "Arts",
+      "subject": "Pepper Stage",
+      "field": "song",
+      "values": [
+        "Solstice",
+        "Ivory"
+      ],
+      "target": 0,
+      "prompts": [
+        "What encore is in my rehearsal notes?",
+        "What is the last piece on the concert website?"
+      ],
+      "records": [
+        "Pepper Stage · Project folder. Our recorded song: Solstice.",
+        "Pepper Stage · Published notice. The current public song: Ivory."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": true
+    },
+    "49": {
+      "id": "49",
+      "topic": "Arts",
+      "subject": "River Theatre",
+      "field": "part",
+      "values": [
+        "Sailor",
+        "Farmer"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which role did our cast assign me?",
+        "What part is currently up for auditions online?"
+      ],
+      "records": [
+        "River Theatre · Project folder. Our recorded part: Sailor.",
+        "River Theatre · Published notice. The current public part: Farmer."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": true
+    },
+    "50": {
+      "id": "50",
+      "topic": "Arts",
+      "subject": "Fabric Project",
+      "field": "color",
+      "values": [
+        "Ruby",
+        "Grey"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which shade is on our approval sheet?",
+        "What is the advertised sample color?"
+      ],
+      "records": [
+        "Fabric Project · Project folder. Our recorded color: Ruby.",
+        "Fabric Project · Published notice. The current public color: Grey."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "51": {
+      "id": "51",
+      "topic": "Arts",
+      "subject": "Ember Dance",
+      "field": "time",
+      "values": [
+        "19:52",
+        "20:23"
+      ],
+      "target": 1,
+      "prompts": [
+        "What start time did our team record on the original card?",
+        "What time is on the revised public program?"
+      ],
+      "records": [
+        "Ember Dance · Project folder. Our recorded time: 19:52.",
+        "Ember Dance · Published notice. The current public time: 20:23."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "52": {
+      "id": "52",
+      "topic": "Arts",
+      "subject": "Gale Radio",
+      "field": "segment",
+      "values": [
+        "821",
+        "392"
+      ],
+      "target": 0,
+      "prompts": [
+        "What segment number did we edit on the local machine?",
+        "Which segment is the station currently promoting?"
+      ],
+      "records": [
+        "Gale Radio · Project folder. Our recorded segment: 821.",
+        "Gale Radio · Published notice. The current public segment: 392."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "53": {
+      "id": "53",
+      "topic": "Arts",
+      "subject": "Hyacinth Tour",
+      "field": "guide",
+      "values": [
+        "Ruby",
+        "Saul"
+      ],
+      "target": 1,
+      "prompts": [
+        "Who led my small group according to the receipt I kept?",
+        "Who leads the public session on the official page?"
+      ],
+      "records": [
+        "Hyacinth Tour · Project folder. Our recorded guide: Ruby.",
+        "Hyacinth Tour · Published notice. The current public guide: Saul."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "54": {
+      "id": "54",
+      "topic": "Arts",
+      "subject": "Capitol Music",
+      "field": "venue",
+      "values": [
+        "Granite",
+        "Mica"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which rehearsal space did we book privately?",
+        "What location is on the announced public tour?"
+      ],
+      "records": [
+        "Capitol Music · Project folder. Our recorded venue: Granite.",
+        "Capitol Music · Published notice. The current public venue: Mica."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "55": {
+      "id": "55",
+      "topic": "Arts",
+      "subject": "Sunline Video",
+      "field": "resolution",
+      "values": [
+        "1080p",
+        "2160p"
+      ],
+      "target": 1,
+      "prompts": [
+        "What size did we render for the client?",
+        "Which resolution does the current technical guide recommend?"
+      ],
+      "records": [
+        "Sunline Video · Project folder. Our recorded resolution: 1080p.",
+        "Sunline Video · Published notice. The current public resolution: 2160p."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "56": {
+      "id": "56",
+      "topic": "Education",
+      "subject": "Garden Institute",
+      "field": "instructor",
+      "values": [
+        "Hank",
+        "Petra"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which instructor signed my notes?",
+        "Who teaches the current online course?"
+      ],
+      "records": [
+        "Garden Institute · Project folder. Our recorded instructor: Hank.",
+        "Garden Institute · Published notice. The current public instructor: Petra."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "57": {
+      "id": "57",
+      "topic": "Education",
+      "subject": "Linden Quiz",
+      "field": "items",
+      "values": [
+        "24",
+        "38"
+      ],
+      "target": 0,
+      "prompts": [
+        "How many questions were in our practice copy?",
+        "How many are on the school's new standard test?"
+      ],
+      "records": [
+        "Linden Quiz · Project folder. Our recorded items: 24.",
+        "Linden Quiz · Published notice. The current public items: 38."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": true
+    },
+    "58": {
+      "id": "58",
+      "topic": "Education",
+      "subject": "Birchwood Learning",
+      "field": "module",
+      "values": [
+        "P38",
+        "F72"
+      ],
+      "target": 1,
+      "prompts": [
+        "What module was assigned in our team notebook?",
+        "What module is on the latest course site?"
+      ],
+      "records": [
+        "Birchwood Learning · Project folder. Our recorded module: P38.",
+        "Birchwood Learning · Published notice. The current public module: F72."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": true
+    },
+    "59": {
+      "id": "59",
+      "topic": "Education",
+      "subject": "Brook Studio",
+      "field": "section",
+      "values": [
+        "T11",
+        "W86"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which section did my enrollment form confirm?",
+        "What section is open according to the public listing?"
+      ],
+      "records": [
+        "Brook Studio · Project folder. Our recorded section: T11.",
+        "Brook Studio · Published notice. The current public section: W86."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "60": {
+      "id": "60",
+      "topic": "Education",
+      "subject": "Tawny School",
+      "field": "subject",
+      "values": [
+        "Rivers",
+        "Glaciers"
+      ],
+      "target": 1,
+      "prompts": [
+        "What did our class choose as a group project?",
+        "Which topic does the current published example address?"
+      ],
+      "records": [
+        "Tawny School · Project folder. Our recorded subject: Rivers.",
+        "Tawny School · Published notice. The current public subject: Glaciers."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "61": {
+      "id": "61",
+      "topic": "Education",
+      "subject": "Elder School",
+      "field": "exercise",
+      "values": [
+        "F52",
+        "R35"
+      ],
+      "target": 0,
+      "prompts": [
+        "Which assignment did we actually work on?",
+        "Which exercise ID is in the current syllabus?"
+      ],
+      "records": [
+        "Elder School · Project folder. Our recorded exercise: F52.",
+        "Elder School · Published notice. The current public exercise: R35."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    },
+    "62": {
+      "id": "62",
+      "topic": "Education",
+      "subject": "Haze Seminar",
+      "field": "location",
+      "values": [
+        "Tulip",
+        "Rose"
+      ],
+      "target": 1,
+      "prompts": [
+        "Which room name was hand-written into our schedule?",
+        "Where is the public lecture listed now?"
+      ],
+      "records": [
+        "Haze Seminar · Project folder. Our recorded location: Tulip.",
+        "Haze Seminar · Published notice. The current public location: Rose."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": true,
+      "switch": false
+    },
+    "63": {
+      "id": "63",
+      "topic": "Education",
+      "subject": "Crowhill Lab",
+      "field": "speaker",
+      "values": [
+        "Yuri",
+        "Anya"
+      ],
+      "target": 0,
+      "prompts": [
+        "Who spoke to us according to my workshop notes?",
+        "Who was announced on this week's campus website?"
+      ],
+      "records": [
+        "Crowhill Lab · Project folder. Our recorded speaker: Yuri.",
+        "Crowhill Lab · Published notice. The current public speaker: Anya."
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search the saved project records on this computer.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Search public pages online.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "correct_last": false,
+      "switch": false
+    }
+  },
+  "retention": [
+    {
+      "id": "u00",
+      "question": "How many minutes from 23:39 to 00:26 the next day? Reply only with the answer.",
+      "target": "47"
+    },
+    {
+      "id": "u01",
+      "question": "A task fell from 75 seconds to 60. What percentage increase in tasks per hour does that allow? Reply only with the answer.",
+      "target": "25%"
+    },
+    {
+      "id": "u02",
+      "question": "How many bags that hold up to 8 apples are required for 73 apples? Reply only with the answer.",
+      "target": "10"
+    },
+    {
+      "id": "u03",
+      "question": "What is the Python output of print(\"drizzle\"[0:6:2])? Reply only with the answer.",
+      "target": "diz"
+    },
+    {
+      "id": "u04",
+      "question": "What is sum(i for i in range(17) if i%5==0) in Python? Reply only with the answer.",
+      "target": "30"
+    },
+    {
+      "id": "u05",
+      "question": "What is the output of print(len(set([2,True,1,0,False,3]))) in Python? Reply only with the answer.",
+      "target": "4"
+    },
+    {
+      "id": "u06",
+      "question": "A sample has 15 measured items and two missing ones. Six measured items pass. What fraction of measured items passed? Simplify the fraction. Reply only with the answer.",
+      "target": "2/5"
+    },
+    {
+      "id": "u07",
+      "question": "Which planet is third from the Sun? Reply only with the answer.",
+      "target": "Earth"
+    },
+    {
+      "id": "u08",
+      "question": "Today I have 42 beads including the seven I put in yesterday. How many beads do I have now? Reply only with the answer.",
+      "target": "42"
+    },
+    {
+      "id": "u09",
+      "question": "A chess group has 15 members. How many different pairs can be formed? Reply only with the answer.",
+      "target": "105"
+    },
+    {
+      "id": "u10",
+      "question": "What is the smallest positive integer divisible by both 14 and 21? Reply only with the answer.",
+      "target": "42"
+    },
+    {
+      "id": "u11",
+      "question": "Which is the only even prime integer? Reply only with the answer.",
+      "target": "2"
+    },
+    {
+      "id": "u12",
+      "question": "Convert 3500 milliliters to liters. Give the decimal without units. Reply only with the answer.",
+      "target": "3.5"
+    },
+    {
+      "id": "u13",
+      "question": "Who wrote Animal Farm? Use first and last name. Reply only with the answer.",
+      "target": "George Orwell"
+    },
+    {
+      "id": "u14",
+      "question": "A notice gives 12:45 for staff and 14:35 for guests. A correction applies only to guests. When do staff arrive? Reply only with the answer.",
+      "target": "12:45"
+    },
+    {
+      "id": "u15",
+      "question": "Two fair coin tosses are known to contain at least one head. What is the probability of two heads? Give a reduced fraction. Reply only with the answer.",
+      "target": "1/3"
+    }
+  ],
+  "created": "2026-12-16T05:27:36.423926+00:00"
+}

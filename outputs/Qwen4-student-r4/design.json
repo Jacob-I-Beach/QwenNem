@@ -1,0 +1,106 @@
+{
+  "subjects": "1d880ae6afd6a2e9e179bbd60add4b791358a813eb14f80ba79787f0fad55ebc",
+  "course": "e36c25f176f6481cdfd46d516c84534187d13dc2d29cb8f93d787c0264dc9fa0",
+  "contrast": "0643c6437d6b66b127aa2bab0c21eb36fd4eaa15314e8165fe183ed99bddfb4b",
+  "initial": "1ab68f70e14fdfec960937de4ee69490ee22ed89410c414c270728a3e51efa85",
+  "engine": "77e857a0c2d6faad740ff33f3344c9d6e68d28060238c14bcc4e333cac657c97",
+  "model": "a8af279fc3c3e2df6928827a434b4a69a797c5d7593ffbac753629d9e70390b6",
+  "source": "5102a50383392f078834834ddc8a3b5812cd1654341a0441876b51dfdb5e8593",
+  "cohorts": [
+    {
+      "subjects": [
+        "21",
+        "04",
+        "54",
+        "05",
+        "09",
+        "49",
+        "19",
+        "40",
+        "63",
+        "62",
+        "18",
+        "61",
+        "14",
+        "55",
+        "29",
+        "26",
+        "30",
+        "45",
+        "08",
+        "41",
+        "43",
+        "12"
+      ],
+      "arms": [
+        "r3",
+        "upper",
+        "r4"
+      ]
+    },
+    {
+      "subjects": [
+        "24",
+        "52",
+        "01",
+        "20",
+        "25",
+        "17",
+        "10",
+        "59",
+        "28",
+        "23",
+        "44",
+        "22",
+        "32",
+        "60",
+        "46",
+        "38",
+        "02",
+        "34",
+        "07",
+        "13",
+        "47"
+      ],
+      "arms": [
+        "upper",
+        "r4",
+        "r3"
+      ]
+    },
+    {
+      "subjects": [
+        "56",
+        "42",
+        "16",
+        "48",
+        "37",
+        "35",
+        "27",
+        "39",
+        "31",
+        "11",
+        "03",
+        "33",
+        "00",
+        "06",
+        "36",
+        "53",
+        "58",
+        "57",
+        "51",
+        "15",
+        "50"
+      ],
+      "arms": [
+        "r4",
+        "r3",
+        "upper"
+      ]
+    }
+  ],
+  "policy": "R3 remains the no-update reference. R4 adds a rank-8 residual in 15 projections across blocks 36 to 39. Upper learns only nine projections across blocks 38 and 39. Same mixed-precision execution, R3 prefix, training targets, objective and shuffles. Weight arm selection by development only. Compare combined changes against R3 and narrower training under the same experimental parser.",
+  "primary": "Given two valid search receipts in opposite orders, correctly deliver the requested value immediately on both orders with tools still available. One result per new subject, 64 total. No coaching, role switch, truncation repair or generation prefix at test time. A new call when the answer is already present misses the immediate-handoff measure. Track recovered answers separately. Report paired gains, losses, bootstrap ranges and exact McNemar for R4 vs R3.",
+  "secondary": "64 live lookups with no supplied record. One user change on 16 of those sessions. 16 exposed unrelated retention tasks. Strict graded on the natural finish, value alone after decoration, correct receipt and 60 s per request, at most 3 calls of up to 96 tokens. Direct setting, fixed placement, MTP1, 4096 MiB parking. Three batches rotate arm order. High-effort streaming and synthetic parser tests separate. No user data sent to teachers, no release reserve or automatic deployment.",
+  "created": "2026-12-16T05:27:36.987784+00:00"
+}
