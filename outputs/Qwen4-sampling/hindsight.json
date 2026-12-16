@@ -1,0 +1,76 @@
+{
+ "flags": {
+  "04J": [
+   {
+    "check": "weekday",
+    "claimed": "Friday",
+    "expected": "Saturday"
+   }
+  ],
+  "04G": [
+   {
+    "check": "weekday",
+    "claimed": "Friday",
+    "expected": "Saturday"
+   }
+  ],
+  "08K": [
+   {
+    "check": "source line exists",
+    "file": "shipping.py",
+    "claimed": "4",
+    "total_lines": 3
+   }
+  ],
+  "08L": [
+   {
+    "check": "source line exists",
+    "file": "shipping.py",
+    "claimed": "4",
+    "total_lines": 3
+   },
+   {
+    "check": "source line exists",
+    "file": "shipping.py",
+    "claimed": "4",
+    "total_lines": 3
+   }
+  ],
+  "08G": [
+   {
+    "check": "source line exists",
+    "file": "shipping.py",
+    "claimed": "4",
+    "total_lines": 3
+   }
+  ]
+ },
+ "by_arm": {
+  "G": {
+   "flagged": [
+    "04G",
+    "08G"
+   ],
+   "otherwise_correct": 0
+  },
+  "J": {
+   "flagged": [
+    "04J"
+   ],
+   "otherwise_correct": 0
+  },
+  "K": {
+   "flagged": [
+    "08K"
+   ],
+   "otherwise_correct": 0
+  },
+  "L": {
+   "flagged": [
+    "08L"
+   ],
+   "otherwise_correct": 0
+  }
+ },
+ "scope": "Designed after inspecting the failures. These inexpensive checks only flag conflicts. They do not know the right full answer, address a timeout, prove transfer or automatically fix anything."
+}

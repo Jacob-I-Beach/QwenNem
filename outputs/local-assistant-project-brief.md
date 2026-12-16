@@ -2,15 +2,17 @@
 
 Updated December 16, 2026. [Master roadmap and all 124 items](local-AI-master-roadmap.md)
 
-**Integrated, December 16.** [Comparison](Qwen4-integrated/report.md) · [Viewer](Qwen4-integrated/explorer.html). Original/R4/integrated 24/24/19 of 32, 1082/988/1053 s. Six integrated deadlines. Keep SC117. Hold R5. Test the smallest useful fixes for repeated reads, interruption handling and saved-code checks. No paid calls.
+**Sampling, December 16.** [Results](Qwen4-sampling/report.md) · [Audit](Qwen4-sampling/review-audit.md). Greedy 10/12, thinking sampler 29/36 across three seeds. Per set 468 vs 605 seconds. Main 90 s, deadline retests at 150. Keep daily SC117 unchanged. Optional foreground preview. R5 on hold.
+
+**Integrated.** [Comparison](Qwen4-integrated/report.md). Original/R4/integrated 24/24/19 of 32 in 1082/988/1053 s. Six integrated deadlines. Test the pending-write interlock and saved-function checker separately.
 
 **R4.** [Report](Qwen4-student-r4/report.md) · [Teachers](Qwen4-student-r4/teachers.md). R3/two/four blocks 48/54/55 of 64 in both orders, retrieval 56/55/57. R4 correct tool first vs second in menu 61 vs 52. Two read-only retries recovered incomplete handoffs.
 
 **R3.** [Report](Qwen4-student-r3/report.md). Original/complete/answer-only 47/53/25 of 64. Both orders 54/52/52. Four teachers supplied 51 queries.
 
-**R2.** [Trial](Qwen4-student-r2/report.md). Residual approximation, 24 projections. Strict 27→26/36, recovered 27 each. Desktop 4/5 both. First tool 40→47/64.
+**R2.** [Trial](Qwen4-student-r2/report.md). Residual approximation. Strict 27→26/36, recovered 27 each. First tool 40→47/64.
 
-**Selective review.** [Study](Qwen4-selective-assessment/report.md). N/E/C/S 13/16/16/16 of 16 in 369/276/209/217 s. Calls 0/21/0/5. Two loops dominated. Adaptive 7/6/8/7 of 8.
+**Selective review.** [Study](Qwen4-selective-assessment/report.md). N/E/C/S 13/16/16/16 of 16. Two loops dominated. Adaptive 7/6/8/7 of 8.
 
 **Live review.** [Study](Qwen4-live-assessment/report.md). Normal/history/short 8/11/11 of 12 in 269/281/233 s. One timeout dominated.
 

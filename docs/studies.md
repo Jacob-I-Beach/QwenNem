@@ -1,6 +1,6 @@
 # Research library
 
-Browse the 52 study areas by topic. For a first pass, read the [unified baseline](../outputs/Qwen4-program/report.md), [reasoning trial](../outputs/Qwen4-phase-two/report.md), [adaptive replication](../outputs/Qwen4-evidence-policy/report.md), [live assessment](../outputs/Qwen4-live-assessment/report.md), [selective assessment](../outputs/Qwen4-selective-assessment/report.md), [Student R2](../outputs/Qwen4-student-r2/report.md), [Student R3](../outputs/Qwen4-student-r3/report.md), [Student R4](../outputs/Qwen4-student-r4/report.md) and [the integrated comparison](../outputs/Qwen4-integrated/report.md) in that order. Select **files** to inspect the directory. Download or clone the repository to use [the offline explorer](../OPEN.html).
+Browse the 53 study areas by topic. For a first pass, read the [unified baseline](../outputs/Qwen4-program/report.md), [reasoning trial](../outputs/Qwen4-phase-two/report.md), [adaptive replication](../outputs/Qwen4-evidence-policy/report.md), [live assessment](../outputs/Qwen4-live-assessment/report.md), [selective assessment](../outputs/Qwen4-selective-assessment/report.md), [Student R2](../outputs/Qwen4-student-r2/report.md), [Student R3](../outputs/Qwen4-student-r3/report.md), [Student R4](../outputs/Qwen4-student-r4/report.md), [the integrated comparison](../outputs/Qwen4-integrated/report.md) and [sampling](../outputs/Qwen4-sampling/report.md) in that order. Select **files** to inspect the directory. Download or clone the repository to use [the offline explorer](../OPEN.html).
 
 ## Guides and data
 
@@ -16,6 +16,7 @@ Browse the 52 study areas by topic. For a first pass, read the [unified baseline
 
 | Study | Supporting records |
 |---|---|
+| [Qwen4 sampling](../outputs/Qwen4-sampling/report.md) | [files](../outputs/Qwen4-sampling) · [Viewer](../outputs/Qwen4-sampling/explorer.html) · [Precision audit](../outputs/Qwen4-sampling/review-audit.md) |
 | [Integrated assistant comparison](../outputs/Qwen4-integrated/report.md) | [files](../outputs/Qwen4-integrated) · [Explorer](../outputs/Qwen4-integrated/explorer.html) · [Methods](../outputs/Qwen4-integrated/methods.md) |
 | [Student R4 evidence and actions](../outputs/Qwen4-student-r4/report.md) | [files](../outputs/Qwen4-student-r4) · [Explorer](../outputs/Qwen4-student-r4/explorer.html) · [Mechanisms](../outputs/Qwen4-student-r4/authority.md) · [Teachers](../outputs/Qwen4-student-r4/teachers.md) |
 | [Student R3 full decisions](../outputs/Qwen4-student-r3/report.md) | [files](../outputs/Qwen4-student-r3) · [Explorer](../outputs/Qwen4-student-r3/explorer.html) · [Methods](../outputs/Qwen4-student-r3/methods.md) · [Teachers](../outputs/Qwen4-student-r3/teachers.md) |

@@ -1,0 +1,57 @@
+<header><div class="wide"><div class="k">Qwen’Nem &nbsp; / &nbsp; RTX 4060 8 GB &nbsp; / &nbsp; Sampling study</div><h1>Does changing the sampler help?</h1><p>One local checkpoint. The ordinary Desktop setup against Qwen’s recommended settings. Each sampled column is a different random seed on the same tasks.</p></div></header>
+<main>
+<div id="leaders" class="group"></div><div id="finding"></div>
+<div class="controls" id="tabs"><button value="main">Desktop</button><button value="direct">Direct answers</button><button value="preview">Preview launch</button></div>
+<div class="bar"><h2 id="title"></h2><label>Show<select id="filter"><option value="all">All cases</option><option value="changed">Mixed outcomes</option><option value="allmiss">Missed by all</option><option value="slow">Over 90 seconds</option></select></label></div>
+<p class="hint" id="explain"></p><div id="sheet"></div>
+<section id="detail" tabindex="-1"><div class="bar"><h2 id="topic"></h2><button id="back">Back ↑</button></div>
+<div id="question" class="plain"></div><div id="goal" class="test"></div><details id="files"><summary>Starting project and sources</summary><pre id="docs"></pre></details>
+<div class="group" id="work"></div></section>
+<footer><strong>How to read this.</strong> G uses temperature zero. Sampled thinking uses temperature 1, top K 20 and top P 0.95. Direct sampling uses temperature 0.7, top K 20, top P 0.8 and presence penalty 1.5. Times exclude worker launch. The first two numbered Desktop projects are historical exercises. The remaining ten are new. All source pages here are fictional. No human votes or private chats. Uses RustingStrata by Vasyl Trefilov.</footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const $=k=>document.getElementById(k),d=JSON.parse($('data').textContent),r=d.results,colors=['#355c78','#00685a','#926229','#62538e'];
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),json=o=>esc(JSON.stringify(o,null,2)),tm=t=>t.toFixed(1)+' s';
+const fact=(x,y)=>'<div class="facts"><span>'+x+'</span><strong>'+y+'</strong></div>';
+const chip=b=>'<span class="'+(b?'pass':'fail')+'">'+(b?'Pass':'Miss')+'</span>';
+const letters='GJKL'.split(''),name=t=>t==='G'?'Greedy':t==='H'?'High':t==='X'?'Extra High':'Seed '+d.protocol.seeds[letters.indexOf(t)-1];
+const lead=(t,i)=>{let s=r.arms[t];return '<article class="panel" style="--tone:'+colors[i]+'"><div class="title">'+name(t)+'</div><div class="huge">'+s.delivered+' <small>/12</small></div><div class="meter"><div style="width:'+s.delivered/12*100+'%"></div></div>'+fact('Core result',s.core)+fact('Total time',tm(s.wall))+fact('Median job',tm(s.median))+fact('Tool calls',s.tools)+fact('Deadlines',s.deadline)+'</article>'};
+$('leaders').innerHTML=letters.map(lead).join('');
+$('finding').textContent=d.finding;
+let mode='main',selection='',arms=letters,rows=[];
+const more=(label,value)=>'<details><summary>'+label+'</summary><pre>'+json(value)+'</pre></details>';
+function enter(page){
+ mode=page;selection='';arms=mode==='preview'?['H','X']:letters;
+ $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.value===mode));
+ $('filter').value='all';
+ $('title').textContent={main:'Work in Qwen Code',direct:'Without tools or thinking',preview:'High and Extra High'}[mode];
+ $('explain').textContent={main:'One greedy and three sampled attempts. A pass requires a usable handoff, evidence and the right file effects within 150 seconds per user turn. Click a row to compare responses.',direct:'Exact, undecorated replies on 16 short questions. Core credit for equivalent answers is shown below each response. This is a different test from Desktop.',preview:'Separate four-project compatibility test of the opt-in runtime. Both columns use the same official thinking sampler and seed. Each has only one attempt per project.'}[mode];
+ $('sheet').style.setProperty('--n',arms.length);$('work').style.setProperty('--n',arms.length);
+ if(mode==='direct'){
+ rows=d.direct.tasks.map(q=>({id:q.id,title:q.topic,prompt:q.prompt,goal:'Expected · '+q.target,items:arms.map(t=>{let a=r.direct.by_item[q.id][t];return {pass:a.exact,time:a.seconds,why:a.meaning?'Core answer correct':'Core answer missed',turns:[{answer:a.answer,stop:a.stop}]}})}))
+ }else{
+ const bank=mode==='main'?d.jobs:d.extra.tasks;
+ rows=Object.keys(bank).sort().map(k=>({id:k,title:mode==='main'?d.labels[k].name:d.trialTitles[k],project:bank[k],prompt:bank[k].prompts.join('\n\nFollow-up — '),goal:mode==='main'?d.labels[k].full:d.extra.wanted[k],
+ items:arms.map(t=>{let o=mode==='main'?d.obs[k+t]:d.trial[k+t],v=mode==='main'?r.detail[k+t]:d.grade[k+t];return {pass:v.delivered,time:mode==='main'?v.wall:o.wall,why:v.why,turns:o.attempt.turns,extra:o.attempt.files,checks:o.attempt.checks,perf:mode==='main'?{input:v.fresh,generated:v.tokens,requests:v.requests,tool_calls:v.tools,read_seconds:v.prefill,decode_seconds:v.decode,core:v.core}:null}})}))
+ }
+ render();
+}
+function render(){
+ let shown=rows.filter(q=>({all:true,changed:new Set(q.items.map(x=>x.pass)).size>1,allmiss:q.items.every(x=>!x.pass),slow:q.items.some(x=>x.time>90)})[$('filter').value]);
+ if(!shown.some(q=>q.id===selection))selection=shown[0]?.id;
+ $('sheet').innerHTML='<div class="r head"><b>Project</b>'+arms.map(t=>'<span>'+name(t)+'</span>').join('')+'</div>'+shown.map(q=>'<button class="r" data-key="'+q.id+'"><strong>'+q.id+' · '+esc(q.title)+'</strong>'+q.items.map(v=>'<span>'+chip(v.pass)+' <span class="num">'+tm(v.time)+'</span></span>').join('')+'</button>').join('')+(shown.length?'':'<p class="test">No matching outcomes.</p>');
+ $('sheet').querySelectorAll('button').forEach(b=>b.onclick=()=>{selection=b.dataset.key;show();$('detail').focus({preventScroll:true});$('detail').scrollIntoView()});show();
+}
+function show(){
+ const q=rows.find(x=>x.id===selection);$('detail').hidden=!q;if(!q)return;
+ $('sheet').querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.key===selection));
+ $('topic').textContent=q.title;$('question').textContent=q.prompt;$('goal').textContent=q.goal;
+ $('files').hidden=!q.project;$('docs').textContent=q.project?JSON.stringify(q.project,null,2):'';
+ $('work').innerHTML=q.items.map((x,i)=>'<article class="panel" style="--tone:'+colors[i]+'"><div class="title">'+name(arms[i])+'</div>'+chip(x.pass)+' <span class="muted">'+tm(x.time)+'</span><p class="test">'+esc(x.why)+'</p>'+
+ x.turns.map((e,j)=>'<h3>Turn '+(j+1)+' · '+esc(e.stop)+'</h3><div class="reply">'+esc(e.answer||'No final text')+'</div><hr>'+(e.questions?.length?more('Question card',e.questions):'')+(e.actions?.length?more('Actions and receipts',e.actions):'')).join('')+
+ (x.extra?more('Final files',x.extra):'')+(x.checks?more('Hidden tests',x.checks):'')+(x.perf?more('Model and tool use',x.perf):'')+'</article>').join('')
+}
+$('filter').onchange=render;$('back').onclick=()=>{$('sheet').querySelector('.selected')?.focus();$('sheet').scrollIntoView()};$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>enter(b.value));enter('main');
+</script></body></html>
