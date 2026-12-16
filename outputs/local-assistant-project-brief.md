@@ -2,7 +2,7 @@
 
 Updated December 16, 2026. [Master roadmap and all 124 items](local-AI-master-roadmap.md)
 
-**Web, December 16.** [CPU study](Qwen4-web-research/report.md). Staged only. Six public texts indexed. Targets 1→9/12 using specialist directories. General search weak. No Qwen trials. Next compare supported answers, independent sources, coverage and effort in isolated sessions.
+**Web, December 16.** [CPU study](Qwen4-web-research/report.md). Staged. Six texts indexed. Specialist targets 1→9/12. General search weak. No Qwen trials. Next cross sampler × reader. Test general clauses, exceptions and outcome rates separately.
 
 **Sampling.** [Results](Qwen4-sampling/report.md) · [Audit](Qwen4-sampling/review-audit.md). Greedy 10/12, thinking sampler 29/36 across three seeds. Per set 468 vs 605 seconds. Main 90 s, deadline retests at 150. Keep daily SC117 unchanged. Optional foreground preview. R5 on hold.
 

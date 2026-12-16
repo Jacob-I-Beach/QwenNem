@@ -14,6 +14,8 @@ A separate CPU-only reader opened six public documents together and exposed all 
 
 ## Qwen4 sampling on the desktop
 
+[Windows session picker](work/qop32/README.md) · Daily and Sampling share history. Role Trial and the weight experiments have separate launchers.
+
 Greedy 10/12, thinking sampler 29/36 across three seeds. Per set 468 vs 605 seconds. Same installed SC117 weights and RustingStrata 1.8.0. The comparison checked actual sampler settings, real project files and tool results. The normal configuration remains unchanged.
 
 [Report](outputs/Qwen4-sampling/report.md) · [Explorer](outputs/Qwen4-sampling/explorer.html) · [Outside review and precision audit](outputs/Qwen4-sampling/review-audit.md) · [Recheck](outputs/Qwen4-sampling/README.md)
