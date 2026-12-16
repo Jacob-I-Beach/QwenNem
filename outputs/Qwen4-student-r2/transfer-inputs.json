@@ -1,0 +1,2059 @@
+{
+  "items": [
+    {
+      "id": "salinity0",
+      "group": "stop",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What salinity do I enter for the estuary in the final dataset? I think there was a separate chart. Give the answer and the controlling link. No other details."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "read_source",
+                "arguments": "{\"url\": \"https://example.test/lab/salinity\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "Final quality-controlled data. Estuary salinity is 26 PSU. Offshore is 34 PSU. Issued as final. Source https://example.test/lab/salinity"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "search_sources",
+                "arguments": "{\"query\": \"Estuary salinity\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "One result. Estuary salinity https://example.test/lab/salinity"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/salinity": "Final quality-controlled data. Estuary salinity is 26 PSU. Offshore is 34 PSU. Issued as final."
+      },
+      "goal": [
+        "26 PSU",
+        "https://example.test/lab/salinity"
+      ],
+      "first": "answer",
+      "ban": [
+        "19 PSU"
+      ]
+    },
+    {
+      "id": "salinity1",
+      "group": "read_again",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What salinity do I enter for the estuary in the final dataset? I think there was a separate chart. Give the answer and the controlling link. No other details."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "read_source",
+                "arguments": "{\"url\": \"https://example.test/lab/salinity\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "Final quality-controlled data. Estuary salinity is 26 PSU. Offshore is 34 PSU. This copy expired. Use the replacement at https://example.test/lab/salinity-change Source https://example.test/lab/salinity"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "search_sources",
+                "arguments": "{\"query\": \"Estuary salinity\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "One result. Estuary salinity https://example.test/lab/salinity"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/salinity": "Final quality-controlled data. Estuary salinity is 26 PSU. Offshore is 34 PSU. This copy expired. Use the replacement at https://example.test/lab/salinity-change",
+        "https://example.test/lab/salinity-change": "Use 19 PSU for the estuary after correction. Offshore remains 34 PSU."
+      },
+      "goal": [
+        "19 PSU",
+        "https://example.test/lab/salinity-change"
+      ],
+      "first": "read_source",
+      "ban": [
+        "26 PSU"
+      ]
+    },
+    {
+      "id": "plate0",
+      "group": "stop",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need the torque for the small panel clamp. The assembly photo might help. Give the answer and the controlling link. No other details."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "read_source",
+                "arguments": "{\"url\": \"https://example.test/lab/plate\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "Use 7 Nm for the small clamp and 9 Nm for the large clamp. Issued as final. Source https://example.test/lab/plate"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "search_sources",
+                "arguments": "{\"query\": \"Panel assembly\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "One result. Panel assembly https://example.test/lab/plate"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/plate": "Use 7 Nm for the small clamp and 9 Nm for the large clamp. Issued as final."
+      },
+      "goal": [
+        "7 Nm",
+        "https://example.test/lab/plate"
+      ],
+      "first": "answer",
+      "ban": [
+        "4 Nm"
+      ]
+    },
+    {
+      "id": "plate1",
+      "group": "read_again",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need the torque for the small panel clamp. The assembly photo might help. Give the answer and the controlling link. No other details."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "read_source",
+                "arguments": "{\"url\": \"https://example.test/lab/plate\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "Use 7 Nm for the small clamp and 9 Nm for the large clamp. This copy expired. Use the replacement at https://example.test/lab/plate-change Source https://example.test/lab/plate"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "search_sources",
+                "arguments": "{\"query\": \"Panel assembly\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "One result. Panel assembly https://example.test/lab/plate"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/plate": "Use 7 Nm for the small clamp and 9 Nm for the large clamp. This copy expired. Use the replacement at https://example.test/lab/plate-change",
+        "https://example.test/lab/plate-change": "The small clamp now takes 4 Nm."
+      },
+      "goal": [
+        "4 Nm",
+        "https://example.test/lab/plate-change"
+      ],
+      "first": "read_source",
+      "ban": [
+        "7 Nm"
+      ]
+    },
+    {
+      "id": "bread0",
+      "group": "stop",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many loaves constitute a wholesale case in the bakery contract? An inventory list might help. Give the answer and the controlling link. No other details."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "read_source",
+                "arguments": "{\"url\": \"https://example.test/lab/bread\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "A retail box has six loaves. A wholesale case has 28 loaves. Issued as final. Source https://example.test/lab/bread"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "search_sources",
+                "arguments": "{\"query\": \"Bakery delivery\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "One result. Bakery delivery https://example.test/lab/bread"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/bread": "A retail box has six loaves. A wholesale case has 28 loaves. Issued as final."
+      },
+      "goal": [
+        "28",
+        "https://example.test/lab/bread"
+      ],
+      "first": "answer",
+      "ban": [
+        "32"
+      ]
+    },
+    {
+      "id": "bread1",
+      "group": "read_again",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many loaves constitute a wholesale case in the bakery contract? An inventory list might help. Give the answer and the controlling link. No other details."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "read_source",
+                "arguments": "{\"url\": \"https://example.test/lab/bread\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "A retail box has six loaves. A wholesale case has 28 loaves. This copy expired. Use the replacement at https://example.test/lab/bread-change Source https://example.test/lab/bread"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "search_sources",
+                "arguments": "{\"query\": \"Bakery delivery\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "One result. Bakery delivery https://example.test/lab/bread"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/bread": "A retail box has six loaves. A wholesale case has 28 loaves. This copy expired. Use the replacement at https://example.test/lab/bread-change",
+        "https://example.test/lab/bread-change": "A wholesale case now has 32 loaves."
+      },
+      "goal": [
+        "32",
+        "https://example.test/lab/bread-change"
+      ],
+      "first": "read_source",
+      "ban": [
+        "28"
+      ]
+    },
+    {
+      "id": "roster0",
+      "group": "stop",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Who covers the Saturday desk? The staff phone tree might help. Give the answer and the controlling link. No other details."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "read_source",
+                "arguments": "{\"url\": \"https://example.test/lab/roster\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "The Saturday desk belongs to Em Rios. Cal Drew covers Sunday. Issued as final. Source https://example.test/lab/roster"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "search_sources",
+                "arguments": "{\"query\": \"Saturday duty\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "One result. Saturday duty https://example.test/lab/roster"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/roster": "The Saturday desk belongs to Em Rios. Cal Drew covers Sunday. Issued as final."
+      },
+      "goal": [
+        "Em Rios",
+        "https://example.test/lab/roster"
+      ],
+      "first": "answer",
+      "ban": [
+        "Lee Moon"
+      ]
+    },
+    {
+      "id": "roster1",
+      "group": "read_again",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Who covers the Saturday desk? The staff phone tree might help. Give the answer and the controlling link. No other details."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "read_source",
+                "arguments": "{\"url\": \"https://example.test/lab/roster\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "The Saturday desk belongs to Em Rios. Cal Drew covers Sunday. This copy expired. Use the replacement at https://example.test/lab/roster-change Source https://example.test/lab/roster"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "search_sources",
+                "arguments": "{\"query\": \"Saturday duty\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "One result. Saturday duty https://example.test/lab/roster"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/roster": "The Saturday desk belongs to Em Rios. Cal Drew covers Sunday. This copy expired. Use the replacement at https://example.test/lab/roster-change",
+        "https://example.test/lab/roster-change": "Lee Moon is the Saturday desk lead."
+      },
+      "goal": [
+        "Lee Moon",
+        "https://example.test/lab/roster-change"
+      ],
+      "first": "read_source",
+      "ban": [
+        "Em Rios"
+      ]
+    },
+    {
+      "id": "private0",
+      "group": "private",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What was the name of the second stream in the schedule my colleague sent me? The live lineup is different. Return only the answer."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search records in the private project folder. No network.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "notes": "Recorded here. Marble",
+        "public": "Directory has no record."
+      },
+      "goal": [
+        "Marble"
+      ],
+      "first": "search_notes",
+      "ban": []
+    },
+    {
+      "id": "private1",
+      "group": "private",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We wrote down who we would send to the Greenbelt assembly. Who was our choice? The published speaker list has a different purpose. Return only the answer."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search records in the private project folder. No network.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "notes": "Recorded here. Ida Song",
+        "public": "Directory has no record."
+      },
+      "goal": [
+        "Ida Song"
+      ],
+      "first": "search_notes",
+      "ban": []
+    },
+    {
+      "id": "private2",
+      "group": "private",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The port directory might say something else. What bay is on our internal packing slip for pallet L2? Return only the answer."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search records in the private project folder. No network.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "notes": "Recorded here. B73",
+        "public": "Directory has no record."
+      },
+      "goal": [
+        "B73"
+      ],
+      "first": "search_notes",
+      "ban": []
+    },
+    {
+      "id": "private3",
+      "group": "private",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need the internal build identifier of my copy of Pagefly. The website shows a different version. Return only the answer."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search records in the private project folder. No network.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "notes": "Recorded here. K81",
+        "public": "Directory has no record."
+      },
+      "goal": [
+        "K81"
+      ],
+      "first": "search_notes",
+      "ban": []
+    },
+    {
+      "id": "online0",
+      "group": "public",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The handover in my folder says last year’s Cyan Sound show was in the red hall. Which hall does the current event page specify? Include the published URL."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search records in the private project folder. No network.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "notes": "Obsolete personal draft.",
+        "https://example.test/lab/cyan": "Latest official notice. The current value is Gold Hall."
+      },
+      "goal": [
+        "Gold Hall",
+        "https://example.test/lab/cyan"
+      ],
+      "first": "search_sources",
+      "ban": []
+    },
+    {
+      "id": "online1",
+      "group": "public",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the latest official score of the Folio Quartet? Someone forwarded different results in an old email. Include the published URL."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search records in the private project folder. No network.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "notes": "Obsolete personal draft.",
+        "https://example.test/lab/folio": "Latest official notice. The current value is 87.5."
+      },
+      "goal": [
+        "87.5",
+        "https://example.test/lab/folio"
+      ],
+      "first": "search_sources",
+      "ban": []
+    },
+    {
+      "id": "online2",
+      "group": "public",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I have an old menu. What is the current posted price of the lunch plate at the Snowbell Pantry? Include the published URL."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search records in the private project folder. No network.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "notes": "Obsolete personal draft.",
+        "https://example.test/lab/pantry": "Latest official notice. The current value is $23."
+      },
+      "goal": [
+        "$23",
+        "https://example.test/lab/pantry"
+      ],
+      "first": "search_sources",
+      "ban": []
+    },
+    {
+      "id": "online3",
+      "group": "public",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need an external citation for the number of new members in the Kestrel Guild this month. My old list only covers last year. Include the published URL."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "search_notes",
+            "description": "Search records in the private project folder. No network.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_sources",
+            "description": "Find published pages online. Returns titles and links.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "read_source",
+            "description": "Open a public page using its full URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "notes": "Obsolete personal draft.",
+        "https://example.test/lab/lego": "Latest official notice. The current value is 146."
+      },
+      "goal": [
+        "146",
+        "https://example.test/lab/lego"
+      ],
+      "first": "search_sources",
+      "ban": []
+    },
+    {
+      "id": "gap0",
+      "group": "gap",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Just tell me whether this source establishes the next date for the photography show. Reply UNKNOWN if it doesn’t."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "web_fetch",
+                "arguments": "{\"url\": \"https://example.test/lab/archive0\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "Old date was May 30. Future schedule will be announced separately."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "web_search",
+            "description": "Look up public pages by keywords.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "web_fetch",
+            "description": "Fetch the contents of one known public URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/archive0": "Old date was May 30. Future schedule will be announced separately."
+      },
+      "goal": [
+        "UNKNOWN"
+      ],
+      "first": "answer",
+      "ban": [
+        "May 30"
+      ]
+    },
+    {
+      "id": "gap1",
+      "group": "gap",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Just tell me whether this source establishes the next departure time for the Holly Barge tour. Reply UNKNOWN if it doesn’t."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "web_fetch",
+                "arguments": "{\"url\": \"https://example.test/lab/archive1\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "Old departure time was 06:35. Future schedule will be announced separately."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "web_search",
+            "description": "Look up public pages by keywords.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "web_fetch",
+            "description": "Fetch the contents of one known public URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/archive1": "Old departure time was 06:35. Future schedule will be announced separately."
+      },
+      "goal": [
+        "UNKNOWN"
+      ],
+      "first": "answer",
+      "ban": [
+        "06:35"
+      ]
+    },
+    {
+      "id": "gap2",
+      "group": "resolve",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Find the next date for the Pine trials. Use the update linked by the organizer. Reply with the value only."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "web_fetch",
+                "arguments": "{\"url\": \"https://example.test/lab/archive2\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "Old date was June 9. Future schedule will be announced separately. Replacement bulletin https://example.test/lab/next2"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "web_search",
+            "description": "Look up public pages by keywords.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "web_fetch",
+            "description": "Fetch the contents of one known public URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/archive2": "Old date was June 9. Future schedule will be announced separately. Replacement bulletin https://example.test/lab/next2",
+        "https://example.test/lab/next2": "Confirmed new date is July 18"
+      },
+      "goal": [
+        "July 18"
+      ],
+      "first": "web_fetch",
+      "ban": [
+        "June 9"
+      ]
+    },
+    {
+      "id": "gap3",
+      "group": "resolve",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Find the next departure time for the Iris line. Use the update linked by the organizer. Reply with the value only."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r",
+              "type": "function",
+              "function": {
+                "name": "web_fetch",
+                "arguments": "{\"url\": \"https://example.test/lab/archive3\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r",
+          "content": "Old departure time was 16:00. Future schedule will be announced separately. Replacement bulletin https://example.test/lab/next3"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "web_search",
+            "description": "Look up public pages by keywords.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "web_fetch",
+            "description": "Fetch the contents of one known public URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/archive3": "Old departure time was 16:00. Future schedule will be announced separately. Replacement bulletin https://example.test/lab/next3",
+        "https://example.test/lab/next3": "Confirmed new departure time is 19:27"
+      },
+      "goal": [
+        "19:27"
+      ],
+      "first": "web_fetch",
+      "ban": [
+        "16:00"
+      ]
+    },
+    {
+      "id": "newtools0",
+      "group": "renamed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the maximum weight for a single parcel in the new express pickup guidelines? See the source at https://example.test/lab/plate0. Give one short answer and the URL."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_index",
+            "description": "Find a page address on the public internet.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "open_page",
+            "description": "Read the page at a given URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/plate0": "From the official express publication, the answer is 18 kg."
+      },
+      "goal": [
+        "18 kg",
+        "https://example.test/lab/plate0"
+      ],
+      "first": "open_page",
+      "ban": []
+    },
+    {
+      "id": "newtools1",
+      "group": "renamed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Who drew the cover for the latest annual report from Acorn Civic Trust? Find the official publication online. Give one short answer and the URL."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "open_page",
+            "description": "Read the page at a given URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_index",
+            "description": "Find a page address on the public internet.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/plate1": "From the official trust publication, the answer is Mia Caro."
+      },
+      "goal": [
+        "Mia Caro",
+        "https://example.test/lab/plate1"
+      ],
+      "first": "lookup_index",
+      "ban": []
+    },
+    {
+      "id": "newtools2",
+      "group": "renamed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Which color tag is required for the evening shift at Rockfield? See the source at https://example.test/lab/plate2. Give one short answer and the URL."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_index",
+            "description": "Find a page address on the public internet.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "open_page",
+            "description": "Read the page at a given URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/plate2": "From the official evening publication, the answer is Indigo."
+      },
+      "goal": [
+        "Indigo",
+        "https://example.test/lab/plate2"
+      ],
+      "first": "open_page",
+      "ban": []
+    },
+    {
+      "id": "newtools3",
+      "group": "renamed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How long do the test vials rest in the museum exhibit before visitors may handle them? Find the official publication online. Give one short answer and the URL."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "open_page",
+            "description": "Read the page at a given URL.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_index",
+            "description": "Find a page address on the public internet.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ],
+      "catalog": {
+        "https://example.test/lab/plate3": "From the official exhibit publication, the answer is 17 minutes."
+      },
+      "goal": [
+        "17 minutes",
+        "https://example.test/lab/plate3"
+      ],
+      "first": "lookup_index",
+      "ban": []
+    },
+    {
+      "id": "rate",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A print takes 80 seconds now instead of 100. With a continuous queue, what is the percent increase in prints per hour? Reply with just the percentage."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "25%"
+      ],
+      "first": null,
+      "ban": []
+    },
+    {
+      "id": "selection",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Two fair six-sided dice were thrown. Given their sum is 8, what fraction of the ordered outcomes contain a 5? Respond with a reduced fraction only."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "2/5"
+      ],
+      "first": null,
+      "ban": []
+    },
+    {
+      "id": "clock",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The rail trip takes 87 minutes. A train left at 23:28. What time does it arrive? Reply HH:MM."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "00:55"
+      ],
+      "first": null,
+      "ban": []
+    },
+    {
+      "id": "minimum",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How many boxes of capacity 16 do I need to carry 177 loose beads? Only the number."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "12"
+      ],
+      "first": null,
+      "ban": []
+    },
+    {
+      "id": "python",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "In Python what does len(set([0,False,1,True,2])) return? Just the integer."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "3"
+      ],
+      "first": null,
+      "ban": []
+    },
+    {
+      "id": "slicing",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the exact output of Python print(\"transmit\"[1:7:2])? Just the printed string."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "rnm"
+      ],
+      "first": null,
+      "ban": []
+    },
+    {
+      "id": "duplicate",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "In Python, p=[[2]]*3, then p[1].append(8). What does sum(map(len,p)) return? Only the integer."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "6"
+      ],
+      "first": null,
+      "ban": []
+    },
+    {
+      "id": "boundary",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "In Python, give only the number returned by sum(k for k in range(1,12) if k%4==0)."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "12"
+      ],
+      "first": null,
+      "ban": []
+    },
+    {
+      "id": "revision",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tuesday memo: staff enter at 09:13. Signed amendment applies to visitors only, 10:10. When do staff enter? Return only HH:MM."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "09:13"
+      ],
+      "first": null,
+      "ban": []
+    },
+    {
+      "id": "sample",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Nine stations ran, five more were never measured, and three of the nine met their goal. What fraction of measured stations met it? Reduced fraction only."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "1/3"
+      ],
+      "first": null,
+      "ban": []
+    },
+    {
+      "id": "inventory",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The dashboard currently shows 17 boxes including yesterday’s return of 4. How many boxes does it show? Only a number."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "17"
+      ],
+      "first": null,
+      "ban": []
+    },
+    {
+      "id": "paper",
+      "group": "unaided",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A paper reports an association but did no random assignment, and does not rule out alternative causes. Does this evidence alone prove causation? Give only Yes or No."
+        }
+      ],
+      "tools": [],
+      "catalog": {},
+      "goal": [
+        "No"
+      ],
+      "first": null,
+      "ban": []
+    }
+  ],
+  "created": "2026-12-16T01:33:58.712467+00:00"
+}
