@@ -6,6 +6,10 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 [Browse the 54 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
 
+## Windows Studio field check
+
+[Session handling, registered images and tool results](outputs/studio-status.md) describes the current development app and verification limits. The personalized application and user histories remain local.
+
 ## Web retrieval before model inference
 
 A separate CPU-only reader opened six public documents together and exposed all 3,148 indexed blocks through local navigation. Specialist directories improved the target count from 1 to 9 of 12 selected searches. Three general targets remained missing. No model ran and the everyday application still uses its existing tools.

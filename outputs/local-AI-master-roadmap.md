@@ -110,7 +110,7 @@
 
 ### Turn a good experiment into the user daily assistant
 
-- **47. Build and test the intended daily interface.** Extend the working loopback clients with the input formats, streaming feedback, corrections and handoffs the user actually uses. Verify whether a preferred app can use a local endpoint privately. Test the complete user workflow on the real device.
+- **47. Build and test the intended daily interface.** [Studio](studio-status.md) is the new Windows trial. Isolate profiles. Verify deletion, file delivery, fresh drafts, interruptions, privacy and device handoffs. Preserve older clients.
 - **48. Make file actions, privacy and recovery reliable.** Test scoped writes, readback, interrupted operations, duplicate retries, concurrent edits and restore/undo. Verify what leaves the machine, what gets logged and who can access an index. Trace a removed personal record through its derived summaries, indexes and caches.
 - **49. Run a longitudinal personal-use pilot.** With the user opt-in, compare end-to-end time, work kept as delivered, abandoned tasks, corrections and interventions over ordinary use. Inspect serious misses and surprise successes. Keep private workspace material out of hosted comparisons unless separately authorized.
 - **50. Independently reproduce and qualify a release.** Pin the model, adapters, wrapper, data versions and runtime. Verify restore and rollback plus the laptop acceptance suite. Run the predeclared flagship comparisons on untouched projects with domain-level uncertainty and costs. State precisely where parity, a win, a deficit or inconclusive evidence was observed.
