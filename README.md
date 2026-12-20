@@ -4,9 +4,11 @@ Can an 8 GB GPU run a private general assistant that reads a long project, verif
 
 This repository collects research on a local Qwen agent running on an RTX 4060 with 32 GB of system memory. It includes the experimental code, synthetic tasks, per-run evidence, offline viewers and research roadmap. The main outcome is **correct work delivered per minute**, alongside errors, unintended changes and interruptions.
 
-[Browse the 54 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 124-item roadmap](outputs/local-AI-master-roadmap.md)
+[Browse the 55 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 125-item roadmap](outputs/local-AI-master-roadmap.md)
 
 ## Windows Studio field check
+
+[RTX 4060 inference and context comparison](outputs/studio-engines.md) uses identical abliterated Qwen weights across the daily engine, the Unsloth beta backend and optimized RustingStrata. [Explore the timings](outputs/studio-engine-kit/index.html) · [Rebuild the test inputs](outputs/studio-engine-kit/README.md).
 
 [Studio research and source verification](outputs/studio-research.md) compares the same student on eight repeated projects and records live public page checks. [Inspect the replay kit](outputs/studio-research-kit/README.md).
 

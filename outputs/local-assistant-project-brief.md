@@ -2,6 +2,8 @@
 
 Updated December 20, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
 
+**[4060 inference comparison](studio-engines.md), Dec 20.** Same SC117, no switch. First 128K text at 199 s on the daily engine, 159 s on the Unsloth beta backend and 142–162 s with RustingStrata 1.8.6. A 39-token update stalled on a multi-GiB disk snapshot. Both 256K profiles passed one dispatch case, taking 477 and 395 s to first text. Keep 128K as the daily baseline. [Interactive evidence](studio-engine-kit/index.html).
+
 **[Studio research](studio-research.md), Dec 20.** B3 deployed. Same High student, eight repeated projects. Main answers 7/8 → 8/8, literal checks 3/8 → 7/8, 161 → 137 seconds. Intermediate run took 228 seconds. Four of six public documents readable. Denial recovery, source independence, scope and transfer remain open.
 
 **[Studio continuity](studio-continuity.md), Dec 20.** Fresh start. Preserve Studio chats. Do not import older profiles. Tested a standing preference, a temporary override, two real manual compactions on each of two projects and the revised activity view. Physical phone media, natural long sessions, source checking and device continuity remain open. No new weight fit.

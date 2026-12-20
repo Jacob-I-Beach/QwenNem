@@ -49,7 +49,7 @@ def main():
     studies = set(re.findall(r'\]\(\.\./outputs/([^/()\s]+)/', index))
     linked = {url.split('/')[1] for url in catalog.links
               if url.startswith('outputs/') and url.count('/') >= 2}
-    ensure(studies == linked and len(studies) == catalog.studies == 54,
+    ensure(studies == linked and len(studies) == catalog.studies == 55,
            'Study index is incomplete.')
     for doc in [ROOT / 'README.md', ROOT / 'NOTICE.md', ROOT / 'CONTRIBUTING.md',
                 *(ROOT / 'docs').glob('*.md')]:
@@ -57,7 +57,7 @@ def main():
             check_link(doc, link)
     roadmap = (OUT / 'local-AI-master-roadmap.md').read_text(encoding='utf-8-sig')
     ids = [int(t) for t in re.findall(r'(?m)^- \*\*(\d{2,3})\. ', roadmap)]
-    ensure(len(ids) >= 124 and ids == list(range(1, len(ids)+1)), 'Check roadmap numbering.')
+    ensure(len(ids) >= 125 and ids == list(range(1, len(ids)+1)), 'Check roadmap numbering.')
     print(f'{catalog.studies} study areas, {len(catalog.links)} local catalog links, {len(ids)} research items', flush=True)
     for area, script in [('Qwen4-program', 'verify20.py'), ('Qwen4-phase-two', 'verify21.py'),
                          ('Qwen4-evidence-policy', 'verify22.py'),
@@ -68,7 +68,8 @@ def main():
                          ('Qwen4-student-r4', 'verify28.py'),
                          ('Qwen4-integrated', 'verify29.py'),
                          ('Qwen4-sampling', 'verify30.py'),
-                         ('Qwen4-web-research', 'verify31.py')]:
+                         ('Qwen4-web-research', 'verify31.py'),
+                         ('studio-engine-kit', 'verify.py')]:
         location = OUT / area
         print(f'\n{area}', flush=True)
         subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],

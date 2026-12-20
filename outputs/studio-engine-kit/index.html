@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How far does 8 GB go? · Qwen Studio</title>
+<style>
+:root{font:16px/1.55 system-ui, sans-serif;--paper:#f7f5ee;--ink:#1c2c2c;--line:#d4d5c9;--dim:#586460;--accent:#ac4c25;--blue:#28716a;--muted:#b3ccc7;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0 auto;width:min(1180px,92vw);padding:1.7rem 0 5rem}header,footer,.control{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:.8rem;border-bottom:1px solid var(--ink)}header span,.eyebrow,small{font:600 .75rem/1.45 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+h1,h2,h3,.value,.brand{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+.brand{font-size:1.32rem}.mark{color:var(--accent);padding-right:.4rem}
+h1{font-size:clamp(2.7rem,6.5vw,5.15rem);letter-spacing:-.05em;margin:2.5rem 0 .8rem}
+h2{font-size:clamp(1.66rem,4vw,2.22rem);letter-spacing:-.035em}h3{font-size:1.44rem}p{margin:.65rem 0;color:var(--dim);max-width:84ch}.lede{font-size:1.19rem;margin-bottom:2.2rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--ink);margin-bottom:2.2rem}.cols>div{padding:1.25rem 1.2rem 1.25rem 0}.cols>div+div{border-left:1px solid var(--line);padding-left:1.5rem}.value{display:block;font-variant-numeric:tabular-nums;font-size:clamp(2.1rem,4vw,3.45rem);color:var(--blue);margin:.3rem 0}.cols p{margin:.3rem 0;font-size:.94rem}
+button{color:var(--ink);background:transparent;border:1px solid #a0aaa3;border-radius:1.5rem;font:inherit;font-size:.87rem;padding:.44rem .9rem;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.chart{margin:1.1rem 0 .25rem}.barrow{display:grid;grid-template-columns:minmax(180px,27%) 1fr 72px;gap:1rem;align-items:center;font-variant-numeric:tabular-nums;padding:.7rem 0;border-top:1px solid var(--line)}.barrow b{font-weight:600;font-size:.97rem}.barrow span:last-child{text-align:right}.barrow small{display:block;font-size:.7rem;color:var(--dim);letter-spacing:0;text-transform:none;margin-top:.16rem}
+.track{height:23px;display:flex;background:#eae8de;border-radius:3px;overflow:hidden}.track i{height:100%;display:block}.cold{background:var(--blue)}.write{background:var(--muted)}.extra{background:#c46a42}.legend{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.83rem;color:var(--dim)}.legend i{display:inline-block;height:10px;width:10px;margin-right:6px;border-radius:1px}
+.section{border-top:1px solid var(--ink);padding-top:1.7rem;margin-top:2.4rem}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.91rem;margin:.7rem 0}td,th{padding:.66rem .68rem;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--dim);font-size:.81rem}td:first-child,th:first-child{text-align:left;padding-left:0}td:first-child{font-weight:600}.note{font-size:.91rem;max-width:97ch}
+.range{margin-top:1.65rem;padding:1.45rem 1.65rem;background:#e5ebe4;border-radius:.4rem}.range input{width:100%;accent-color:var(--blue)}output{font-variant-numeric:tabular-nums;font-weight:650;color:var(--blue)}
+#models{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:.5rem;margin-top:1rem}#models b{display:block;font-size:1.45rem}#models span{display:block;font-size:.84rem;color:var(--dim)}
+summary{cursor:pointer;padding:.65rem 0;font-weight:600}footer{border-top:1px solid var(--ink);margin-top:1.5rem;padding-top:1rem;font-size:.9rem;color:var(--dim)}
+@media(max-width:710px){.cols{grid-template-columns:1fr}.cols>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}.barrow{grid-template-columns:1fr 65px;gap:.42rem}.track{grid-row:2;grid-column:1/-1;height:15px}.barrow span:last-child{grid-row:1;grid-column:2}.range{padding:1rem}.tabs{margin:.4rem 0 .15rem}header span{font-size:.7rem}.control{align-items:flex-start}}
+</style></head><body>
+<header><div class="brand"><span class="mark">✦</span> Qwen Studio / Field notes</div><span>20 Dec 2026 · RTX 4060 · 8 GB VRAM · 32 GB RAM</span></header>
+<h1>How far does 8 GB go?</h1>
+<p class="lede">The same abliterated Qwen4-35B-A3B read a long dispatch ledger, applied a hypothetical return, then withdrew it. Change the measure below to see which setup made the whole conversation faster.</p>
+<div id="summary" class="cols"></div>
+<section><div class="control"><h2>Time on the clock</h2><div class="tabs" id="metric"><button data-k="first" aria-pressed="false">First text</button><button data-k="turn" aria-pressed="false">First answer</button><button data-k="total" aria-pressed="true">Three turns</button></div></div>
+<p class="note">Measured seconds, after the model loaded. Shorter is better. Each full input has another 4,096 positions reserved for the conversation.</p>
+<div id="chart" class="chart" aria-live="polite"></div>
+<div class="legend"><span><i class="cold"></i>Wait for first text</span><span><i class="write"></i>Finish reply</span><span><i class="extra"></i>Both follow-ups</span></div>
+<p class="note" id="caution"></p></section>
+<section class="section"><h2>Read, write and reuse</h2>
+<p class="note">Input and generation rates come from engine timing records. The two follow-ups are measured end to end. VRAM is the highest observed system-wide sample during the run.</p>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Input</th><th>Read tok/s</th><th>Write tok/s</th><th>Follow-up 1</th><th>Follow-up 2</th><th>VRAM MiB</th><th>Facts</th></tr></thead><tbody id="table"></tbody></table></div>
+<div class="range"><div class="control"><label for="answer"><h3>How long is the answer?</h3></label><output id="out" for="answer"></output></div>
+<input type="range" id="answer" min="100" max="4000" step="100" value="1000"><div id="models"></div><p class="note">Illustration only. First text plus the remaining output at each observed generation rate. This assumes enough context space and unchanged speed. At 4,000 tokens the first answer alone uses almost all the reserved space.</p></div>
+</section>
+<section class="section"><h2>Where the longer read slows down</h2>
+<p class="note">Move the slider to inspect the time spent reaching a point in each 256K document. The chart interpolates between progress reports from the engine. The dashed line marks the original wait for 128K.</p>
+<div class="legend"><span><i class="cold"></i>Q8 cache at 256K</span><span><i class="extra"></i>Q4 cache at 256K</span></div>
+<svg id="profile" viewBox="0 0 800 280" role="img" aria-label="Cumulative elapsed time against input position in the 256K archives" style="width:100%;display:block;margin-top:10px"></svg>
+<input style="width:100%;accent-color:var(--blue)" id="pos" aria-label="Position in document, thousands of tokens" type="range" min="16" max="256" step="1" value="128">
+<output id="posinfo" for="pos"></output></section>
+<section class="section"><h2>What else survived?</h2>
+<p class="note" id="checkintro"></p><div class="scroll"><table><thead><tr><th>Concert archive · 128K</th><th>First text</th><th>Generation</th><th>Seat count</th><th>After hold</th><th>High follow-up</th><th>Total</th></tr></thead><tbody id="concert"></tbody></table></div>
+<p class="note" id="paired"></p></section>
+<section class="section"><h2>Where the time went</h2>
+<p id="takeaway"></p><details><summary>How to read these numbers</summary>
+<p>Each engine used the same two language-weight files and the same vision projector on one Windows PC. The archive was new to the server. A 49-token header was cached on the Unsloth dispatch runs. Temperature was zero with thinking off for the main comparison. No Studio interface, external calls or background memory worker were included. Drop-down behavior, image generation and natural mixed-use sessions are separate tests.</p>
+<p>RAM-only keeps a conversation while the server is running and gives up automatic prompt recovery across a restart. Disk-backed and RAM-only timing should be compared separately. Changing the cache precision affects the saved attention history. It leaves the original model files intact. The concert project uses High reasoning for its last reply only.</p>
+<p>Rows show individual observations. The dispatch checks test case identity, current departure, net count, signed return and missing clearance. This is a small test of specific skills. Each archive is one family even when it is replayed many times.</p>
+</details></section>
+<footer><span>Qwen’Nem · Private local inference</span><span>All charts run offline</span></footer>
+<script>
+const report={"cards": [["Fastest 128K read", "141.7 s", "Large RAM batch. The daily setup took 199.1 seconds."], ["Fastest 128K writing", "53.0 tok/s", "Dynamic allocation. First text arrived in 162.5 seconds."], ["Full 256K read", "6m 35s", "The compact cache passed this case. Its two follow-ups took 2.04 seconds total."]], "concert": [["Studio today", "197.4 s", "47.2 tok/s", "78", "64", "78, SC-39, 45 min", "406.2 s"], ["Unsloth beta engine", "154.7 s", "23.0 tok/s", "78", "64", "78, SC-39, 45 min", "338.5 s"], ["Medium batch", "158.8 s", "51.6 tok/s", "78", "64", "78, SC-39, 45 min", "322.4 s"]], "checkintro": "The venue changed, sales included some student tickets and the new capacity already excluded reserved seats. The last turn withdrew a proposed hold and switched to High. Each server had to read the archive again.", "paired": "On eight separate pairs of short questions, all six settings scored 13 or 14 out of 16 by meaning. A one-answer gap cannot establish a general reasoning advantage.", "caution": "With the disk cache on, the large batch took 82.28 seconds to finish a 39-token update. The matching RAM run took 1.21 seconds. The faster 256K case also changed batch size and drafting.", "takeaway": "Keep the daily profile. A medium 4,096-token batch with two draft tokens is a candidate for a separate long-project profile. It finished first answers faster than the current engine on two 128K projects. Changing reasoning level mid-project caused a full reread on every engine.", "rows": [{"n": 131072, "pp": 659.3, "tg": 43.07, "first": 199.079, "turn": 205.177, "one": 2.465, "two": 3.692, "gpu": 7620, "label": "Studio today", "setting": "1.8.0 · 2,048 · MTP 1 · disk", "draw": true, "checks": "7/7"}, {"n": 131072, "pp": 826.5, "tg": 23.46, "first": 158.586, "turn": 170.654, "one": 0.8, "two": 1.373, "gpu": 7626, "label": "Unsloth beta engine", "setting": "Auto expert cache", "draw": true, "checks": "7/7"}, {"n": 131072, "pp": 820.79, "tg": 31.49, "first": 159.679, "turn": 169.051, "one": 0.794, "two": 1.196, "gpu": 7628, "label": "Unsloth CPU sharing", "setting": "75% of expert misses", "draw": false, "checks": "7/7"}, {"n": 131072, "pp": 921.11, "tg": 39.35, "first": 142.598, "turn": 149.303, "one": 3.662, "two": 82.281, "gpu": 7463, "label": "Large batch · disk", "setting": "1.8.6 · 8,192 · MTP 1", "draw": false, "checks": "7/7"}, {"n": 131072, "pp": 926.61, "tg": 42.24, "first": 141.693, "turn": 148.519, "one": 0.707, "two": 1.21, "gpu": 7585, "label": "Large batch · RAM", "setting": "1.8.6 · 8,192 · MTP 1", "draw": true, "checks": "7/7"}, {"n": 131072, "pp": 808.11, "tg": 53.01, "first": 162.466, "turn": 167.554, "one": 0.661, "two": 0.859, "gpu": 6397, "label": "Dynamic batch", "setting": "1.8.6 · up to 3,922 · MTP 2", "draw": true, "checks": "7/7"}, {"n": 131072, "pp": 846.76, "tg": 51.5, "first": 155.036, "turn": 160.411, "one": 0.653, "two": 1.083, "gpu": 7549, "label": "Medium batch", "setting": "1.8.6 · 4,096 · MTP 2", "draw": true, "checks": "7/7"}, {"n": 262144, "pp": 549.63, "tg": 38.89, "first": 477.388, "turn": 484.392, "one": 0.931, "two": 1.269, "gpu": 7228, "label": "256K · Q8 cache", "setting": "1.8.6 · 2,048 · MTP 1", "draw": false, "checks": "7/7"}, {"n": 262144, "pp": 663.73, "tg": 44.02, "first": 395.366, "turn": 401.156, "one": 0.869, "two": 1.169, "gpu": 7435, "label": "256K · Q4 cache", "setting": "1.8.6 · 7,168 · MTP 2", "draw": false, "checks": "7/7"}], "curves": [[[0, 0], [49, 2.197], [2097, 6.364], [4145, 8.447], [6193, 10.523], [8241, 12.607], [10289, 14.684], [12337, 16.769], [14385, 18.846], [16433, 20.923], [18481, 23.001], [20529, 25.087], [22577, 27.165], [24625, 29.249], [26673, 31.336], [28721, 35.502], [30769, 37.583], [32817, 39.668], [34865, 41.744], [36913, 43.824], [38961, 47.987], [41009, 50.066], [43057, 52.152], [45105, 54.232], [47153, 58.394], [49201, 60.481], [51249, 62.56], [53297, 66.713], [55345, 68.803], [57393, 70.882], [59441, 75.042], [61489, 77.131], [63537, 79.203], [65585, 83.367], [67633, 85.438], [69681, 89.599], [71729, 91.678], [73777, 95.827], [75825, 97.915], [77873, 102.088], [79921, 104.172], [81969, 108.324], [84017, 110.418], [86065, 114.585], [88113, 116.66], [90161, 120.827], [92209, 124.995], [94257, 127.065], [96305, 131.241], [98353, 133.306], [100401, 137.479], [102449, 141.641], [104497, 143.718], [106545, 147.876], [108593, 152.027], [110641, 154.118], [112689, 158.271], [114737, 162.425], [116785, 166.598], [118833, 170.762], [120881, 172.835], [122929, 177.004], [124977, 181.152], [127025, 185.303], [129073, 189.479], [131121, 191.557], [133169, 195.722], [135217, 199.877], [137265, 204.051], [139313, 208.178], [141361, 212.349], [143409, 216.499], [145457, 220.657], [147505, 224.821], [149553, 228.989], [151601, 233.161], [153649, 235.225], [155697, 239.387], [157745, 243.546], [159793, 247.703], [161841, 251.893], [163889, 256.037], [165937, 260.212], [167985, 264.335], [170033, 268.53], [172081, 272.668], [174129, 276.835], [176177, 281.029], [178225, 285.16], [180273, 291.421], [182321, 295.592], [184369, 299.738], [186417, 303.908], [188465, 308.1], [190513, 312.265], [192561, 316.4], [194609, 320.555], [196657, 324.731], [198705, 330.954], [200753, 335.147], [202801, 339.302], [204849, 343.476], [206897, 347.609], [208945, 353.844], [210993, 358.04], [213041, 362.191], [215089, 366.296], [217137, 370.478], [219185, 376.736], [221233, 380.845], [223281, 385.034], [225329, 389.169], [227377, 395.438], [229425, 399.626], [231473, 403.755], [233521, 410.046], [235569, 414.151], [237617, 418.34], [239665, 424.562], [241713, 428.721], [243761, 432.891], [245809, 439.18], [247857, 443.314], [249905, 447.457], [251953, 453.724], [254001, 457.907], [256049, 464.109], [258097, 468.331], [260145, 472.475], [262144, 477.388]], [[0, 0], [49, 2.178], [7217, 8.418], [14385, 12.59], [21553, 18.796], [28721, 22.962], [35889, 29.207], [43057, 37.532], [50225, 43.773], [57393, 50.02], [64561, 58.336], [71729, 66.656], [78897, 74.969], [86065, 85.357], [93233, 93.673], [100401, 104.075], [107569, 112.344], [114737, 122.753], [121905, 135.225], [129073, 145.631], [136241, 156.025], [143409, 168.538], [150577, 178.918], [157745, 191.392], [164913, 203.873], [172081, 216.345], [179249, 228.809], [186417, 241.285], [193585, 255.794], [200753, 270.338], [207921, 282.809], [215089, 297.372], [222257, 311.94], [229425, 326.491], [236593, 341.06], [243761, 355.596], [250929, 372.243], [258097, 386.836], [262139, 395.145], [262144, 395.366]]]};
+const $=id=>document.getElementById(id);
+const rows=report.rows, base=rows[0];
+const fmt=x=>x.toFixed(1)+' s';
+const speed=n=>n.toFixed(1);
+$('summary').innerHTML=report.cards.map(([k,v,d])=>'<div><small>'+k+'</small><span class="value">'+v+'</span><p>'+d+'</p></div>').join('');
+for (const name of ['caution','takeaway','paired','checkintro']) $(name).textContent=report[name];
+function redraw(key){
+const data=rows.map(r=>[r.first,key==='first'?0:r.turn-r.first,key==='total'?r.one+r.two:0]);
+const peak=Math.max(...data.map(a=>a.reduce((n,b)=>n+b,0)));
+$('chart').innerHTML=rows.map((r,i)=>'<div class="barrow"><div><b>'+r.label+'</b><small>'+r.setting+'</small></div><div class="track" aria-hidden="true">'+data[i].map((w,j)=>'<i class="'+['cold','write','extra'][j]+'" style="width:'+100*w/peak+'%"></i>').join('')+'</div><span>'+fmt(data[i].reduce((n,b)=>n+b,0))+'</span></div>').join('');
+document.querySelectorAll('#metric button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===key?'true':'false'));
+}
+document.querySelectorAll('#metric button').forEach(b=>b.addEventListener('click',()=>redraw(b.dataset.k)));
+const tr=values=>'<tr>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+$('table').innerHTML=rows.map(r=>tr([r.label,r.n/1024+'K',speed(r.pp),speed(r.tg),r.one.toFixed(2)+' s',r.two.toFixed(2)+' s',r.gpu.toLocaleString('en-US'),r.checks])).join('');
+$('concert').innerHTML=report.concert.map(v=>tr(v)).join('');
+function estimate(){
+ const x=Number($('answer').value);
+ $('out').textContent=x.toLocaleString('en-US')+' tokens';
+ $('models').innerHTML=rows.filter(r=>r.draw).map(r=>'<div><span>'+r.label+'</span><b>'+fmt(r.first+(x-1)/r.tg)+'</b></div>').join('');
+}
+$('answer').addEventListener('input',estimate);redraw('total');estimate();
+const series=report.curves;
+function plot(){
+const peak=Math.ceil(Math.max(...series.flatMap(v=>v.map(d=>d[1])),base.first)/100)*100;
+const X=x=>60+710*x/262144,Y=t=>246-230*t/peak;
+const label=(x,y,t,dir='end')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+dir+'" font-family="system-ui" style="fill:#57605b;font-size:16px">'+t+'</text>';
+let markup='';
+for(let y=0;y<=peak;y+=100)markup+='<path d="M60 '+Y(y)+'H770" stroke="#d4d5c9"/>'+label(51,Y(y)+5,y+'s');
+for(let x=0;x<=256;x+=64)markup+=label(X(x*1024),270,x+'K','middle');
+markup+='<path d="M60 '+Y(base.first)+'H770" stroke="#273f42" stroke-dasharray="6,5"/>';
+const t=Number($('pos').value)*1024,tx=X(t),answers=[];
+markup+='<path d="M'+tx+' 16V246" stroke="#a3947c" stroke-width="1.8"/>';
+series.forEach((s,i)=>{
+const stroke=['#28716a','#c46a42'][i];
+const d=s.map(p=>X(p[0])+','+Y(p[1])).join(' ');
+markup+='<polyline points="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="3.8"/>';
+const ix=s.findIndex(p=>p[0]>=t);
+if(ix>0){
+const a=s[ix-1],b=s[ix];
+const y=a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);
+answers.push((i?'Q4 ':'Q8 ')+fmt(y));
+markup+='<circle cx="'+tx+'" cy="'+Y(y)+'" r="6" fill="'+stroke+'" stroke="#f7f5ee" stroke-width="2"/>';
+}
+});
+$('profile').innerHTML=markup;
+$('posinfo').textContent=t.toLocaleString('en-US')+' tokens · '+answers.join(' · ');
+}
+$('pos').addEventListener('input',plot);plot();
+</script></body></html>
