@@ -2,7 +2,7 @@
 
 Updated December 19, 2026. [Master roadmap and all 124 items](local-AI-master-roadmap.md)
 
-**[Studio](studio-status.md), Dec 19.** Local development moved to Qwen Studio. Separate profiles. Legacy extras stay on Desktop. No weight changes.
+**[Studio](studio-status.md), Dec 19.** Local development moved to Qwen Studio. Separate profiles. Legacy extras stay on Desktop. No weight changes. The two completed chart attempts correctly identified a switch to Table. One earlier attempt stalled after selecting a skill. Keep cache state explicit. Compare compact startup context and on-demand services next.
 
 **Dec 16.** [Web](Qwen4-web-research/report.md) 1 to 9/12 targets in CPU check. General search weak. Four-way runs complete, grading pending. Keep this older setup separate.
 

@@ -20,4 +20,19 @@ Focused suites passed for the web shell, SDK and daemon. The disposable Windows 
 
 The legacy phone, native video and image generation overlays remain on the earlier client. Studio uses the shared engine, so closing the earlier owner can affect availability. The next study should check long sessions, cold starts, durable preferences and transfers across application versions. Score the delivered result and whether a person had to intervene. Keep the December 16 sampler and reader experiment separate from this changed environment.
 
+## Studio field observations
+
+The next Windows build adds Parchment and Inkwell, an optional river engraving, editable follow-up drafts, local title selection and activity labels. Small comparable series have chart and table views. The next user message can carry fixed display observations about that same conversation. A download request never certifies the resulting file, and a displayed chart never certifies comprehension. Titles and drafts use local text rules. This changes the application, with no new fitted weights.
+
+In the Local launch, one deferred read tool can return up to four previews from an individually authorized mail, calendar or repository service. A browser test checked the discovery, consent and failure path with an unusable synthetic credential. Separate fixtures checked the request and response handling for each service. Live provider authentication has not been evaluated. No live account material is included in this record.
+
+### Two synthetic comparisons on the 8 GB desktop
+
+- A cold delivery comparison produced the correct three bars, total and share. It overinterpreted volume as evidence of capacity or demand. The first turn took 90.8 seconds including the test observer. The engine read 14,829 uncached tokens at 362.4 tokens per second and generated 1,694 tokens in 44.72 seconds. Selecting Table and asking about the current view produced the correct answer in 6.2 seconds.
+- An initial library comparison invoked the full visualization skill and missed the observation deadline. After narrowing the description of that skill and adding an inline example only for simple charts, the identical request produced a chart and a correct comparison in 14.4 seconds. The engine reused 12,470 of 14,914 tokens. The follow-up identified the selected view in 3.0 seconds. The repeat also changed cache state, so these durations cannot establish a causal speedup. The first stalled test produced an unclean shutdown during teardown. A disposable pending-approval reproduction now exercises cancellation scoped to the window's original prompt on exit.
+
+Two idle snapshots of the Studio process tree showed roughly 808–838 MiB of unique resident memory excluding the shared inference process. The Node services accounted for roughly 474–484 MiB, with two agent processes already present before a chat was sent. An executable wrapper by itself would leave much of that work in place. Measure idle process cost separately from model tokens.
+
+Next, compare a compact start prompt against the current prompt with identical tools, approvals, data and cache state on fresh requests. Include simple comparisons, multi-series charts, custom dashboards, ordinary prose, research and permission changes. Score correct delivery, evidence, unnecessary operations, interaction cost and cold versus warm time separately. Test a Windows WebView2 host and service startup on demand against the same conditions. Preserve the older application until its device integrations have equivalents.
+
 [Roadmap](local-AI-master-roadmap.md) · [Research brief](local-assistant-project-brief.md)
