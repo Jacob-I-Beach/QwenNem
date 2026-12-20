@@ -2,6 +2,8 @@
 
 Updated December 19, 2026. [Master roadmap and all 124 items](local-AI-master-roadmap.md)
 
+**[Windows host](studio-windows.md), Dec 19.** Installed native Studio with separate packaged runtimes. On-demand startup used 313 vs 639 MiB in isolated welcome-screen samples. Preserve legacy data and device clients. Check actual switch, cold model ownership and remote handoff.
+
 **[Studio](studio-status.md), Dec 19.** Local development moved to Qwen Studio. Separate profiles. Legacy extras stay on Desktop. No weight changes. [Input audit](studio-context-audit.md) · 14,832 to 10,438 tokens. Original 29/32 vs final combined 28/32 on first decisions. All profiles saved the correct two fields. Chart commentary and view execution still need checking. Keep regular launch. Test matched cache states.
 
 **Dec 16.** [Web](Qwen4-web-research/report.md) 1 to 9/12 targets in CPU check. General search weak. Four-way runs complete, grading pending. Keep this older setup separate.
