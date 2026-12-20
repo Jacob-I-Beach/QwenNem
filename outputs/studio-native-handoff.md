@@ -33,4 +33,4 @@ The first programmatic test succeeded but a real iPhone reached a blank page. A 
 
 ## Next phase
 
-Keep the model and full-context defaults fixed. Continue with Studio media migration, verified history and memory transfer, then the [Phase C computer-use pilot](studio-computer-use.md) before freezing the agent environment for training. [Windows build](studio-windows.md) · [Research roadmap](local-AI-master-roadmap.md)
+Keep the model and full-context defaults fixed. The user chose a [fresh start for Studio](studio-continuity.md). After media, memory and continuity checks, continue to the [Phase C computer-use pilot](studio-computer-use.md) before freezing the agent environment for training. [Windows build](studio-windows.md) · [Research roadmap](local-AI-master-roadmap.md)

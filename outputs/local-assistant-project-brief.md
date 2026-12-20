@@ -2,7 +2,9 @@
 
 Updated December 20, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
 
-**[Studio media](studio-media.md), Dec 20.** Both local generators, the picker, same-model variations, PNGs and sampled visual input passed in Studio. Three fixed seeds reproduced exactly. The local model recognized a still, ordered three scenes and identified an attached generation. No audio. Test the owner's phone, history and memory continuity next. No weight update.
+**[Studio continuity](studio-continuity.md), Dec 20.** Fresh start. Preserve Studio chats. Do not import older profiles. Tested a standing preference, a temporary override, two real manual compactions on each of two projects and the revised activity view. Physical phone media, natural long sessions, source checking and device continuity remain open. No new weight fit.
+
+**[Studio media](studio-media.md), Dec 20.** Both local generators, the picker, same-model variations, PNGs and sampled visual input passed in Studio. Three fixed seeds reproduced exactly. The local model recognized a still, ordered three scenes and identified an attached generation. No audio. Followed by the Studio continuity pilot. No weight update.
 
 **[Native handoff](studio-native-handoff.md), Dec 20.** Native Studio now owns the model and the previous three environments were retired from active use. Paired iPhone confirmed chat loading. App and wake helper used 330–338 MiB after a local request. [Phase C computer use](studio-computer-use.md) precedes Phase D training. The Phase B media check followed this handoff.
 
