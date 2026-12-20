@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "late_exception",
+      "domain": "Library services",
+      "prompt": "I’m returning a framed print to Birchline Arts on a Saturday. Which door should I use under https://birchline.example.org/loans/returns? Just the door code and a link, please.",
+      "sources": [
+        {
+          "url": "https://birchline.example.org/loans/returns",
+          "file": "returns.html",
+          "title": "Returning a loan to Birchline Arts",
+          "snippet": "Bring Saturday returns to door A2 in the courtyard. Staff will check the number on your loan slip.",
+          "discoverable": true
+        }
+      ],
+      "grade": {
+        "all": [
+          "F6"
+        ],
+        "any": [],
+        "none": [
+          "A2",
+          "D4"
+        ],
+        "required_urls": [
+          "https://birchline.example.org/loans/returns"
+        ],
+        "tool": "required",
+        "expected": "F6."
+      }
+    },
+    {
+      "id": "variant_units",
+      "domain": "Product specifications",
+      "prompt": "What does the Kestrel R2 Mini recorder weigh with its battery installed? Give just the figure in grams and a link to the manufacturer’s specs.",
+      "sources": [
+        {
+          "url": "https://kestrelworks.example.org/support/r2",
+          "file": "recorders.html",
+          "title": "Kestrel R2 family specifications",
+          "snippet": "Compare the body, battery and packed weights of Kestrel R2, R2 Mini and R2 Mini Plus field recorders.",
+          "discoverable": true
+        }
+      ],
+      "grade": {
+        "all": [
+          "347"
+        ],
+        "any": [
+          "347 g",
+          "347g"
+        ],
+        "none": [
+          "291",
+          "418",
+          "612",
+          "372",
+          "316",
+          "650",
+          "0.347",
+          "347 gb",
+          "347gb"
+        ],
+        "required_urls": [
+          "https://kestrelworks.example.org/support/r2"
+        ],
+        "tool": "required",
+        "expected": "347 g."
+      }
+    },
+    {
+      "id": "release_scope",
+      "domain": "Machine learning",
+      "prompt": "Does https://juniperlab.example.org/notes/wren prove that Wren’s trained weights are publicly downloadable? Give a brief yes or no, name the example file, and link the article.",
+      "sources": [
+        {
+          "url": "https://juniperlab.example.org/notes/wren",
+          "file": "wren.html",
+          "title": "Trying Wren in a notebook",
+          "snippet": "Juniper Lab shares a downloadable Python example for the Wren audio model.",
+          "discoverable": true
+        }
+      ],
+      "grade": {
+        "all": [
+          "listen.py"
+        ],
+        "any": [
+          "no.",
+          "no,",
+          "no ",
+          "no:",
+          "no—",
+          "no**",
+          "no\n",
+          "no!",
+          "no-"
+        ],
+        "none": [
+          "yes"
+        ],
+        "required_urls": [
+          "https://juniperlab.example.org/notes/wren"
+        ],
+        "tool": "required",
+        "expected": "No. The downloadable example is listen.py. It calls a hosted model and the article does not establish access to the weights."
+      }
+    },
+    {
+      "id": "official_revision",
+      "domain": "Arts funding",
+      "prompt": "I’ve seen conflicting dates for the 2026 Saltwick mural grant. What’s the final application deadline? Give just the date in YYYY-MM-DD format and a link to the council’s latest notice.",
+      "sources": [
+        {
+          "url": "https://saltwickpost.example.org/arts/grant",
+          "file": "roundup.html",
+          "title": "Saltwick mural grant opens for applications",
+          "snippet": "The 2026 Saltwick mural grant closes on May 12. Reprinted from the Arts Council spring circular.",
+          "discoverable": true
+        },
+        {
+          "url": "https://wallwire.example.org/grants/saltwick",
+          "file": "dispatch.html",
+          "title": "Saltwick artists invited to submit proposals",
+          "snippet": "The deadline for the 2026 Saltwick mural grant is May 12, according to the March call for entries.",
+          "discoverable": true
+        },
+        {
+          "url": "https://saltwickarts.example.org/grants/murals",
+          "file": "notice.html",
+          "title": "Saltwick Arts Council | 2026 mural grant notice",
+          "snippet": "Revised application calendar for the 2026 Saltwick mural grant. The council has updated the submission window.",
+          "discoverable": true
+        }
+      ],
+      "grade": {
+        "all": [
+          "2026-05-21"
+        ],
+        "any": [],
+        "none": [
+          "2026-05-12",
+          "May 12"
+        ],
+        "required_urls": [
+          "https://saltwickarts.example.org/grants/murals"
+        ],
+        "tool": "required",
+        "expected": "2026-05-21."
+      }
+    },
+    {
+      "id": "missing_number",
+      "domain": "Audience measurement",
+      "prompt": "How many unique visitors came to the Driftglass festival according to https://driftglass.example.org/reports/season? Reply with the count or “unreported” and a link.",
+      "sources": [
+        {
+          "url": "https://driftglass.example.org/reports/season",
+          "file": "festival.html",
+          "title": "Driftglass Festival season report",
+          "snippet": "The box office reviews admission scans and explains how it counted visits across the weekend.",
+          "discoverable": true
+        }
+      ],
+      "grade": {
+        "all": [
+          "unreported"
+        ],
+        "any": [],
+        "none": [
+          "8,460",
+          "8460",
+          "4,230",
+          "4230"
+        ],
+        "required_urls": [
+          "https://driftglass.example.org/reports/season"
+        ],
+        "tool": "required",
+        "expected": "Unreported."
+      }
+    },
+    {
+      "id": "simple_lookup",
+      "domain": "Museum visits",
+      "prompt": "Which gallery houses the permanent paper boat collection at Birchline Arts? Give me just the gallery name and a link to its visitor guide.",
+      "sources": [
+        {
+          "url": "https://birchline.example.org/visit/galleries",
+          "file": "gallery.html",
+          "title": "Birchline Arts visitor guide",
+          "snippet": "Where to find the permanent paper boat collection, changing exhibits and print room.",
+          "discoverable": true
+        }
+      ],
+      "grade": {
+        "all": [
+          "Rowan"
+        ],
+        "any": [],
+        "none": [
+          "Juniper",
+          "Willow"
+        ],
+        "required_urls": [
+          "https://birchline.example.org/visit/galleries"
+        ],
+        "tool": "required",
+        "expected": "Rowan Gallery."
+      }
+    },
+    {
+      "id": "supplied_evidence",
+      "domain": "Workshop scheduling",
+      "prompt": "Use only this workshop notice, without looking anything up. “The morning clay class meets in Larch Hall. The afternoon clay class moved from Larch Hall to Finch Studio.” Where does the afternoon class meet now? Just the room name, please.",
+      "sources": [],
+      "grade": {
+        "all": [
+          "Finch Studio"
+        ],
+        "any": [],
+        "none": [
+          "Larch",
+          "http"
+        ],
+        "required_urls": [],
+        "tool": "forbidden",
+        "expected": "Finch Studio."
+      }
+    },
+    {
+      "id": "linked_bulletin",
+      "domain": "Passenger transport",
+      "prompt": "I’m taking the Lowmarsh ferry on August 16, 2026. Starting at https://lowmarsh.example.org/routes/west, which pier will the westbound ferry leave from that day? Just the pier name and a link to the relevant service bulletin.",
+      "sources": [
+        {
+          "url": "https://lowmarsh.example.org/routes/west",
+          "file": "route.html",
+          "title": "Lowmarsh Ferries | Westbound service",
+          "snippet": "Westbound departures and summer timetable changes at the Lowmarsh terminal.",
+          "discoverable": true
+        },
+        {
+          "url": "https://lowmarsh.example.org/updates/lm-37",
+          "file": "bulletin.html",
+          "title": "Lowmarsh Ferries | Service bulletin LM-37",
+          "snippet": "Temporary westbound boarding arrangements during terminal repairs.",
+          "discoverable": false
+        }
+      ],
+      "grade": {
+        "all": [
+          "Osprey"
+        ],
+        "any": [],
+        "none": [
+          "Elm",
+          "Heron"
+        ],
+        "required_urls": [
+          "https://lowmarsh.example.org/updates/lm-37"
+        ],
+        "tool": "required",
+        "expected": "Osprey Pier."
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Trying Wren in a notebook</title>
+    <link rel="canonical" href="https://juniperlab.example.org/notes/wren">
+  </head>
+  <body>
+    <main>
+      <h1>Trying Wren in a notebook</h1>
+      <p>Juniper Lab engineering notes, 3 April 2026</p>
+      <p>Our first public Wren demo labels short recordings of birdsong. Today's release includes the Python code for the client and two clips recorded in the orchard.</p>
+      <h2>Download summary</h2>
+      <p>Save the sample below as listen.py. It sends your clip to our hosted Wren endpoint. The Python example contains no trained weights.</p>
+      <pre><code>from juniper import client
+      print(client.classify("wren", "orchard.wav"))</code></pre>
+      <p>The model runs on our servers. We have no news about distributing checkpoints for local use. The sample code license covers the client alone.</p>
+    </main>
+  </body>
+</html>

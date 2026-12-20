@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Windows Studio field check
 
+[Studio research and source verification](outputs/studio-research.md) compares the same student on eight repeated projects and records live public page checks. [Inspect the replay kit](outputs/studio-research-kit/README.md).
+
 [Memory, corrections and the Studio interface](outputs/studio-continuity.md) records the fresh-start policy, the four-chat preference pilot, two projects with two manual compactions each, and the remaining long-context checks.
 
 [Local image generation and visual input](outputs/studio-media.md) covers both image models, same-chat variations, a video sequence, phone access and the delay when text inference returns.

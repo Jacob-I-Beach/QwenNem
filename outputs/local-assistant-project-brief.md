@@ -2,6 +2,8 @@
 
 Updated December 20, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
 
+**[Studio research](studio-research.md), Dec 20.** B3 deployed. Same High student, eight repeated projects. Main answers 7/8 → 8/8, literal checks 3/8 → 7/8, 161 → 137 seconds. Intermediate run took 228 seconds. Four of six public documents readable. Denial recovery, source independence, scope and transfer remain open.
+
 **[Studio continuity](studio-continuity.md), Dec 20.** Fresh start. Preserve Studio chats. Do not import older profiles. Tested a standing preference, a temporary override, two real manual compactions on each of two projects and the revised activity view. Physical phone media, natural long sessions, source checking and device continuity remain open. No new weight fit.
 
 **[Studio media](studio-media.md), Dec 20.** Both local generators, the picker, same-model variations, PNGs and sampled visual input passed in Studio. Three fixed seeds reproduced exactly. The local model recognized a still, ordered three scenes and identified an attached generation. No audio. Followed by the Studio continuity pilot. No weight update.
