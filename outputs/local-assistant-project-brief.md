@@ -1,8 +1,10 @@
 # Local Qwen research · current findings and open questions
 
-Updated December 19, 2026. [Master roadmap and all 124 items](local-AI-master-roadmap.md)
+Updated December 20, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
 
-**[Windows host](studio-windows.md), Dec 19.** Installed native Studio with separate packaged runtimes. On-demand startup used 313 vs 639 MiB in isolated welcome-screen samples. Preserve legacy data and device clients. Check actual switch, cold model ownership and remote handoff.
+**[Native handoff](studio-native-handoff.md), Dec 20.** Native Studio now owns the model and the previous three environments were retired from active use. Paired iPhone confirmed chat loading. App and wake helper used 330–338 MiB after a local request. [Phase C computer use](studio-computer-use.md) precedes Phase D training. B still needs media and history migration.
+
+**[Windows host](studio-windows.md), Dec 19.** Installed native Studio with separate packaged runtimes. On-demand startup used 313 vs 639 MiB in isolated welcome-screen samples. Preserve legacy data and device clients. These checks followed on December 20.
 
 **[Studio](studio-status.md), Dec 19.** Local development moved to Qwen Studio. Separate profiles. Legacy extras stay on Desktop. No weight changes. [Input audit](studio-context-audit.md) · 14,832 to 10,438 tokens. Original 29/32 vs final combined 28/32 on first decisions. All profiles saved the correct two fields. Chart commentary and view execution still need checking. Keep regular launch. Test matched cache states.
 

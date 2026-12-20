@@ -6,6 +6,8 @@
 
 ## Current program after independent review
 
+**December 20 · Studio sequence.** A established the [native application and Tailscale handoff](studio-native-handoff.md). B carries over media and verifies conversation history, memory, research and device continuity. C integrates operational judgment, including [computer use](studio-computer-use.md). D freezes verified contracts, runs matched teachers and returns to weight adaptation. Preserve the independent base-model evaluation and rollback.
+
 [Full decision record](Qwen4-program/audit-plan.md) · [Earlier dated results and replay procedures](local-AI-decisions-through-dec14.md) · [Current brief](local-assistant-project-brief.md) [Results](Qwen4-program/report.md) · [Explorer](Qwen4-program/explorer.html) · [Teaching](Qwen4-program/teaching-v1/README.md)
 
 **1. Common evaluation and teaching data.** Use repeatable engineering, capability and paired agent tests before independent release checks. Distinguish first wrong decisions from wrong claims after correct work. Keep the unseen reserve excluded from every development export. The 108 topics still define curriculum coverage.
@@ -110,7 +112,7 @@
 
 ### Turn a good experiment into the user daily assistant
 
-- **47. Build and test the intended daily interface.** [Studio](studio-status.md) is the new Windows trial. Isolate profiles. Verify deletion, file delivery, fresh drafts, interruptions, privacy and device handoffs. Preserve older clients. [Field observations](studio-status.md#studio-field-observations) cover visible outcomes, private read requests and two short chart projects. [Context audit](studio-context-audit.md) · [Windows executable](studio-windows.md). Recheck model ownership on cold start, active use and phone handoff. Preserve rollback and verify migration before retiring older clients.
+- **47. Build and test the intended daily interface.** [Studio](studio-status.md) is the new Windows trial. Isolate profiles. Verify deletion, file delivery, fresh drafts, interruptions, privacy and device handoffs. Preserve older clients. [Field observations](studio-status.md#studio-field-observations) cover visible outcomes, private read requests and two short chart projects. [Context audit](studio-context-audit.md) · [Windows executable](studio-windows.md). [Verified switch](studio-native-handoff.md). Native startup, closure and iPhone chat loading passed. Still check the next Windows sign-in, long reconnects, media and imported history.
 - **48. Make file actions, privacy and recovery reliable.** Test scoped writes, readback, interrupted operations, duplicate retries, concurrent edits and restore/undo. Verify what leaves the machine, what gets logged and who can access an index. Trace a removed personal record through its derived summaries, indexes and caches.
 - **49. Run a longitudinal personal-use pilot.** With the user opt-in, compare end-to-end time, work kept as delivered, abandoned tasks, corrections and interventions over ordinary use. Inspect serious misses and surprise successes. Keep private workspace material out of hosted comparisons unless separately authorized.
 - **50. Independently reproduce and qualify a release.** Pin the model, adapters, wrapper, data versions and runtime. Verify restore and rollback plus the laptop acceptance suite. Run the predeclared flagship comparisons on untouched projects with domain-level uncertainty and costs. State precisely where parity, a win, a deficit or inconclusive evidence was observed.
@@ -249,9 +251,13 @@ The following are experimental proposals. Use the [test matrix](Qwen4-routing-re
 - **123. Co-adapt and test portability.** Compare conditional routing at equal bytes and wall time, calibrated gains, selective precision and recovery training after same-lineage changes. Independent hardware tests decide whether more VRAM or an eligible speed experiment is worth pursuing.
 - **124. Audit the auditors.** Before larger spending, test a versioned handoff with independent reviewers. Record missed updates, disagreements, verified predictions, costs and falsifiers. Ask what evidence would overturn a recommendation. Never treat an outside forecast as a measured score.
 
+### Desktop and browser operation before training
+
+- **125. Teach computer use and task recovery in Phase C.** [Pilot](studio-computer-use.md). Compare a dedicated tool, interface operation and student-selected routes on disposable applications. Hypothesis: brief target-specific interface observations can preserve correct outcomes at lower cost than continuous full-screen input. Measure first-pass completion, wrong-target changes, time, intervention and memory. Start with 12 paired development scenarios at $0 rental. Hold out complete apps and projects. No desktop permissions enabled by this planning entry.
+
 ## How to extend the roadmap
 
-Append new items from **125** onward so existing references survive compaction. For an active item record its hypothesis, cheapest decisive control, primary metric, held-out split, spend ceiling, evidence link and resulting decision. Keep engineering and weight evidence separate.
+Append new items from **126** onward so existing references survive compaction. For an active item record its hypothesis, cheapest decisive control, primary metric, held-out split, spend ceiling, evidence link and resulting decision. Keep engineering and weight evidence separate.
 
 Screen for three more correct first-pass jobs per 32 across multiple projects at comparable time and intervention rate, or equal correctness at materially lower time. Replicate before promoting a default. Count independent families, report paired uncertainty and replicate interactions before generalizing. [64 scenarios](Qwen4-student-r2/breadth/summary.json). Treat the $100 as available budget for a discriminating experiment.
 

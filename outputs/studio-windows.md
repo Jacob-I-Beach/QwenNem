@@ -2,6 +2,8 @@
 
 December 19, 2026 · 32 GB system RAM, 8 GB RTX 4060
 
+**[December 20 follow-up](studio-native-handoff.md)** · The native switch, first cold model load, owned shutdown and paired iPhone handoff have now been verified. The following is the original build record.
+
 ## Decision
 
 Use the installed Windows host as the primary entry point. Start agent workers on demand. Keep the original model, context allocation and full default tool list. Preserve the older clients as a compatibility path for private phone wake, native video, image generation and their private history until each migration is tested.
