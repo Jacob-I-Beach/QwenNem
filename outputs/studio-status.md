@@ -20,6 +20,10 @@ Focused suites passed for the web shell, SDK and daemon. The disposable Windows 
 
 The legacy phone, native video and image generation overlays remain on the earlier client. Studio uses the shared engine, so closing the earlier owner can affect availability. The next study should check long sessions, cold starts, durable preferences and transfers across application versions. Score the delivered result and whether a person had to intervene. Keep the December 16 sampler and reader experiment separate from this changed environment.
 
+## Opening prompt and tool conflicts
+
+[Follow-up study](studio-context-audit.md) measured the first request, replayed 32 decision scenarios across six configurations with partial second-round coverage and tested three versions on live local projects. Keep shorter descriptions experimental.
+
 ## Studio field observations
 
 The next Windows build adds Parchment and Inkwell, an optional river engraving, editable follow-up drafts, local title selection and activity labels. Small comparable series have chart and table views. The next user message can carry fixed display observations about that same conversation. A download request never certifies the resulting file, and a displayed chart never certifies comprehension. Titles and drafts use local text rules. This changes the application, with no new fitted weights.
