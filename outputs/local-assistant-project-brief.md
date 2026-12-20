@@ -2,7 +2,9 @@
 
 Updated December 20, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
 
-**[Native handoff](studio-native-handoff.md), Dec 20.** Native Studio now owns the model and the previous three environments were retired from active use. Paired iPhone confirmed chat loading. App and wake helper used 330–338 MiB after a local request. [Phase C computer use](studio-computer-use.md) precedes Phase D training. B still needs media and history migration.
+**[Studio media](studio-media.md), Dec 20.** Both local generators, the picker, same-model variations, PNGs and sampled visual input passed in Studio. Three fixed seeds reproduced exactly. The local model recognized a still, ordered three scenes and identified an attached generation. No audio. Test the owner's phone, history and memory continuity next. No weight update.
+
+**[Native handoff](studio-native-handoff.md), Dec 20.** Native Studio now owns the model and the previous three environments were retired from active use. Paired iPhone confirmed chat loading. App and wake helper used 330–338 MiB after a local request. [Phase C computer use](studio-computer-use.md) precedes Phase D training. The Phase B media check followed this handoff.
 
 **[Windows host](studio-windows.md), Dec 19.** Installed native Studio with separate packaged runtimes. On-demand startup used 313 vs 639 MiB in isolated welcome-screen samples. Preserve legacy data and device clients. These checks followed on December 20.
 

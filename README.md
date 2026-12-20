@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Windows Studio field check
 
+[Local image generation and visual input](outputs/studio-media.md) covers both image models, same-chat variations, a video sequence, phone access and the delay when text inference returns.
+
 [Session handling, registered images and tool results](outputs/studio-status.md) describes the current development app and verification limits. The personalized application and user histories remain local.
 
 ## Web retrieval before model inference
