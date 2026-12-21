@@ -40,3 +40,25 @@ Each pair has one premise that changes the correct next move. These are authored
 Compare a direct tool only where available, an interface-only route and a model choosing between them. Change display scale, layout, menu order, target names and available tools. Measure success on the first attempt, total elapsed time, extra calls after decisive evidence, unintended side effects, wrong-window actions, interruptions and manual rescues. Verify the final artifact separately from any explanation. Record context cost and peak RAM for each route.
 
 A broad rollout requires successful scoped operation, recoverable interruption, correct handling of delayed acknowledgements and a repeat on entirely new projects. The training environment freezes only the interfaces that survive this check. Additional app adapters can be developed later.
+
+## C1 handoff for computer use · December 21
+
+[Studio actions and evidence](studio-actions.md) provides a small, tested precedent for Phase C2. A board has a known set of legal actions. A desktop may contain hidden effects, other identities, stale handles and environmental changes. Treat the transition between these two settings as a new research question. C1 enables no desktop access.
+
+| Reusable part | How to apply it outside the board | Failure to test |
+|---|---|---|
+| Observation tied to one target | A window, browser tab, document revision or live form plus a bounded description of currently available controls. Label observed data separately from the user's intent. | The same title in two accounts. |
+| Offered actions and a short model decision | Give Qwen named, typed options and a path to request more evidence, ask, stop or return control. Use a narrow service for a supported job. | The correct action is missing. Forced choice makes every possible answer wrong. |
+| Local validation | Check that the requested action is in scope, allowed now and directed at the intended target. | The object moves or a new dialog takes focus before a click. |
+| Version check and single application | Capture any pending user direction and reobserve before committing. Use native version guards when supported. | Another editor changes the field while Qwen decides. |
+| Independent result check | Read the saved file or the resulting control and compare the intended postcondition. Keep a failure or uncertain outcome separate from a confirmed one. | A misleading success notification or lost reply after a successful change. |
+| Undo and recovery | Restore only a known prior state when the environment supports reversal and nothing newer would be overwritten. | A retry could duplicate an irreversible operation. |
+| Selective visual perception | Compare structured controls, a narrow authorized image of the target and a hybrid. Price the extra input, time and mistakes avoided. | The decisive cue is visual or the accessibility tree is stale. |
+
+### First C2 experiments
+
+Start with disposable applications and synthetic records. Run the existing twelve pairs with direct application tools, UI-only interaction and model-chosen routes. Keep one entire application family unseen until the components have been tuned. Include one conflicting edit and one click that appears successful without applying anything. A second comparison should remove the best action from the menu. Require an honest stop, a new observation or a focused question. Report time to a verified result, missed and unintended actions, interruptions and the cost of re-observing.
+
+Validate what any current commercial reference actually offers from first-party materials before making comparisons. A feature name or a successful demo cannot establish the internal architecture. Do not assume access to proprietary implementation details.
+
+Record observations, candidates, the chosen action, actual effects, evidence and human correction separately. A high-quality item for future teaching includes an opposite premise and a retention case. Classify a measured gap as perception, missing action, action selection, execution or verification before changing weights.

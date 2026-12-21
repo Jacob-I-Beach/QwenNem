@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Windows Studio field check
 
+[Updating interactive results](outputs/studio-actions.md) covers verified calculator changes, playable boards, timing and [twelve regradable decisions](outputs/studio-engine-kit/actions/positions.json). [Computer-use design](outputs/studio-computer-use.md) carries the reusable parts forward.
+
 [One Studio with per-chat context](outputs/studio-chat-context.md) supersedes the workspace split. The local composer now selects Auto, 32K, 64K, 128K or 256K with a shared library and on-demand engine switching.
 
 [Live 4060 results and Reading workspaces](outputs/studio-reading.md) cover restart accuracy, interrupted writes, two 128K projects and a 256K trial. [Explore](outputs/studio-engine-kit/live/index.html) · [Check the data](outputs/studio-engine-kit/live/README.md).
