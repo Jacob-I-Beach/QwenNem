@@ -6,6 +6,8 @@
 
 ## Current program after independent review
 
+**December 21 · [Studio C2 pilot](studio-operator.md).** Items 8, 11–13, 16, 47–48, 79, 94, 105, 109, 111–113 and 125. The native helper uses one explicit target. Preserve the independent stop, revision, execution and readback checks. A prompt change improved decisions on exposed browser examples and regressed on guide menus. [Seven lessons](studio-engine-kit/computer/teaching.json) are proposed development forks only. C2.1 at zero rental should compare static snapshots, broad invalidation and target-specific change detection on a new reversible application with distractors. Test whether a crop finder preserves decisive context on unstructured screens. Measure wrong commits, completion, interruption, verifiable effects, elapsed time and effective cache use separately. Keep unrelated applications sealed and the separate weight track intact.
+
 **December 21 · [C1.1 session parity](studio-availability.md).** For items 8, 12, 47, 80, 94, 117 and 125, test each capability in new, restored and explicitly disabled environments. The two local session types now match the tested tool inventory. A simulated provider that ignored the menu stopped before a seventh consecutive unproductive lookup. Preserve the option to use distinct tools, admit real progress and report an absent capability. Extend C2 to reason about a disappearing target or an unavailable control without guessing. The original checkpoint and separate evaluation reserve remain intact.
 
 **December 21 · [C1 live actions](studio-actions.md).** Items 8, 11, 13, 47, 48, 94, 105, 111 and 125 now have an interactive development case. The model and runtime can preserve a manual adjustment, edit a different field, check the result and reload. A compact game decision accepted only offered moves but still missed two optimal choices. Keep both as development failures. For [C2](studio-computer-use.md), compare a dedicated tool with scoped controls, selective visual evidence and the combined route on disposable projects. Test absent options, interruptions, stale targets, duplicate recovery and independent final-state checks. Preserve the separate weight and transfer tracks.
@@ -265,7 +267,7 @@ The following are experimental proposals. Use the [test matrix](Qwen4-routing-re
 
 ### Desktop and browser operation before training
 
-- **125. Teach computer use and task recovery in Phase C.** [Pilot](studio-computer-use.md). Compare a dedicated tool, interface operation and student-selected routes on disposable applications. Hypothesis: brief target-specific interface observations can preserve correct outcomes at lower cost than continuous full-screen input. Measure first-pass completion, wrong-target changes, time, intervention and memory. Start with 12 paired development scenarios at $0 rental. Hold out complete apps and projects. No desktop permissions enabled by this planning entry.
+- **125. Teach computer use and task recovery in Phase C.** [First Windows results](studio-operator.md) · [Pilot](studio-computer-use.md). Compare a dedicated tool, interface operation and student-selected routes on disposable applications. Hypothesis: brief target-specific interface observations can preserve correct outcomes at lower cost than continuous full-screen input. Measure first-pass completion, wrong-target changes, time, intervention and memory. Start with 12 paired development scenarios at $0 rental. Hold out complete apps and projects. No desktop permissions enabled by this planning entry.
 
 ## How to extend the roadmap
 

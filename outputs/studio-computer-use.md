@@ -1,5 +1,7 @@
 # Computer use in Studio · Phase C
 
+**December 21 update.** The initial [Windows pilot and 4060 study](studio-operator.md) is complete. [Interactive comparison](studio-engine-kit/computer/index.html) · [Engineering notebook](studio-engine-kit/computer/technical.md). Below is the original proposal. General input, screen capture, large-scale transfer and unsupervised multi-app work remain open.
+
 December 20, 2026 · Proposed capability and pilot, no desktop privileges enabled
 
 ## Objective
