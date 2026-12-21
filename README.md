@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Windows Studio field check
 
+[Studio C1.1 availability](outputs/studio-availability.md) compares direct and deferred tools across chat types, including an explicit opt-out and a restart. [Offline check](outputs/studio-engine-kit/availability/verify.py).
+
 [Updating interactive results](outputs/studio-actions.md) covers verified calculator changes, playable boards, timing and [twelve regradable decisions](outputs/studio-engine-kit/actions/positions.json). [Computer-use design](outputs/studio-computer-use.md) carries the reusable parts forward.
 
 [One Studio with per-chat context](outputs/studio-chat-context.md) supersedes the workspace split. The local composer now selects Auto, 32K, 64K, 128K or 256K with a shared library and on-demand engine switching.

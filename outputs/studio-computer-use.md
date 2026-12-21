@@ -62,3 +62,7 @@ Start with disposable applications and synthetic records. Run the existing twelv
 Validate what any current commercial reference actually offers from first-party materials before making comparisons. A feature name or a successful demo cannot establish the internal architecture. Do not assume access to proprietary implementation details.
 
 Record observations, candidates, the chosen action, actual effects, evidence and human correction separately. A high-quality item for future teaching includes an opposite premise and a retention case. Classify a measured gap as perception, missing action, action selection, execution or verification before changing weights.
+
+### C1.1 availability checks for C2
+
+[Session parity](studio-availability.md) established that a tool installed on the computer can be absent from a particular session. For each C2 application, evaluate the same intended operation with an accessible control, a genuinely missing one and a control that disappears after observation. Check a new standalone chat, a project and a restored session. Use the user's latest intent and the current visible or declared operations. An unresolved request must preserve work and give a concise reason. Record unnecessary discovery separately from actual research or a changed observation.

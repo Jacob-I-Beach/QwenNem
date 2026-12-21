@@ -71,7 +71,8 @@ def main():
                          ('Qwen4-web-research', 'verify31.py'),
                          ('studio-engine-kit', 'verify.py'),
                          ('studio-engine-kit/live', 'verify.py'),
-                         ('studio-engine-kit/actions', 'verify.py')]:
+                         ('studio-engine-kit/actions', 'verify.py'),
+                         ('studio-engine-kit/availability', 'verify.py')]:
         location = OUT / area
         print(f'\n{area}', flush=True)
         subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],
