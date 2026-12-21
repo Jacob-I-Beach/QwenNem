@@ -6,6 +6,8 @@
 
 ## Current program after independent review
 
+**December 20 · [Checkpoint candidate](studio-checkpoints.md).** CPU checks passed. Native Studio kept the regular engine and received the interface fixes. Keep the experimental writer separate while checking actual reuse, foreground arrival during capture, interruption and correct recovery under items 17, 45, 90 and 103. The interactive view can be updated with small exact edits. Measure whether the model itself uses them and preserves the result on a new project under items 47 and 94.
+
 **December 20 · [Engine and context study](studio-engines.md).** One native 256K case passed with Q8 and with a compact Q4 attention cache. Follow-ups took 0.87–1.27 s, cold starts to first text took 395–477 s once loaded. Protect the 128K daily profile and recheck longer natural conversations, tool usage, media, restart behavior and memory pressure before a switch. No weight training or hardware changes.
 
 **December 20 · Studio sequence.** A established the [native application and Tailscale handoff](studio-native-handoff.md). B installed [Studio media](studio-media.md). [B2](studio-continuity.md) starts fresh with no legacy migration. [B3](studio-research.md) added version-aware discovery, bounded page reads, evidence and source checks. Verify physical phone media, natural long sessions, source transfer and device continuity next. C integrates operational judgment, including [computer use](studio-computer-use.md). D freezes verified contracts, runs matched teachers and returns to weight adaptation. Preserve the independent base-model evaluation and rollback.

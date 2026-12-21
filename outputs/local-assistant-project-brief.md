@@ -2,6 +2,8 @@
 
 Updated December 20, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
 
+**[Studio checkpoint trial and interactive results](studio-checkpoints.md), Dec 20.** The daily application now retains interactive views outside folded work and combines related quotes. The Study build is separate. Its 1.8.6 idle writer passed five CPU tests. Chat and UI checks used an isolated replay and a stand-in. No new GPU run. Next verify real prefix reuse after restart, foreground latency and live compact updates. Preserve daily 1.8.0 until the comparison passes.
+
 **[4060 inference comparison](studio-engines.md), Dec 20.** Same SC117, no switch. First 128K text at 199 s on the daily engine, 159 s on the Unsloth beta backend and 142–162 s with RustingStrata 1.8.6. A 39-token update stalled on a multi-GiB disk snapshot. Both 256K profiles passed one dispatch case, taking 477 and 395 s to first text. Keep 128K as the daily baseline. [Interactive evidence](studio-engine-kit/index.html).
 
 **[Studio research](studio-research.md), Dec 20.** B3 deployed. Same High student, eight repeated projects. Main answers 7/8 → 8/8, literal checks 3/8 → 7/8, 161 → 137 seconds. Intermediate run took 228 seconds. Four of six public documents readable. Denial recovery, source independence, scope and transfer remain open.
