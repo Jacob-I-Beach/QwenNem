@@ -1,5 +1,7 @@
 # Computer use in Studio · Phase C
 
+**Now in chat.** [Studio C2.1](studio-chat-computer.md) supersedes the standalone entry point. The underlying study and original plans below remain useful for comparison.
+
 **December 21 update.** The initial [Windows pilot and 4060 study](studio-operator.md) is complete. [Interactive comparison](studio-engine-kit/computer/index.html) · [Engineering notebook](studio-engine-kit/computer/technical.md). Below is the original proposal. General input, screen capture, large-scale transfer and unsupervised multi-app work remain open.
 
 December 20, 2026 · Proposed capability and pilot, no desktop privileges enabled

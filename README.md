@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Windows Studio field check
 
+[Studio C2.1 from a regular chat](outputs/studio-chat-computer.md) adds inline permission and verified Windows actions. [Nine synthetic chat turns](outputs/studio-engine-kit/chat-control/turns.json) · [Check the evidence](outputs/studio-engine-kit/chat-control/verify.py).
+
 [Studio C2 computer use](outputs/studio-operator.md) follows a local assistant from an offered action to a verified outcome. [Explore the choices](outputs/studio-engine-kit/computer/index.html) · [Skydive and Windows research](outputs/studio-engine-kit/computer/technical.md) · [Replay synthetic cases](outputs/studio-engine-kit/computer/README.md).
 
 [Studio C1.1 availability](outputs/studio-availability.md) compares direct and deferred tools across chat types, including an explicit opt-out and a restart. [Offline check](outputs/studio-engine-kit/availability/verify.py).

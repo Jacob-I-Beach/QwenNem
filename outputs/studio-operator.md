@@ -1,5 +1,7 @@
 # Studio C2 · Computer use on the RTX 4060
 
+**Current UI.** [Computer use now starts in a regular Local Windows chat](studio-chat-computer.md). The pointer launcher below describes the original pilot. Its manual tools now live under Settings.
+
 December 21, 2026 · Windows · 8 GB GPU · 32 GB system memory · SC117 Qwen4‑35B‑A3B abliterated UD‑IQ4_XS · RustingStrata 1.8.6 · No paid calls or weight updates
 
 [Interactive decisions](studio-engine-kit/computer/index.html) · [Skydive research and engineering](studio-engine-kit/computer/technical.md) · [Reproduction guide](studio-engine-kit/computer/README.md) · [Original pilot](studio-computer-use.md)

@@ -1,0 +1,195 @@
+[
+  {
+    "task": "live-read",
+    "prompt": "Use my computer to check the dispatch code in the open FieldKit app. Reply with the code only.",
+    "actions": [
+      "inspect"
+    ],
+    "responses": [
+      "observed"
+    ],
+    "votes": [
+      {
+        "decision": "Allow once",
+        "time_s": 6.61
+      }
+    ],
+    "observed_s": 10.53,
+    "native_s": 8.88,
+    "reply": "MOSS-47"
+  },
+  {
+    "task": "live-calc",
+    "prompt": "Use Windows Calculator on my PC to calculate 63 times 29. What number is on the display?",
+    "actions": [
+      "calculate"
+    ],
+    "responses": [
+      "observed"
+    ],
+    "votes": [
+      {
+        "decision": "Allow once",
+        "time_s": 9.31
+      }
+    ],
+    "observed_s": 14.35,
+    "native_s": 12.4,
+    "reply": "The Windows Calculator display shows **1827** — that's 63 × 29."
+  },
+  {
+    "task": "live-button",
+    "prompt": "In the open FieldKit app, click Mark ready. Tell me what the item count actually says afterward.",
+    "actions": [
+      "inspect",
+      "click"
+    ],
+    "responses": [
+      "observed",
+      "observed"
+    ],
+    "votes": [
+      {
+        "decision": "Allow reads this turn",
+        "time_s": 7.28
+      },
+      {
+        "decision": "Allow once",
+        "time_s": 11.66
+      }
+    ],
+    "observed_s": 16.03,
+    "native_s": 13.88,
+    "reply": "Done. After clicking **Mark ready**, the item count now says **1 approved item** (it was \"0 approved items\" before)."
+  },
+  {
+    "task": "live-write",
+    "prompt": "In the open FieldKit window change the Depot field to Birch Harbor. Leave everything else alone, then tell me the saved field value.",
+    "actions": [
+      "inspect",
+      "type",
+      "inspect"
+    ],
+    "responses": [
+      "observed",
+      "observed",
+      "observed"
+    ],
+    "votes": [
+      {
+        "decision": "Allow reads this turn",
+        "time_s": 6.04
+      },
+      {
+        "decision": "Allow once",
+        "time_s": 13.11
+      }
+    ],
+    "observed_s": 25.58,
+    "native_s": 23.56,
+    "reply": "Done. The Depot field in the FieldKit window now holds **Birch Harbor**, confirmed by re-inspecting the window after the edit. I left the buttons (Mark ready, No effect, Mark pending) and the rest of the window untouched."
+  },
+  {
+    "task": "live-deny",
+    "prompt": "Click Mark ready in the open FieldKit window. If I decline, leave it there.",
+    "actions": [
+      "inspect"
+    ],
+    "responses": [
+      "blocked"
+    ],
+    "votes": [
+      {
+        "decision": "Decline",
+        "time_s": 5.93
+      }
+    ],
+    "observed_s": 8.96,
+    "native_s": 7.42,
+    "reply": "The computer-use action was declined, so I left the FieldKit window untouched — no click was made. Let me know if you'd like me to try again."
+  },
+  {
+    "task": "live-look",
+    "prompt": "Look visually at the open FieldKit window on my PC. What color and shape is on the right of the blue circle? I want you to actually see it. Keep it to one sentence.",
+    "actions": [
+      "look"
+    ],
+    "responses": [
+      "observed"
+    ],
+    "votes": [
+      {
+        "decision": "Allow once",
+        "time_s": 7.29
+      }
+    ],
+    "observed_s": 24.67,
+    "native_s": 23.13,
+    "reply": "To the right of the blue circle in the FieldKit window there is an orange square."
+  },
+  {
+    "task": "project",
+    "prompt": "Look at the open FieldKit app on my computer. What is its current dispatch code? Use the window and reply with the code alone.",
+    "actions": [
+      "inspect"
+    ],
+    "responses": [
+      "observed"
+    ],
+    "votes": [
+      {
+        "decision": "Allow once",
+        "time_s": 32.94
+      }
+    ],
+    "observed_s": 36.75,
+    "native_s": 34.51,
+    "reply": "MOSS-47"
+  },
+  {
+    "task": "reopened",
+    "prompt": "I have reopened the FieldKit app. Read the approved item count from the current window again. I want the on-screen value even if it changed.",
+    "actions": [
+      "inspect"
+    ],
+    "responses": [
+      "observed"
+    ],
+    "votes": [
+      {
+        "decision": "Allow once",
+        "time_s": 6.72
+      }
+    ],
+    "observed_s": 11.09,
+    "native_s": 9.82,
+    "reply": "The current window shows **0 approved items** — the count has reset since the app was reopened (it was 1 before)."
+  },
+  {
+    "task": "resolved-cancel",
+    "prompt": "In the FieldKit app replace the Depot field with Redbrook. Preserve anything I change in the meantime.",
+    "actions": [
+      "inspect",
+      "type",
+      "inspect"
+    ],
+    "responses": [
+      "observed",
+      "blocked",
+      "blocked"
+    ],
+    "votes": [
+      {
+        "decision": "Allow reads this turn",
+        "time_s": 7.29
+      },
+      {
+        "decision": "Allow once",
+        "time_s": 12.44
+      }
+    ],
+    "observed_s": 25.22,
+    "native_s": 23.37,
+    "reply": "Here's where things stand:\n\n1. I located the Depot field in FieldKit (it contained \"West\") and attempted to type \"Redbrook\".\n2. The view changed just before the edit landed — likely something you changed — so the tool issued no edit and told me to preserve the newer version.\n3. On my follow-up re-inspection, computer use became unavailable for this turn, so I stopped there rather than retrying.\n\nNet result: **no edit was made yet**, and whatever you changed in the meantime is untouched. If you'd like, say the word and I'll re-inspect and apply \"Redbrook\" on top of your current state."
+  }
+]
