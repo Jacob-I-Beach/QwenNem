@@ -62,7 +62,7 @@ Browse the 55 study areas by topic. For a first pass, read the [unified baseline
 
 | Study | Supporting records |
 |---|---|
-| [Studio inference on 8 GB](../outputs/studio-engines.md) | [Live 4060 trial](../outputs/studio-reading.md) · [Recovery](../outputs/studio-engine-kit/live/index.html) · [Checkpoints](../outputs/studio-checkpoints.md) · [Reproduce](../outputs/studio-engine-kit/README.md) · [Explore 128K and 256K](../outputs/studio-engine-kit/index.html) |
+| [Studio inference on 8 GB](../outputs/studio-engines.md) | [Per-chat context](../outputs/studio-chat-context.md) · [Live 4060 trial](../outputs/studio-reading.md) · [Recovery](../outputs/studio-engine-kit/live/index.html) · [Checkpoints](../outputs/studio-checkpoints.md) · [Reproduce](../outputs/studio-engine-kit/README.md) · [Explore 128K and 256K](../outputs/studio-engine-kit/index.html) |
 | [Adaptive verification](../outputs/Qwen4-adaptive-verification/report.md) | [files](../outputs/Qwen4-adaptive-verification) · [Explorer](../outputs/Qwen4-adaptive-verification/explorer.html) |
 | [Backend study](../outputs/Qwen4-backend-study/report.html) | [files](../outputs/Qwen4-backend-study) · [Precision and throughput](../outputs/Qwen4-backend-study/precision-and-throughput.md) |
 | [Clarification and backend behavior](../outputs/Qwen4-clarification-4060/report.md) | [files](../outputs/Qwen4-clarification-4060) · [Explorer](../outputs/Qwen4-clarification-4060/explorer.html) |

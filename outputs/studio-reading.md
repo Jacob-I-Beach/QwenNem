@@ -1,5 +1,7 @@
 # Live reading and checkpoint comparison
 
+**Later release.** [One Studio with per-chat context](studio-chat-context.md) supersedes the workspace-switching instructions below. The original measurements are unchanged.
+
 20–21 December 2026 · Windows • RTX 4060 8 GB • 32 GB RAM
 [Interactive timings](studio-engine-kit/live/index.html) · [Anonymous engine receipts](studio-engine-kit/live/measurements.json) · [Idle writer](studio-engine-kit/idle/README.md) · [Earlier engine trial](studio-engines.md)
 
