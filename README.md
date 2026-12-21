@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Windows Studio field check
 
+[Live 4060 results and Reading workspaces](outputs/studio-reading.md) cover restart accuracy, interrupted writes, two 128K projects and a 256K trial. [Explore](outputs/studio-engine-kit/live/index.html) · [Check the data](outputs/studio-engine-kit/live/README.md).
+
 [Studio checkpoint and interactive view trial](outputs/studio-checkpoints.md) separates CPU checks from the pending GPU comparison. [Engine source changes and reproducibility](outputs/studio-engine-kit/idle/README.md).
 
 [RTX 4060 inference and context comparison](outputs/studio-engines.md) uses identical abliterated Qwen weights across the daily engine, the Unsloth beta backend and optimized RustingStrata. [Explore the timings](outputs/studio-engine-kit/index.html) · [Rebuild the test inputs](outputs/studio-engine-kit/README.md).

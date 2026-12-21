@@ -6,6 +6,8 @@
 
 ## Current program after independent review
 
+**December 21 · [Live restart and context ladder](studio-reading.md).** The idle build now runs in opt-in Reading and Archive workspaces. See [receipts](studio-engine-kit/live/measurements.json). Items 17, 20, 45, 70, 90 and 103 have a working baseline. Repeat with natural sources, early corrections, capture-time interruptions, overlapping large projects, startup and recovery under realistic memory pressure. Keep a difficult record and a failing code case in the diagnostic pool. Continue item 125 with action selection, actual state changes and compact revisions. One live game returned a legal winning move but rewrote the full application. Keep R5, higher precision and the laptop as separate decisions.
+
 **December 20 · [Checkpoint candidate](studio-checkpoints.md).** CPU checks passed. Native Studio kept the regular engine and received the interface fixes. Keep the experimental writer separate while checking actual reuse, foreground arrival during capture, interruption and correct recovery under items 17, 45, 90 and 103. The interactive view can be updated with small exact edits. Measure whether the model itself uses them and preserves the result on a new project under items 47 and 94.
 
 **December 20 · [Engine and context study](studio-engines.md).** One native 256K case passed with Q8 and with a compact Q4 attention cache. Follow-ups took 0.87–1.27 s, cold starts to first text took 395–477 s once loaded. Protect the 128K daily profile and recheck longer natural conversations, tool usage, media, restart behavior and memory pressure before a switch. No weight training or hardware changes.

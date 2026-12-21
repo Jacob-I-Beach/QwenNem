@@ -37,6 +37,8 @@ December 13, 2026. [Stock profile completed](../Qwen4-clarification-4060/backend
 
 **Next hardware decision.** Use matched membership on weight trials, then test natural adaptive operation across repeated orders. Compare frozen warm sets, controlled admission of new experts, and conventional adaptation on longer, independent Desktop projects. Record actual membership, slot assignment, CPU work, prefill boundaries, draft checks and warm-up costs. Preserve attention, transfer, graph reuse and selective precision work. The desktop study leaves clocks, drivers, the hardware unlock decision and laptop acceptance unchanged.
 
+**December 21 · [Live reading](../studio-reading.md).** With original weights, the faster checkpoint writer saved 21.7% elapsed time in the quiet dispatch repeat and 54.6% on the concert job with a large storage stall. A 256K warm restart reused 262,476 positions. Treat those as individual measurements. Restore hits and exact evidence use require different checks. Continue with device-copy timing and real multi-project pressure before any default change.
+
 **December 20 · [Engine comparison](../studio-engines.md).** Matching the 199 s daily 128K wait with a 256K input would require overall gains of 2.40× with Q8 and 1.986× in the faster combined Q4-cache profile. Even a 2× kernel speedup would have to cover 99.3% of the latter runtime. [A different Windows desktop RTX 4060](https://github.com/physicsdolphin/nv-uefi-unlocker/issues/124) improved selected floating matrix benchmarks while integer throughput stayed close to stock. The board differs and no matched serving gain is established. Keep the desktop unchanged. Prioritize measuring the runtime of eligible operations on the current build.
 
 ### Evidence and limits

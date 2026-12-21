@@ -1,6 +1,8 @@
 # Local Qwen research · current findings and open questions
 
-Updated December 20, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
+Updated December 21, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
+
+**[Reading workspaces](studio-reading.md), Dec 21.** Everyday remains on 1.8.0. Opt into Reading 128K or Archive 256K through Studio settings. Private 1.8.6 idle saves passed restart, interruption and foreground checks. Quieter 128K dispatch 205.88 → 161.12 seconds, High concert 397.34 → 180.57. Archive read 262,144, then recovered 262,476 after restart. All three 128K setups missed a buried compound question. Both conditions found 24/24 other lookups. Automatic quote injection stays off. Resume Phase C on state updates, tool use and checked outcomes while preserving the independent weight track. [Interactive results](studio-engine-kit/live/index.html)
 
 **[Studio checkpoint trial and interactive results](studio-checkpoints.md), Dec 20.** The daily application now retains interactive views outside folded work and combines related quotes. The Study build is separate. Its 1.8.6 idle writer passed five CPU tests. Chat and UI checks used an isolated replay and a stand-in. No new GPU run. Next verify real prefix reuse after restart, foreground latency and live compact updates. Preserve daily 1.8.0 until the comparison passes.
 
