@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Windows Studio field check
 
+[C2.3 · Autonomy, interruption and recovery](outputs/studio-task-control.md) · [Replay the page states](outputs/studio-engine-kit/task-control/index.html) · [Offline checks](outputs/studio-engine-kit/task-control/README.md).
+
 [Studio browser and app inspection](outputs/studio-browser-view.md) · [Synthetic checks and local engine observations](outputs/studio-engine-kit/browser-view/README.md).
 
 [Restoring image history and checking Studio's own runtime](outputs/studio-cache-identity.md) · [Interactive results](outputs/studio-engine-kit/media-return/index.html) · [Synthetic inputs and offline checks](outputs/studio-engine-kit/media-return/README.md).
