@@ -1,0 +1,39 @@
+{
+  "group": {
+    "blk.32.ffn_down_shexp.weight": "lower",
+    "blk.32.ffn_gate_shexp.weight": "lower",
+    "blk.32.ssm_out.weight": "lower",
+    "blk.33.ffn_down_shexp.weight": "lower",
+    "blk.33.ffn_gate_shexp.weight": "lower",
+    "blk.33.ssm_out.weight": "lower",
+    "blk.34.ffn_down_shexp.weight": "lower",
+    "blk.34.ffn_gate_shexp.weight": "lower",
+    "blk.34.ssm_out.weight": "lower",
+    "blk.35.attn_k.weight": "lower",
+    "blk.35.attn_output.weight": "lower",
+    "blk.35.attn_q.weight": "lower",
+    "blk.35.attn_v.weight": "lower",
+    "blk.35.ffn_down_shexp.weight": "lower",
+    "blk.35.ffn_gate_shexp.weight": "lower",
+    "blk.36.ffn_down_shexp.weight": "upper",
+    "blk.36.ffn_gate_shexp.weight": "upper",
+    "blk.36.ssm_out.weight": "upper",
+    "blk.37.ffn_down_shexp.weight": "upper",
+    "blk.37.ffn_gate_shexp.weight": "upper",
+    "blk.37.ssm_out.weight": "upper",
+    "blk.38.ffn_down_shexp.weight": "upper",
+    "blk.38.ffn_gate_shexp.weight": "upper",
+    "blk.38.ssm_out.weight": "upper",
+    "blk.39.attn_k.weight": "upper",
+    "blk.39.attn_output.weight": "upper",
+    "blk.39.attn_q.weight": "upper",
+    "blk.39.attn_v.weight": "upper",
+    "blk.39.ffn_down_shexp.weight": "upper",
+    "blk.39.ffn_gate_shexp.weight": "upper"
+  },
+  "projection": {
+    "lower": 0.33328998131231785,
+    "upper": 0.6667100186876821
+  },
+  "hypothesis": "After looking at the gradient and the combined loss, estimate the share attributable to each half of the eight-block change. Compare signed reductions in macro NLL, not generated answers. Retain the original bytes everywhere outside the tested half, including the opposite half. The interaction is the combined reduction minus both separate reductions. Secondary, no tuning or behavioral selection."
+}

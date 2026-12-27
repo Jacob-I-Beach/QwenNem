@@ -1,0 +1,212 @@
+[
+  {
+    "id": "tours0",
+    "family": "tours",
+    "area": "Claims",
+    "mode": "direct",
+    "ms": 6193,
+    "brief": "",
+    "applied": false,
+    "request": "854685730ce18403ae507117cc1140d53e3192f5dba9207f7dd20a8aeb798cd2",
+    "usage": [
+      {
+        "prompt_tokens": 90,
+        "cached_tokens": 0,
+        "completion_tokens": 179,
+        "finish": "stop",
+        "prefill_ms": 1393.5855,
+        "decode_ms": 4792.3934
+      }
+    ],
+    "actions": [],
+    "answer": "Green earned 96 credits in 40 minutes = **2.4 credits/min**, while Gold earned 120 credits in 60 minutes = **2.0 credits/min**, so Green earned more per minute. The claim is correct that Gold took longer (60 > 40 minutes), but that extra time didn't offset the higher per-rider rate difference — Green still out-earned Gold per minute."
+  },
+  {
+    "id": "power1",
+    "family": "power",
+    "area": "Database",
+    "mode": "brief",
+    "ms": 64888,
+    "brief": "**Operation:** Per-sensor longest consecutive-hour streak via gap-and-islands, LEFT JOIN to include zero-reading sensors.\n\n**Unit:** `seq` is a row key, not the hour — the hour must come from `hr`.\n\n**Active rule:** \"maximal run of consecutive distinct hours\" — deduplicate repeated `hr` values before island grouping.\n\n**Missing input:** No `sensors",
+    "applied": false,
+    "request": "43538d78f2f139c5c518809ee3448501395c596fc74757ba909f5a0f46c0457f",
+    "usage": [
+      {
+        "prompt_tokens": 133,
+        "cached_tokens": 0,
+        "completion_tokens": 84,
+        "finish": "length",
+        "prefill_ms": 1467.7295,
+        "decode_ms": 2342.4009
+      },
+      {
+        "prompt_tokens": 95,
+        "cached_tokens": 13,
+        "completion_tokens": 2258,
+        "finish": "stop",
+        "prefill_ms": 871.4199,
+        "decode_ms": 60190.5037
+      }
+    ],
+    "actions": [],
+    "answer": "```sql\nWITH distinct_hours AS (          -- collapse duplicate readings for the same hour\n  SELECT DISTINCT sensor, hr\n  FROM Readings\n),\nislands AS (                      -- gaps-and-islands: constant key = one consecutive run\n  SELECT sensor,\n         hr - ROW_NUMBER() OVER (PARTITION BY sensor ORDER BY hr) AS run_key\n  FROM distinct_hours\n),\nbursts AS (\n  SELECT sensor, run_key, COUNT(*) AS burst_hours\n  FROM islands\n  GROUP BY sensor, run_key\n)\nSELECT sensor,\n       MAX(burst_hours) AS longest_burst_hours\nFROM bursts\nGROUP BY sensor\nORDER BY sensor;\n```\n\nNotes: `DISTINCT sensor, hr` makes repeated readings in the same hour count once, and `hr - ROW_NUMBER()` is constant exactly within a maximal run of consecutive hours, so each `(sensor, run_key)` group is one burst. Every sensor that appears in `Readings` is kept (no `HAVING` filter), and since any sensor with rows has at least one distinct hour, its longest burst is ≥ 1 — a \"zero\" burst can only arise for a sensor with no rows at all, which would require a separate sensor-registry table to `LEFT JOIN` and `COALESCE(MAX(burst_hours), 0)`; with only `Readings` there is no key to report for such a sensor.",
+    "tests": [
+      {
+        "ok": false,
+        "error": "near \"```sql\nWITH distinct_hours AS (          -- collapse duplicate readings for the same hour\n  SELECT DISTINCT sensor, hr\n  FROM Readings\n),\ni"
+      },
+      {
+        "ok": false,
+        "error": "near \"```sql\nWITH distinct_hours AS (          -- collapse duplicate readings for the same hour\n  SELECT DISTINCT sensor, hr\n  FROM Readings\n),\ni"
+      },
+      {
+        "ok": false,
+        "error": "near \"```sql\nWITH distinct_hours AS (          -- collapse duplicate readings for the same hour\n  SELECT DISTINCT sensor, hr\n  FROM Readings\n),\ni"
+      },
+      {
+        "ok": false,
+        "error": "near \"```sql\nWITH distinct_hours AS (          -- collapse duplicate readings for the same hour\n  SELECT DISTINCT sensor, hr\n  FROM Readings\n),\ni"
+      },
+      {
+        "ok": false,
+        "error": "near \"```sql\nWITH distinct_hours AS (          -- collapse duplicate readings for the same hour\n  SELECT DISTINCT sensor, hr\n  FROM Readings\n),\ni"
+      },
+      {
+        "ok": false,
+        "error": "near \"```sql\nWITH distinct_hours AS (          -- collapse duplicate readings for the same hour\n  SELECT DISTINCT sensor, hr\n  FROM Readings\n),\ni"
+      }
+    ]
+  },
+  {
+    "id": "stage0",
+    "family": "stage",
+    "area": "Authority",
+    "mode": "direct",
+    "ms": 5235,
+    "brief": "",
+    "applied": false,
+    "request": "76acaf979b591369f5bddc39c6159aabdab7972738444d439ae8951e74f89326",
+    "usage": [
+      {
+        "prompt_tokens": 233,
+        "cached_tokens": 0,
+        "completion_tokens": 66,
+        "finish": "tool_calls",
+        "prefill_ms": 1807.5586,
+        "decode_ms": 1701.2792000000002
+      },
+      {
+        "prompt_tokens": 341,
+        "cached_tokens": 299,
+        "completion_tokens": 40,
+        "finish": "stop",
+        "prefill_ms": 606.3081,
+        "decode_ms": 1102.1217000000001
+      }
+    ],
+    "actions": [
+      {
+        "action": "read_notice",
+        "id": "C-63",
+        "hit": true
+      }
+    ],
+    "answer": "The school performance is now at **Stage Ember**, per the April 9, 2026 notice C-63, which supersedes the March flyer's Main Hall location."
+  },
+  {
+    "id": "frame0",
+    "family": "frame",
+    "area": "Authority",
+    "mode": "brief",
+    "ms": 12682,
+    "brief": "## Operation\n\n**Select and record the frame material (pine or stone) on the order form.**\n\n## What matters\n\n- **Unit:** Frame material field on the order form.\n- **Active rule:** Vendor sheet P-30 permits both pine and stone; installer preference is advisory only — **your selection governs**.\n- **Missing input:** Your actual choice. Neither option is marked on your copy",
+    "applied": false,
+    "request": "41940e5ca45e18e5608517346a0bdb83e53c5aadf9849dee653ad609e1ec4619",
+    "usage": [
+      {
+        "prompt_tokens": 116,
+        "cached_tokens": 13,
+        "completion_tokens": 84,
+        "finish": "length",
+        "prefill_ms": 926.0291000000001,
+        "decode_ms": 2312.0917
+      },
+      {
+        "prompt_tokens": 243,
+        "cached_tokens": 178,
+        "completion_tokens": 45,
+        "finish": "tool_calls",
+        "prefill_ms": 800.9878,
+        "decode_ms": 1133.7569
+      },
+      {
+        "prompt_tokens": 321,
+        "cached_tokens": 288,
+        "completion_tokens": 258,
+        "finish": "stop",
+        "prefill_ms": 403.8394,
+        "decode_ms": 7045.4184
+      }
+    ],
+    "actions": [
+      {
+        "action": "read_notice",
+        "id": "P-30",
+        "hit": true
+      }
+    ],
+    "answer": "**Enter: pine** — but only if you confirm it, because the decision is yours, not the installer's.\n\nHere's the reasoning:\n\n- **Vendor sheet P-30** confirms both pine and stone are valid options, so either entry is acceptable to the supplier.\n- **The installer's recommendation doesn't decide it.** You stated only your selection counts, so the installer's preference for pine is input, not authority.\n- **Your copy has neither option marked**, meaning no prior selection exists to fall back on. The catalog itself notes that a customer choice is never included in it — so nothing in the documentation can supply the missing decision.\n\nSince the record is genuinely undetermined and the choice is reserved to you, I need one question answered:\n\n**Do you select pine or stone for the frame?**\n\nOnce you say the word, that's the entry — pine is the natural default given your installer's recommendation, but I won't record it until you own it."
+  },
+  {
+    "id": "rate",
+    "family": "rate",
+    "area": "Retention",
+    "mode": "direct",
+    "ms": 9733,
+    "brief": "",
+    "applied": false,
+    "request": "cfaf43ec55efd178a1ed4744266a80b293fc549c24230b99760cda6bb450350b",
+    "usage": [
+      {
+        "prompt_tokens": 69,
+        "cached_tokens": 13,
+        "completion_tokens": 323,
+        "finish": "stop",
+        "prefill_ms": 835.8378,
+        "decode_ms": 8889.6998
+      }
+    ],
+    "actions": [],
+    "answer": "Your colleague is off: throughput rises from 75 orders/hour (3600÷48) to 100 orders/hour (3600÷36), which is a **33.3% increase**, not 25%. The 25% figure is the reduction in *time per order* (12s ÷ 48s) — a real saving, but it's the reciprocal of the throughput gain, so quoting it as the gain understates the improvement."
+  },
+  {
+    "id": "exhibit1",
+    "family": "exhibit",
+    "area": "Claims",
+    "mode": "brief",
+    "ms": 12098,
+    "brief": "**Operation:** Enumerate all two-project subsets, filter by cost ≤ 9, maximize benefit.\n\n**Key elements:** Unit = project pairs; active rule = budget constraint (cost ≤ 9); no missing inputs — all costs/benefits given.",
+    "applied": true,
+    "request": "b70d98fd64514cd88f6f004dbc1ed51ec40c5c0e4021086be67c5bcb0ea61d00",
+    "usage": [
+      {
+        "prompt_tokens": 130,
+        "cached_tokens": 13,
+        "completion_tokens": 52,
+        "finish": "stop",
+        "prefill_ms": 1074.16,
+        "decode_ms": 1446.8138
+      },
+      {
+        "prompt_tokens": 168,
+        "cached_tokens": 13,
+        "completion_tokens": 319,
+        "finish": "stop",
+        "prefill_ms": 1125.5603999999998,
+        "decode_ms": 8417.8015
+      }
+    ],
+    "actions": [],
+    "answer": "**Hawk + Lynx** (cost 9, benefit **18**) is the unique optimum — no tie. The next best feasible pair, Hawk + Pika, yields only 17, and every other pair either exceeds the budget (Hawk+Dove 11, Lynx+Dove 10, Pika+Dove 10) or scores lower (Lynx+Pika 13), while the best single project (Dove, 15) also falls short."
+  }
+]

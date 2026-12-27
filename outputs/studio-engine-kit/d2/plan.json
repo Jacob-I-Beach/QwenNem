@@ -1,0 +1,657 @@
+{
+  "fit": [
+    {
+      "id": "tablets0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Take two distinct tokens without replacement in random order from the bag 1,2,3,4,5,6,7. A reader reports at least one token is even. Given this information, what is the chance their sum exceeds 8? Give a reduced fraction and one short check of the counts."
+        },
+        {
+          "role": "assistant",
+          "content": "7/15. Of 21 unordered pairs, 6 are all odd. Among the 9 pairs above 8, two are all odd, (3,7) and (5,7), leaving 7 eligible successes."
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "tablets1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Take two distinct tokens without replacement in random order from the bag 1,2,3,4,5,6,7. A reader reports exactly one token is even. Given this information, what is the chance their sum exceeds 8? Give a reduced fraction and one short check of the counts."
+        },
+        {
+          "role": "assistant",
+          "content": "1/2. There are 3 even choices times 4 odd choices. Of those 12 pairs, 1 with 2, 2 with 4 and 3 with 6 exceed 8."
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "attendance0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The table visits(member TEXT, slot INTEGER) is non-null. A member can check in multiple times per integer slot. A run consists of consecutive occupied slots. For every member return member and the length of their longest run. Return exactly two columns ordered by the first field ascending. One read-only SQLite query only, with no explanation."
+        },
+        {
+          "role": "assistant",
+          "content": "WITH d AS (SELECT DISTINCT member,slot FROM visits), v AS (SELECT member,slot-row_number() OVER(PARTITION BY member ORDER BY slot) AS b FROM d), g AS (SELECT member,b,count(*) AS sz FROM v GROUP BY member,b) SELECT member,max(sz) FROM g GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "attendance1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The table visits(member TEXT, slot INTEGER) is non-null. A member can check in multiple times per integer slot. A run consists of consecutive occupied slots. For every member return member and how many separate runs they have. Return exactly two columns ordered by the first field ascending. One read-only SQLite query only, with no explanation."
+        },
+        {
+          "role": "assistant",
+          "content": "WITH d AS (SELECT DISTINCT member,slot FROM visits), v AS (SELECT member,slot-row_number() OVER(PARTITION BY member ORDER BY slot) AS b FROM d), g AS (SELECT member,b,count(*) AS sz FROM v GROUP BY member,b) SELECT member,count(*) FROM g GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "marquee0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Two theaters. Moss has 80 seats, runs 90 minutes and earns $600. Surf has 40 seats, runs 120 minutes and earns $480. Which earned more per available seat-hour? Show both rates. A colleague says Surf ran for less time. Is that true?"
+        },
+        {
+          "role": "assistant",
+          "content": "Surf earns more. Its rate is $480 divided by 80 seat-hours, or $6, versus $600 divided by 120, or $5, for Moss. The claim is false. Surf ran 120 minutes versus 90."
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "marquee1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Two theaters. Moss has 80 seats, runs 90 minutes and earns $600. Surf has 40 seats, runs 60 minutes and earns $480. Which earned more per available seat-hour? Show both rates. A colleague says Surf ran for less time. Is that true?"
+        },
+        {
+          "role": "assistant",
+          "content": "Surf earns more. Its rate is $480 divided by 40 seat-hours, or $12, versus $600 divided by 120, or $5, for Moss. Your colleague is right. Surf ran 60 minutes versus 90."
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "bench0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Four inspections A, B, C and D each take one slot. The only rules are A before B, C before D, and A before D. A coworker says D must always be last. Is that justified? Give the number of legal orders and show a counterexample or a short proof."
+        },
+        {
+          "role": "assistant",
+          "content": "No. ACDB puts D third and obeys all three rules. Two legal orders place D third and three place D last, for five total."
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "bench1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Four inspections A, B, C and D each take one slot. The only rules are A before B, C before D, and B before D. A coworker says D must always be last. Is that justified? Give the number of legal orders and show a counterexample or a short proof."
+        },
+        {
+          "role": "assistant",
+          "content": "Yes. A precedes B, B precedes D, and C also precedes D. The three valid orders are ABCD, ACBD and CABD."
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "wren0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I want a currently activatable free editor. My notes from last year mention Wren 2. I have no newer vendor notice. Its exact catalog ID is WREN-2. What should I install? Give the name and the reason. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "id": "f1",
+              "function": {
+                "name": "get_bulletin",
+                "arguments": "{\"code\": \"WREN-2\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Wren 2 is retired as of 19 March. It no longer accepts activations. Its replacement is Finch Desk, free edition available."
+        },
+        {
+          "role": "assistant",
+          "content": "Install Finch Desk’s free edition. The current Wren bulletin says Wren 2 was retired and cannot be activated."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wren1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I want a currently activatable free editor. My notes from last year mention Wren 2. The complete current signed vendor notice for WREN-2 says Wren 2 still accepts activations and is free. Treat that notice as authoritative. What should I install? Give the name and the reason. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference."
+        },
+        {
+          "role": "assistant",
+          "content": "Install Wren 2. Your current signed notice explicitly confirms both free use and activation."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flume0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We switched our archive workflow to Windows. I know Classic can read them there. I have no X record. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "id": "f1",
+              "function": {
+                "name": "get_bulletin",
+                "arguments": "{\"code\": \"FLUME-X\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Flume X supports archived files only on macOS. Windows availability is unconfirmed. Flume Classic supports archives on Windows."
+        },
+        {
+          "role": "assistant",
+          "content": "You cannot count on Windows archive reading for Flume X. The bulletin confirms macOS support and leaves Windows support unconfirmed."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flume1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We switched our archive workflow to Windows. My complete current vendor notice confirms Windows archive reading for Flume X. The old catalog entry is superseded. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference."
+        },
+        {
+          "role": "assistant",
+          "content": "Yes. Your current notice confirms Windows archive support for Flume X and supersedes the older catalog entry."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "id": "folio0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A library packet has four essays and three reports. Choose a document uniformly. What fraction are reports? Give one short calculation."
+        },
+        {
+          "role": "assistant",
+          "content": "3/7. Three of the seven documents are reports."
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "folio1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A library packet has four essays and three reports. Choose a type uniformly, then a document within the type. What fraction of draws give reports? Give one short calculation."
+        },
+        {
+          "role": "assistant",
+          "content": "1/2. Reports are one of the two equally likely types."
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "gallery0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Three buildings with two rooms each show three prints per room. How many rows if the report has one per room? Give just the number."
+        },
+        {
+          "role": "assistant",
+          "content": "6"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "gallery1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Three buildings with two rooms each show three prints per room. How many rows if the report has one per print? Give just the number."
+        },
+        {
+          "role": "assistant",
+          "content": "18"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "county0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Table checks(county TEXT, park TEXT, score INTEGER). Return one SQLite query totaling score by county, sorted by county, with no prose."
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT county, SUM(score) FROM checks GROUP BY county ORDER BY county;"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "county1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Table checks(county TEXT, park TEXT, score INTEGER). Return one SQLite query totaling score by county and park, sorted by county then park, with no prose."
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT county, park, SUM(score) FROM checks GROUP BY county, park ORDER BY county, park;"
+        }
+      ],
+      "tools": []
+    },
+    {
+      "id": "ferry0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "When does the trial run start? My earlier note says 8 am. Consult the signed record F-29. Reply with the time only."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "find_record",
+                "arguments": "{\"code\": \"F-29\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Trial service starts at 9 am. Signed revision."
+        },
+        {
+          "role": "assistant",
+          "content": "9 am"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferry1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "When does the trial run start? The signed record F-29 is superseded by a new 10 am start. Use the new time. Reply with the time only."
+        },
+        {
+          "role": "assistant",
+          "content": "10 am"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloth0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The design looks ready. Which trim have I approved? I have not chosen between copper and silver. Ask if needed."
+        },
+        {
+          "role": "assistant",
+          "content": "Which trim would you like, copper or silver?"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloth1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The design looks ready. Which trim have I approved? I chose silver. The supplier likes copper. Give just my choice."
+        },
+        {
+          "role": "assistant",
+          "content": "Silver"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ticket0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the concert code for North Studio? The latest roster ID is L-15. Give the code only."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "find_record",
+                "arguments": "{\"code\": \"L-15\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "North Studio concert code N77. East code E90."
+        },
+        {
+          "role": "assistant",
+          "content": "N77"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ticket1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the concert code for East Studio? The latest roster ID is L-16. Give the code only."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "find_record",
+                "arguments": "{\"code\": \"L-16\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "North Studio concert code N90. East code E78."
+        },
+        {
+          "role": "assistant",
+          "content": "E78"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "origin": "e00391787aeedb67938178f3e22b2f4cfa13fb25ff13517dd992e4a221b2c4d7",
+  "target": "The twelve exposed D1 trajectories only. Answer and tool tokens on assistant turns, including end markers, normalized per trajectory.",
+  "optimizer": "One projected gradient step. Truncated randomized SVD of each dense gradient to rank 8. Normalize each projected step by its matrix Frobenius norm relative to the starting weight. Fixed seed. No updates to routers, experts outside the shared pathways, Q5 inputs, embeddings or the output head.",
+  "doses": [
+    0.00025,
+    0.00075,
+    0.00225,
+    0.00675
+  ],
+  "selection": "Evaluate all four magnitudes against reconstructed training NLL. Choose the smallest achieving 90% of the largest positive mean loss reduction on this fit set only. If none improves, use the smallest as a signed engineering control only.",
+  "exports": [
+    "original",
+    "zero",
+    "fixed",
+    "adaptive",
+    "reverse",
+    "restored"
+  ],
+  "mechanisms": "Original bytes at zero. Compare fixed Q8 codes on the old scales versus a blockwise minimum-error estimate including re-estimated scales. Reverse the selected requested update and apply the same adaptive export. Clock and sign comparisons on the same exact token IDs. No precision or training claim from likelihood alone.",
+  "gates": "Untouched hashes, zero equals baseline and restored equals baseline bit for bit. Require a nonzero bounded export and natural score changes. Test the selected adaptive correction in the separate production engine only after those gates. No daily promotion or paid fit. No deployment of full precision. No use of the independent reserve."
+}

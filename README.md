@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Windows Studio field check
 
+[D2 · What survived a supervised weight update?](outputs/studio-d2.md) · [Compare working answers and tool choices](outputs/studio-engine-kit/d2/index.html) · [Verify offline](outputs/studio-engine-kit/d2/README.md)
+
 [D1 · Isolating reasoning errors and testing the training path](outputs/studio-d1.md) · [Compare answers and activations](outputs/studio-engine-kit/d1/index.html) · [Verify offline](outputs/studio-engine-kit/d1/README.md)
 
 [D0 · What 32 new projects revealed](outputs/studio-d0.md) · [Compare the replies and files](outputs/studio-engine-kit/d0/index.html) · [Verify offline](outputs/studio-engine-kit/d0/README.md)

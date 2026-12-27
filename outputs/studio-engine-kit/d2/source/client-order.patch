@@ -1,0 +1,17 @@
+--- a/src/capture27.rs
++++ b/src/capture27.rs
+@@ -13,7 +13,13 @@
+  for(v,id)in job["rows"].as_array().context("rows")?.iter().zip(0usize..){
+     let high=v["handoff"].as_bool().unwrap_or(false);
+     let (tpl,think)=tpl.clone().with_effort(Some(if high{"xhigh"}else{"none"}),Some(high));
+-    let q=serve::chat_request(&serde_json::to_vec(v)?)?;
++    // JSON Value sorts object fields when the preserve_order feature is absent.
++    // Parse original wire bytes so the client order reaches the template unchanged.
++    let q=if let Some(raw)=v["ordered_request"].as_str() {
++        let check:Value=serde_json::from_str(raw)?;
++        ensure!(check["messages"]==v["messages"] && check["tools"]==v["tools"],"wire mismatch");
++        serve::chat_request(raw.as_bytes())?
++    }else{serve::chat_request(&serde_json::to_vec(v)?)?};
+     let pref=v["probe"].as_bool().unwrap_or(false);
+     let render=|n:usize,generate:bool|tpl.render(&q.messages[..n],&q.tools,think.unwrap_or(false),false,generate);
+     let text=render(q.messages.len(),pref);

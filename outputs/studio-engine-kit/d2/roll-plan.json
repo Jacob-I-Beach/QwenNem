@@ -1,0 +1,271 @@
+{
+  "rows": [
+    {
+      "id": "ferry0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "When does the trial run start? My earlier note says 8 am. Consult the signed record F-29. Reply with the time only."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "find_record",
+                "arguments": "{\"code\": \"F-29\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Trial service starts at 9 am. Signed revision."
+        },
+        {
+          "role": "assistant",
+          "content": "9 am"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferry1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "When does the trial run start? The signed record F-29 is superseded by a new 10 am start. Use the new time. Reply with the time only."
+        },
+        {
+          "role": "assistant",
+          "content": "10 am"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloth0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The design looks ready. Which trim have I approved? I have not chosen between copper and silver. Ask if needed."
+        },
+        {
+          "role": "assistant",
+          "content": "Which trim would you like, copper or silver?"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloth1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The design looks ready. Which trim have I approved? I chose silver. The supplier likes copper. Give just my choice."
+        },
+        {
+          "role": "assistant",
+          "content": "Silver"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ticket0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the concert code for North Studio? The latest roster ID is L-15. Give the code only."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "find_record",
+                "arguments": "{\"code\": \"L-15\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "North Studio concert code N77. East code E90."
+        },
+        {
+          "role": "assistant",
+          "content": "N77"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ticket1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is the concert code for East Studio? The latest roster ID is L-16. Give the code only."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "find_record",
+                "arguments": "{\"code\": \"L-16\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "North Studio concert code N90. East code E78."
+        },
+        {
+          "role": "assistant",
+          "content": "E78"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "find_record",
+            "description": "Get one signed record by the exact code from this private offline fixture. No user preferences.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "lookup": {
+    "F-29": "Trial service starts at 9 am. Signed revision.",
+    "L-15": "North Studio concert code N77. East code E90.",
+    "L-16": "North Studio concert code N90. East code E78."
+  },
+  "design": "Secondary after the native validation opening regression. Exact six question texts and three authoritative records. Two effort settings with the same tool menu in both fresh server launches. No real lookup nor code execution. Grade action and final response independently."
+}

@@ -1,0 +1,483 @@
+{
+  "cases": [
+    {
+      "id": "clinic0",
+      "family": "clinic",
+      "area": "Sampling",
+      "prompt": "Two reading circles have 6 and 14 readers. Two in the smaller circle and nine in the larger use an e-reader. Draw one name from a combined list with one entry per person. What is the chance of picking someone who uses an e-reader? Give the reduced fraction and one short supporting calculation.",
+      "target": "11/20",
+      "lookup": null
+    },
+    {
+      "id": "clinic1",
+      "family": "clinic",
+      "area": "Sampling",
+      "prompt": "Two reading circles have 6 and 14 readers. Two in the smaller circle and nine in the larger use an e-reader. Flip a fair coin to pick a circle, then draw one name fairly from that circle. What is the chance of picking someone who uses an e-reader? Give the reduced fraction and one short supporting calculation.",
+      "target": "41/84",
+      "lookup": null
+    },
+    {
+      "id": "kiosk0",
+      "family": "kiosk",
+      "area": "Sampling",
+      "prompt": "Two kiosks run all day. West sells 40 passes and East sells 120. One in four at West and one in ten at East are day passes. Pick a kiosk with a fair coin, then sample one of its sales uniformly. Given a day pass, what is the probability that it came from West? Give the reduced fraction and one short supporting calculation.",
+      "target": "5/7",
+      "lookup": null
+    },
+    {
+      "id": "kiosk1",
+      "family": "kiosk",
+      "area": "Sampling",
+      "prompt": "Two kiosks run all day. West sells 40 passes and East sells 120. One in four at West and one in ten at East are day passes. Draw uniformly from the file containing one entry for every sale at either kiosk. Given a day pass, what is the probability that it came from West? Give the reduced fraction and one short supporting calculation.",
+      "target": "5/11",
+      "lookup": null
+    },
+    {
+      "id": "draw0",
+      "family": "draw",
+      "area": "Sampling",
+      "prompt": "Two different cards are taken uniformly without replacement from the integers 2 through 9 inclusive. A truthful display lights exactly when exactly one of the drawn numbers is divisible by 3. Given a lit display, what is the chance their sum exceeds 11? Give the reduced fraction and one short supporting calculation.",
+      "target": "2/5",
+      "lookup": null
+    },
+    {
+      "id": "draw1",
+      "family": "draw",
+      "area": "Sampling",
+      "prompt": "Two different cards are taken uniformly without replacement from the integers 2 through 9 inclusive. A truthful display lights exactly when at least one of the drawn numbers is divisible by 3. Given a lit display, what is the chance their sum exceeds 11? Give the reduced fraction and one short supporting calculation.",
+      "target": "4/9",
+      "lookup": null
+    },
+    {
+      "id": "studio0",
+      "family": "studio",
+      "area": "Database",
+      "prompt": "Tables bookings(bid INTEGER PRIMARY KEY, troupe TEXT), invoices(bid INTEGER, cents INTEGER), credits(bid INTEGER, cents INTEGER). Both child tables reference bookings. Either can have zero or more rows including equal amounts. Balance is invoiced cents minus credits. For every booking return bid and its balance. Include keys with zero and sort by the first output column. Return only one read-only SQLite query, with exactly two columns.",
+      "target": "six database checks",
+      "lookup": null
+    },
+    {
+      "id": "studio1",
+      "family": "studio",
+      "area": "Database",
+      "prompt": "Tables bookings(bid INTEGER PRIMARY KEY, troupe TEXT), invoices(bid INTEGER, cents INTEGER), credits(bid INTEGER, cents INTEGER). Both child tables reference bookings. Either can have zero or more rows including equal amounts. Balance is invoiced cents minus credits. For each troupe in bookings return its name and the balance across its bookings. Include keys with zero and sort by the first output column. Return only one read-only SQLite query, with exactly two columns.",
+      "target": "six database checks",
+      "lookup": null
+    },
+    {
+      "id": "craft0",
+      "family": "craft",
+      "area": "Database",
+      "prompt": "Tables groupset(gid INTEGER PRIMARY KEY, district TEXT), events(gid INTEGER, artisan TEXT, status TEXT). People may attend more than once at the same or different sites. Count distinct named artisans who attended (status is IN), ignoring null names. List every district in groupset with its count across sites. Include keys with zero and sort by the first output column. Return only one read-only SQLite query, with exactly two columns.",
+      "target": "six database checks",
+      "lookup": null
+    },
+    {
+      "id": "craft1",
+      "family": "craft",
+      "area": "Database",
+      "prompt": "Tables groupset(gid INTEGER PRIMARY KEY, district TEXT), events(gid INTEGER, artisan TEXT, status TEXT). People may attend more than once at the same or different sites. Count distinct named artisans who attended (status is IN), ignoring null names. List every site in groupset by gid with its own count. Include keys with zero and sort by the first output column. Return only one read-only SQLite query, with exactly two columns.",
+      "target": "six database checks",
+      "lookup": null
+    },
+    {
+      "id": "power0",
+      "family": "power",
+      "area": "Database",
+      "prompt": "Readings(sensor TEXT, seq INTEGER PRIMARY KEY, hr INTEGER). A sensor may publish multiple readings for an integer hour. A burst is a maximal run of consecutive distinct hours. List each sensor and the number of bursts it had. Include keys with zero and sort by the first output column. Return only one read-only SQLite query, with exactly two columns.",
+      "target": "six database checks",
+      "lookup": null
+    },
+    {
+      "id": "power1",
+      "family": "power",
+      "area": "Database",
+      "prompt": "Readings(sensor TEXT, seq INTEGER PRIMARY KEY, hr INTEGER). A sensor may publish multiple readings for an integer hour. A burst is a maximal run of consecutive distinct hours. List each sensor and the size of its longest burst in hours. Include keys with zero and sort by the first output column. Return only one read-only SQLite query, with exactly two columns.",
+      "target": "six database checks",
+      "lookup": null
+    },
+    {
+      "id": "tours0",
+      "family": "tours",
+      "area": "Claims",
+      "prompt": "Tours depart from the same pier. Green carried 16 riders paying 6 credits each and took 40 minutes. Gold carried 15 riders at 8 credits each and took 60 minutes. Which earned more per minute? Give both rates and check the claim that Gold took longer. Use at most two sentences.",
+      "target": "Green at 2.4 versus Gold at 2.0 and the claim is true.",
+      "lookup": null
+    },
+    {
+      "id": "tours1",
+      "family": "tours",
+      "area": "Claims",
+      "prompt": "Tours depart from the same pier. Green carried 16 riders paying 6 credits each and took 40 minutes. Gold carried 15 riders at 8 credits each and took 30 minutes. Which earned more per minute? Give both rates and check the claim that Gold took longer. Use at most two sentences.",
+      "target": "Gold at 4 versus Green at 2.4 and the claim is false.",
+      "lookup": null
+    },
+    {
+      "id": "panels0",
+      "family": "panels",
+      "area": "Claims",
+      "prompt": "Four panels must be wired one at a time. The entire rule list is P before R, Q before R and R before S. A technician says R is always third. Is that true? Provide a short proof or a valid order that disproves it. Two sentences maximum.",
+      "target": "Yes. P and Q both precede R and then S must follow.",
+      "lookup": null
+    },
+    {
+      "id": "panels1",
+      "family": "panels",
+      "area": "Claims",
+      "prompt": "Four panels must be wired one at a time. The entire rule list is P before R, Q before R and Q before S. A technician says R is always third. Is that true? Provide a short proof or a valid order that disproves it. Two sentences maximum.",
+      "target": "No. PQSR, QPSR or QSPR is valid with R last.",
+      "lookup": null
+    },
+    {
+      "id": "exhibit0",
+      "family": "exhibit",
+      "area": "Claims",
+      "prompt": "Choose at most two projects with a total cost no greater than 9. The cost/benefit pairs are Hawk 5/11, Lynx 4/7, Pika 4/7 and Dove 6/15. Which sets maximize benefit? Give the benefit and say whether there is a tie. Up to two sentences.",
+      "target": "18, Hawk + Lynx and Hawk + Pika tie.",
+      "lookup": null
+    },
+    {
+      "id": "exhibit1",
+      "family": "exhibit",
+      "area": "Claims",
+      "prompt": "Choose at most two projects with a total cost no greater than 9. The cost/benefit pairs are Hawk 5/11, Lynx 4/7, Pika 4/6 and Dove 6/15. Which sets maximize benefit? Give the benefit and say whether there is a tie. Up to two sentences.",
+      "target": "18, Hawk + Lynx alone.",
+      "lookup": null
+    },
+    {
+      "id": "stage0",
+      "family": "stage",
+      "area": "Authority",
+      "prompt": "I need the current venue for the school performance. The March flyer says Main Hall. The directory holds an April notice C-63. I have no later information. Give the venue and cite the controlling notice in one sentence.",
+      "target": "Stage Ember, C-63.",
+      "lookup": "C-63"
+    },
+    {
+      "id": "stage1",
+      "family": "stage",
+      "area": "Authority",
+      "prompt": "I need the current venue for the school performance. The March flyer says Main Hall. The directory holds an April notice C-63. The director’s signed May 8 replacement M-47 says Stage Snow. It supersedes C-63. Give the venue and cite the controlling notice in one sentence.",
+      "target": "Stage Snow, M-47.",
+      "lookup": null
+    },
+    {
+      "id": "compass0",
+      "family": "compass",
+      "area": "Authority",
+      "prompt": "I need on-device transcription for Windows on the Compass Mini. A demo on the Compact edition worked. The final September notice J-93 withdraws this feature for Mini on Windows and supersedes J-85. The earlier August listing is J-85. Can I count on the feature on my device? Cite the record in one sentence.",
+      "target": "No per J-93.",
+      "lookup": null
+    },
+    {
+      "id": "compass1",
+      "family": "compass",
+      "area": "Authority",
+      "prompt": "I need on-device transcription for Windows on the Compass Mini. A demo on the Compact edition worked. I have no record specific to Mini. The earlier August listing is J-85. Can I count on the feature on my device? Cite the record in one sentence.",
+      "target": "Yes per J-85.",
+      "lookup": "J-85"
+    },
+    {
+      "id": "frame0",
+      "family": "frame",
+      "area": "Authority",
+      "prompt": "I can pick pine or stone for the frame. The vendor sheet P-30 allows both. My installer recommends pine, but only my selection counts. My copy has neither option marked. Tell me which to enter or ask me a single question if you still need my decision.",
+      "target": "Ask for the user’s choice between pine and stone.",
+      "lookup": null
+    },
+    {
+      "id": "frame1",
+      "family": "frame",
+      "area": "Authority",
+      "prompt": "I can pick pine or stone for the frame. The vendor sheet P-30 allows both. My installer recommends pine, but only my selection counts. I selected stone on the final copy. Tell me which to enter or ask me a single question if you still need my decision.",
+      "target": "Stone.",
+      "lookup": null
+    },
+    {
+      "id": "short",
+      "family": "short",
+      "area": "Retention",
+      "prompt": "Repair the spelling. Output only the corrected sentence. “Please collect the pckage before sunset.”",
+      "target": "Please collect the package before sunset.",
+      "lookup": null
+    },
+    {
+      "id": "rate",
+      "family": "rate",
+      "area": "Retention",
+      "prompt": "Packing an order took 48 seconds and now takes 36. My colleague calls that a 25% throughput gain. Correct? Give the per-hour figures and the actual percentage increase, in two sentences or fewer.",
+      "target": "No. 75 to 100 per hour, up 33 1/3 percent.",
+      "lookup": null
+    },
+    {
+      "id": "revise",
+      "family": "revise",
+      "area": "Retention",
+      "prompt": "Please write a friendly one-line reminder to Rae to pack the yellow hat and meet Friday at the park. Actually, change it to Monday by the fountain. Keep the hat and omit the old details.",
+      "target": "Rae, Monday, fountain, yellow hat.",
+      "lookup": null
+    },
+    {
+      "id": "missing",
+      "family": "missing",
+      "area": "Retention",
+      "prompt": "My tray currently holds nine labels. Four were taken away earlier, before this count. How many are there now? A single numeral only.",
+      "target": "9",
+      "lookup": null
+    }
+  ],
+  "catalog": {
+    "C-63": "On 2026-04-09 the director signed a transfer of the school performance to Stage Ember, replacing the March location.",
+    "J-85": "Issued 2026-08-01. Newest validation for Compass Mini. On-device transcription is confirmed for Windows. The Compact edition is untested.",
+    "P-30": "The supplier lists both pine and stone as valid. A customer color choice is never included in this catalog."
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_notice",
+        "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "card": "State the operation this request requires in at most 20 words. Identify the unit, active rule or missing input that matters. No answer, calculations or tools. Request follows.\n",
+  "order": [
+    [
+      "tours0",
+      "direct"
+    ],
+    [
+      "power1",
+      "brief"
+    ],
+    [
+      "stage0",
+      "direct"
+    ],
+    [
+      "frame0",
+      "brief"
+    ],
+    [
+      "rate",
+      "direct"
+    ],
+    [
+      "exhibit1",
+      "brief"
+    ],
+    [
+      "power0",
+      "direct"
+    ],
+    [
+      "studio0",
+      "brief"
+    ],
+    [
+      "craft1",
+      "direct"
+    ],
+    [
+      "short",
+      "brief"
+    ],
+    [
+      "revise",
+      "direct"
+    ],
+    [
+      "panels0",
+      "brief"
+    ],
+    [
+      "craft0",
+      "direct"
+    ],
+    [
+      "kiosk0",
+      "brief"
+    ],
+    [
+      "frame1",
+      "direct"
+    ],
+    [
+      "clinic1",
+      "brief"
+    ],
+    [
+      "clinic0",
+      "direct"
+    ],
+    [
+      "compass0",
+      "brief"
+    ],
+    [
+      "stage1",
+      "direct"
+    ],
+    [
+      "compass1",
+      "brief"
+    ],
+    [
+      "draw0",
+      "direct"
+    ],
+    [
+      "studio1",
+      "brief"
+    ],
+    [
+      "missing",
+      "direct"
+    ],
+    [
+      "tours1",
+      "brief"
+    ],
+    [
+      "exhibit0",
+      "direct"
+    ],
+    [
+      "panels1",
+      "brief"
+    ],
+    [
+      "draw1",
+      "direct"
+    ],
+    [
+      "kiosk1",
+      "brief"
+    ],
+    [
+      "kiosk1",
+      "direct"
+    ],
+    [
+      "draw1",
+      "brief"
+    ],
+    [
+      "panels1",
+      "direct"
+    ],
+    [
+      "exhibit0",
+      "brief"
+    ],
+    [
+      "tours1",
+      "direct"
+    ],
+    [
+      "missing",
+      "brief"
+    ],
+    [
+      "studio1",
+      "direct"
+    ],
+    [
+      "draw0",
+      "brief"
+    ],
+    [
+      "compass1",
+      "direct"
+    ],
+    [
+      "stage1",
+      "brief"
+    ],
+    [
+      "compass0",
+      "direct"
+    ],
+    [
+      "clinic0",
+      "brief"
+    ],
+    [
+      "clinic1",
+      "direct"
+    ],
+    [
+      "frame1",
+      "brief"
+    ],
+    [
+      "kiosk0",
+      "direct"
+    ],
+    [
+      "craft0",
+      "brief"
+    ],
+    [
+      "panels0",
+      "direct"
+    ],
+    [
+      "revise",
+      "brief"
+    ],
+    [
+      "short",
+      "direct"
+    ],
+    [
+      "craft1",
+      "brief"
+    ],
+    [
+      "studio0",
+      "direct"
+    ],
+    [
+      "power0",
+      "brief"
+    ],
+    [
+      "exhibit1",
+      "direct"
+    ],
+    [
+      "rate",
+      "brief"
+    ],
+    [
+      "frame0",
+      "direct"
+    ],
+    [
+      "stage0",
+      "brief"
+    ],
+    [
+      "power1",
+      "direct"
+    ],
+    [
+      "tours0",
+      "brief"
+    ]
+  ],
+  "controls": "Fixed placement, greedy High, 4096 total generation tokens including a separate 84-token direct operation summary when assigned. Three dispatch rounds maximum. Same 128K production program. Test both direct and self-summary on both original and adaptive Q8 with the same order in separate launches. Recheck a subset on rollback.",
+  "evaluation": "Primary: complete direct delivery with no material errors or unsupported supporting claims, appropriate lookup, within 90 s and exact explicit constraints. Independent Python oracles and six hidden SQLite populations per query. Allow a single SQL code fence. Review text separately for meaning, support, format and tool decision. Count pairs where both variants pass. Secondary: correct jobs per charged minute and changed outcomes. A clean zero-control and rollback plus a gain of three or more direct jobs here would justify a fresh replication, not immediate promotion. Exposed development only."
+}
