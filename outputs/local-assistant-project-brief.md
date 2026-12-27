@@ -1,6 +1,8 @@
 # Local Qwen research · current findings and open questions
 
-Updated December 21, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
+Updated December 26, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
+
+**[Studio · cache and self-knowledge](studio-cache-identity.md), December 26.** Installed the 1.8.6 Studio media-return build and studio_environment. An image chat interrupted by text lost history at the draft-head transition. With the same binary and MTP 2 the median interrupted return dropped 5.584 to 0.187 seconds. The updated Project pair took 25.9 vs 35.4 s and the standalone text pair 17.45 vs 16.04 s. One 131,262-position synthetic input recovered 131,257 positions across an unrelated call and joined three facts in 1.358 s. The local receipt corrected the backend and external vision file in both session types. Preserve SC117, R5 hold and separate evaluation reserve. Next test C2.2 with real multi-step state changes, multiple attachments and pressure on parked memory. [Dashboard](studio-engine-kit/media-return/index.html)
 
 **[Studio C2.1 · computer use from regular chat](studio-chat-computer.md), December 21.** Installed and reopened Local Windows. Ask in ordinary chat. The native inline card binds the application and operation to one desktop submission. Workpad is under Settings. Approved accessible controls, a real calculator operation, a scoped image, a project and a restored chat passed on the development fixtures. After an edit from a person the host rejected a stale write and a further model read. Preserve that failure. Next C2.2 runs longer objectives on an unseen app and evaluates browser interaction, visual evidence, stopping and user effort. Keep the daily checkpoint unchanged and R5 paused. [Recorded turns](studio-engine-kit/chat-control/turns.json)
 

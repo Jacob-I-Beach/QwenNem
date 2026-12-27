@@ -1,0 +1,71 @@
+diff --git a/src/gpu_model.rs b/src/gpu_model.rs
+index c5cd9d6..1a0b4f8 100644
+--- a/src/gpu_model.rs
++++ b/src/gpu_model.rs
+@@ -2117,7 +2117,10 @@ impl<'a> GpuModel<'a> {
+         if head || t.ext_draft.is_some() {
+             // At the start size, the head's KV cache stays the size of the slot's while it is aside (`kv_resize`
+             // changes both). The prompt starts over anyway: the saved states go below.
+-            if head { self.reset()?; }
++            if head {
++                self.park_before_media_switch()?;
++                self.reset()?;
++            }
+             let t = self.tail_mut();
+             t.drafts_off = Some((t.mtp.take(), t.dflash.take(), t.ext_draft.take()));
+         }
+@@ -2158,6 +2161,9 @@ impl<'a> GpuModel<'a> {
+     /// so they go: the prompt starts over (`cache_begin` resets the drafters with the rest). An external draft model
+     /// syncs itself (`ext_draft_sync_prompt`).
+     pub(super) fn drafts_back(&mut self) -> anyhow::Result<()> {
++        if self.tail().drafts_off.as_ref().is_some_and(|(m, d, _)| m.is_some() || d.is_some()) {
++            self.park_before_media_switch()?;
++        }
+         let Some((mtp, dflash, ext)) = self.tail_mut().drafts_off.take() else { return Ok(()) };
+         let head = mtp.is_some() || dflash.is_some();
+         // Back to the start size first, which the head's KV cache kept.
+@@ -2171,6 +2177,28 @@ impl<'a> GpuModel<'a> {
+         Ok(())
+     }
+
++    // A text-only side request (for example a permission check) restores the
++    // draft head. The state it would reset is still valuable to an image chat.
++    // Snapshot before changing shapes, retaining the history rather than the
++    // decoded reply. Cache lookup still requires exact media keys, owner and shape.
++    // Use RAM only. Never write a headless state into a text checkpoint.
++    fn park_before_media_switch(&mut self) -> anyhow::Result<()> {
++        if self.cache_ram == 0 || self.saved_ids.is_empty() || self.slots() != 1
++            || self.prompt_cache_path.is_some() || !self.rpc.is_empty()
++            || std::env::var("STRATA_STUDIO_MEDIA_RETURN").as_deref() != Ok("1")
++        {
++            return Ok(());
++        }
++        // Do not allocate a full-budget copy on top of already parked KV.
++        // If the history cannot fit, fall back to ordinary prefix selection.
++        let remaining = self.cache_ram.saturating_sub(self.parked.iter().map(Parked::bytes).sum());
++        if let Some(pk) = self.snapshot_prefix(remaining, self.reply_on_stash())? {
++            crate::detail!("media_return: parked {} rows, {} bytes", pk.ids.len(), pk.bytes());
++            self.insert_parked(pk);
++        }
++        Ok(())
++    }
++
+     /// Drop the saved state and the stashes whose buffers an image prompt is about to change, so nothing is taken
+     /// back that no longer fits (`unstash` copies by position). The parked states stay: an image prompt takes the
+     /// draft head aside, which changes its own buffers, but a parked state belongs to whichever conversation parked
+diff --git a/src/main.rs b/src/main.rs
+index 5e15a4a..d712ad2 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -6820,6 +6820,11 @@ fn handle(mut w: TcpStream, q: anyhow::Result<serve::Request>, l: Option<&mut Lo
+                 let keep = build_media_prompt(tok, &first, first_stamps, &history).ok()
+                     .filter(|h| p.ids.starts_with(&h.ids)).map_or(0, |h| h.ids.len());
+                 // Skip encoding images whose token spans are already in the KV prefix cache.
++                // The standard image cache keys include the source string. Limit
++                // Studio continuation to immutable image data, never a file/URL
++                // whose contents can change without a change to its address.
++                let keep = if std::env::var("STRATA_STUDIO_MEDIA_RETURN").as_deref() == Ok("1")
++                    && images.iter().any(|src| !src.starts_with("data:image/")) { 0 } else { keep };
+                 let cached_prefix = r.cached_image_prefix(&p.cache_keys(&media.hashes), keep);
+                 let needed: Vec<bool> = p.images.iter().map(|s| s.start + s.n_tokens() > cached_prefix).collect();
+                 let embeddings = encode_images_for(mmproj, &images, &media, &needed, |need, f| r.with_vram_room(need, f))?;
