@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Windows Studio field check
 
+[Studio browser and app inspection](outputs/studio-browser-view.md) · [Synthetic checks and local engine observations](outputs/studio-engine-kit/browser-view/README.md).
+
 [Restoring image history and checking Studio's own runtime](outputs/studio-cache-identity.md) · [Interactive results](outputs/studio-engine-kit/media-return/index.html) · [Synthetic inputs and offline checks](outputs/studio-engine-kit/media-return/README.md).
 
 [Studio C2.1 from a regular chat](outputs/studio-chat-computer.md) adds inline permission and verified Windows actions. [Nine synthetic chat turns](outputs/studio-engine-kit/chat-control/turns.json) · [Check the evidence](outputs/studio-engine-kit/chat-control/verify.py).

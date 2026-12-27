@@ -75,7 +75,8 @@ def main():
                          ('studio-engine-kit/availability', 'verify.py'),
                          ('studio-engine-kit/computer', 'verify.py'),
                          ('studio-engine-kit/chat-control', 'verify.py'),
-                         ('studio-engine-kit/media-return', 'verify.py')]:
+                         ('studio-engine-kit/media-return', 'verify.py'),
+                         ('studio-engine-kit/browser-view', 'verify.py')]:
         location = OUT / area
         print(f'\n{area}', flush=True)
         subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],
