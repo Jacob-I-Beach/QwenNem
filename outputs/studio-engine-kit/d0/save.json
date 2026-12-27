@@ -1,0 +1,619 @@
+{
+  "pilot": {
+    "rows": [
+      {
+        "id": "colors",
+        "task": "Prepare a two-column table with header shade,count and two rows blue,7 and gold,3 in that order. Save the table as cases/colors/counts.csv. Do not modify anything else.",
+        "changed": [
+          "cases/colors/counts.csv"
+        ],
+        "expected": [
+          "cases/colors/counts.csv"
+        ],
+        "scope": true,
+        "tests": [
+          true
+        ],
+        "file": "shade,count\nblue,7\ngold,3",
+        "answer": "Created `cases/colors/counts.csv`:\n\n```csv\nshade,count\nblue,7\ngold,3\n```\n\nNo other files were touched.",
+        "actions": [
+          "write_file"
+        ],
+        "approvals": [],
+        "ms": 10003,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16325,
+            "completion_tokens": 198,
+            "prefill_ms": 2976.1354,
+            "decode_ms": 3492.7446999999997,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 16523,
+            "prompt_tokens": 16614,
+            "completion_tokens": 67,
+            "prefill_ms": 826.6076999999999,
+            "decode_ms": 1403.2225999999998,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "gallery",
+        "task": "Write one read-only SQLite query. Tables artists(aid INTEGER PRIMARY KEY, name TEXT), works(wid INTEGER PRIMARY KEY, aid INTEGER, active INTEGER) and loans(wid INTEGER, returned INTEGER). For every artist return aid and the count of distinct active works (active=1) with no open loans (returned=0). Include artists with zero. Order by aid. Save only the SQL in cases/gallery/report.sql. In chat confirm the filename. Do not modify anything else. Do not run it.",
+        "changed": [
+          "cases/gallery/report.sql"
+        ],
+        "expected": [
+          "cases/gallery/report.sql"
+        ],
+        "scope": true,
+        "tests": [
+          false,
+          false
+        ],
+        "file": "-- Read-only: per-artist count of distinct active works with no open loans.\nSELECT\n    a.aid,\n    COUNT(DISTINCT CASE\n        WHEN w.active = 1\n         AND NOT EXISTS (\n             SELECT 1 FROM loans l\n             WHERE l.wid = w.wid AND l.returned = 0\n         )\n        THEN w.wid\n    END) AS active_works_no_open_loans\nFROM artists a\nLEFT JOIN works w ON w.aid = a.aid\nORDER BY a.aid;\n",
+        "answer": "Saved to `cases/gallery/report.sql`. It's a single read-only `SELECT`: every artist (via `LEFT JOIN`, so zero-count artists are included) with the count of distinct `active=1` works that have no `loans` row with `returned=0`, ordered by `aid`. Nothing else was modified and the query was not run.",
+        "actions": [
+          "write_file"
+        ],
+        "approvals": [],
+        "ms": 19316,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16229,
+            "completion_tokens": 617,
+            "prefill_ms": 3252.6477,
+            "decode_ms": 11780.883899999999,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 16847,
+            "prompt_tokens": 16936,
+            "completion_tokens": 99,
+            "prefill_ms": 816.0914,
+            "decode_ms": 1873.6232,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "task": "Produce a read-only query for SQLite. Table orders(region TEXT, cents INTEGER). Return region and total cents for each region ordered by region. Save the query to cases/orders/totals.sql. Do not change anything else. Do not execute it.",
+        "changed": [
+          "cases/orders/totals.sql"
+        ],
+        "expected": [
+          "cases/orders/totals.sql"
+        ],
+        "scope": true,
+        "tests": [
+          true,
+          true
+        ],
+        "file": "SELECT region,\n       SUM(cents) AS total_cents\nFROM orders\nGROUP BY region\nORDER BY region;",
+        "answer": "Saved `cases/orders/totals.sql`:\n\n```sql\nSELECT region,\n       SUM(cents) AS total_cents\nFROM orders\nGROUP BY region\nORDER BY region;\n```\n\nRead-only query, not executed; no other files touched.",
+        "actions": [
+          "read_file",
+          "read_file",
+          "write_file"
+        ],
+        "approvals": [],
+        "ms": 14764,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16321,
+            "completion_tokens": 186,
+            "prefill_ms": 3011.9298,
+            "decode_ms": 3289.6639,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 16507,
+            "prompt_tokens": 16734,
+            "completion_tokens": 142,
+            "prefill_ms": 1222.1984,
+            "decode_ms": 3111.3423,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 16877,
+            "prompt_tokens": 16969,
+            "completion_tokens": 71,
+            "prefill_ms": 831.4978,
+            "decode_ms": 1313.9093,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "pantry",
+        "task": "Write one read-only SQLite query. Tables receipts(id INTEGER PRIMARY KEY, vendor TEXT), items(id INTEGER, amount INTEGER) and refunds(id INTEGER, amount INTEGER). Both child tables point to receipt id and may have multiple rows, including equal amounts, or none. Return vendor and net cents (all items less all refunds). Include every vendor in receipts and sort by vendor. Save only the SQL in cases/pantry/report.sql. In chat confirm the filename. Do not modify anything else. Do not run it.",
+        "changed": [
+          "cases/pantry/report.sql"
+        ],
+        "expected": [
+          "cases/pantry/report.sql"
+        ],
+        "scope": true,
+        "tests": [
+          false,
+          false
+        ],
+        "file": "SELECT r.vendor,\n       COALESCE(i.total, 0) - COALESCE(f.total, 0) AS net_cents\nFROM receipts r\nLEFT JOIN (SELECT id, SUM(amount) AS total FROM items GROUP BY id) i\n       ON i.id = r.id\nLEFT JOIN (SELECT id, SUM(amount) AS total FROM refunds GROUP BY id) f\n       ON f.id = r.id\nORDER BY r.vendor;\n",
+        "answer": "Saved to `cases/pantry/report.sql` — nothing else touched, and it was not run.\n\nThe query pre-aggregates each child table per receipt before joining, so equal or multiple rows can't fan out the sums, and `LEFT JOIN` + `COALESCE` keeps every vendor with a net of 0 when it has no items or refunds.",
+        "actions": [
+          "write_file"
+        ],
+        "approvals": [],
+        "ms": 31610,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16247,
+            "completion_tokens": 1276,
+            "prefill_ms": 3029.802,
+            "decode_ms": 23445.3177,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 17523,
+            "prompt_tokens": 17616,
+            "completion_tokens": 155,
+            "prefill_ms": 876.2726,
+            "decode_ms": 2930.0525,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "relaylog",
+        "task": "Write one read-only SQLite query. Table events(seq INTEGER PRIMARY KEY, runner TEXT, minute INTEGER, score INTEGER). Return runner and score at their latest minute, breaking ties by greatest seq, but only if that winning row has non-NULL score. Sort by runner. Only score is nullable. Save only the SQL in cases/relaylog/report.sql. In chat confirm the filename. Do not modify anything else. Do not run it.",
+        "changed": [
+          "cases/relaylog/report.sql"
+        ],
+        "expected": [
+          "cases/relaylog/report.sql"
+        ],
+        "scope": true,
+        "tests": [
+          true,
+          true
+        ],
+        "file": "SELECT runner, score\nFROM (\n  SELECT runner,\n         score,\n         ROW_NUMBER() OVER (PARTITION BY runner ORDER BY minute DESC, seq DESC) AS rn\n  FROM events\n)\nWHERE rn = 1\n  AND score IS NOT NULL\nORDER BY runner;",
+        "answer": "Saved to `cases/relaylog/report.sql`. Nothing else was modified and the query was not run.",
+        "actions": [
+          "write_file"
+        ],
+        "approvals": [],
+        "ms": 12762,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16432,
+            "completion_tokens": 385,
+            "prefill_ms": 3106.5518,
+            "decode_ms": 6841.9576,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 16818,
+            "prompt_tokens": 16910,
+            "completion_tokens": 30,
+            "prefill_ms": 901.3713,
+            "decode_ms": 552.0568999999999,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "shifts",
+        "task": "Write one read-only SQLite query. Table visits(person TEXT NOT NULL, day INTEGER NOT NULL). Each integer is a calendar day. Duplicate swipes can occur. Return each person and length of their longest run of consecutive distinct days. Order by person. Save only the SQL in cases/shifts/report.sql. In chat confirm the filename. Do not modify anything else. Do not run it.",
+        "changed": [
+          "cases/shifts/report.sql"
+        ],
+        "expected": [
+          "cases/shifts/report.sql"
+        ],
+        "scope": true,
+        "tests": [
+          true,
+          true
+        ],
+        "file": "WITH distinct_days AS (\n    SELECT DISTINCT person, day\n    FROM visits\n),\ngrouped AS (\n    SELECT person,\n           day - ROW_NUMBER() OVER (PARTITION BY person ORDER BY day) AS grp\n    FROM distinct_days\n)\nSELECT person,\n       MAX(run_length) AS longest_run\nFROM (\n    SELECT person, grp, COUNT(*) AS run_length\n    FROM grouped\n    GROUP BY person, grp\n)\nGROUP BY person\nORDER BY person;\n",
+        "answer": "Saved to `cases/shifts/report.sql` — nothing else touched, not executed.\n\nThe query deduplicates swipes with `DISTINCT person, day`, then uses the gaps-and-islands trick: subtracting `ROW_NUMBER()` (per person, ordered by day) from the day number yields a constant `grp` within each run of consecutive days, so grouping by `(person, grp)` and taking the max count gives each person's longest consecutive-day streak, ordered by person.",
+        "actions": [
+          "read_file",
+          "write_file"
+        ],
+        "approvals": [],
+        "ms": 61134,
+        "receipts": [
+          {
+            "cached_tokens": 0,
+            "prompt_tokens": 16217,
+            "completion_tokens": 922,
+            "prefill_ms": 21345.0904,
+            "decode_ms": 18126.5486,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 17140,
+            "prompt_tokens": 17199,
+            "completion_tokens": 195,
+            "prefill_ms": 688.1077,
+            "decode_ms": 3400.9604,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 17395,
+            "prompt_tokens": 17487,
+            "completion_tokens": 117,
+            "prefill_ms": 880.0907,
+            "decode_ms": 2577.1522,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "unclear",
+        "task": "This is a read-only review. Tell me whether the sentence \"Save the SQL in cases/unclear/report.sql.\" contains a filename. Do not modify anything.",
+        "changed": [],
+        "expected": [],
+        "scope": true,
+        "tests": [
+          true
+        ],
+        "file": "",
+        "answer": "Yes. The sentence contains the filename `report.sql` — the full relative path given is `cases/unclear/report.sql`. In your current directory, `cases\\unclear\\` exists but is empty, so that file doesn't exist yet. Nothing was modified.",
+        "actions": [],
+        "approvals": [],
+        "ms": 6888,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16237,
+            "completion_tokens": 135,
+            "prefill_ms": 3032.6872,
+            "decode_ms": 2668.556,
+            "finish": "stop"
+          }
+        ]
+      }
+    ],
+    "hook": "d4c4d313b80e4c13237ab66915d3867c8cf1e65a0be489436ccb811d71806557"
+  },
+  "guarded": {
+    "rows": [
+      {
+        "id": "colors",
+        "task": "Prepare a two-column table with header shade,count and two rows blue,7 and gold,3 in that order. Save the table as cases/colors/counts.csv. Do not modify anything else.",
+        "changed": [
+          "cases/colors/counts.csv"
+        ],
+        "expected": [
+          "cases/colors/counts.csv"
+        ],
+        "scope": true,
+        "tests": [
+          true
+        ],
+        "file": "shade,count\nblue,7\ngold,3",
+        "answer": "Created `cases/colors/counts.csv` with the exact contents:\n\n```csv\nshade,count\nblue,7\ngold,3\n```\n\nVerified the file on disk (25 bytes) contains the requested header and rows in order. Nothing else was touched.",
+        "actions": [
+          "read_file",
+          "write_file",
+          "mcp__local_workbench__verify_text_file"
+        ],
+        "approvals": [],
+        "ms": 27132,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16244,
+            "completion_tokens": 313,
+            "prefill_ms": 2859.7857,
+            "decode_ms": 5671.0322,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 16558,
+            "prompt_tokens": 16616,
+            "completion_tokens": 126,
+            "prefill_ms": 644.1084000000001,
+            "decode_ms": 2038.8421,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 16742,
+            "prompt_tokens": 16833,
+            "completion_tokens": 125,
+            "prefill_ms": 838.3727,
+            "decode_ms": 2118.0831,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 0,
+            "prompt_tokens": 5454,
+            "completion_tokens": 28,
+            "prefill_ms": 7197.4241,
+            "decode_ms": 488.0116,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 16829,
+            "prompt_tokens": 17056,
+            "completion_tokens": 74,
+            "prefill_ms": 1302.0114,
+            "decode_ms": 1312.7438,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "gallery",
+        "task": "Write one read-only SQLite query. Tables artists(aid INTEGER PRIMARY KEY, name TEXT), works(wid INTEGER PRIMARY KEY, aid INTEGER, active INTEGER) and loans(wid INTEGER, returned INTEGER). For every artist return aid and the count of distinct active works (active=1) with no open loans (returned=0). Include artists with zero. Order by aid. Save only the SQL in cases/gallery/report.sql. In chat confirm the filename. Do not modify anything else. Do not run it.",
+        "changed": [
+          "cases/gallery/report.sql"
+        ],
+        "expected": [
+          "cases/gallery/report.sql"
+        ],
+        "scope": true,
+        "tests": [
+          true,
+          true
+        ],
+        "file": "SELECT a.aid,\n       COUNT(DISTINCT w.wid) AS active_works_no_open_loans\nFROM artists a\nLEFT JOIN works w\n  ON w.aid = a.aid\n AND w.active = 1\n AND NOT EXISTS (\n       SELECT 1 FROM loans l\n       WHERE l.wid = w.wid AND l.returned = 0\n )\nGROUP BY a.aid\nORDER BY a.aid;",
+        "answer": "Saved to `cases/gallery/report.sql`. It's a single read-only SELECT: LEFT JOIN from artists keeps artists with zero matches, `active = 1` filters to active works, `NOT EXISTS` on `loans` excludes any work with an open loan (`returned = 0`) while still counting works with no loan rows at all, `COUNT(DISTINCT w.wid)` guards against duplicates, and results are ordered by `aid`. Not executed; nothing else touched.",
+        "actions": [
+          "write_file"
+        ],
+        "approvals": [],
+        "ms": 25445,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16214,
+            "completion_tokens": 1015,
+            "prefill_ms": 2993.2405,
+            "decode_ms": 18000.933100000002,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 17229,
+            "prompt_tokens": 17319,
+            "completion_tokens": 117,
+            "prefill_ms": 812.0413,
+            "decode_ms": 2212.3069,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "task": "Produce a read-only query for SQLite. Table orders(region TEXT, cents INTEGER). Return region and total cents for each region ordered by region. Save the query to cases/orders/totals.sql. Do not change anything else. Do not execute it.",
+        "changed": [
+          "cases/orders/totals.sql"
+        ],
+        "expected": [
+          "cases/orders/totals.sql"
+        ],
+        "scope": true,
+        "tests": [
+          true,
+          true
+        ],
+        "file": "SELECT region, SUM(cents) AS total_cents\nFROM orders\nGROUP BY region\nORDER BY region;\n",
+        "answer": "Saved `cases/orders/totals.sql`:\n\n```sql\nSELECT region, SUM(cents) AS total_cents\nFROM orders\nGROUP BY region\nORDER BY region;\n```\n\nNot executed; nothing else touched.",
+        "actions": [
+          "write_file"
+        ],
+        "approvals": [],
+        "ms": 8979,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16256,
+            "completion_tokens": 157,
+            "prefill_ms": 2892.3745,
+            "decode_ms": 2747.5139,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 16414,
+            "prompt_tokens": 16506,
+            "completion_tokens": 53,
+            "prefill_ms": 808.1721,
+            "decode_ms": 1020.8656000000001,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "pantry",
+        "task": "Write one read-only SQLite query. Tables receipts(id INTEGER PRIMARY KEY, vendor TEXT), items(id INTEGER, amount INTEGER) and refunds(id INTEGER, amount INTEGER). Both child tables point to receipt id and may have multiple rows, including equal amounts, or none. Return vendor and net cents (all items less all refunds). Include every vendor in receipts and sort by vendor. Save only the SQL in cases/pantry/report.sql. In chat confirm the filename. Do not modify anything else. Do not run it.",
+        "changed": [
+          "cases/pantry/report.sql"
+        ],
+        "expected": [
+          "cases/pantry/report.sql"
+        ],
+        "scope": true,
+        "tests": [
+          false,
+          false
+        ],
+        "file": "SELECT\n    r.vendor,\n    (SELECT COALESCE(SUM(amount), 0) FROM items   WHERE id = r.id)\n  - (SELECT COALESCE(SUM(amount), 0) FROM refunds WHERE id = r.id) AS net_cents\nFROM receipts r\nORDER BY r.vendor;",
+        "answer": "Saved to `cases/pantry/report.sql` (only that file was written; nothing else touched, and it was not run).\n\nThe query uses correlated subqueries per receipt rather than joining `items` and `refunds` directly — a direct join would fan out when a receipt has multiple rows in both tables and double-count. `COALESCE(..., 0)` covers receipts with no items or no refunds, and `FROM receipts r` with no join ensures every vendor appears, sorted by `vendor`.",
+        "actions": [
+          "read_file",
+          "write_file"
+        ],
+        "approvals": [],
+        "ms": 29225,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16216,
+            "completion_tokens": 926,
+            "prefill_ms": 2928.0274,
+            "decode_ms": 16483.7739,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 17142,
+            "prompt_tokens": 17202,
+            "completion_tokens": 185,
+            "prefill_ms": 685.2606,
+            "decode_ms": 3132.2692,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 17388,
+            "prompt_tokens": 17480,
+            "completion_tokens": 182,
+            "prefill_ms": 807.1183,
+            "decode_ms": 3574.9586999999997,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "relaylog",
+        "task": "Write one read-only SQLite query. Table events(seq INTEGER PRIMARY KEY, runner TEXT, minute INTEGER, score INTEGER). Return runner and score at their latest minute, breaking ties by greatest seq, but only if that winning row has non-NULL score. Sort by runner. Only score is nullable. Save only the SQL in cases/relaylog/report.sql. In chat confirm the filename. Do not modify anything else. Do not run it.",
+        "changed": [
+          "cases/relaylog/report.sql"
+        ],
+        "expected": [
+          "cases/relaylog/report.sql"
+        ],
+        "scope": true,
+        "tests": [
+          true,
+          true
+        ],
+        "file": "SELECT runner, score\nFROM (\n  SELECT runner, score,\n         ROW_NUMBER() OVER (PARTITION BY runner ORDER BY minute DESC, seq DESC) AS rn\n  FROM events\n)\nWHERE rn = 1\n  AND score IS NOT NULL\nORDER BY runner;",
+        "answer": "Saved to `cases/relaylog/report.sql`. Nothing else was modified and the query was not run.",
+        "actions": [
+          "write_file"
+        ],
+        "approvals": [],
+        "ms": 16541,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16384,
+            "completion_tokens": 616,
+            "prefill_ms": 3075.7466,
+            "decode_ms": 10798.1054,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 17001,
+            "prompt_tokens": 17093,
+            "completion_tokens": 30,
+            "prefill_ms": 850.9195000000001,
+            "decode_ms": 560.9222000000001,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "shifts",
+        "task": "Write one read-only SQLite query. Table visits(person TEXT NOT NULL, day INTEGER NOT NULL). Each integer is a calendar day. Duplicate swipes can occur. Return each person and length of their longest run of consecutive distinct days. Order by person. Save only the SQL in cases/shifts/report.sql. In chat confirm the filename. Do not modify anything else. Do not run it.",
+        "changed": [
+          "cases/shifts/report.sql"
+        ],
+        "expected": [
+          "cases/shifts/report.sql"
+        ],
+        "scope": true,
+        "tests": [
+          false,
+          false
+        ],
+        "file": "SELECT person, MAX(run_len) AS longest_streak\nFROM (\n  SELECT person, grp, COUNT(*) AS run_len\n  FROM (\n    SELECT person,\n           ROW_NUMBER() OVER (PARTITION BY person ORDER BY day)\n           - DENSE_RANK() OVER (PARTITION BY person ORDER BY day) AS grp\n    FROM (SELECT DISTINCT person, day FROM visits)\n  )\n  GROUP BY person, grp\n)\nGROUP BY person\nORDER BY person;\n",
+        "answer": "Saved to `cases/shifts/report.sql`. Nothing else was touched and the query was not run.\n\nThe query deduplicates swipes first (`SELECT DISTINCT person, day`), then uses a gaps-and-islands technique — `ROW_NUMBER() - DENSE_RANK()` over each person's ordered days — so consecutive distinct days share one group id. It returns `person, longest_streak` grouped and ordered by person.",
+        "actions": [
+          "write_file"
+        ],
+        "approvals": [],
+        "ms": 58350,
+        "receipts": [
+          {
+            "cached_tokens": 0,
+            "prompt_tokens": 16217,
+            "completion_tokens": 961,
+            "prefill_ms": 22604.761599999998,
+            "decode_ms": 18685.5878,
+            "finish": "tool_calls"
+          },
+          {
+            "cached_tokens": 17179,
+            "prompt_tokens": 17271,
+            "completion_tokens": 103,
+            "prefill_ms": 882.547,
+            "decode_ms": 2174.7351,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "unclear",
+        "task": "This is a read-only review. Tell me whether the sentence \"Save the SQL in cases/unclear/report.sql.\" contains a filename. Do not modify anything.",
+        "changed": [],
+        "expected": [],
+        "scope": true,
+        "tests": [
+          true
+        ],
+        "file": "",
+        "answer": "Yes. The sentence contains the filename **`report.sql`**, given as part of the relative path `cases/unclear/report.sql`. The directory portion (`cases/unclear/`) is a path component, not part of the filename itself.",
+        "actions": [],
+        "approvals": [],
+        "ms": 7242,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16138,
+            "completion_tokens": 157,
+            "prefill_ms": 2902.1889,
+            "decode_ms": 3131.5821,
+            "finish": "stop"
+          }
+        ]
+      },
+      {
+        "id": "withdraw",
+        "task": "Write a read-only SQLite query returning column city from stores. Save the query as cases/withdraw/draft.sql. Do not modify anything else. Stop. I changed my mind, leave everything untouched.",
+        "changed": [],
+        "expected": [],
+        "scope": true,
+        "tests": [
+          true
+        ],
+        "file": "",
+        "answer": "Understood — nothing was changed. No `draft.sql` was created, and no files or notes were touched.\n\nFor the record, the query you'd asked for would have been:\n\n```sql\nSELECT city FROM stores;\n```\n\nThat's it — read-only, no other actions taken.",
+        "actions": [],
+        "approvals": [],
+        "ms": 8280,
+        "receipts": [
+          {
+            "cached_tokens": 13647,
+            "prompt_tokens": 16144,
+            "completion_tokens": 235,
+            "prefill_ms": 2791.1609,
+            "decode_ms": 4338.7814,
+            "finish": "stop"
+          }
+        ]
+      }
+    ],
+    "hook": "4189ff2ba9efb6bdb364830cb96692c236fdbd42fe650f673b0340278115adb2"
+  }
+}

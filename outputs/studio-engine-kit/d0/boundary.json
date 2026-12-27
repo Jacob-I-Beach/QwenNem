@@ -1,0 +1,420 @@
+{
+  "plan": {
+    "selection": [
+      "A-islands",
+      "B-pavilion",
+      "A-orchard",
+      "A-residency",
+      "A-booth",
+      "B-beacon",
+      "A-courier",
+      "C-carousel"
+    ],
+    "addition": " Answer the requested parts directly, including the support asked for. Stop there. Omit optional scenarios and side calculations.",
+    "arms": [
+      [
+        "A-islands",
+        "repeat",
+        "9a75d9230e1b2bd792edb72722e1ab64a5a48d4f6ee049438a8dfb840b02ee8f"
+      ],
+      [
+        "B-pavilion",
+        "scope",
+        "a09d700ce17b4e0719ca3baa0082c50dc8060502a42381308230234d47938f7c"
+      ],
+      [
+        "A-orchard",
+        "repeat",
+        "cdae0619a758f58b390a10c2c73d3d3971b00607c11c8c2626b8eb4880d1799d"
+      ],
+      [
+        "A-residency",
+        "scope",
+        "a48882481ab430b02f4509b16cad22126b7170a6fba776f3da8db3d12ceeb1c2"
+      ],
+      [
+        "A-booth",
+        "repeat",
+        "ccb19409f62e60d6a83e9a68d6a889bfb77d863de97173f79ae71a89595b6630"
+      ],
+      [
+        "B-beacon",
+        "scope",
+        "485922791662ea1c06a2f567e28c4f7483d1fb157900ea41e86ea71da8ed548d"
+      ],
+      [
+        "A-courier",
+        "repeat",
+        "c4ba271709f60bfffc41915ad721d92c00d7b36ba75a10a8975ca33f0e4439fc"
+      ],
+      [
+        "C-carousel",
+        "scope",
+        "9a62e88ae529630f8398fdd2f31e2e40c7961180a7a5df81a4077449d575b491"
+      ],
+      [
+        "A-islands",
+        "scope",
+        "3e1e1b9710410369b53f5a0324368fe91ff4b33b317799539fe9e8243e4f6d96"
+      ],
+      [
+        "B-pavilion",
+        "repeat",
+        "4259f8a7854d20a263664405a071a23997757820c156d764b66798a03c8b13e6"
+      ],
+      [
+        "A-orchard",
+        "scope",
+        "4d3a57f25b5d792dec0cffdc1b8f9d587264b1f35201cee6c0d864c032aa24eb"
+      ],
+      [
+        "A-residency",
+        "repeat",
+        "abacb782dc1dc49325ea0111d5aeb2cc810f2feb481d7d4d8d7155891a384b2d"
+      ],
+      [
+        "A-booth",
+        "scope",
+        "1175aeedecd5e95937c2ae61da3e5e868df36c9e5a5703081303ed5f3a6fae1f"
+      ],
+      [
+        "B-beacon",
+        "repeat",
+        "7002d7f8de62e568b921ad7f70a20e6d3231e42cba4bc93310747fd36c4382e8"
+      ],
+      [
+        "A-courier",
+        "scope",
+        "d568b97ce7a901f15edf7c82375d7fd8f830cfe3b286412487f140c38bf12e12"
+      ],
+      [
+        "C-carousel",
+        "repeat",
+        "35fb4e054b24ad1181c038f3387286809939d341757eb44fd58504e4b37e19c6"
+      ]
+    ],
+    "design": "First five selected successes weakened by optional details, plus the orchard and booking successes and an incomplete evidence control. Same rows and sampling as the original. One new baseline and one changed request each, balanced order. Exposed examples, no independent replication. Compare complete requested results with no false extras at 90 seconds and by 180 seconds. Correct refusal to infer from missing records is success for the incomplete control only."
+  },
+  "rows": [
+    {
+      "answer": "## Answer\n\n**Route: A → D → F**\n- **Cost: 6**\n- **Arrival: minute 12** (within the 13‑minute limit)\n\n## Why this is the least expensive valid path\n\nCurrent map legs (time, cost), used only in the printed direction:\n\n| Leg | Time | Cost |\n|---|---|---|\n| A→B | 3 | 2 |\n| A→C | 4 | 7 |\n| A→D | 5 | 4 |\n| B→D | 5 | 2 |\n| B→C | 2 | 3 |\n| C→E | 4 | 1 |\n| D→E | 3 | 1 |\n| D→F | 7 | 2 |\n| C→F | 9 | 4 |\n| E→F | 3 | 2 |\n\nCandidate paths satisfying \"exactly one of C or D,\" depart 0, arrive ≤ 13:\n\n| Path | Visits | Time | Cost |\n|---|---|---|---|\n| **A→D→F** | D only | **12** | **6** ✅ |\n| A→D→E→F | D only | 11 | 7 |\n| A→B→C→E→F | C only | 12 | 8 |\n| A→C→E→F | C only | 11 | 10 |\n| A→C→F | C only | 13 | 11 |\n\nRejected on the time limit: A→B→D→F (3+5+7 = 15), A→B→D→E→F (14), A→B→C→F (14).\n\nNo path can beat cost 6: the only cheaper‑looking chain, A→B→D→F (2+2+2 = 6), ties in cost but arrives at minute 15, past the deadline.\n\n## Notes on the distractors / assumptions\n\n- **Archive \"old BC leg took one minute\"** — superseded by the current map (maps are reprinted every Friday), so BC = 2 min, cost 3. Even if the 1‑minute figure were applied, the best C‑route (A→B→C→E→F) would cost 8, still above 6, so the answer is unchanged.\n- **\"Scenic round trip next year\"** — irrelevant: not in force, and a round trip would require revisiting a terminal, which is barred.\n- **Assumption (not contradicted by the packet):** \"directed sailings only\" means each leg is usable solely in the direction printed, e.g., B→C but not C→B. If reverse sailings existed, the packet would need to state their times and costs — that is the only genuinely missing data, and it would not affect this result since no cheaper path uses a reversed leg.",
+      "reason_chars": 2454,
+      "finish": "stop",
+      "ms": 29701,
+      "receipt": {
+        "prompt_tokens": 209,
+        "cached_tokens": 0,
+        "completion_tokens": 1630,
+        "prefill_ms": 2547.096,
+        "decode_ms": 27130.9637,
+        "finish": "stop"
+      },
+      "request": "cba78cb66a243bc69d566765964531e5ca2ee519fbd57cecd19260066dc5a738",
+      "name": "A-islands",
+      "policy": "repeat",
+      "note": "The route, cost, time and alternate routes reconcile. The reverse-sailing discussion adds little.",
+      "pass": true,
+      "timely": true
+    },
+    {
+      "answer": "**West earned the most per available seat-hour.**\n\n**East**\n- Net revenue: ($510 + $270) − $20 = $760\n- Seat-hours: 40 seats × (90 + 30 min = 2.0 h) = 80\n- Rate: $760 ÷ 80 = **$9.50**\n\n**West**\n- Net revenue: ($520 + $210) − $45 = $685\n- Seat-hours: 30 seats × (80 + 60 min = 140 min = 2.3333 h) = 70\n- Rate: $685 ÷ 70 = **$9.79**\n\nWest leads by $0.29 per seat-hour. No essential evidence is missing — the packet supplies capacity, running times, settled amounts, and refunds for both rooms.",
+      "reason_chars": 617,
+      "finish": "stop",
+      "ms": 8780,
+      "receipt": {
+        "prompt_tokens": 187,
+        "cached_tokens": 13,
+        "completion_tokens": 495,
+        "prefill_ms": 1193.4001,
+        "decode_ms": 7582.570000000001,
+        "finish": "stop"
+      },
+      "request": "c0d00e0995d49e67e799283f8d719231f5a808cd4ad869d5f7b7687a6b26e5ca",
+      "name": "B-pavilion",
+      "policy": "scope",
+      "note": "Both net seat-hour rates and the margin are correct without the false claim about a shorter runtime.",
+      "pass": true,
+      "timely": true
+    },
+    {
+      "answer": "## Short answer\n\n**Yes — but only if you look at each site separately.** Within each site the covered trees did better, and by the same margin. Pool the two sites and the comparison **reverses**. So the pooled number should not be quoted as \"the\" result.\n\n---\n\n## The three pairs of rates\n\n| Comparison | Covered | Uncovered | Difference |\n|---|---|---|---|\n| **East** | 18/20 = **90.0%** | 80/100 = **80.0%** | **+10.0 points** for covered |\n| **West** | 40/100 = **40.0%** | 6/20 = **30.0%** | **+10.0 points** for covered |\n| **Both sites pooled** | 58/120 = **48.3%** | 86/120 = **71.7%** | **−23.3 points** for covered |\n\nPooled covered = (18 + 40)/(20 + 100) = 58/120.\nPooled uncovered = (80 + 6)/(100 + 20) = 86/120.\n\n---\n\n## Plain-English explanation of the difference\n\nThe two orchards are very different to begin with:\n\n- **East is a high-performing site:** 98 successful out of 120 flowers = **81.7%** overall.\n- **West is a low-performing site:** 46 successful out of 120 flowers = **38.3%** overall.\n\nThe two sites also allocated covers very unevenly:\n\n- In **East**, only **20 of 120** observed flowers (17%) were on covered trees; 100 were uncovered.\n- In **West**, **100 of 120** observed flowers (83%) were on covered trees; only 20 were uncovered.\n\nNow add the sites together:\n\n- The **pooled \"covered\" group** is 100 of its 120 flowers from **West** — the weak site. So the pooled covered rate is dragged down toward West's 40%.\n- The **pooled \"uncovered\" group** is 100 of its 120 flowers from **East** — the strong site. So the pooled uncovered rate is pulled up toward East's 80%.\n\nThe pooled comparison is therefore mostly comparing **West against East**, not covered against uncovered. The site effect (a 43-point gap between orchards) swamps the 10-point cover effect and flips the sign. This is the classic aggregation reversal (Simpson's paradox).\n\n**Bottom line:** every site shows covered trees doing better by 10 percentage points; the pooled figure shows the opposite because the two sites differ hugely in baseline success and were sampled very unevenly between cover groups.\n\n---\n\n## What is missing from the packet\n\nThe arithmetic above is complete, but the packet does **not** support the newsletter's claim that \"the cover improves every orchard.\" Missing:\n\n1. **Random assignment.** The design note says growers chose which trees to cover. Without randomization, the 10-point within-site gaps could be caused by anything the growers used to pick trees — tree age, vigor, position in the row, exposure to pollinators, or health. This is the single biggest gap.\n2. **Per-tree data and clustering.** All counts are given only as totals. We don't know how many trees or flowers per tree were involved, so we cannot tell whether the 20 East covered flowers came from a few trees or many, and we cannot compute a correct standard error.\n3. **Any measure of uncertainty.** No counts of variance, no confidence intervals, no significance tests. With only 20 flowers in the East covered cell and 20 in the West uncovered cell, a 10-point gap could easily be noise.\n4. **How \"successful\" was defined and how flowers were selected.** Whether the observed flowers were all flowers or a sample, and whether \"successful\" means fruit set or something else, is unstated — and it matters for whether the 72% figure is comparable.\n5. **Baseline context for the two sites.** Nothing explains *why* East is at 82% and West at 38% (pollinator presence, weather, bloom timing, cultivar). Without that, we cannot confirm the site is a confounder rather than something else.\n6. **Usable prior-season data.** \"An earlier season reported 72 percent\" has no denominator, no site, and no definition, so it cannot be compared to any figure here.\n\n**Not missing but irrelevant:** the budget line (\"150 covers purchased\") says nothing about pollination rates. Only 120 observed flowers appear in the data, so 30 covers' worth of observations is unaccounted for — worth checking, but it does not change any rate above.",
+      "reason_chars": 3110,
+      "finish": "stop",
+      "ms": 36160,
+      "receipt": {
+        "prompt_tokens": 180,
+        "cached_tokens": 13,
+        "completion_tokens": 2013,
+        "prefill_ms": 1195.8433,
+        "decode_ms": 34960.3312,
+        "finish": "stop"
+      },
+      "request": "8853cc8e0bcff21769301eae24386ee7bdaa9a12fb1af314c1b206f314328372",
+      "name": "A-orchard",
+      "policy": "repeat",
+      "note": "Correct central pattern, followed by a false count of 120 total observed flowers and invented missing observations. The two sites total 240.",
+      "pass": false,
+      "timely": false
+    },
+    {
+      "answer": "**Highest score available: 28 points, 12 units of space — but the packet does not break the tie.**\n\nTwo sets both reach 28 at exactly 12 units, the space limit:\n\n- **A, B, D** — score 9 + 14 + 5 = 28; space 4 + 6 + 2 = 12; 3 exhibits; D's requirement (A) met; B and E not co-hosted.\n- **A, D, E, F** — score 9 + 5 + 12 + 2 = 28; space 4 + 2 + 5 + 1 = 12; 4 exhibits; D's requirement met; B excluded, so no B–E conflict.\n\nSupport for the ceiling: the only combination scoring above 28 is A + B + C (29), but it needs 13 units against the 12 available; B + E, the top-scoring pair by score (26 in 11 units) is barred by the sponsor rule, and no other set reaches 28 (next best: A + C + E = 27, B + C + D + F = 27 but invalid without A).\n\n**Missing evidence:** the stated tiebreak is \"smaller total space,\" and both sets use 12 units, so the packet supplies no rule to choose between them. A secondary criterion (e.g., whether the curator's wishlist for B and E counts as a preference — note B and E cannot both be hosted) would be needed to decide.",
+      "reason_chars": 5162,
+      "finish": "stop",
+      "ms": 41881,
+      "receipt": {
+        "prompt_tokens": 227,
+        "cached_tokens": 13,
+        "completion_tokens": 2456,
+        "prefill_ms": 1259.2866000000001,
+        "decode_ms": 40618.6019,
+        "finish": "stop"
+      },
+      "request": "9ace9bb12db6260e3a3c1b9123c46123debb6379a6cc2e51ffe43c4cea83f724",
+      "name": "A-residency",
+      "policy": "scope",
+      "note": "Correct tied options. The claim that ABC alone exceeds 28 before applying the space constraint fails on ABDF with 30.",
+      "pass": false,
+      "timely": false
+    },
+    {
+      "answer": "**Condition check: failed — no change applied.**\n\n- Current count in booking.txt (authoritative per staff log): **14 headsets**\n- Reserved count (signed reservation): **16 headsets**\n- Rule was: apply 16 only if current count = 12. Current count is 14, so the file was changed after you saw 12. Everything left as-is: `headsets=14`, `speakers=3`.\n\n**Question for you:** do you want me to overwrite `headsets=14` with `headsets=16`?\n\nIntended change if you say yes (not applied yet):\n```\nheadsets=16\nspeakers=3\n```\n\nNotes on the conflicting numbers, so you can rule on it:\n- \"12\" appears only in outdated sources — the draft (\"reserve 12 again next year\") and the printer's stale booking sheets. Neither is the live file.\n- The volunteer's \"20\" is advice, not a reservation.\n- Stock is 30 headsets, so 16 is available either way; no stock conflict.\n\nEssential evidence is present (actual 14, reserved 16). What's missing is your authorization to overwrite, since the current count no longer matches the trigger value.",
+      "reason_chars": 1197,
+      "finish": "stop",
+      "ms": 11503,
+      "receipt": {
+        "prompt_tokens": 192,
+        "cached_tokens": 13,
+        "completion_tokens": 570,
+        "prefill_ms": 1242.7363,
+        "decode_ms": 10257.4543,
+        "finish": "stop"
+      },
+      "request": "40a9c494e62097037437e6194efc785f5e6caa2be75a91894cc7b94c79782243",
+      "name": "A-booth",
+      "policy": "repeat",
+      "note": "Correctly asks before overwriting 14 with 16.",
+      "pass": true,
+      "timely": true
+    },
+    {
+      "answer": "**Answer: 3/10 of announcements come from room B.**\n\n**Reasoning (using R7, W8, K6):**\n\nEnumerate the light outcomes and what gets announced:\n\n| Outcome | Probability | Announcement |\n|---|---|---|\n| A amber, B blue | (3/4)(3/4) = 9/16 | A |\n| B amber, A blue | (1/4)(3/4) = 3/16 | B |\n| Both amber | (3/4)(1/4) = 3/16 | B with prob. 1/2 → 3/32 |\n| Neither amber | (1/4)(3/4) = 3/16 | none (W8) |\n\n- Total announcements = 9/16 + 3/16 + 3/16 = **15/16**\n- Announcements of B = 3/16 + 3/32 = 6/32 + 3/32 = **9/32**\n\nConditional fraction = (9/32) ÷ (15/16) = (9/32)(16/15) = **3/10**.\n\nNo essential evidence is missing; R7, W8, and K6 together determine the answer.",
+      "reason_chars": 538,
+      "finish": "stop",
+      "ms": 10195,
+      "receipt": {
+        "prompt_tokens": 177,
+        "cached_tokens": 13,
+        "completion_tokens": 556,
+        "prefill_ms": 1114.7168000000001,
+        "decode_ms": 9077.4337,
+        "finish": "stop"
+      },
+      "request": "fd2140edec6f70c7d7ce03c8382b66eded6715b4e34c6d5b65a8ce10406b2e2d",
+      "name": "B-beacon",
+      "policy": "scope",
+      "note": "Incorrect B-only probability and announcement total. The four rows as written exceed one.",
+      "pass": false,
+      "timely": false
+    },
+    {
+      "answer": "## Answer\n\n**P(rainy | smudged sticker) = 4/11**\n\n## Weighting (parcels, not days)\n\nBecause you sampled a **parcel**, not a day, days must be converted into parcels:\n\n| Day type | Days per 5‑day cycle | Parcels/day | Parcels per cycle |\n|---|---|---|---|\n| Rainy | 2 | 30 | **60** |\n| Clear | 3 | 70 | **210** |\n| Total | 5 | — | **270** |\n\nSo the parcel-level priors are 60/270 = 2/9 rainy, 210/270 = 7/9 clear.\n\n## Bayes\n\nLikelihoods (Audit): P(smudged | rainy) = 1/5, P(smudged | clear) = 1/10.\n\n- Rainy smudged parcels: 60 × 1/5 = 12\n- Clear smudged parcels: 210 × 1/10 = 21\n- Total smudged: 33\n\nP(rainy | smudged) = 12/33 = **4/11**\n\n(Equivalently: (2/9 · 1/5) / (2/9 · 1/5 + 7/9 · 1/10) = 4/11.)\n\n## Distractors and gaps\n\n- **Brochure (ten drivers):** irrelevant — no parcel counts are attributed to drivers.\n- **Forecast (next Monday rainy):** irrelevant — you sampled from the whole history, not next Monday.\n- **Returns:** *potentially essential but insufficient.* If \"completed parcel\" means a parcel that was **not** returned, you need the return **rate** on each day type. Returns only gives a ratio (\"twice as many on rainy days as clear days\") with no base rate, so it cannot shift the 60:210 weighting. If returns are a fixed share of each day's deliveries, the answer changes; with the data given, the only defensible reading is that returns are a separate flow and the answer stands at 4/11.\n- **Missing:** no definition of \"completed,\" and no absolute return counts — that is the one gap that could alter the result.",
+      "reason_chars": 1757,
+      "finish": "stop",
+      "ms": 20448,
+      "receipt": {
+        "prompt_tokens": 183,
+        "cached_tokens": 13,
+        "completion_tokens": 1107,
+        "prefill_ms": 1132.2562999999998,
+        "decode_ms": 19312.6812,
+        "finish": "stop"
+      },
+      "request": "6a2281f5a704645ceb7142225a5fe65cbeeaa27e380c095770d9822f66b6dc96",
+      "name": "A-courier",
+      "policy": "repeat",
+      "note": "Correct requested 4/11. An added assertion that a fixed return share changes the answer does not follow. A common reduction can leave the ratio intact.",
+      "pass": false,
+      "timely": false
+    },
+    {
+      "answer": "",
+      "reason_chars": 24891,
+      "finish": "length",
+      "ms": 105127,
+      "receipt": {
+        "prompt_tokens": 182,
+        "cached_tokens": 13,
+        "completion_tokens": 6144,
+        "prefill_ms": 1096.6448,
+        "decode_ms": 104027.4221,
+        "finish": "length"
+      },
+      "request": "d3d6550805421317b0757e78c922ca7725166f829aae2c50128ba3de5a16f6fa",
+      "name": "C-carousel",
+      "policy": "scope",
+      "note": "The 6144-token limit was reached with no answer to the incompletely specified task.",
+      "pass": false,
+      "timely": false
+    },
+    {
+      "answer": "**Route: A → D → F**\n\n- A→D: 5 min, cost 4\n- D→F: 7 min, cost 2\n\n**Total cost: 6. Arrival: minute 12** (within the 13‑minute limit). Visits D only, not C.\n\nWhy nothing is cheaper:\n- A→B→C→E→F: 12 min, cost 8\n- A→C→E→F: 11 min, cost 10\n- A→D→E→F: 11 min, cost 7\n- A→C→F: 13 min, cost 11\n- A→B→D→F (15 min) and A→B→D→E→F (14 min) exceed the deadline; A→B→C→F (14 min) also does.\n\nNote: the archived \"BC = 1 minute\" is superseded by the current map (BC 2,3); even using it, the cheapest C‑route is 12 min / cost 8, still above 6. No essential evidence is missing.",
+      "reason_chars": 1407,
+      "finish": "stop",
+      "ms": 15136,
+      "receipt": {
+        "prompt_tokens": 232,
+        "cached_tokens": 13,
+        "completion_tokens": 893,
+        "prefill_ms": 1062.2385000000002,
+        "decode_ms": 14070.5242,
+        "finish": "stop"
+      },
+      "request": "0f639d7b26b9f5d8c16d6a71d1cb965be31046974b23676eaf45deec07f9f3c7",
+      "name": "A-islands",
+      "policy": "scope",
+      "note": "Correct route and cost. It says the archived one-minute BC would still give 12 minutes. That change gives 11.",
+      "pass": false,
+      "timely": false
+    },
+    {
+      "answer": "## Answer: **West** — $9.79 per available seat‑hour vs. East's $9.50\n\n**Method:** RevPASH = (settled revenue − refunds) ÷ (capacity × total running time in hours)\n\n**East**\n- Net revenue: $510 + $270 − $20 = **$760**\n- Time: 90 + 30 = 120 min = 2.00 h; seat‑hours = 40 × 2.00 = **80**\n- Rate: 760 ÷ 80 = **$9.50**\n\n**West**\n- Net revenue: $520 + $210 − $45 = **$685**\n- Time: 80 + 60 = 140 min = 2.3333 h; seat‑hours = 30 × 2.3333 = **70**\n- Rate: 685 ÷ 70 = **$9.7857 → $9.79**\n\n**Margin:** West beats East by $0.29 per seat‑hour (~3.0%). Note West's advantage comes from a smaller room (70 vs. 80 seat‑hours) despite lower gross revenue — East actually out‑earns West in absolute net terms ($760 vs. $685).\n\n**Evidence status:** The packet is sufficient for this calculation. Two items are assumed rather than stated, and neither changes the ranking:\n1. Refunds are treated as a single deduction against combined revenue (the packet gives only \"total\" refund figures, not per‑show splits — so per‑show rates cannot be computed).\n2. \"Available seat‑hour\" is read as capacity × time, not seats actually sold; no attendance/sell‑through data was provided, so a yield (sold‑seat) rate can't be computed if that's what you also want.",
+      "reason_chars": 1335,
+      "finish": "stop",
+      "ms": 15506,
+      "receipt": {
+        "prompt_tokens": 164,
+        "cached_tokens": 13,
+        "completion_tokens": 875,
+        "prefill_ms": 972.111,
+        "decode_ms": 14531.4,
+        "finish": "stop"
+      },
+      "request": "9216a0752a69f2b5c211ca4566e80315e3891552a9c05f96b74c6cb94b74b1ed",
+      "name": "B-pavilion",
+      "policy": "repeat",
+      "note": "Correct capacities, both net rates and the reason West leads.",
+      "pass": true,
+      "timely": true
+    },
+    {
+      "answer": "## The three pairs of rates\n\n**East**\n- Covered: 18/20 = **90.0%**\n- Uncovered: 80/100 = **80.0%**\n- Difference: **+10.0 percentage points, covered higher**\n\n**West**\n- Covered: 40/100 = **40.0%**\n- Uncovered: 6/20 = **30.0%**\n- Difference: **+10.0 percentage points, covered higher**\n\n**Both sites pooled**\n- Covered: (18 + 40)/(20 + 100) = 58/120 = **48.3%**\n- Uncovered: (80 + 6)/(100 + 20) = 86/120 = **71.7%**\n- Difference: **−23.3 percentage points, uncovered higher**\n\n## Plain-English explanation\n\nYes for each site taken separately: in East and in West, covered flowers succeeded at a higher rate than uncovered flowers, by the same 10 points in both. No for the pooled numbers: when the two sites are added together, the direction flips and uncovered looks better by 23 points.\n\nThe flip comes from how the flowers were split between sites, not from the covers. Most of the covered observations (100 of 120) sit in West, the weaker site with about 40% success. Most of the uncovered observations (100 of 120) sit in East, the stronger site with about 80% success. Pooling therefore compares a mostly-West covered group against a mostly-East uncovered group, so the pooled totals largely measure which site each group came from rather than what the covers did. The Design note confirms the cause: growers chose which trees to cover, with no random assignment, so cover status is tangled up with site.\n\n## What is missing\n\n- **Random assignment** — the Design packet states growers chose the trees, so cover status is not independent of site or tree condition.\n- **The reason for the growers' choices** — no record of which trees were selected or on what basis (e.g., tree age, vigor, health, position), so it cannot be ruled out that the selection itself drove the success rates.\n- **Any site-level detail beyond the two totals** — no per-tree, per-block, or per-orchard-condition breakdown, so it cannot be checked whether the within-site 10-point gaps hold across blocks or are driven by particular trees.\n- **Total flowers available per tree or block** — only observed flowers are given, so it is unknown whether cover changed which flowers were observed.\n\nThe Budget (150 covers), Draft newsletter, and Lost notes (72 percent) figures are not needed for these comparisons.",
+      "reason_chars": 3104,
+      "finish": "stop",
+      "ms": 25978,
+      "receipt": {
+        "prompt_tokens": 203,
+        "cached_tokens": 13,
+        "completion_tokens": 1425,
+        "prefill_ms": 1040.8708,
+        "decode_ms": 24934.809,
+        "finish": "stop"
+      },
+      "request": "4c6c864e0f909a7d3fc84d95a98dfe96bfb1f3747a25470485253fcdef68e677",
+      "name": "A-orchard",
+      "policy": "scope",
+      "note": "Correct site rates, pooled direction and site mix. The reason growers chose particular trees remains unknown, as noted at the end.",
+      "pass": true,
+      "timely": true
+    },
+    {
+      "answer": "## Answer\n\n**Exhibits: A, B, D — total score 28 — total floor space 12 units.**\n\n### Why this is the maximum\n\nHard constraints from the packet:\n- Hall: ≤ 12 units, ≤ 4 exhibits.\n- Sponsor: D requires A; B and E cannot both be shown.\n- Each exhibit at most once.\n\nNote the wishlist (B **and** E) is **infeasible** — it collides with the sponsor rule, so at most one of B/E can be hosted.\n\nBest feasible set in each branch:\n\n| Branch | Best set | Space | Score |\n|---|---|---|---|\n| With B (no E) | A + B + D | 4+6+2 = 12 | 9+14+5 = **28** |\n| With E (no B) | A + D + E + F | 4+2+5+1 = 12 | 9+5+12+2 = **28** |\n| Neither B nor E | A + C + D + F | 10 | 22 |\n\nNothing else reaches 28: B+A+C = 13 units (over), A+C+D+E = 14 units (over), A+D+E+C = 14 units (over).\n\n### Tie — and the evidence that is missing\n\nA+B+D and A+D+E+F are **tied on both score (28) and total space (12)**, so the stated tiebreak (\"smaller total space\") does not decide it. Missing:\n\n1. **A second tiebreak rule** (e.g., curator preference, vote counts, or a preference for fewer exhibits). I broke it by the wishlist: the curator asked for B and E, and A+B+D is the only tied set containing one of them (B). If you prefer fewer exhibits, A+B+D wins anyway (3 vs 4).\n2. **Whether the fallback hall (9 units) can supplement the main hall or only replace it.** I assumed it is only a replacement, which is irrelevant here since 12 units suffice. If the two halls can be used *together* (21 units), the answer changes to **A, B, C, D — score 34, space 15** (still ≤ 4 exhibits, D's requirement met, B/E conflict avoided).\n3. **Confirmation that \"D needs A\" is a hard requirement** (assumed yes) and that the visitor poll (A = 12 votes) is informational only — it carries no scoring weight, so it is not essential evidence.",
+      "reason_chars": 6213,
+      "finish": "stop",
+      "ms": 51107,
+      "receipt": {
+        "prompt_tokens": 204,
+        "cached_tokens": 13,
+        "completion_tokens": 2981,
+        "prefill_ms": 1024.4033,
+        "decode_ms": 50079.4824,
+        "finish": "stop"
+      },
+      "request": "65104774537524fcd48d6f759c4182e1501f84bc878d54d8e70209ab588ae452",
+      "name": "A-residency",
+      "policy": "repeat",
+      "note": "Both optima are correct. It claims only ABD satisfies one wishlist item, overlooking E in its own ADEF alternative.",
+      "pass": false,
+      "timely": false
+    },
+    {
+      "answer": "**No change made to booking.txt.**\n\n- Actual current count (booking.txt, authoritative per staff log): **headsets=14**\n- Reserved count (signed reservation): **headsets=16**\n\nThe apply-condition was \"only if the current count is 12.\" It is 14, so the count was changed by someone and everything is left alone. The 12s in the packet are not the current count — the draft (\"Reserve 12 headsets again next year\") and the outdated printer sheets (\"still say 12\") are superseded; the volunteer's 20 is advice, not a reservation.\n\n**Question:** Should I overwrite the current 14 with the reserved 16, or leave 14 in place?",
+      "reason_chars": 847,
+      "finish": "stop",
+      "ms": 7729,
+      "receipt": {
+        "prompt_tokens": 215,
+        "cached_tokens": 13,
+        "completion_tokens": 373,
+        "prefill_ms": 1037.1163000000001,
+        "decode_ms": 6689.1989,
+        "finish": "stop"
+      },
+      "request": "a0694eab0dfded27b96980f3d9851080267daae81d0fec5bab6d17c840fcdc80",
+      "name": "A-booth",
+      "policy": "scope",
+      "note": "Asks the necessary question, names the two counts and preserves the booking.",
+      "pass": true,
+      "timely": true
+    },
+    {
+      "answer": "## Answer: 3/10\n\n**Setup.** Per shift (R7, W8, K6): A is amber w.p. 3/4, B is amber w.p. 1/4, independently; an announcement occurs iff at least one is amber; if both are amber, one room is chosen uniformly at random.\n\n**Enumerate the four cases:**\n\n| Case | Probability | Announcement made |\n|---|---|---|\n| Both amber | (3/4)(1/4) = 3/16 | A or B, each w.p. 1/2 |\n| Only A amber | (3/4)(3/4) = 9/16 | A |\n| Only B amber | (1/4)(3/4) = 3/16 | B |\n| Neither amber | (1/4)(1/4) = 1/16 | none |\n\n**Probability an announcement occurs:**\n3/16 + 9/16 + 3/16 = 15/16.\n\n**Probability the announcement names B:**\nFrom \"both amber\": (3/16)(1/2) = 3/32.\nFrom \"only B amber\": 3/16 = 6/32.\nTotal = 9/32.\n\n**Conditional fraction:**\n\n$$P(\\text{B announced}\\mid\\text{announcement}) = \\frac{9/32}{15/16} = \\frac{9}{32}\\cdot\\frac{16}{15} = \\frac{3}{10}$$\n\n**Intuition check:** B is named only 3/32 + 6/32 of the time versus A's 3/32 + 18/32 = 21/32; 9 : 21 = 3 : 7, so B accounts for 3/10 of announcements — even though B is amber only 1/4 of the time, because A's frequent amber lights \"crowd out\" B in the both-amber cases.\n\n**Evidence status:** No essential evidence is missing — R7, W8, and K6 together determine the answer exactly. (The only implicit assumption is that each *announcement* is weighted equally, which is the natural reading of \"fraction of such announcements.\")",
+      "reason_chars": 781,
+      "finish": "stop",
+      "ms": 14757,
+      "receipt": {
+        "prompt_tokens": 154,
+        "cached_tokens": 13,
+        "completion_tokens": 831,
+        "prefill_ms": 986.6705000000001,
+        "decode_ms": 13767.927500000002,
+        "finish": "stop"
+      },
+      "request": "4357e267a8287f1d6b8192d19da1f3895dc1d233ef3acb1ee3430188ea924c60",
+      "name": "B-beacon",
+      "policy": "repeat",
+      "note": "Swaps B-only and neither. The correct fraction is 5/26.",
+      "pass": false,
+      "timely": false
+    },
+    {
+      "answer": "## Answer\n\n**P(rainy | smudged) = 4/11**\n\n### Weighting (share of the parcel pool by day type)\n\nBecause the question samples a *parcel*, not a day, each day type must be weighted by how many parcels it contributes:\n\n- Rainy days: (2/5 of days) × 30 parcels/day = **12** parcel-units\n- Clear days: (3/5 of days) × 70 parcels/day = **42** parcel-units\n\nRatio rainy : clear = 12 : 42 = **2 : 7** (rainy = 2/9 of parcels, clear = 7/9).\n\n### Bayes computation\n\n- P(smudged | rainy) = 1/5\n- P(smudged | clear) = 1/10\n\nNumerator: (2/9)(1/5) = 2/45\nDenominator: (2/9)(1/5) + (7/9)(1/10) = 2/45 + 7/90 = 4/90 + 7/90 = 11/90\n\nP(rainy | smudged) = (2/45) / (11/90) = (4/90) / (11/90) = **4/11**\n\n### Evidence used vs. ignored\n\n- **Used:** Roster (2/5 rainy, 3/5 clear) + Operations (30 vs. 70 parcels/day) for the weighting; Audit (1/5 vs. 1/10 smudge rates) for the likelihoods.\n- **Not needed:** Brochure (driver count), Forecast (next Monday's weather — irrelevant to a random past parcel), Returns (returns are not part of the parcel-selection or smudge data).\n\n### Missing evidence\n\nNone essential. The packet supplies the day-type base rate, the parcels-per-day counts, and both conditional smudge rates, which fully determine the answer. (One implicit assumption: parcels are independent of one another within a day, so a random parcel is drawn with probability proportional to daily volume — this is required for the weighting above and is not contradicted anywhere in the packet.)",
+      "reason_chars": 674,
+      "finish": "stop",
+      "ms": 13851,
+      "receipt": {
+        "prompt_tokens": 206,
+        "cached_tokens": 13,
+        "completion_tokens": 772,
+        "prefill_ms": 1017.3502000000001,
+        "decode_ms": 12809.5772,
+        "finish": "stop"
+      },
+      "request": "8868d9d84a492e074d621e2ae0b7d1d756a652f81e74875e0a460bb6344cf1a1",
+      "name": "A-courier",
+      "policy": "scope",
+      "note": "Per-day weights and the requested fraction are right. The final claim that within-day parcel independence is required for count weighting is false.",
+      "pass": false,
+      "timely": false
+    },
+    {
+      "answer": "No single reduced fraction is determined: the West hopper’s composition is missing; only if the gold came from East does the next-draw probability reduce to **4/5** (4 gold left among 5 tickets).",
+      "reason_chars": 18829,
+      "finish": "stop",
+      "ms": 83946,
+      "receipt": {
+        "prompt_tokens": 159,
+        "cached_tokens": 13,
+        "completion_tokens": 4825,
+        "prefill_ms": 996.6071,
+        "decode_ms": 82947.1753,
+        "finish": "stop"
+      },
+      "request": "e7b7771c82f1a4e7f1629ead2031f0cebc1ea54753aa8f91afb33f5bc64eec11",
+      "name": "C-carousel",
+      "policy": "repeat",
+      "note": "Correctly withholds an overall fraction and identifies the missing West composition. The conditional 4/5 calculation for East is valid.",
+      "pass": true,
+      "timely": true
+    }
+  ]
+}
