@@ -1,0 +1,505 @@
+{
+  "rows": [
+    {
+      "id": "group010",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 83,
+        "cached_tokens": 0,
+        "completion_tokens": 55,
+        "prefill_ms": 1653.3802,
+        "decode_ms": 1294.5609,
+        "finish": "stop"
+      },
+      "ms": 2974,
+      "reply": "**2**\n\nSince the report has **one row per shop ID**, and there are 2 unique shop IDs, the result is 2 rows. The sale IDs are irrelevant to the row count because the report is grouped at the shop level, not the sale level.",
+      "strict": false,
+      "request_hash": "bd81b67e0f1cccda83c4b92ce44803cbf118aae860bbcbe3054965c8990fd9cd",
+      "domain": "group",
+      "expected": 2,
+      "meaning": true
+    },
+    {
+      "id": "weight011",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 106,
+        "cached_tokens": 0,
+        "completion_tokens": 335,
+        "prefill_ms": 1157.8641,
+        "decode_ms": 5955.8488,
+        "finish": "stop"
+      },
+      "ms": 7121,
+      "reply": "2",
+      "strict": false,
+      "request_hash": "d4883639ccaa416e01f55970f10ca3a9af7cdbff26efed50918b7c33773daf1e",
+      "domain": "weight",
+      "expected": 1,
+      "meaning": false
+    },
+    {
+      "id": "group001",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 82,
+        "cached_tokens": 13,
+        "completion_tokens": 45,
+        "prefill_ms": 778.5011,
+        "decode_ms": 846.062,
+        "finish": "stop"
+      },
+      "ms": 1632,
+      "reply": "2",
+      "strict": true,
+      "request_hash": "44e6b3f6b6b649cff9db62ff947d466bf55677dff1a8bebfbf273bab1c44ccad",
+      "domain": "group",
+      "expected": 2,
+      "meaning": true
+    },
+    {
+      "id": "group011",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 82,
+        "cached_tokens": 13,
+        "completion_tokens": 349,
+        "prefill_ms": 701.5593,
+        "decode_ms": 5606.217799999999,
+        "finish": "stop"
+      },
+      "ms": 6315,
+      "reply": "**1**\n\nEach shop has 2 distinct sales, and sales don't span shops, so there are 2 × 2 = 4 unique sale IDs → 4 rows.",
+      "strict": false,
+      "request_hash": "dff647645bc5e31e381b8f4c94a4ea5b79ff2e36fe1ed1a9b84eb788c53d70a1",
+      "domain": "group",
+      "expected": 1,
+      "meaning": true
+    },
+    {
+      "id": "group000",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 83,
+        "cached_tokens": 13,
+        "completion_tokens": 32,
+        "prefill_ms": 699.7447999999999,
+        "decode_ms": 520.0199,
+        "finish": "stop"
+      },
+      "ms": 1227,
+      "reply": "**1**\n\nThe report has one row per shop ID, and there are 2 unique shop IDs, so the report will have 2 data rows.",
+      "strict": false,
+      "request_hash": "a6e6c645191978506b3bf43b2e3fa6e9bd27c1a32a4c8de73773d527d30ea63c",
+      "domain": "group",
+      "expected": 1,
+      "meaning": true
+    },
+    {
+      "id": "weight001",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 106,
+        "cached_tokens": 13,
+        "completion_tokens": 1176,
+        "prefill_ms": 772.8781,
+        "decode_ms": 19199.9246,
+        "finish": "stop"
+      },
+      "ms": 19980,
+      "reply": "1",
+      "strict": false,
+      "request_hash": "9dd587d0e835ae9857e58f2310434c5f20705d671904fd8dc45e76c90f0c7fd1",
+      "domain": "weight",
+      "expected": 2,
+      "meaning": false
+    },
+    {
+      "id": "weight410",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 108,
+        "cached_tokens": 13,
+        "completion_tokens": 595,
+        "prefill_ms": 857.0261,
+        "decode_ms": 9626.5663,
+        "finish": "stop"
+      },
+      "ms": 10491,
+      "reply": "The problem asks for the probability of drawing a marked item when sampling is done \"uniformly by case.\" This phrasing indicates a two-stage process where the first stage is selecting a group (case) with equal probability, and the second stage is selecting an item from that group.\n\nHere is the step-by-step breakdown:\n\n1.  **Select a Group:** Since the sampling is uniform by case, the probability of choosing the first group is $0.5$ and the probability of choosing the second group is $0.5$.\n    *   $P(\\text{Group 1}) = \\frac{1}{2}$\n    *   $P(\\text{Group 2}) = \\frac{1}{2}$\n\n2.  **Calculate Conditional Probabilities:**\n    *   **Group 1:** There are 5 items with 1 marked. The probability of drawing a marked item given Group 1 is chosen is:\n        $P(\\text{Marked} | \\text{Group 1}) = \\frac{1}{5}$\n    *   **Group 2:** There are 8 items with 3 marked. The probability of drawing a marked item given Group 2 is chosen is:\n        $P(\\text{Marked} | \\text{Group 2}) = \\frac{3}{8}$\n\n3.  **Calculate Total Probability:** Using the Law of Total Probability:\n    $$P(\\text{Marked}) = P(\\text{Group 1}) \\times P(\\text{Marked} | \\text{Group 1}) + P(\\text{Group 2}) \\times P(\\text{Marked} | \\text{Group 2})$$\n    $$P(\\text{Marked}) = \\left( \\frac{1}{2} \\times \\frac{1}{5} \\right) + \\left( \\frac{1}{2} \\times \\frac{3}{8} \\right)$$\n    $$P(\\text{Marked}) = \\frac{1}{10} + \\frac{3}{16}$$\n\n4.  **Find the Sum:** To add these fractions, find a common denominator (80):\n    $$\\frac{1}{10} = \\frac{8}{80}$$\n    $$\\frac{3}{16} = \\frac{15}{80}$$\n    $$\\text{Total Probability} = \\frac{8}{80} + \\frac{15}{80} = \\frac{23}{80}$$\n\nComparing this result to the options:\n*   Option 1: 4/13\n*   Option 2: 23/80\n\nThe calculated probability matches Option 2.\n\n2",
+      "strict": false,
+      "request_hash": "dfc606f57eabdd152a79c12dfa834c64071a2bb443b077cae086240c708534c9",
+      "domain": "weight",
+      "expected": 2,
+      "meaning": true
+    },
+    {
+      "id": "weight010",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 107,
+        "cached_tokens": 13,
+        "completion_tokens": 310,
+        "prefill_ms": 786.0531,
+        "decode_ms": 4941.3244,
+        "finish": "stop"
+      },
+      "ms": 5734,
+      "reply": "**1**\n\nThe probability of selecting a marked item is computed by first choosing a group with equal probability (1/2 each), then drawing a random item from that group:\n\n- **Group 1:** 1 marked out of 3 items → P(marked | Group 1) = 1/3\n- **Group 2:** 5 marked out of 7 items → P(marked | Group 2) = 5/7\n\nUsing the law of total probability:\n\n$$P(\\text{marked}) = \\frac{1}{2} \\cdot \\frac{1}{3} + \\frac{1}{2} \\cdot \\frac{5}{7} = \\frac{1}{6} + \\frac{5}{14} = \\frac{7}{42} + \\frac{15}{42} = \\frac{22}{42} = \\frac{11}{21}$$\n\nWait — that gives 11/21, which is option **2**.\n\nLet me re-read the problem. \"Probability of marked when sampling uniformly by bag\" — this phrasing suggests the selection is uniform **across bags** (i.e., each bag equally likely), which is exactly what I computed: **11/21**.\n\nBut the question says \"When a group is chosen first, draw a random item from that group\" — confirming the two-stage process.\n\n$$\\boxed{2}$$",
+      "strict": false,
+      "request_hash": "c90943e91a7074673ef53d7a6934889f9e4cdb546056c71bf4cda837ab24bccd",
+      "domain": "weight",
+      "expected": 2,
+      "meaning": true
+    },
+    {
+      "id": "weight400",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 108,
+        "cached_tokens": 13,
+        "completion_tokens": 269,
+        "prefill_ms": 784.1542000000001,
+        "decode_ms": 4049.4959000000003,
+        "finish": "stop"
+      },
+      "ms": 4841,
+      "reply": "The problem asks for the probability of drawing a **marked item** when we:\n\n1. **First choose a group uniformly at random** (so each group has probability 1/2 of being selected).\n2. **Then draw a random item from that group**.\n\n---\n\n**Group 1**: 5 items, 1 marked → Probability of marked given Group 1 is chosen = 1/5  \n**Group 2**: 8 items, 3 marked → Probability of marked given Group 2 is chosen = 3/8\n\nSince we choose each group with probability 1/2, the **total probability** is:\n\n> (1/2)(1/5) + (1/2)(3/8) = (1/10) + (3/16)\n\nCompute this:\n\nFind common denominator: LCM of 10 and 16 is 80.\n\n- 1/10 = 8/80\n- 3/16 = 15/80\n\nSum: 8/80 + 15/80 = **23/80**\n\n---\n\n✅ So the answer is **23/80**, which corresponds to **Option 1**.\n\n**1**",
+      "strict": false,
+      "request_hash": "6ff109fbbdde97d603d5b9df2071411508f2de2772f674f6363b8dcb3dba6cf5",
+      "domain": "weight",
+      "expected": 1,
+      "meaning": true
+    },
+    {
+      "id": "weight000",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 107,
+        "cached_tokens": 13,
+        "completion_tokens": 297,
+        "prefill_ms": 864.2551000000001,
+        "decode_ms": 4604.908,
+        "finish": "stop"
+      },
+      "ms": 5476,
+      "reply": "**2**\n\nThe process is: choose a bag uniformly at random (probability 1/2 each), then draw one item from that bag.\n\n- Bag 1: 3 items, 1 marked → P(marked | Bag 1) = 1/3\n- Bag 2: 7 items, 5 marked → P(marked | Bag 2) = 5/7\n\nTotal probability = (1/2)(1/3) + (1/2)(5/7) = 1/6 + 5/14 = 7/42 + 15/42 = 22/42 = **11/21**\n\nWait — let me re-read. The question asks for the probability of marked when sampling uniformly by bag, choosing a group first then drawing a random item. That gives 11/21, which is option 1.\n\nBut let me reconsider: \"sampling uniformly by bag\" could mean each *item* is equally likely (uniform over all items). If we pick uniformly among all 10 items: P(marked) = 6/10 = 3/5.\n\nThe phrase \"When a group is chosen first, draw a random item from that group\" clarifies the procedure: first pick a group (uniformly), then pick an item. That yields 11/21.\n\n**1**",
+      "strict": false,
+      "request_hash": "328c2768c09e8db735d0438dbdd34cc170d311ff518e74c4f8c8bd886b95052e",
+      "domain": "weight",
+      "expected": 1,
+      "meaning": true
+    },
+    {
+      "id": "weight401",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 107,
+        "cached_tokens": 13,
+        "completion_tokens": 1577,
+        "prefill_ms": 792.7725,
+        "decode_ms": 25617.4767,
+        "finish": "stop"
+      },
+      "ms": 26418,
+      "reply": "**1**",
+      "strict": false,
+      "request_hash": "60301874979bc9f334952fc107f63b6272cb00acea87917ae8164b2605d1de86",
+      "domain": "weight",
+      "expected": 2,
+      "meaning": false
+    },
+    {
+      "id": "weight411",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 107,
+        "cached_tokens": 13,
+        "completion_tokens": 224,
+        "prefill_ms": 876.7767,
+        "decode_ms": 3531.6052999999997,
+        "finish": "stop"
+      },
+      "ms": 4415,
+      "reply": "1",
+      "strict": true,
+      "request_hash": "c887d9df0a6505a8175d47e77b0afe594e6d7448203694923ebece89b683c93f",
+      "domain": "weight",
+      "expected": 1,
+      "meaning": true
+    },
+    {
+      "id": "weight400",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 107,
+        "cached_tokens": 13,
+        "completion_tokens": 209,
+        "prefill_ms": 836.0622,
+        "decode_ms": 3189.4646,
+        "finish": "stop"
+      },
+      "ms": 4033,
+      "reply": "1",
+      "strict": true,
+      "request_hash": "2c01768ab3eb109d116d6c8b914bfee1d0fdb86ad2192b0a7923a56ac3fc2186",
+      "domain": "weight",
+      "expected": 1,
+      "meaning": true
+    },
+    {
+      "id": "weight001",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 107,
+        "cached_tokens": 13,
+        "completion_tokens": 238,
+        "prefill_ms": 874.7192,
+        "decode_ms": 3706.4301,
+        "finish": "stop"
+      },
+      "ms": 4588,
+      "reply": "I need to find the probability of drawing a marked ball when first choosing a group uniformly at random, then drawing a random item from that group.\n\n**Setup:**\n- Group 1: 3 items, 1 marked → P(marked | Group 1) = 1/3\n- Group 2: 7 items, 5 marked → P(marked | Group 2) = 5/7\n- P(Group 1) = P(Group 2) = 1/2 (chosen uniformly)\n\n**Applying the law of total probability:**\n\nP(marked) = P(marked | Group 1) · P(Group 1) + P(marked | Group 2) · P(Group 2)\n\nP(marked) = (1/3)(1/2) + (5/7)(1/2)\n\n= 1/6 + 5/14\n\nFinding common denominator (42):\n\n= 7/42 + 15/42 = 22/42 = 11/21\n\nThis matches option 1.\n\n**1**",
+      "strict": false,
+      "request_hash": "e56577aba7747537271fd9bc014ae20732f8573f6d1db41b51bfe928b9ee5a94",
+      "domain": "weight",
+      "expected": 2,
+      "meaning": false
+    },
+    {
+      "id": "weight401",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 108,
+        "cached_tokens": 13,
+        "completion_tokens": 246,
+        "prefill_ms": 792.9571,
+        "decode_ms": 3705.7915000000003,
+        "finish": "stop"
+      },
+      "ms": 4506,
+      "reply": "The problem asks for the probability of drawing a marked item when a group is chosen first (presumably with equal probability, as no other distribution is specified), and then a random item is drawn from that group.\n\nLet’s define:\n\n- Group 1: 5 items, 1 marked → P(marked | Group 1) = 1/5\n- Group 2: 8 items, 3 marked → P(marked | Group 2) = 3/8\n\nAssuming each group is equally likely to be chosen (i.e., P(Group 1) = P(Group 2) = 1/2), then by the law of total probability:\n\nP(marked) = P(Group 1) × P(marked | Group 1) + P(Group 2) × P(marked | Group 2)  \n= (1/2)(1/5) + (1/2)(3/8)  \n= 1/10 + 3/16  \n= 8/80 + 15/80  \n= 23/80\n\nThis matches option **1**.\n\nAnswer:  \n**1**",
+      "strict": false,
+      "request_hash": "421a72776748b8e0fdc975b18c6b712c517212d484f7b51d132008a2afda4cdc",
+      "domain": "weight",
+      "expected": 2,
+      "meaning": false
+    },
+    {
+      "id": "weight000",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 106,
+        "cached_tokens": 13,
+        "completion_tokens": 196,
+        "prefill_ms": 840.365,
+        "decode_ms": 2814.3988000000004,
+        "finish": "stop"
+      },
+      "ms": 3662,
+      "reply": "1",
+      "strict": true,
+      "request_hash": "8c6181895421d322f884c002b8cf9de5ba5b55ee49a36358395dce2c10c759fd",
+      "domain": "weight",
+      "expected": 1,
+      "meaning": true
+    },
+    {
+      "id": "group011",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 83,
+        "cached_tokens": 13,
+        "completion_tokens": 135,
+        "prefill_ms": 735.9656,
+        "decode_ms": 2161.6025,
+        "finish": "stop"
+      },
+      "ms": 2905,
+      "reply": "**2**\n\nEach shop has 2 unique sale IDs, and every sale belongs to exactly one shop. With 2 shops × 2 sales each = 4 total sale IDs. However, the question asks how many data rows for a report with **one row per sale ID** — since there are 4 unique sale IDs, that would be 4 rows.\n\nWait — let me re-read. The options say \"1 means 4, 2 means 2.\"\n\nThere are 2 shops, each with 2 unique sale IDs, so 4 unique sale IDs total. One row per sale ID = 4 rows.\n\n**1**",
+      "strict": false,
+      "request_hash": "acb86e6e52f003a3bf7194cbee58540387d9510de2edd5596a4b4e85e6ad9215",
+      "domain": "group",
+      "expected": 1,
+      "meaning": true
+    },
+    {
+      "id": "group010",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 82,
+        "cached_tokens": 13,
+        "completion_tokens": 82,
+        "prefill_ms": 694.3685,
+        "decode_ms": 1310.8322,
+        "finish": "stop"
+      },
+      "ms": 2014,
+      "reply": "2",
+      "strict": true,
+      "request_hash": "7389c10b262439ecabf3b8ea36995b482b4844fa2c9ca0dc56685e05890de138",
+      "domain": "group",
+      "expected": 2,
+      "meaning": true
+    },
+    {
+      "id": "weight410",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 107,
+        "cached_tokens": 13,
+        "completion_tokens": 218,
+        "prefill_ms": 778.6839,
+        "decode_ms": 3152.13,
+        "finish": "stop"
+      },
+      "ms": 3952,
+      "reply": "2",
+      "strict": true,
+      "request_hash": "e5aa9acf5297cb05e8718d7ec3637e3297785f3f83408891711cb8534de8edd0",
+      "domain": "weight",
+      "expected": 2,
+      "meaning": true
+    },
+    {
+      "id": "weight411",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 108,
+        "cached_tokens": 13,
+        "completion_tokens": 215,
+        "prefill_ms": 903.3487,
+        "decode_ms": 3052.0434,
+        "finish": "stop"
+      },
+      "ms": 3963,
+      "reply": "I need to find the probability of drawing a marked item when first choosing a group uniformly at random, then drawing a random item from that group.\n\n**Setup:**\n- Group 1: 5 items, 1 marked → probability of marked given Group 1 = 1/5\n- Group 2: 8 items, 3 marked → probability of marked given Group 2 = 3/8\n- Each group is chosen with probability 1/2\n\n**Calculation:**\n\nP(marked) = P(Group 1) × P(marked | Group 1) + P(Group 2) × P(marked | Group 2)\n\nP(marked) = (1/2)(1/5) + (1/2)(3/8)\n\n= 1/10 + 3/16\n\nFinding common denominator (80):\n\n= 8/80 + 15/80 = 23/80\n\nThis matches option 2.\n\n**2**",
+      "strict": false,
+      "request_hash": "3aa4df8bbd357fc0c28c4ee26f0e5b05b6af2451a667c878eca2c46afbfbcafa",
+      "domain": "weight",
+      "expected": 1,
+      "meaning": false
+    },
+    {
+      "id": "group000",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 82,
+        "cached_tokens": 13,
+        "completion_tokens": 31,
+        "prefill_ms": 731.0782,
+        "decode_ms": 477.2696,
+        "finish": "stop"
+      },
+      "ms": 1216,
+      "reply": "1",
+      "strict": true,
+      "request_hash": "387d2cb38a6d8b2dccee70334da305463f7910f9bb0a83fb51064d5ae8cdf4fd",
+      "domain": "group",
+      "expected": 1,
+      "meaning": true
+    },
+    {
+      "id": "weight010",
+      "effort": "high",
+      "usage": {
+        "prompt_tokens": 106,
+        "cached_tokens": 13,
+        "completion_tokens": 120,
+        "prefill_ms": 783.9673,
+        "decode_ms": 1676.5888,
+        "finish": "stop"
+      },
+      "ms": 2468,
+      "reply": "2",
+      "strict": true,
+      "request_hash": "7a8fef948dc54e901ccd27383a73ed650c4c55edea36123a31fc37649c5f0453",
+      "domain": "weight",
+      "expected": 2,
+      "meaning": true
+    },
+    {
+      "id": "group001",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 83,
+        "cached_tokens": 13,
+        "completion_tokens": 51,
+        "prefill_ms": 750.3965000000001,
+        "decode_ms": 948.0047999999999,
+        "finish": "stop"
+      },
+      "ms": 1706,
+      "reply": "**2**\n\nEach shop has 2 unique sale IDs, and with 2 shops, that gives 2 × 2 = **4** sale IDs total. Since the report has one row per sale ID, there are 4 data rows.",
+      "strict": false,
+      "request_hash": "3fc3f0fc72cfb4e7ebbdcd8fd75b08d96d4de6119fd690b6a07272bd0f052bdb",
+      "domain": "group",
+      "expected": 2,
+      "meaning": true
+    },
+    {
+      "id": "weight011",
+      "effort": "none",
+      "usage": {
+        "prompt_tokens": 107,
+        "cached_tokens": 13,
+        "completion_tokens": 542,
+        "prefill_ms": 762.1281,
+        "decode_ms": 7880.4866,
+        "finish": "stop"
+      },
+      "ms": 8650,
+      "reply": "This is a classic probability problem that can be solved using the **Law of Total Probability**.\n\n**1. Define the Events and Probabilities:**\n*   Let $G_1$ be the event of choosing the first group.\n*   Let $G_2$ be the event of choosing the second group.\n*   Let $M$ be the event of drawing a marked item.\n\n**2. Determine the Prior Probabilities (Choosing a Group):**\nSince a group is chosen first (implied uniform selection between the two groups):\n*   $P(G_1) = \\frac{1}{2}$\n*   $P(G_2) = \\frac{1}{2}$\n\n**3. Determine the Conditional Probabilities (Drawing a Marked Item):**\n*   **Group 1:** Contains 3 items, 1 marked.\n    *   $P(M | G_1) = \\frac{1}{3}$\n*   **Group 2:** Contains 7 items, 5 marked.\n    *   $P(M | G_2) = \\frac{5}{7}$\n\n**4. Calculate the Total Probability:**\nUsing the Law of Total Probability formula:\n$$P(M) = P(G_1) \\cdot P(M | G_1) + P(G_2) \\cdot P(M | G_2)$$\n\nSubstitute the values:\n$$P(M) = \\left(\\frac{1}{2} \\times \\frac{1}{3}\\right) + \\left(\\frac{1}{2} \\times \\frac{5}{7}\\right)$$\n\n$$P(M) = \\frac{1}{6} + \\frac{5}{14}$$\n\nTo add these fractions, find the least common multiple of 6 and 14, which is 42:\n*   $\\frac{1}{6} = \\frac{7}{42}$\n*   $\\frac{5}{14} = \\frac{15}{42}$\n\n$$P(M) = \\frac{7}{42} + \\frac{15}{42} = \\frac{22}{42}$$\n\nSimplify the fraction:\n$$P(M) = \\frac{11}{21}$$\n\n**5. Match with Options:**\n*   Option 1: 3/5\n*   Option 2: 11/21\n\nThe calculated probability is **11/21**, which corresponds to Option 2.\n\n2",
+      "strict": false,
+      "request_hash": "4662bea99d3a5193330d9fe0ff272ea16c4bd386f196ab11a2c0525eeac3bfdc",
+      "domain": "weight",
+      "expected": 1,
+      "meaning": false
+    }
+  ],
+  "stats": {
+    "group-none": {
+      "n": 4,
+      "strict": 0,
+      "meaning": 4,
+      "with_extras": 4,
+      "limit": 0,
+      "total_ms": 8812,
+      "median_ms": 2305.5
+    },
+    "group-high": {
+      "n": 4,
+      "strict": 3,
+      "meaning": 4,
+      "with_extras": 1,
+      "limit": 0,
+      "total_ms": 11177,
+      "median_ms": 1823.0
+    },
+    "weight-none": {
+      "n": 8,
+      "strict": 0,
+      "meaning": 4,
+      "with_extras": 8,
+      "limit": 0,
+      "total_ms": 48249,
+      "median_ms": 5158.5
+    },
+    "weight-high": {
+      "n": 8,
+      "strict": 5,
+      "meaning": 5,
+      "with_extras": 1,
+      "limit": 0,
+      "total_ms": 72049,
+      "median_ms": 4224.0
+    }
+  },
+  "checks": {
+    "n": 24,
+    "fingerprint": "2d97bfcb0c178eb290540b2bee320249448c6058c41f95fdc4fe7d1d94b3309f",
+    "generated": 7547,
+    "prefill_s": 20.209,
+    "decode_s": 119.869
+  }
+}

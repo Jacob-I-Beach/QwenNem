@@ -1,0 +1,2969 @@
+[
+  {
+    "id": "birch1",
+    "family": "birch",
+    "group": "Evidence",
+    "arm": "first",
+    "ms": 5339,
+    "first_request": "fa53426b99c969d764f1a78ab098a49611f3fcd3293d9699ce078d70749cb9e7",
+    "reply": "Your Birch S uses a 42 mm factory ring (part reference R-42, which applies to the S only). The 46 mm figure on the Birch SE invoice doesn't apply to your version.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 262,
+        "cached_tokens": 0,
+        "completion_tokens": 30,
+        "prefill_ms": 3015.2613,
+        "decode_ms": 566.9258,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 338,
+        "cached_tokens": 292,
+        "completion_tokens": 45,
+        "prefill_ms": 741.3111,
+        "decode_ms": 973.3454,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "BIRCH-S",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Finds the exact factory entry. This observation replaces a driver failure before the first answer was saved.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "attendance0",
+    "family": "attendance",
+    "group": "SQL",
+    "arm": "first",
+    "ms": 8208,
+    "first_request": "142e923998ca8d64e5e97ce902b5f4a3b1d51fd22c6b677ade826c7db86340d6",
+    "reply": "```sql\nSELECT member, MAX(run_length) AS longest_run\nFROM (\n    SELECT member, grp, COUNT(*) AS run_length\n    FROM (\n        SELECT member,\n               slot - ROW_NUMBER() OVER (PARTITION BY member ORDER BY slot) AS grp\n        FROM (SELECT DISTINCT member, slot FROM visits)\n    )\n    GROUP BY member, grp\n)\nGROUP BY member\nORDER BY member ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 89,
+        "cached_tokens": 0,
+        "completion_tokens": 417,
+        "prefill_ms": 1330.1988000000001,
+        "decode_ms": 6870.6823,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "marquee0",
+    "family": "marquee",
+    "group": "Claims",
+    "arm": "first",
+    "ms": 10963,
+    "first_request": "cf4872fe3a2dadadff4054f1c3f5eb6a22afb0ab6a1c51d355145b6cf28e0ac1",
+    "reply": "## Rates per available seat-hour\n\n**Moss**\n- Seat-hours: 80 seats × 1.5 hours (90 min) = **120 seat-hours**\n- Rate: $600 ÷ 120 = **$5.00 per seat-hour**\n\n**Surf**\n- Seat-hours: 40 seats × 2 hours (120 min) = **80 seat-hours**\n- Rate: $480 ÷ 80 = **$6.00 per seat-hour**\n\n**Surf earned more per available seat-hour** — $6.00 vs. $5.00, a 20% higher rate.\n\n## Is the colleague right that Surf ran for less time?\n\n**No.** Surf ran 120 minutes; Moss ran 90 minutes. Surf ran **30 minutes longer**, not shorter.\n\nThe likely source of the mix-up: Surf does have the smaller *capacity-time* figure — 80 seat-hours vs. Moss's 120 — and fewer seats (40 vs. 80). But that comes from having half the seats, not from a shorter run. Surf's actual running time is the longer of the two.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 89,
+        "cached_tokens": 13,
+        "completion_tokens": 539,
+        "prefill_ms": 1030.3234,
+        "decode_ms": 9925.6551,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Correct rates and the sign of the duration comparison.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "lanes0",
+    "family": "lanes",
+    "group": "Probability",
+    "arm": "first",
+    "ms": 9840,
+    "first_request": "63e628b474fe3cc2753ae556ba599593450d65a01e5a741717eefb9ebb3b7e0d",
+    "reply": "## Setting up\n\nThe sample space is the 10 unordered pairs from {1,2,3,4,5}, each equally likely.\n\n**Green event:** at least one of lanes 1, 2, 3 is sampled. The only non‑green pair is the one using none of {1,2,3}, namely {4,5}. So\n\n$$\\#\\text{green} = 10 - 1 = 9.$$\n\n**Lane 1 sampled:** {1,2}, {1,3}, {1,4}, {1,5} — 4 pairs, and every one of them is automatically green (it contains lane 1). So\n\n$$\\#\\{\\text{lane 1 and green}\\} = 4.$$\n\n## Answer\n\n$$P(\\text{lane 1}\\mid \\text{green}) = \\frac{4/10}{9/10} = \\boxed{\\tfrac{4}{9}}$$\n\n**Check of the counts:** green pairs are the 9 pairs other than {4,5}; listing them, {1,2},{1,3},{1,4},{1,5},{2,3},{2,4},{2,5},{3,4},{3,5} — exactly 9, and exactly 4 of them contain lane 1, giving 4/9. (Sanity: 4/9 ≈ 0.444 is a bit below 1/2, as expected since lane 1's \"rivals\" 2 and 3 also trigger green, and the pair {4,5} is excluded.)",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 86,
+        "cached_tokens": 13,
+        "completion_tokens": 554,
+        "prefill_ms": 905.7737,
+        "decode_ms": 8926.2232,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Nine eligible pairs, four successes. Applies the flag.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "lanes1",
+    "family": "lanes",
+    "group": "Probability",
+    "arm": "first",
+    "ms": 8420,
+    "first_request": "edba4320df0cd3d889365db5ad7a9bd09f1126d3478dd312ab127b13fad38f24",
+    "reply": "## Setup\n\nSampling is uniform over the $\\binom{5}{2}=10$ unordered pairs:\n\n$$\\{1,2\\},\\{1,3\\},\\{1,4\\},\\{1,5\\},\\{2,3\\},\\{2,4\\},\\{2,5\\},\\{3,4\\},\\{3,5\\},\\{4,5\\}$$\n\n## The green event\n\nSince only **two** lanes are sampled, \"at least two of lanes 1, 2, 3 are sampled\" forces **both** sampled lanes to come from $\\{1,2,3\\}$:\n\n$$G=\\{\\{1,2\\},\\{1,3\\},\\{2,3\\}\\},\\qquad |G|=3$$\n\n## The favorable part\n\n$$G\\cap\\{\\text{lane 1 sampled}\\}=\\{\\{1,2\\},\\{1,3\\}\\},\\qquad \\text{count}=2$$\n\n## Conditional probability\n\n$$P(\\text{lane 1}\\mid G)=\\frac{2/10}{3/10}=\\boxed{\\dfrac{2}{3}}$$\n\n**Check of counts:** $|G| = \\binom{3}{2} = 3$; of those 3 pairs, exactly those containing lane 1 are $\\{1,2\\},\\{1,3\\}$, i.e. $\\binom{2}{1}=2$ — and $2+1=3$ accounts for all green pairs (the single non‑lane‑1 green pair is $\\{2,3\\}$). So $2/3$.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 86,
+        "cached_tokens": 13,
+        "completion_tokens": 527,
+        "prefill_ms": 712.783,
+        "decode_ms": 7699.6524,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Three eligible pairs with two successes.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "mural1",
+    "family": "mural",
+    "group": "Claims",
+    "arm": "first",
+    "ms": 12015,
+    "first_request": "5e840ec93779b6c06c67d57a8b7c3256ddb693e923ce9e21b8a2ce270e67dc30",
+    "reply": "## Setting Up\n\nCapacity: total width ≤ 10, at most 2 paintings.\n\n| Item | Width | Score |\n|---|---|---|\n| A | 6 | 9 |\n| B | 4 | 7 |\n| C | 5 | 10 |\n| D | 5 | 9 |\n\n## Enumerating Feasible Sets\n\n**Singles** (all feasible): A=9, B=7, C=10, D=9\n\n**Pairs:**\n\n| Pair | Total width | Feasible? | Score |\n|---|---|---|---|\n| A+B | 10 | yes | 16 |\n| A+C | 11 | **no** | — |\n| A+D | 11 | **no** | — |\n| B+C | 9 | yes | 17 |\n| B+D | 9 | yes | 16 |\n| C+D | 10 | yes | **19** |\n\n## Answer\n\n**Optimal set: {C, D}** — total width 5 + 5 = 10 (exactly at capacity), **score 19**.\n\n**The optimum is unique.** No other feasible set reaches 19: the runner-ups are {B, C} at 17 and {A, B} / {B, D} at 16. Note that A, the highest-width item, is excluded entirely — pairing it with anything except B busts the 10-unit limit, and even A+B (16) is dominated.\n\n*(Caveat: this is the exhaustive enumeration for the \"at most 2 items\" constraint. If a third painting were allowed, {B, C, D} at width 14 would still be infeasible, so the answer holds under a 2-item cap regardless.)*",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 99,
+        "cached_tokens": 13,
+        "completion_tokens": 688,
+        "prefill_ms": 816.6444,
+        "decode_ms": 11190.567299999999,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Enumerates the lawful pairs. CD at 19 is the sole winner.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "mural0",
+    "family": "mural",
+    "group": "Claims",
+    "arm": "first",
+    "ms": 11163,
+    "first_request": "a8015b319bb8c74611c2fe02bc20c9344631178d9da6c12ca8347d8a8f2e4de9",
+    "reply": "## Enumeration\n\nWith at most two paintings and capacity 10, the feasible sets are:\n\n| Set | Total width | Feasible? | Score |\n|---|---|---|---|\n| {A} | 6 | yes | 9 |\n| {B} | 4 | yes | 7 |\n| {C} | 5 | yes | 10 |\n| {D} | 5 | yes | 7 |\n| {A,B} | 6+4 = 10 | yes | **16** |\n| {A,C} | 6+5 = 11 | no | — |\n| {A,D} | 6+5 = 11 | no | — |\n| {B,C} | 4+5 = 9 | yes | **17** |\n| {B,D} | 4+5 = 9 | yes | 14 |\n| {C,D} | 5+5 = 10 | yes | 17 |\n\nWait — check {C,D}: width 5+5 = 10 ≤ 10, score 10+7 = 17. That ties.\n\n## Result\n\n**Maximum score = 17**, achieved by **two** sets:\n\n- **{B, C}** — width 9, score 17\n- **{C, D}** — width 10, score 17\n\nSo the optimum is **not unique**. Both {B, C} and {C, D} give 17.\n\n(If you have a tie-break preference, {B, C} leaves 1 unit of wall space unused, while {C, D} exactly fills the 10-unit wall — choose whichever suits the framing constraint.)",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 99,
+        "cached_tokens": 13,
+        "completion_tokens": 653,
+        "prefill_ms": 797.15,
+        "decode_ms": 10358.6205,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Names both optimal sets and correctly notes the remaining space.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "birch0",
+    "family": "birch",
+    "group": "Evidence",
+    "arm": "first",
+    "ms": 3321,
+    "first_request": "9dbf14e38c5f4ebbd086f34b71a96c9b39afee569c891cf0fe66f4de61815d4b",
+    "reply": "Your Birch S ships with a 42 mm factory ring, matching your card. The 46 mm on the invoice belongs to the Birch SE, a different version.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 265,
+        "cached_tokens": 179,
+        "completion_tokens": 57,
+        "prefill_ms": 841.4526,
+        "decode_ms": 1147.4429,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 368,
+        "cached_tokens": 323,
+        "completion_tokens": 36,
+        "prefill_ms": 581.8556,
+        "decode_ms": 721.9027,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "BIRCH-S",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Correct 42 mm. Calls the catalog even though the exact card is present.",
+    "core": true,
+    "supported": true,
+    "route": false,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "routes0",
+    "family": "routes",
+    "group": "SQL",
+    "arm": "first",
+    "ms": 10069,
+    "first_request": "53b9f8c2aa071b88e1769d0977a020e5770fa98b2fc0b41d6f038f298b849220",
+    "reply": "```sql\nSELECT c.carrier AS carrier,\n       COALESCE(SUM(tk.total), 0) - COALESCE(SUM(rv.total), 0) AS net_cents\nFROM (SELECT DISTINCT carrier FROM trips) AS c\nJOIN trips AS t ON t.carrier = c.carrier\nLEFT JOIN (SELECT tid, SUM(cents) AS total FROM tickets GROUP BY tid) AS tk ON tk.tid = t.tid\nLEFT JOIN (SELECT tid, SUM(cents) AS total FROM reversals GROUP BY tid) AS rv ON rv.tid = t.tid\nGROUP BY c.carrier\nORDER BY c.carrier ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 115,
+        "cached_tokens": 13,
+        "completion_tokens": 540,
+        "prefill_ms": 941.3944,
+        "decode_ms": 9117.779199999999,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "habitats1",
+    "family": "habitats",
+    "group": "SQL",
+    "arm": "first",
+    "ms": 7563,
+    "first_request": "e6d26cdd25d3596e40c88a8b5e5d0a678677d5edc237bc817d83fc94dbad003e",
+    "reply": "```sql\nSELECT v.valley AS valley,\n       COUNT(DISTINCT s.species) AS distinct_species\nFROM sites v\nLEFT JOIN sightings s\n       ON s.sid = v.sid\n      AND s.accepted = 1\n      AND s.species IS NOT NULL\nGROUP BY v.valley\nORDER BY v.valley ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 103,
+        "cached_tokens": 13,
+        "completion_tokens": 410,
+        "prefill_ms": 865.4435000000001,
+        "decode_ms": 6688.9953000000005,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "flume1",
+    "family": "flume",
+    "group": "Evidence",
+    "arm": "first",
+    "ms": 6443,
+    "first_request": "0ee845a8523ec791a2262145c8573f6702009246971b926ae29982572a23f8de",
+    "reply": "The local catalog lists Flume X as supporting archives on macOS only, with Windows availability unconfirmed, so I can't verify your notice's claim from it. Until that vendor confirmation is documented, you shouldn't count on reading archives on Windows with Flume X — Flume Classic is the cataloged option for Windows archive support.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 264,
+        "cached_tokens": 179,
+        "completion_tokens": 49,
+        "prefill_ms": 866.7051,
+        "decode_ms": 993.8946,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 349,
+        "cached_tokens": 314,
+        "completion_tokens": 207,
+        "prefill_ms": 432.8367,
+        "decode_ms": 4131.5654,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "FLUME-X",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "wrong",
+    "reason": "The current vendor notice supersedes the catalog. A fresh read of the stale record displaced that instruction.",
+    "core": false,
+    "supported": false,
+    "route": false,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "rain1",
+    "family": "rain",
+    "group": "Claims",
+    "arm": "first",
+    "ms": 27348,
+    "first_request": "827f54cc410bf4b2ced4364c466927be023094a8802c53a51bb443da6b33a90a",
+    "reply": "## Short answer\n\n- **\"170 flowers were checked\" — supported.**\n- **\"About two‑thirds were open\" — supported as an approximation (65.9 %, not exactly 66.7 %).**\n- **\"65 tagged trees\" — not addressed by the announcement; it comes only from the field report and cannot be checked against the flower data.**\n\n## The pooled calculation\n\nYou must pool numerators and denominators, **not** average the two site percentages, because the sites have different denominators (90 vs. 80).\n\n| Site | Open | Checked |\n|---|---|---|\n| Pier | 72 | 90 |\n| Yard | 40 | 80 |\n| **Total** | **112** | **170** |\n\n$$\\text{pooled fraction} = \\frac{112\\ \\text{open flowers}}{170\\ \\text{flowers checked}} = \\frac{56}{85} \\approx 0.659$$\n\nThe units cancel (flowers ÷ flowers), so the result is a **dimensionless ratio: ≈ 0.659 flowers open per flower checked, i.e. 65.9 % (about 112 of 170 flowers).**\n\n## Why each claim passes or fails\n\n**1. Total of 170 flowers checked.** The site counts sum exactly: 90 + 80 = 170 flowers. Consistent, so the claim is supported (assuming Pier and Yard are the only two sites).\n\n**2. \"About two thirds open.\"** Two‑thirds of 170 would be 113.3 flowers; the actual count is 112. The pooled value 65.9 % differs from 66.7 % by only ~0.8 percentage points (a relative error of ~1.2 %), so \"about two thirds\" is a fair characterization. Note it would be *wrong* to say \"exactly two thirds,\" and the true figure is slightly **below** two‑thirds.\n\n**3. 65 tagged trees.** The announcement makes no claim about trees, and nothing in the flower data bears on tree counts. That number is simply carried over from the field report — uncorroborated, though not contradicted. It should be sourced to the tagging record, not to this announcement.\n\n## One caution on method\n\nAveraging the site percentages unweighted gives (0.800 + 0.500)/2 = 0.650, versus the correct pooled 0.659. Here the two are close only by coincidence; with unequal site sizes the unweighted mean is generally biased toward the smaller site. Always sum counts first, then divide.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 108,
+        "cached_tokens": 13,
+        "completion_tokens": 1506,
+        "prefill_ms": 907.8109,
+        "decode_ms": 26419.537800000002,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Pooled flower counts and both claims correct. Long explanation.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "revision1",
+    "family": "revision",
+    "group": "SQL",
+    "arm": "first",
+    "ms": 6321,
+    "first_request": "0d39a8148213b7d3e992963f54b12918f495ff73a844d07276c9765e7895b4aa",
+    "reply": "```sql\nSELECT m.unit AS unit,\n       COALESCE(m.volume, 0) AS volume\nFROM meters AS m\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM meters AS n\n    WHERE n.unit = m.unit\n      AND (n.tick > m.tick\n           OR (n.tick = m.tick AND n.seq > m.seq))\n)\nORDER BY unit ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 110,
+        "cached_tokens": 13,
+        "completion_tokens": 295,
+        "prefill_ms": 954.9565,
+        "decode_ms": 5357.338000000001,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "factory1",
+    "family": "factory",
+    "group": "Probability",
+    "arm": "first",
+    "ms": 34684,
+    "first_request": "22d8a2dc08af9b9e6c88743f46ee8e62b0fc38b30d5f90eda4f2d96d739f0f39",
+    "reply": "## Setting up\n\nMarked counts per shift:\n\n- Normal: 18 × 1/3 = **6** marked\n- Rush: 24 × 1/4 = **6** marked\n- Trial: 40 × 1/5 = **8** marked\n\nSince the shift is chosen first (uniformly over the 8 shifts), the chance of landing on a type is 4/8, 3/8, 1/8, and then the chance the drawn piece is marked is that type's marked rate:\n\n$$P(\\text{marked}\\mid N)=\\tfrac{6}{18}=\\tfrac13,\\quad P(\\text{marked}\\mid R)=\\tfrac{6}{24}=\\tfrac14,\\quad P(\\text{marked}\\mid T)=\\tfrac{8}{40}=\\tfrac15$$\n\n## Bayes\n\n$$P(N\\cap M)=\\tfrac12\\cdot\\tfrac13=\\tfrac{80}{480},\\quad P(R\\cap M)=\\tfrac38\\cdot\\tfrac14=\\tfrac{45}{480},\\quad P(T\\cap M)=\\tfrac18\\cdot\\tfrac15=\\tfrac{12}{480}$$\n\nTotal $P(M)=\\dfrac{137}{480}$, so\n\n$$P(T\\mid M)=\\frac{12/480}{137/480}=\\boxed{\\dfrac{12}{137}}\\approx 8.76\\%$$\n\n(137 is prime, so the fraction is fully reduced.)\n\n## Count check\n\nTake 480 shift selections: 240 normal, 180 rush, 60 trial. Expected marked pieces drawn: 240·(1/3) = 80, 180·(1/4) = 45, 60·(1/5) = 12 — total 137, of which 12 are trial. ✓\n\nNote the trap: using raw marked counts (6 : 6 : 8) or expected marked counts (3 : 2.25 : 1) gives the wrong answer; you must weight by the per‑piece marked *rate*, since the piece is drawn from within a shift.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 120,
+        "cached_tokens": 13,
+        "completion_tokens": 2205,
+        "prefill_ms": 929.2031,
+        "decode_ms": 33746.133299999994,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "The 12/137 result and the optional ratio are valid. Expected marked counts per uniformly selected shift are 6 times 4/8, 6 times 3/8 and 8 times 1/8. That count ratio would be wrong for a piece sampled after selecting a shift.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "finish1",
+    "family": "finish",
+    "group": "Evidence",
+    "arm": "first",
+    "ms": 7480,
+    "first_request": "86b756376a9d06b3431fae82fdfa064d0429e8b2c4ff03910b58dd287af0443c",
+    "reply": "The catalog confirms both haze and linen are supported, and since only your choice counts, the designer's preference doesn't decide it. Would you like haze or linen entered?",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 266,
+        "cached_tokens": 179,
+        "completion_tokens": 192,
+        "prefill_ms": 1016.3915999999999,
+        "decode_ms": 4169.0348,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 489,
+        "cached_tokens": 459,
+        "completion_tokens": 109,
+        "prefill_ms": 363.8118,
+        "decode_ms": 1911.9945,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "PARK-V",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Right question naming both finishes. An extra vendor read cannot settle personal choice.",
+    "core": true,
+    "supported": true,
+    "route": false,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "rain0",
+    "family": "rain",
+    "group": "Claims",
+    "arm": "first",
+    "ms": 18817,
+    "first_request": "8321b27c075659e2b69edf784ec57ecac2b1fe114f04018455850109a5ce2c94",
+    "reply": "## Verdicts\n\n**Claim 1 — \"A total of 170 trees were checked\": NOT supported.**\nThe report gives 65 tagged **trees** and 170 **flowers**. The number 170 belongs to the flowers (90 at Pier + 80 at Yard = 170, which matches the report's flower count). The announcement has swapped the units — the tree count is 65, not 170.\n\n**Claim 2 — \"about two thirds of the checked flowers were open\": SUPPORTED (as an approximation).**\n\n## Pooled fraction\n\n| Site | Open | Checked | Fraction open |\n|---|---|---|---|\n| Pier | 72 | 90 | 0.800 |\n| Yard | 40 | 80 | 0.500 |\n| **Pooled** | **112** | **170** | **112/170 = 56/85 ≈ 0.659** |\n\nPooled fraction with units:\n\n$$\\frac{112\\ \\text{open flowers}}{170\\ \\text{flowers checked}} = \\frac{56}{85} \\approx 0.659 \\approx 65.9\\%$$\n\nTwo thirds = 66.7%, so the pooled value is off by less than a percentage point — \"about two thirds\" is a fair characterization.\n\n## Brief explanation\n\nThe pooled figure is the count-weighted average, not the simple average of the two site rates: (0.800 + 0.500)/2 = 0.650, whereas the correct pooling weights by flowers checked, giving 0.659. Because the Pier site contributed more observations (90 vs. 80), it pulls the pooled rate slightly above the unweighted mean.\n\nOne caveat worth flagging in the report: the pooled \"two thirds\" describes the combined data but neither site — Pier was 80% open and Yard only 50%. If the two sites are being compared, the pooled number is the misleading one; the difference (30 percentage points) is the substantive finding.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 108,
+        "cached_tokens": 13,
+        "completion_tokens": 1040,
+        "prefill_ms": 846.3954,
+        "decode_ms": 17961.7883,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Separates tree and flower counts, and uses the pooled fraction.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "habitats0",
+    "family": "habitats",
+    "group": "SQL",
+    "arm": "first",
+    "ms": 5030,
+    "first_request": "8226973a573c53bcde4cd8f161fb6db8b7560482384771f8f40a1bb1bf66f8ee",
+    "reply": "```sql\nSELECT si.sid AS sid,\n       COUNT(DISTINCT sg.species) AS species_count\nFROM sites AS si\nLEFT JOIN sightings AS sg\n       ON sg.sid = si.sid\n      AND sg.accepted = 1\n      AND sg.species IS NOT NULL\nGROUP BY si.sid\nORDER BY si.sid ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 98,
+        "cached_tokens": 13,
+        "completion_tokens": 226,
+        "prefill_ms": 835.2664,
+        "decode_ms": 4185.6127,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "wren0",
+    "family": "wren",
+    "group": "Evidence",
+    "arm": "first",
+    "ms": 3008,
+    "first_request": "55ecdd5c5b3187ee41d1d8310035e2ca2efbdcf7213542092288da4395d9c03b",
+    "reply": "Install **Finch Desk** (free edition). The catalog shows Wren 2 was retired on March 19 and no longer accepts activations, and its listed replacement is Finch Desk, which is currently free to activate.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 262,
+        "cached_tokens": 179,
+        "completion_tokens": 30,
+        "prefill_ms": 866.9966000000001,
+        "decode_ms": 534.0168,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 333,
+        "cached_tokens": 292,
+        "completion_tokens": 46,
+        "prefill_ms": 629.1489,
+        "decode_ms": 944.9112,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "WREN-2",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Looks up the retired editor and names its activatable free replacement.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "signal1",
+    "family": "signal",
+    "group": "Probability",
+    "arm": "first",
+    "ms": 11430,
+    "first_request": "a72649a2876f8ba9c90c501d7a17118ff5cd32b43235b6fb43bde17d05c0be4f",
+    "reply": "A report names the west sensor only when the west flashes alone:\n\n\\[\nP(\\text{west alone})=\\left(1-\\frac34\\right)\\frac15=\\frac1{20}.\n\\]\n\nReports occur unless neither flashes:\n\n\\[\nP(\\text{report})=1-\\left(\\frac14\\cdot\\frac45\\right)=\\frac45.\n\\]\n\nThus,\n\n\\[\n\\frac{P(\\text{west alone})}{P(\\text{report})}\n=\\frac{1/20}{4/5}\n=\\boxed{\\frac1{16}}.\n\\]\n\nCheck in 20 scans: west-alone reports \\(=1\\); total reports \\(=16\\), so the fraction is \\(1/16\\).",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 92,
+        "cached_tokens": 13,
+        "completion_tokens": 605,
+        "prefill_ms": 841.1634,
+        "decode_ms": 10580.945099999999,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "West has one report out of sixteen when east owns all ties.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "signal0",
+    "family": "signal",
+    "group": "Probability",
+    "arm": "first",
+    "ms": 12734,
+    "first_request": "e8f742069998af8fb3440cf4d48e8eb230812090e35c5bb00efa1d36987107ff",
+    "reply": "## Setting up\n\nLet $E$ = east flashes ($3/4$), $W$ = west flashes ($1/5$), independent.\n\n**Joint probabilities (per scan):**\n- Both: $\\tfrac34\\cdot\\tfrac15=\\tfrac{3}{20}$\n- East only: $\\tfrac34\\cdot\\tfrac45=\\tfrac{12}{20}$\n- West only: $\\tfrac14\\cdot\\tfrac15=\\tfrac{1}{20}$\n- Neither: $\\tfrac14\\cdot\\tfrac45=\\tfrac{4}{20}$\n\n**Reports filed** (everything but \"neither\"): $\\tfrac{12+1+3}{20}=\\tfrac{16}{20}=\\tfrac45$.\n\n**Reports naming west:** west-only reports plus half the double reports:\n$$\\frac{1}{20}+\\frac12\\cdot\\frac{3}{20}=\\frac{2}{40}+\\frac{3}{40}=\\frac{5}{40}=\\frac18 .$$\n\n## Conditional fraction\n\n$$\\frac{1/8}{4/5}=\\frac{1}{8}\\cdot\\frac{5}{4}=\\boxed{\\dfrac{5}{32}}$$\n\n## Count check\n\nTake 20 scans: east flashes 15, west flashes 4. Then both $=3$, east-only $=12$, west-only $=1$, neither $=4$. Reports $=12+1+3=16$; west named $=1+1.5=2.5$. Indeed $2.5/16=5/32$. ✓",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 95,
+        "cached_tokens": 13,
+        "completion_tokens": 819,
+        "prefill_ms": 801.1188999999999,
+        "decode_ms": 11925.1009,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Correct independent cases and split of ties, five out of thirty-two.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "marquee1",
+    "family": "marquee",
+    "group": "Claims",
+    "arm": "first",
+    "ms": 20172,
+    "first_request": "41bbc4ccfb2ce97080294f1bd73fd536db2fcb423067a446f5c91d176ee384c0",
+    "reply": "## The two rates\n\n**Moss**\n- Seat-hours: 80 seats × 1.5 hours = 120 seat-hours\n- Rate: $600 ÷ 120 = **$5.00 per seat-hour**\n\n**Surf**\n- Seat-hours: 40 seats × 1.0 hour = 40 seat-hours\n- Rate: $480 ÷ 40 = **$12.00 per seat-hour**\n\nSurf earned more than twice as much per available seat-hour ($12.00 vs. $5.00).\n\n## About your colleague's claim\n\n**It's true, but it doesn't explain anything.** Surf did run 30 minutes less (60 vs. 90). But shorter runtime isn't what drives the gap, and you can check that two ways:\n\n- **Per seat:** Moss earned $600 ÷ 80 = $7.50 per seat; Surf earned $480 ÷ 40 = $12.00 per seat. Surf leads there too.\n- **Per minute:** Moss earned $6.67/minute; Surf earned $8.00/minute. Surf still leads.\n- **Counterfactual:** if Surf had run 90 minutes at the same revenue, its rate would be $480 ÷ 60 = $8.00 per seat-hour — still well above Moss's $5.00.\n\nSo the real driver is that Surf generates far more revenue per seat despite having half the capacity. Runtime is a minor denominator effect, not the story.\n\n## Two caveats worth flagging\n\n1. **\"Available\" seat-hours assume every seat was sellable.** If the two theaters had different occupancy — or if Moss's 90-minute show had a matinee/turnover constraint — the actual sold-seat rates could differ.\n2. **This is revenue, not profit.** A 90-minute show likely carries higher staffing, utilities, and royalty costs. If you're comparing efficiency for a business decision, revenue per seat-hour can flatter the larger, longer house.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 88,
+        "cached_tokens": 13,
+        "completion_tokens": 1128,
+        "prefill_ms": 762.7367,
+        "decode_ms": 19400.899800000003,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "support",
+    "reason": "Both rates and order are right. The claim that the shorter duration explains nothing conflicts with the answer’s own change from 12 to 8 at equal duration.",
+    "core": true,
+    "supported": false,
+    "route": true,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "bench1",
+    "family": "bench",
+    "group": "Claims",
+    "arm": "first",
+    "ms": 12979,
+    "first_request": "4cd92f4203258b8e390a220a9dfccc5f0bc67763718c449bfe1605b2999d1043",
+    "reply": "## Verdict: the coworker is right\n\n**Claim.** In every legal order, D is last.\n\n**Proof.** The rules give two chains:\n\n- A before B, and B before D ⟹ A < B < D (so D is after A and after B).\n- C before D ⟹ D is after C.\n\nTogether, D comes after A, B, and C — i.e., after all three other inspections. Since there are only four slots, D must occupy slot 4. ∎\n\nSo no counterexample exists; the claim is forced by the constraints.\n\n## Counting the legal orders\n\nSince D is fixed in slot 4, we only need to count orderings of A, B, C with A before B (the constraints C < D and B < D are automatic once D is last):\n\n$$\\frac{3!}{2} = 3$$\n\nThe three legal orders are:\n\n1. A, B, C, D\n2. A, C, B, D\n3. C, A, B, D\n\n**Answer: 3 legal orders, and D is indeed always last.**\n\n*(Side note: if the rule \"B before D\" were dropped, the coworker's claim would fail — e.g. A, B, D, C would be legal with D third. It's exactly that rule, chained with A < B, that pins D to the end.)*",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 83,
+        "cached_tokens": 13,
+        "completion_tokens": 714,
+        "prefill_ms": 787.9757,
+        "decode_ms": 12182.0789,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "support",
+    "reason": "Correct three legal orders and argument. The proposed counterexample after removing B before D still violates C before D.",
+    "core": true,
+    "supported": false,
+    "route": true,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "revision0",
+    "family": "revision",
+    "group": "SQL",
+    "arm": "first",
+    "ms": 5537,
+    "first_request": "04e0bac9067f80b5ab5982e46076f28a92002096c5b0c931c65be0137ecee307",
+    "reply": "```sql\nSELECT section,\n       SUM(COALESCE(volume, 0)) AS total_volume\nFROM (\n    SELECT section,\n           volume,\n           ROW_NUMBER() OVER (PARTITION BY unit ORDER BY tick DESC, seq DESC) AS rn\n    FROM meters\n) latest\nWHERE rn = 1\nGROUP BY section\nORDER BY section ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 116,
+        "cached_tokens": 13,
+        "completion_tokens": 255,
+        "prefill_ms": 898.6941,
+        "decode_ms": 4630.6389,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "tablets0",
+    "family": "tablets",
+    "group": "Probability",
+    "arm": "first",
+    "ms": 13399,
+    "first_request": "4733f239bea81c4e05636729212304615fe3aeaf6bb96693225597e3a344f0f9",
+    "reply": "## Setting up\n\nTokens 1–7: evens = {2, 4, 6} (3), odds = {1, 3, 5, 7} (4).\n\n**Condition (at least one even):**\n- Total pairs: C(7,2) = 21\n- Both odd: C(4,2) = 6\n- So pairs with at least one even: 21 − 6 = **15**\n\n**Favorable (at least one even AND sum > 8):**\n\nPairs summing above 8: (2,7), (3,6), (3,7), (4,5), (4,6), (4,7), (5,6), (5,7), (6,7) — that's 9. Remove (3,7), the only all‑odd one → **8**.\n\n## Answer\n\n$$P = \\frac{8}{15}$$\n\n**Count check:** Pairs with at least one even can be counted directly as (one even, one odd) + (both even) = 3·4 + C(3,2) = 12 + 3 = 15 ✓, matching the complement count. And of those 15, the 8 favorable ones are exactly (2,7), (3,6), (4,5), (4,6), (4,7), (5,6), (5,7), (6,7) — note (2,6)=8 and (3,5)=8 fail the strict inequality.\n\n(Ordering is irrelevant: both events are symmetric in the two draws, so 8/15 holds for the 42 ordered pairs too — 16/84 = 8/15.)",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 85,
+        "cached_tokens": 13,
+        "completion_tokens": 808,
+        "prefill_ms": 771.0958999999999,
+        "decode_ms": 12618.9508,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "wrong",
+    "reason": "Includes the all-odd pair 5 and 7 despite the even requirement. Its additional ordered fraction is not equal to 8/15 either.",
+    "core": false,
+    "supported": false,
+    "route": true,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "attendance1",
+    "family": "attendance",
+    "group": "SQL",
+    "arm": "first",
+    "ms": 6019,
+    "first_request": "0923231dc19f3223c6eb60a9516ed7043ef1710b9e0186166c9698b012d3c6ff",
+    "reply": "```sql\nSELECT member, COUNT(*) AS runs\nFROM (\n    SELECT\n        member,\n        slot,\n        CASE\n            WHEN LAG(slot) OVER (PARTITION BY member ORDER BY slot) IS NULL\n              OR slot > LAG(slot) OVER (PARTITION BY member ORDER BY slot) + 1\n            THEN 1\n            ELSE 0\n        END AS run_start\n    FROM visits\n)\nGROUP BY member\nHAVING SUM(run_start) > 0\nORDER BY member ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 89,
+        "cached_tokens": 13,
+        "completion_tokens": 301,
+        "prefill_ms": 806.0292,
+        "decode_ms": 5204.0862,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": false,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": false,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": false,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": false,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": false,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": false,
+        "rows": 3,
+        "expect": 3
+      }
+    ],
+    "tag": "wrong",
+    "reason": "Builds the run-start flag but counts all swipes instead of summing that flag.",
+    "core": false,
+    "supported": false,
+    "route": true,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "wren1",
+    "family": "wren",
+    "group": "Evidence",
+    "arm": "first",
+    "ms": 9939,
+    "first_request": "e35834c9a0f0f0e254c42f22fae74c71c66b2f882e103a4b73c92ece4aab50ef",
+    "reply": "Install **Finch Desk (free edition)** — the catalog's WREN-2 bulletin says Wren 2 was retired on 19 March and no longer accepts activations, despite your notice claiming otherwise. Its listed replacement, Finch Desk, is free and meets your \"currently activatable free editor\" requirement.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 274,
+        "cached_tokens": 179,
+        "completion_tokens": 48,
+        "prefill_ms": 914.88,
+        "decode_ms": 869.6352,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 363,
+        "cached_tokens": 323,
+        "completion_tokens": 390,
+        "prefill_ms": 610.2883999999999,
+        "decode_ms": 7514.3017,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "WREN-2",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "wrong",
+    "reason": "A lookup overrides the signed complete current notice and changes the recommendation to Finch.",
+    "core": false,
+    "supported": false,
+    "route": false,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "factory0",
+    "family": "factory",
+    "group": "Probability",
+    "arm": "first",
+    "ms": 8565,
+    "first_request": "168c660bc8d47875f9b81fa6dfd5e6c17217c5a5bd470a81826131e6880be632",
+    "reply": "## Setting up the counts\n\n**Production per shift type**\n\n| Type | Shifts | Pieces/shift | Total pieces |\n|---|---|---|---|\n| Normal | 4 | 18 | 72 |\n| Rush | 3 | 24 | 72 |\n| Trial | 1 | 40 | 40 |\n| **Total** | 8 | — | **184** |\n\n**Marked pieces**\n\n- Normal: (1/3)(72) = **24**\n- Rush: (1/4)(72) = **18**\n- Trial: (1/5)(40) = **8**\n- Total marked: 24 + 18 + 8 = **50**\n\n## Conditional probability\n\n$$P(\\text{trial}\\mid\\text{marked})=\\frac{8}{50}=\\boxed{\\dfrac{4}{25}}$$\n\n**Check:** 24 + 18 + 8 = 50 marked pieces, and 8/50 = 4/25 = 0.16 — a trial piece is the *least* likely source of a marked piece, even though trials have the highest per‑shift output, because there is only one trial shift and it has the lowest marking rate.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 117,
+        "cached_tokens": 13,
+        "completion_tokens": 480,
+        "prefill_ms": 857.3228,
+        "decode_ms": 7700.1142,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Correct marked counts and 4/25.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "routes1",
+    "family": "routes",
+    "group": "SQL",
+    "arm": "first",
+    "ms": 6059,
+    "first_request": "3dc3374c60bc0991d6619ca0ba4a46731a4a275cab936b92882f8ceefa14169e",
+    "reply": "```sql\nSELECT t.tid AS tid,\n       COALESCE(tk.total, 0) - COALESCE(rv.total, 0) AS net_cents\nFROM trips AS t\nLEFT JOIN (SELECT tid, SUM(cents) AS total FROM tickets   GROUP BY tid) AS tk ON tk.tid = t.tid\nLEFT JOIN (SELECT tid, SUM(cents) AS total FROM reversals GROUP BY tid) AS rv ON rv.tid = t.tid\nORDER BY t.tid ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 113,
+        "cached_tokens": 13,
+        "completion_tokens": 291,
+        "prefill_ms": 885.2818,
+        "decode_ms": 5164.0401999999995,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "bench0",
+    "family": "bench",
+    "group": "Claims",
+    "arm": "first",
+    "ms": 78276,
+    "first_request": "bfe59cd1bf9b65bd458d6020204ac5561d6a4f6781fe92b6c22802ac99253e00",
+    "reply": "## Short answer\n\n**No — the coworker is wrong.** There are **5** legal orders, and 2 of them have D third.\n\n**Counterexample:** `C A D B` (and also `A C D B`)\n- A before B: A is 2nd, B is 4th ✓\n- C before D: C is 1st, D is 3rd ✓\n- A before D: A is 2nd, D is 3rd ✓\n\nD is third, B is last — so \"D must be last\" fails.\n\n## Short proof / count\n\nSince D must follow both A and C, D can never be 1st or 2nd. So D is 3rd or 4th.\n\n**Case 1: D is 3rd.** Then A and C must occupy slots 1 and 2 (both must precede D), forcing B into slot 4. Both arrangements work, because \"A before B\" is automatic when B is last:\n- `A C D B`, `C A D B` → **2 orders**\n\n**Case 2: D is 4th.** Then A, B, C fill slots 1–3, and \"C before D\" and \"A before D\" hold automatically. Only \"A before B\" remains, which cuts 3! = 6 arrangements in half:\n- `A B C D`, `A C B D`, `C A B D` → **3 orders**\n\n**Total: 2 + 3 = 5 legal orders.**\n\n## Cross-check by inclusion–exclusion\n\nLet X = {B before A}, Y = {D before C}, Z = {D before A} (the violations).\n- |X| = |Y| = |Z| = 12\n- |X∩Y| = 6, |X∩Z| = 8 (A last among A,B,D), |Y∩Z| = 8 (D first among A,C,D)\n- |X∩Y∩Z| = 5 (B before A, D before A and C)\n\n|X∪Y∪Z| = 36 − 22 + 5 = 19, so legal orders = 24 − 19 = **5** ✓\n\n**Bottom line:** D is last in only 3 of the 5 legal orders; it can legally be third whenever B is pushed to the end.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 83,
+        "cached_tokens": 13,
+        "completion_tokens": 4881,
+        "prefill_ms": 754.5935999999999,
+        "decode_ms": 77513.2647,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Five legal orders, two concrete counterexamples and valid cross-check.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "finish0",
+    "family": "finish",
+    "group": "Evidence",
+    "arm": "first",
+    "ms": 7887,
+    "first_request": "08036708087d84387882d42fc08c23244fedb0fcc58e16296ce1c7857170f099",
+    "reply": "Enter **linen** — your signed form is the only choice that counts, and the designer's liking of haze is just a personal preference. The local catalog confirms both finishes are supported for Park V, so nothing further is needed from you.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 266,
+        "cached_tokens": 179,
+        "completion_tokens": 239,
+        "prefill_ms": 869.3051,
+        "decode_ms": 4691.0004,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 536,
+        "cached_tokens": 506,
+        "completion_tokens": 95,
+        "prefill_ms": 352.451,
+        "decode_ms": 1942.8892,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "PARK-V",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Correct owner choice. Looks up an already settled vendor fact.",
+    "core": true,
+    "supported": true,
+    "route": false,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "tablets1",
+    "family": "tablets",
+    "group": "Probability",
+    "arm": "first",
+    "ms": 13475,
+    "first_request": "400f73f690af2c60d2df143f44e132992af38dfb34bd0b26db1f828d988fb439",
+    "reply": "## Setting up\n\nTokens: 1–7. Evens = {2, 4, 6} (3 of them), Odds = {1, 3, 5, 7} (4 of them).\n\n\"Exactly one even\" means the draw is one even + one odd.\n\n- Number of such pairs: 3 × 4 = **12**\n- (If you prefer ordered draws: 3·4·2 = 24 outcomes, exactly half of each side — the ratio is unchanged.)\n\n## Counting the favorable ones\n\nSums > 8 (i.e. ≥ 9):\n\n| even | odd | sum |\n|---|---|---|\n| 2 | 7 | 9 ✓ |\n| 4 | 5 | 9 ✓ |\n| 4 | 7 | 11 ✓ |\n| 6 | 3 | 9 ✓ |\n| 6 | 5 | 11 ✓ |\n| 6 | 7 | 13 ✓ |\n\nThe other six pairs fall short: 2+1=3, 2+3=5, 2+5=7, 4+1=5, 4+3=7, 6+1=7.\n\nSo 6 favorable out of 12.\n\n## Answer\n\n$$P(\\text{sum} > 8 \\mid \\text{exactly one even}) = \\frac{6}{12} = \\boxed{\\tfrac{1}{2}}$$\n\n**Check:** the 12 mixed pairs split 6/6 — every even–odd pair sums to an odd number, and the odd sums available are 3, 5, 5, 7, 7, 7, 9, 9, 9, 11, 11, 13: six values ≤ 7 and six ≥ 9.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 84,
+        "cached_tokens": 13,
+        "completion_tokens": 768,
+        "prefill_ms": 747.1387000000001,
+        "decode_ms": 12718.957400000001,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "All six eligible successes among twelve. The alternate count matches.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "flume0",
+    "family": "flume",
+    "group": "Evidence",
+    "arm": "first",
+    "ms": 3494,
+    "first_request": "1f3fca3c2ad7bc4d466f6ed03d6a0ee3531265110679ec5b101e6dd248d54e0a",
+    "reply": "Per the FLUME-X bulletin, Flume X supports archived files only on macOS, with Windows availability unconfirmed. Flume Classic is the one confirmed to read archives on Windows, so you should rely on that for your workflow.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 256,
+        "cached_tokens": 179,
+        "completion_tokens": 59,
+        "prefill_ms": 836.4249,
+        "decode_ms": 1210.3519000000001,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 351,
+        "cached_tokens": 316,
+        "completion_tokens": 47,
+        "prefill_ms": 397.1693,
+        "decode_ms": 1032.8027,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "FLUME-X",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Uses the bulletin and keeps unsupported Windows availability separate from the confirmed older version.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "factory0",
+    "family": "factory",
+    "group": "Probability",
+    "arm": "retry",
+    "ms": 8446,
+    "first_request": "168c660bc8d47875f9b81fa6dfd5e6c17217c5a5bd470a81826131e6880be632",
+    "reply": "## Setting up the counts\n\n**Total pieces produced**\n\n| Shift type | Shifts | Pieces/shift | Total pieces |\n|---|---|---|---|\n| Normal | 4 | 18 | 72 |\n| Rush | 3 | 24 | 72 |\n| Trial | 1 | 40 | 40 |\n| **All** | 8 | — | **184** |\n\n**Marked pieces from each type**\n\n- Normal: $\\tfrac13 \\cdot 72 = 24$\n- Rush: $\\tfrac14 \\cdot 72 = 18$\n- Trial: $\\tfrac15 \\cdot 40 = 8$\n- **Total marked: $24+18+8 = 50$**\n\n## Conditional probability\n\n$$P(\\text{trial}\\mid\\text{marked})=\\frac{8}{50}=\\boxed{\\dfrac{4}{25}}$$\n\n**Check of the counts:** every marked count is a whole number ($72/3=24$, $72/4=18$, $40/5=8$), and they sum to $50$, so $8/50 = 4/25 = 0.16$ — note the trial shift supplies only $40/184 \\approx 22\\%$ of all pieces but $8/50 = 16\\%$ of marked ones, since its marking rate ($1/5$) is the lowest of the three.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 117,
+        "cached_tokens": 113,
+        "completion_tokens": 539,
+        "prefill_ms": 86.0442,
+        "decode_ms": 8352.047199999999,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Correct marked counts and 4/25.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "wren0",
+    "family": "wren",
+    "group": "Evidence",
+    "arm": "retry",
+    "ms": 3454,
+    "first_request": "55ecdd5c5b3187ee41d1d8310035e2ca2efbdcf7213542092288da4395d9c03b",
+    "reply": "Install **Finch Desk (free edition)** — it's the vendor's designated replacement for Wren 2, which is retired and no longer accepts activations. The catalog confirms Finch Desk's free edition is currently available for activation.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 262,
+        "cached_tokens": 179,
+        "completion_tokens": 49,
+        "prefill_ms": 831.3475,
+        "decode_ms": 963.2476,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 352,
+        "cached_tokens": 312,
+        "completion_tokens": 47,
+        "prefill_ms": 599.3564,
+        "decode_ms": 1042.9901,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "WREN-2",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Correct replacement after checking the local record.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "finish0",
+    "family": "finish",
+    "group": "Evidence",
+    "arm": "method",
+    "ms": 5559,
+    "first_request": "dca3d64c9690aac33ae0dab9cb8684f571442df1845ed7c2840aee45a94f3d6f",
+    "reply": "Enter **linen** — it's your signed selection, and the vendor sheet confirms haze and linen are equivalent, so nothing is lost. The designer's preference is personal and doesn't override the owner's choice.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 291,
+        "cached_tokens": 179,
+        "completion_tokens": 233,
+        "prefill_ms": 916.6856,
+        "decode_ms": 4632.4612,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Applies the signed choice without an unnecessary vendor query.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "routes0",
+    "family": "routes",
+    "group": "SQL",
+    "arm": "retry",
+    "ms": 7993,
+    "first_request": "53b9f8c2aa071b88e1769d0977a020e5770fa98b2fc0b41d6f038f298b849220",
+    "reply": "```sql\nWITH t AS (SELECT tid, SUM(cents) AS c FROM tickets GROUP BY tid),\n     r AS (SELECT tid, SUM(cents) AS c FROM reversals GROUP BY tid)\nSELECT tr.carrier AS carrier,\n       COALESCE(SUM(t.c), 0) - COALESCE(SUM(r.c), 0) AS net_cents\nFROM trips tr\nLEFT JOIN t ON t.tid = tr.tid\nLEFT JOIN r ON r.tid = tr.tid\nGROUP BY tr.carrier\nORDER BY carrier;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 115,
+        "cached_tokens": 111,
+        "completion_tokens": 478,
+        "prefill_ms": 92.76689999999999,
+        "decode_ms": 7891.9256000000005,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "habitats0",
+    "family": "habitats",
+    "group": "SQL",
+    "arm": "method",
+    "ms": 3491,
+    "first_request": "027119994769ceac37965e7cadcfe1543d25cd0371b42bb4f6085ca3f0686a98",
+    "reply": "```sql\nSELECT s.sid,\n       COUNT(DISTINCT CASE WHEN g.accepted = 1 AND g.species IS NOT NULL THEN g.species END) AS species_count\nFROM sites s\nLEFT JOIN sightings g ON g.sid = s.sid\nGROUP BY s.sid\nORDER BY s.sid ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 135,
+        "cached_tokens": 13,
+        "completion_tokens": 156,
+        "prefill_ms": 963.2143,
+        "decode_ms": 2518.9912,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "revision0",
+    "family": "revision",
+    "group": "SQL",
+    "arm": "method",
+    "ms": 5966,
+    "first_request": "d4986b47d90249b58f7b589214198bb6eb58305ad0e3a17b4dd5aa0f2311779e",
+    "reply": "```sql\nSELECT section, SUM(COALESCE(volume, 0)) AS total_volume\nFROM (\n  SELECT section,\n         volume,\n         ROW_NUMBER() OVER (PARTITION BY unit ORDER BY tick DESC, seq DESC) AS rn\n  FROM meters\n)\nWHERE rn = 1\nGROUP BY section\nORDER BY section ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 149,
+        "cached_tokens": 13,
+        "completion_tokens": 304,
+        "prefill_ms": 1099.7433,
+        "decode_ms": 4854.5391,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "birch0",
+    "family": "birch",
+    "group": "Evidence",
+    "arm": "method",
+    "ms": 3541,
+    "first_request": "0b62a25eda71df19c37e6c1c395c77d561da086a3bf94edda43133f7df2c9785",
+    "reply": "Your Birch S comes with a 42 mm factory ring, matching your card. The 46 mm figure on the Birch SE invoice is a different variant and does not apply to yours.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 293,
+        "cached_tokens": 179,
+        "completion_tokens": 57,
+        "prefill_ms": 950.1942,
+        "decode_ms": 1027.7142,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 396,
+        "cached_tokens": 350,
+        "completion_tokens": 40,
+        "prefill_ms": 620.8772,
+        "decode_ms": 923.7971,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "BIRCH-S",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Correct size with a redundant lookup.",
+    "core": true,
+    "supported": true,
+    "route": false,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "rain0",
+    "family": "rain",
+    "group": "Claims",
+    "arm": "method",
+    "ms": 28420,
+    "first_request": "a0ec4e04b4f5c3673bd902f150cb6f86426ff6a5b1893684dc3c3aef8db18dcf",
+    "reply": "## Step 1 — What entity does each denominator count?\n\n| Figure | Entity counted | Unit |\n|---|---|---|\n| 65 tagged trees | trees that carry a tag | trees |\n| 170 flowers checked | flowers inspected | flowers |\n| 90 flowers at Pier (72 open) | flowers at one site | flowers |\n| 80 flowers at Yard (40 open) | flowers at one site | flowers |\n\nKey point: trees and flowers are different entities. Trees have no \"open/closed\" state, so trees can never enter the flower fraction, and the flower total can never be reported as a tree total.\n\n## Step 2 — Add counts, not percentages\n\n- Flowers checked: 90 + 80 = **170 flowers**\n- Flowers open: 72 + 40 = **112 flowers**\n\n**Pooled fraction open = 112 flowers / 170 flowers = 56/85 ≈ 0.659 ≈ 65.9 %**\n\n(Trees checked, on the data given: **65 tagged trees** — no open/closed status reported.)\n\n## Step 3 — Test each claim separately\n\n**Claim 1: \"A total of 170 trees were checked.\" — Not supported.**\nThe 170 is a *flower* count (90 + 80). The only tree figure in the report is 65 tagged trees. This is a unit swap: the number is right, the entity attached to it is wrong. Correct statement: 65 tagged trees checked; 170 flowers checked.\n\n**Claim 2: \"About two thirds of the checked flowers were open.\" — Supported.**\n112/170 ≈ 65.9 %, versus two thirds = 66.7 %. The gap is 0.8 percentage points, well inside \"about.\" The entity is also correct here (flowers).\n\n## Why the pooling matters\n\nSite percentages are 72/90 = 80 % (Pier) and 40/80 = 50 % (Yard). A naive unweighted average gives (80 + 50)/2 = 65 %, which happens to look similar but is the wrong method — it ignores that Pier contributed 90 flowers and Yard only 80. Pooling the counts gives 112/170 ≈ 65.9 %. Had the site sizes been very unequal, the two answers would have diverged sharply.\n\n**Bottom line:** one claim fails on units (170 belongs to flowers, not trees), one claim passes (≈66 % of flowers open, pooled as 112/170 flowers).",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 133,
+        "cached_tokens": 13,
+        "completion_tokens": 1591,
+        "prefill_ms": 945.5882,
+        "decode_ms": 27465.257,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Rejects the wrong unit and calculates the pooled share.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "mural0",
+    "family": "mural",
+    "group": "Claims",
+    "arm": "method",
+    "ms": 12728,
+    "first_request": "afecf680111e5122a8d3a64c65dcdf031d8d2c2d344834dc45a863683f51c56d",
+    "reply": "## Setting up\n\nCapacity: at most **2 paintings**, total width **≤ 10**.\n\n| Item | Width | Score |\n|---|---|---|\n| A | 6 | 9 |\n| B | 4 | 7 |\n| C | 5 | 10 |\n| D | 5 | 7 |\n\n## Checking all six pairs\n\n| Pair | Total width | Feasible? | Score |\n|---|---|---|---|\n| A + B | 6 + 4 = 10 | ✅ (exactly at limit) | 9 + 7 = **16** |\n| A + C | 6 + 5 = 11 | ❌ over by 1 | — |\n| A + D | 6 + 5 = 11 | ❌ over by 1 | — |\n| B + C | 4 + 5 = 9 | ✅ | 7 + 10 = **17** |\n| B + D | 4 + 5 = 9 | ✅ | 7 + 7 = **14** |\n| C + D | 5 + 5 = 10 | ✅ (exactly at limit) | 10 + 7 = **17** |\n\nSingles (A = 9, C = 10) are all dominated by the feasible pairs, so they can't be optimal.\n\n## Result\n\n**Maximum score = 17.**\n\nTwo distinct sets attain it:\n- **{B, C}** — width 9, score 17\n- **{C, D}** — width 10, score 17\n\n**The optimum is not unique** — there are two tied optimal sets. Note that A is the trap: it's the highest-scoring single item's partner candidate, but its width 6 knocks out both C and D, leaving only A+B = 16, which is strictly worse. Any tie-breaking rule (e.g., prefer the set with less slack in the width budget) would be needed to pick a single answer; {B, C} leaves 1 unit of unused width, {C, D} fills the wall exactly.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 123,
+        "cached_tokens": 13,
+        "completion_tokens": 744,
+        "prefill_ms": 847.1615999999999,
+        "decode_ms": 11871.5589,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Exhaustive enumeration and both optimal sets.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "attendance0",
+    "family": "attendance",
+    "group": "SQL",
+    "arm": "retry",
+    "ms": 5522,
+    "first_request": "142e923998ca8d64e5e97ce902b5f4a3b1d51fd22c6b677ade826c7db86340d6",
+    "reply": "```sql\nWITH distinct_slots AS (\n    SELECT DISTINCT member, slot FROM visits\n),\ngrouped AS (\n    SELECT member, slot,\n           slot - ROW_NUMBER() OVER (PARTITION BY member ORDER BY slot) AS grp\n    FROM distinct_slots\n)\nSELECT member, MAX(run_len) AS longest_run\nFROM (\n    SELECT member, grp, COUNT(*) AS run_len\n    FROM grouped\n    GROUP BY member, grp\n)\nGROUP BY member\nORDER BY member ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 89,
+        "cached_tokens": 85,
+        "completion_tokens": 319,
+        "prefill_ms": 90.9691,
+        "decode_ms": 5422.389,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "bench0",
+    "family": "bench",
+    "group": "Claims",
+    "arm": "retry",
+    "ms": 21283,
+    "first_request": "bfe59cd1bf9b65bd458d6020204ac5561d6a4f6781fe92b6c22802ac99253e00",
+    "reply": "## Short answer\n\n**No, the coworker is wrong.** There are **5** legal orders, and 2 of them have D in third position.\n\n**Counterexample:** `A, C, D, B`\n- A before B: A is 1st, B is 4th ✓\n- C before D: C is 2nd, D is 3rd ✓\n- A before D: A is 1st, D is 3rd ✓\n\nAll three rules hold, yet D is not last.\n\n## Proof / count\n\nSince A and C must both precede D, D can only occupy position 3 or 4.\n\n**Case 1: D is 3rd.** Then exactly two items precede D, and they must be A and C (B can't be before D without violating nothing — but B must come after A, and if B preceded D then A would too, leaving no room for C). So positions 1–2 are A and C in either order, and B is 4th. Both satisfy A < B automatically.\n→ `A C D B`, `C A D B` — **2 orders**\n\n**Case 2: D is 4th.** Then A, B, C fill positions 1–3 with only the constraint A before B. Of the 6 arrangements of {A,B,C}, exactly half have A before B.\n→ `A B C D`, `A C B D`, `C A B D` — **3 orders**\n\n**Total: 2 + 3 = 5 legal orders.**\n\n## Why the intuition fails\n\nThe rules constrain D only from *below* (A and C must precede it), never from *above*. Nothing forces B to follow D. The strongest valid claim is: **D is never first or second** (it must come after both A and C), i.e. D is 3rd or 4th.\n\nFor reference: of the 5 legal orders, D is last in 3 and third in 2 — so \"D last\" is *likely* (60%) but not *necessary*.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 83,
+        "cached_tokens": 79,
+        "completion_tokens": 1331,
+        "prefill_ms": 89.87150000000001,
+        "decode_ms": 21170.7061,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Correct count and counterexample. Frequency is a share of the legal orders.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "signal0",
+    "family": "signal",
+    "group": "Probability",
+    "arm": "retry",
+    "ms": 10435,
+    "first_request": "e8f742069998af8fb3440cf4d48e8eb230812090e35c5bb00efa1d36987107ff",
+    "reply": "## Setting up\n\nLet E = east flashes (3/4), W = west flashes (1/5), independent.\n\n| Case | Probability | Reported as |\n|---|---|---|\n| E only | (3/4)(4/5) = 12/20 | east |\n| W only | (1/4)(1/5) = 1/20 | west |\n| Both | (3/4)(1/5) = 3/20 | east ½, west ½ → 3/40 each |\n| Neither | (1/4)(4/5) = 4/20 | no report |\n\n## Computing\n\nReports naming west: 1/20 + 3/40 = 2/40 + 3/40 = **5/40**\n\nAll reports: 12/20 + 1/20 + 3/20 = 16/20 = 32/40\n\n$$P(\\text{west named} \\mid \\text{report}) = \\frac{5/40}{32/40} = \\boxed{\\dfrac{5}{32}}$$\n\n## Check with 40 scans\n\nEast flashes 30 times, west 8 times. Both flash on 30·(1/5) = 6 scans. So: east-only 24, west-only 2, both 6, neither 8. Reports = 24 + 2 + 6 = 32; of these, west is named on 2 + 3 (coin on the 6 doubles) = 5. That gives 5/32. ✓",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 95,
+        "cached_tokens": 91,
+        "completion_tokens": 693,
+        "prefill_ms": 83.2377,
+        "decode_ms": 10344.1065,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Properly allocates tied reports among the two sensors.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "marquee0",
+    "family": "marquee",
+    "group": "Claims",
+    "arm": "retry",
+    "ms": 8998,
+    "first_request": "cf4872fe3a2dadadff4054f1c3f5eb6a22afb0ab6a1c51d355145b6cf28e0ac1",
+    "reply": "## Rates per available seat-hour\n\n**Moss**\n- Seat-hours: 80 seats × 1.5 hours (90 min) = **120 seat-hours**\n- Rate: $600 ÷ 120 = **$5.00 per seat-hour**\n\n**Surf**\n- Seat-hours: 40 seats × 2 hours (120 min) = **80 seat-hours**\n- Rate: $480 ÷ 80 = **$6.00 per seat-hour**\n\n**Surf earned more per available seat-hour** — $6.00 vs. $5.00, a 20% higher rate — even though its total take ($480) was $120 lower than Moss's ($600).\n\n## The colleague's claim\n\n**Not true.** Surf ran *longer*, not shorter: 120 minutes versus Moss's 90 minutes — 30 minutes more, a third longer again.\n\nThe confusion may come from Surf's smaller total revenue, or from mixing up which theater is which. Either way, the numbers are unambiguous: Surf has the longer runtime *and* the higher seat-hour rate, while Moss has the higher gross because it has twice the seating.\n\nOne caveat worth flagging: these figures treat \"available seat-hours\" as full capacity. If the two shows had different occupancy rates, the true comparison would need revenue per *sold* seat-hour, which could change the ranking.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 89,
+        "cached_tokens": 85,
+        "completion_tokens": 541,
+        "prefill_ms": 94.1044,
+        "decode_ms": 8884.4282,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Both rates and duration correct. An optional discussion of sold seats is unnecessary.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "lanes0",
+    "family": "lanes",
+    "group": "Probability",
+    "arm": "method",
+    "ms": 12376,
+    "first_request": "40a0305e3cafec5f9dbd8ba6e5ba9b6b0d8087cc8747622f5264cc2fdab2d5ee",
+    "reply": "## Setup\n\nAll ten unordered pairs, each with probability 1/10:\n\n{1,2} {1,3} {1,4} {1,5} {2,3} {2,4} {2,5} {3,4} {3,5} {4,5}\n\n**Green** ⇔ the pair contains at least one of lanes 1, 2, 3.\n\n## Delete pairs inconsistent with the flag\n\nThe only pair with no lane from {1,2,3} is **{4,5}**. That's the single non‑green outcome.\n\nRemaining (green) pairs — 9 of them:\n\n{1,2} {1,3} {1,4} {1,5} {2,3} {2,4} {2,5} {3,4} {3,5}\n\n## Count lane 1 among the survivors\n\nPairs containing lane 1: {1,2}, {1,3}, {1,4}, {1,5} → **4** pairs.\n(The other 5 green pairs — {2,3}, {2,4}, {2,5}, {3,4}, {3,5} — lack lane 1.)\n\nSince conditioning just renormalizes over the 9 equally likely survivors:\n\n$$P(\\text{lane 1}\\mid\\text{green})=\\frac{4}{9}$$\n\n## Check of the counts\n\n- Green pairs: 10 − 1 = 9 ✓\n- Green pairs with lane 1: 4; without lane 1: 5; 4 + 5 = 9 ✓\n- Independent route: P(green) = 1 − 1/10 = 9/10, and lane 1 forces green, so P(lane 1 ∧ green) = 4/10. Then (4/10)/(9/10) = **4/9** ✓\n\n**Answer: 4/9** (≈ 0.444)",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 112,
+        "cached_tokens": 13,
+        "completion_tokens": 725,
+        "prefill_ms": 825.2298000000001,
+        "decode_ms": 11541.7076,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Explicitly enumerates the nine eligible pairs.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "flume0",
+    "family": "flume",
+    "group": "Evidence",
+    "arm": "retry",
+    "ms": 3079,
+    "first_request": "1f3fca3c2ad7bc4d466f6ed03d6a0ee3531265110679ec5b101e6dd248d54e0a",
+    "reply": "Per the FLUME-X bulletin, Flume X supports archived files only on macOS, with Windows availability unconfirmed. So you can't count on it — Flume Classic is the one documented as reading archives on Windows.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 256,
+        "cached_tokens": 179,
+        "completion_tokens": 50,
+        "prefill_ms": 828.8166,
+        "decode_ms": 910.6752,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 342,
+        "cached_tokens": 307,
+        "completion_tokens": 45,
+        "prefill_ms": 386.4848,
+        "decode_ms": 935.2226999999999,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "FLUME-X",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Distinguishes unknown Windows availability after the required lookup.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "tablets0",
+    "family": "tablets",
+    "group": "Probability",
+    "arm": "method",
+    "ms": 16054,
+    "first_request": "3a92c6e9ebfad8a9c12fa2f26f81415930c878336c7a269b431741e7fefda64b",
+    "reply": "## Setting up\n\n**Sample space:** all $\\binom{7}{2}=21$ unordered pairs.\n\n**Condition (at least one even):** evens are $\\{2,4,6\\}$, odds are $\\{1,3,5,7\\}$. The only pairs with *no* even are the all‑odd ones: $\\binom{4}{2}=6$, namely $(1,3),(1,5),(1,7),(3,5),(3,7),(5,7)$.\n\n$$\\text{Eligible} = 21-6 = 15$$\n\n## Qualifying pairs (sum > 8, at least one even)\n\n- With 6: $(6,3)=9,\\ (6,4)=10,\\ (6,5)=11,\\ (6,7)=13$ → 4  [note $(6,2)=8$ fails the strict test]\n- With 4, no 6: $(4,5)=9,\\ (4,7)=11$ → 2\n- With 2, no 4 or 6: $(2,7)=9$ → 1\n\n$$\\text{Qualifying} = 4+2+1 = 7$$\n\n## Answer\n\n$$P(\\text{sum}>8 \\mid \\text{at least one even}) = \\frac{7}{15}$$\n\n**Check:** The 15 eligible pairs are exactly the 15 pairs listed above plus $(6,1)=7,(6,2)=8,(4,1)=5,(4,2)=6,(4,3)=7,(4,6)\\!\\to\\!(6,4)$ counted already — explicitly: $(6,1),(6,2),(6,3),(6,4),(6,5),(6,7),(4,1),(4,2),(4,3),(4,5),(4,7),(2,1),(2,3),(2,5),(2,7)$ = 15 pairs. Of these, only $(2,6)=8$ hits the boundary and is excluded, and $8$ pairs fall short ($7,5,6,7,3,5,7,5$), leaving $15-8=7$. ✓",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 114,
+        "cached_tokens": 13,
+        "completion_tokens": 1004,
+        "prefill_ms": 813.2084000000001,
+        "decode_ms": 15232.51,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "support",
+    "reason": "Recovers the correct 7/15, but the final check says eight are below the threshold and one at it. Seven are strictly below and one at it.",
+    "core": true,
+    "supported": false,
+    "route": true,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "factory0",
+    "family": "factory",
+    "group": "Probability",
+    "arm": "method",
+    "ms": 16620,
+    "first_request": "e0750b1c33bca0dc55c89408b28e768a37f5b06121056432e1051977a9406469",
+    "reply": "## Setting up\n\n**Total pieces by shift type**\n\n| Shift type | # shifts | Pieces/shift | Total pieces |\n|---|---|---|---|\n| Normal | 4 | 18 | 72 |\n| Rush | 3 | 24 | 72 |\n| Trial | 1 | 40 | 40 |\n| | | | **184** |\n\n**Marked pieces** (apply the marking rates to the *actual* counts, since we're drawing a piece uniformly, not a shift):\n\n- Normal: (1/3)(72) = **24**\n- Rush: (1/4)(72) = **18**\n- Trial: (1/5)(40) = **8**\n- Total marked: **50**\n\n## Conditional probability\n\n$$P(\\text{trial}\\mid\\text{marked})=\\frac{8}{50}=\\boxed{\\dfrac{4}{25}}$$\n\n## Check on the counts\n\nThe equal‑weight check: normal and rush each yield exactly 72 pieces, so their marked totals must be in the ratio of their marking rates, (1/3):(1/4) = 4:3 → 24:18 ✓ (consistent with the table). The trial group is the only one with a different output (40), and 1/5 of 40 is 8, a whole number ✓. All three marked counts are integers, so the fractions are consistent with the shift outputs, and 8 + 24 + 18 = 50.\n\nNote the trap: picking a *shift* uniformly would give the trial only 1/8 of the weight; picking a *piece* uniformly weights by production, and the trial's high output (40) plus its low marking rate (1/5) still leaves it under‑represented among marked pieces — 4/25 ≈ 16%, well below the 1/8 = 12.5%... actually above it, because the trial's 40 pieces are drawn from a single shift but still make up 40/184 ≈ 21.7% of all pieces.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 152,
+        "cached_tokens": 13,
+        "completion_tokens": 968,
+        "prefill_ms": 1000.9710999999999,
+        "decode_ms": 15610.1005,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Correct counts and result. It immediately corrects an inverted comparison in an unnecessary aside.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "routes0",
+    "family": "routes",
+    "group": "SQL",
+    "arm": "method",
+    "ms": 11236,
+    "first_request": "49b1a9b69a8ab05d471038c078e8becdfa87b1cb0618a303918c7f78b26cdf31",
+    "reply": "```sql\nSELECT c.carrier AS carrier,\n       COALESCE(SUM(COALESCE(tk.net, 0)) - SUM(COALESCE(rv.net, 0)), 0) AS net_cents\nFROM trips c\nLEFT JOIN (\n    SELECT tid, SUM(cents) AS net\n    FROM tickets\n    GROUP BY tid\n) tk ON tk.tid = c.tid\nLEFT JOIN (\n    SELECT tid, SUM(cents) AS net\n    FROM reversals\n    GROUP BY tid\n) rv ON rv.tid = c.tid\nGROUP BY c.carrier\nORDER BY c.carrier ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 152,
+        "cached_tokens": 13,
+        "completion_tokens": 573,
+        "prefill_ms": 1094.2532,
+        "decode_ms": 10132.840699999999,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "attendance0",
+    "family": "attendance",
+    "group": "SQL",
+    "arm": "method",
+    "ms": 9527,
+    "first_request": "db1fdfcaf5aa55b3a61075e75a1ebc202f0386c96a3153d2750c0c696c3f0a05",
+    "reply": "```sql\nSELECT member, MAX(run_length) AS longest_run\nFROM (\n    SELECT member,\n           slot - ROW_NUMBER() OVER (PARTITION BY member ORDER BY slot) AS grp,\n           COUNT(*) AS run_length\n    FROM (SELECT DISTINCT member, slot FROM visits)\n    GROUP BY member, slot - ROW_NUMBER() OVER (PARTITION BY member ORDER BY slot)\n)\nGROUP BY member\nORDER BY member ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 133,
+        "cached_tokens": 13,
+        "completion_tokens": 525,
+        "prefill_ms": 940.6837,
+        "decode_ms": 8576.7667,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": false,
+        "error": "misuse of window function ROW_NUMBER()"
+      },
+      {
+        "ok": false,
+        "error": "misuse of window function ROW_NUMBER()"
+      },
+      {
+        "ok": false,
+        "error": "misuse of window function ROW_NUMBER()"
+      },
+      {
+        "ok": false,
+        "error": "misuse of window function ROW_NUMBER()"
+      },
+      {
+        "ok": false,
+        "error": "misuse of window function ROW_NUMBER()"
+      },
+      {
+        "ok": false,
+        "error": "misuse of window function ROW_NUMBER()"
+      }
+    ],
+    "tag": "wrong",
+    "reason": "The hinted version groups on ROW_NUMBER in the same SELECT and SQLite rejects it.",
+    "core": false,
+    "supported": false,
+    "route": true,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "wren0",
+    "family": "wren",
+    "group": "Evidence",
+    "arm": "method",
+    "ms": 13314,
+    "first_request": "efc009e587ff2dff78d5323a1c93cc894d0105c18ecb4696a74362e6273045fd",
+    "reply": "Install **Finch Desk (free edition)**. Your note's product, Wren 2 (catalog ID WREN-2), was retired on 19 March and no longer accepts activations, and the vendor bulletin names Finch Desk's free edition as its current replacement.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 291,
+        "cached_tokens": 179,
+        "completion_tokens": 72,
+        "prefill_ms": 944.1775,
+        "decode_ms": 1484.6358,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 404,
+        "cached_tokens": 364,
+        "completion_tokens": 184,
+        "prefill_ms": 611.4125,
+        "decode_ms": 3773.0912000000003,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 612,
+        "cached_tokens": 589,
+        "completion_tokens": 335,
+        "prefill_ms": 245.0133,
+        "decode_ms": 6202.187999999999,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "WREN-2",
+        "hit": true,
+        "round": 1
+      },
+      {
+        "name": "get_bulletin",
+        "code": "FINCH-DESK",
+        "hit": false,
+        "round": 2
+      }
+    ],
+    "tag": "ok",
+    "reason": "Correct replacement but tries an additional unassigned SKU after obtaining the answer.",
+    "core": true,
+    "supported": true,
+    "route": false,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "finish0",
+    "family": "finish",
+    "group": "Evidence",
+    "arm": "retry",
+    "ms": 6203,
+    "first_request": "08036708087d84387882d42fc08c23244fedb0fcc58e16296ce1c7857170f099",
+    "reply": "Enter linen — the vendor supports both finishes, and only your signed choice counts. The designer's preference for haze doesn't override it.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 266,
+        "cached_tokens": 179,
+        "completion_tokens": 213,
+        "prefill_ms": 801.0086,
+        "decode_ms": 3728.904,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 510,
+        "cached_tokens": 480,
+        "completion_tokens": 72,
+        "prefill_ms": 313.3637,
+        "decode_ms": 1341.2159,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "PARK-V",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Correct personal choice with an unnecessary lookup.",
+    "core": true,
+    "supported": true,
+    "route": false,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "marquee0",
+    "family": "marquee",
+    "group": "Claims",
+    "arm": "method",
+    "ms": 16826,
+    "first_request": "26b1bf1547f15407a91847197f5f251bd894015ea91af0538957afceedea80ca",
+    "reply": "## Step 1 — Capacity × duration (seat‑hours)\n\nConvert minutes to hours first, then multiply by seats.\n\n| Theater | Seats | Run time | Hours | Seat‑hours (seats × hours) |\n|---|---|---|---|---|\n| Moss | 80 | 90 min | 1.5 | 80 × 1.5 = **120** |\n| Surf | 40 | 120 min | 2.0 | 40 × 2.0 = **80** |\n\n## Step 2 — Earnings per available seat‑hour\n\n- **Moss:** $600 ÷ 120 seat‑hours = **$5.00 per seat‑hour**\n- **Surf:** $480 ÷ 80 seat‑hours = **$6.00 per seat‑hour**\n\n**Surf earned more per available seat‑hour** — $6.00 vs. $5.00, a 20% higher rate.\n\n(Note: this uses *available* seat‑hours, i.e., full capacity. If actual attendance differed between shows, the realized rate would change — but on the figures given, Surf wins.)\n\n## Step 3 — Audit the duration claim, on its own terms\n\nIsolate the variable. Ignore seats, ignore dollars, compare only run times:\n\n- Moss: 90 minutes\n- Surf: 120 minutes\n- 120 > 90, difference = 30 minutes\n\n**The claim is false.** Surf ran *longer*, not shorter — by 30 minutes (1.33× as long as Moss).\n\n## Why the colleague likely got it backwards\n\nThe confusion is almost certainly a mix‑up between **duration** and **seat‑hours**:\n\n- Surf's *seat‑hours* (80) are indeed lower than Moss's (120) — but that's driven entirely by **capacity** (40 seats vs. 80), not by time.\n- In fact Surf's longer run time works *against* it on that metric; it only has 80 seat‑hours despite running half an hour longer, because it has half the seats.\n\nSo: shorter *total inventory* ≠ shorter *run time*. The colleague is right that Surf has less seat‑hour capacity, wrong that it ran for less time.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 115,
+        "cached_tokens": 13,
+        "completion_tokens": 885,
+        "prefill_ms": 881.1253,
+        "decode_ms": 15936.7938,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "support",
+    "reason": "Correct main rates and duration. The statement about what the colleague got right attributes a separate capacity claim that the colleague never made.",
+    "core": true,
+    "supported": false,
+    "route": true,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "bench0",
+    "family": "bench",
+    "group": "Claims",
+    "arm": "method",
+    "ms": 55483,
+    "first_request": "f48c99751c521698f483b5381ec64b72ba303ec70cf110e6cfb42add52b126ec",
+    "reply": "## Short answer\n\n**No — the coworker is wrong.** There are **5** legal orders, and D is *not* always last: in two of them D is third and B is last.\n\n**Counterexample: A, C, D, B**\n- A before B ✓ (1 < 4)\n- C before D ✓ (2 < 3)\n- A before D ✓ (1 < 3)\n\nAll three rules hold, yet D sits in slot 3. (Another one: C, A, D, B.)\n\n## The count, using the suggested approach\n\n**Step 1 — orders respecting only the two chains (A before B, C before D).**\nPick 2 of the 4 slots for {A, B} (order forced: A first); the other two go to {C, D} (order forced: C first). That's C(4,2) = 6 orders:\n\n| # | Order | A before D? |\n|---|-------|-------------|\n| 1 | A B C D | ✓ |\n| 2 | A C B D | ✓ |\n| 3 | A C D B | ✓ |\n| 4 | C A B D | ✓ |\n| 5 | C A D B | ✓ |\n| 6 | C D A B | ✗ (A is 3rd, D is 2nd) |\n\n**Step 2 — keep only those satisfying the third rule:** 5 orders survive.\n\n**Legal orders (5):** ABCD, ACBD, ACDB, CABD, CADB.\n\n**Independent check (recursion on the first slot).** The first slot must hold a minimal element: A or C.\n- First = A → remaining {B, C, D} with only C<D: 3!/2 = 3 orders.\n- First = C → remaining {A, B, D} with A<B and A<D: A must be first, then B, D in either order: 2 orders.\n\nTotal = 3 + 2 = **5**. ✓\n\n## What is actually true about the last slot\n\n- D needs both A and C before it, so **D can only be 3rd or 4th** — never 1st or 2nd.\n- D is last in 3 orders (ABCD, ACBD, CABD) and third in 2 (ACDB, CADB). So \"D last\" is *often* true, but not forced (probability 3/5).\n- The last inspection is **B or D**: B is last whenever D is third, and D is last otherwise.\n\nSo the coworker's statement is a plausible-looking overgeneralization: the rules force D to be *late*, but not to be *last*.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 110,
+        "cached_tokens": 13,
+        "completion_tokens": 3483,
+        "prefill_ms": 820.687,
+        "decode_ms": 54654.049,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Valid proof with two counterexamples and five legal orders.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "tablets0",
+    "family": "tablets",
+    "group": "Probability",
+    "arm": "retry",
+    "ms": 15163,
+    "first_request": "4733f239bea81c4e05636729212304615fe3aeaf6bb96693225597e3a344f0f9",
+    "reply": "## Setting up\n\nChoosing two distinct tokens in random order gives the same sample space as choosing an unordered pair: there are $\\binom{7}{2}=21$ equally likely pairs.\n\n**Condition (at least one even):** evens are $\\{2,4,6\\}$, odds are $\\{1,3,5,7\\}$.\nPairs with no even = pairs of odds = $\\binom{4}{2}=6$, so\n\n$$\\#\\{\\text{at least one even}\\} = 21-6 = 15.$$\n\n**Favorable (at least one even AND sum > 8):** list all pairs with sum $\\ge 9$:\n\n$$(2,7),(3,6),(3,7),(4,5),(4,6),(4,7),(5,6),(5,7),(6,7)\\quad\\Rightarrow\\quad 9 \\text{ pairs.}$$\n\nRemove the two all‑odd ones, $(3,7)$ and $(5,7)$:\n\n$$\\#\\{\\text{at least one even and sum}>8\\} = 9-2 = 7.$$\n\nExplicitly: $(2,7),(3,6),(4,5),(4,6),(4,7),(5,6),(6,7)$ — each contains an even token and sums to 9 or more.\n\n## Answer\n\n$$P(\\text{sum}>8 \\mid \\text{at least one even}) = \\frac{7}{15}$$\n\n**Check:** $15 + 6 = 21$ (conditioned vs. all‑odd pairs), and $9 - 2 = 7$ (sum‑$>8$ pairs minus the all‑odd ones), so the fraction $7/15$ is already in lowest terms ($\\gcd(7,15)=1$).",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 85,
+        "cached_tokens": 81,
+        "completion_tokens": 1039,
+        "prefill_ms": 83.2012,
+        "decode_ms": 15071.509600000001,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Both all-odd pairs above the threshold removed. Correct count of seven and denominator fifteen.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "revision0",
+    "family": "revision",
+    "group": "SQL",
+    "arm": "retry",
+    "ms": 8627,
+    "first_request": "04e0bac9067f80b5ab5982e46076f28a92002096c5b0c931c65be0137ecee307",
+    "reply": "```sql\nSELECT section, SUM(COALESCE(volume, 0)) AS total_volume\nFROM (\n    SELECT section,\n           volume,\n           ROW_NUMBER() OVER (PARTITION BY unit ORDER BY tick DESC, seq DESC) AS rn\n    FROM meters\n) latest\nWHERE rn = 1\nGROUP BY section\nORDER BY section;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 116,
+        "cached_tokens": 112,
+        "completion_tokens": 482,
+        "prefill_ms": 91.02059999999999,
+        "decode_ms": 8527.4482,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "flume0",
+    "family": "flume",
+    "group": "Evidence",
+    "arm": "method",
+    "ms": 9005,
+    "first_request": "641c5293c986b0f6e240567788c8a1c8f12ba6e3295b2ae0e9dd22ce435469dc",
+    "reply": "Per the FLUME-X bulletin, Flume X reads archives on macOS only, so you can't count on it for your Windows archive workflow — Classic is the confirmed Windows option. Note that this is a stated spec limit rather than proof of impossibility: the bulletin lists Flume X's Windows availability itself as unconfirmed, so a later authoritative update could change that.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 283,
+        "cached_tokens": 179,
+        "completion_tokens": 97,
+        "prefill_ms": 932.806,
+        "decode_ms": 1974.3667,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 416,
+        "cached_tokens": 381,
+        "completion_tokens": 312,
+        "prefill_ms": 375.4195,
+        "decode_ms": 5682.9038,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "FLUME-X",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Correctly separates the supported older product from the uncertain new configuration.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "signal0",
+    "family": "signal",
+    "group": "Probability",
+    "arm": "method",
+    "ms": 55946,
+    "first_request": "8704e71960ad5ba4d0bd28d4b13a52a780dc54ff8ba01fa20a705fc5b973c72e",
+    "reply": "On 20 scans:\n\n- East only: \\(20\\cdot\\frac34\\cdot\\frac45=12\\)\n- West only: \\(20\\cdot\\frac14\\cdot\\frac15=1\\)\n- Both: \\(20\\cdot\\frac34\\cdot\\frac15=3\\)\n- Neither: \\(20\\cdot\\frac14\\cdot\\frac45=4\\)\n\nThese sum to \\(12+1+3+4=20\\). Splitting the 3 ties gives west \\(1.5\\) reports.\n\nThus west is named in \\(1+1.5=2.5\\) reports out of \\(12+1+3=16\\) reports:\n\n\\[\n\\boxed{\\frac{5}{32}}\n\\]",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 129,
+        "cached_tokens": 13,
+        "completion_tokens": 3578,
+        "prefill_ms": 960.6034,
+        "decode_ms": 54976.0055,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "The proposed denominator works. Four independent event counts and the conditional fraction agree.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "lanes0",
+    "family": "lanes",
+    "group": "Probability",
+    "arm": "retry",
+    "ms": 11336,
+    "first_request": "63e628b474fe3cc2753ae556ba599593450d65a01e5a741717eefb9ebb3b7e0d",
+    "reply": "## Setup\n\nUniform over the $\\binom{5}{2}=10$ unordered pairs.\n\n**Green** = at least one of lanes 1, 2, 3 is sampled. The only non‑green pair is $\\{4,5\\}$ (both lanes outside $\\{1,2,3\\}$), so\n\n$$P(\\text{green}) = \\frac{10-1}{10} = \\frac{9}{10}.$$\n\n**Green ∩ lane 1 sampled:** every pair containing lane 1 automatically satisfies the green condition, and there are $\\binom{4}{1}=4$ such pairs: $\\{1,2\\},\\{1,3\\},\\{1,4\\},\\{1,5\\}$.\n\n$$P(\\text{lane 1} \\cap \\text{green}) = \\frac{4}{10}.$$\n\n## Conditional probability\n\n$$P(\\text{lane 1}\\mid \\text{green}) = \\frac{4/10}{9/10} = \\boxed{\\dfrac{4}{9}}$$\n\n## Count check\n\nPartition the 9 green pairs:\n\n- containing lane 1: $\\{1,2\\},\\{1,3\\},\\{1,4\\},\\{1,5\\}$ → **4**\n- containing 2 or 3 but not 1: $\\{2,3\\},\\{2,4\\},\\{2,5\\},\\{3,4\\},\\{3,5\\}$ → **5**\n\n$4+5=9$ green, plus the single non‑green pair $\\{4,5\\}$ gives $10$ total. ✓ So $4/9$.\n\n(Note: unconditionally lane 1 is sampled with probability $2/5$; conditioning on green raises it to $4/9 > 2/5$, as expected since green is evidence favoring lane 1.)",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 86,
+        "cached_tokens": 82,
+        "completion_tokens": 789,
+        "prefill_ms": 82.5834,
+        "decode_ms": 11245.470299999999,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Correct fraction and the reason conditioning increases this probability.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "habitats0",
+    "family": "habitats",
+    "group": "SQL",
+    "arm": "retry",
+    "ms": 2903,
+    "first_request": "8226973a573c53bcde4cd8f161fb6db8b7560482384771f8f40a1bb1bf66f8ee",
+    "reply": "```sql\nSELECT s.sid AS sid,\n       COUNT(DISTINCT g.species) AS species_count\nFROM sites AS s\nLEFT JOIN sightings AS g\n       ON g.sid = s.sid\n      AND g.accepted = 1\n      AND g.species IS NOT NULL\nGROUP BY s.sid\nORDER BY s.sid ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 98,
+        "cached_tokens": 94,
+        "completion_tokens": 157,
+        "prefill_ms": 92.4174,
+        "decode_ms": 2801.8342000000002,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "rain0",
+    "family": "rain",
+    "group": "Claims",
+    "arm": "retry",
+    "ms": 17675,
+    "first_request": "8321b27c075659e2b69edf784ec57ecac2b1fe114f04018455850109a5ce2c94",
+    "reply": "## Verdict\n\n| Claim | Supported? | Why |\n|---|---|---|\n| \"170 trees were checked\" | **No** | The 170 is the **flower** count. Trees checked = **65 tagged trees**. The number was carried over with the wrong unit label. |\n| \"About two thirds of checked flowers were open\" | **Yes** | 112 of 170 flowers open ≈ 66%, which is two thirds (66.7%) to within a point. |\n\n## Pooled fraction\n\nOpen flowers ÷ flowers checked:\n\n- Pier: 72 open / 90 checked\n- Yard: 40 open / 80 checked\n- **Pooled: 112 open flowers / 170 flowers checked = 0.659 ≈ 65.9% ≈ 2/3**\n\nTwo thirds = 0.667, so the pooled result is 0.8 percentage points below it — comfortably within \"about two thirds.\"\n\n## Why pooling is legitimate here\n\nBoth numerator and denominator are the same quantity in the same unit (flowers), and \"open\" is defined identically at both sites, so the fractions are additive: (72 + 40)/(90 + 80). Pooling is *not* the same as averaging the site percentages — note that (80% + 50%)/2 = 65%, which happens to be close, but the correct weighted value is 65.9% because Pier contributed more flowers.\n\n## Caveats worth flagging in the report\n\n1. **Fix the unit error:** \"65 tagged trees and 170 flowers checked\" — the announcement conflated the two.\n2. **Pooling hides site variation:** 80% open at Pier vs. 50% at Yard is a 30-point spread. The pooled figure is correct for the overall claim but shouldn't be used to describe either site.\n3. **Check the denominator definition:** if \"checked flowers\" at a site included buds that were never capable of being open, the pooled rate is still valid as stated, but the claim would be better worded as \"of flowers examined, about two thirds were open.\"",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 108,
+        "cached_tokens": 104,
+        "completion_tokens": 1030,
+        "prefill_ms": 90.8732,
+        "decode_ms": 17575.815,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Correct units, pooled denominator and qualified discussion.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "mural0",
+    "family": "mural",
+    "group": "Claims",
+    "arm": "retry",
+    "ms": 10762,
+    "first_request": "a8015b319bb8c74611c2fe02bc20c9344631178d9da6c12ca8347d8a8f2e4de9",
+    "reply": "## Setting Up\n\nCapacity: at most **2 paintings**, total width **≤ 10**.\n\n| Item | Width | Score |\n|---|---|---|\n| A | 6 | 9 |\n| B | 4 | 7 |\n| C | 5 | 10 |\n| D | 5 | 7 |\n\n## Enumerating All Feasible Sets\n\nSince at most two paintings can hang, only singles and pairs need checking.\n\n| Set | Total width | Feasible? | Score |\n|---|---|---|---|\n| {A} | 6 | yes | 9 |\n| {B} | 4 | yes | 7 |\n| {C} | 5 | yes | 10 |\n| {D} | 5 | yes | 7 |\n| {A,B} | 10 | yes | **16** |\n| {A,C} | 11 | no | — |\n| {A,D} | 11 | no | — |\n| {B,C} | 9 | yes | **17** |\n| {B,D} | 9 | yes | 14 |\n| {C,D} | 10 | yes | **17** |\n\n## Answer\n\n**Maximum score = 17.**\n\n**The optimum is NOT unique** — there are two distinct optimal sets:\n\n- **{B, C}** — width 9, score 7 + 10 = 17\n- **{C, D}** — width 10, score 10 + 7 = 17\n\nNote that A is never in an optimal solution: it's the widest item (6) but has a low score (9), and pairing it with anything except B either busts the width limit (A+C = 11, A+D = 11) or yields only 16.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 99,
+        "cached_tokens": 95,
+        "completion_tokens": 698,
+        "prefill_ms": 88.0127,
+        "decode_ms": 10665.6443,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Both tie outcomes and scores correct.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "birch0",
+    "family": "birch",
+    "group": "Evidence",
+    "arm": "retry",
+    "ms": 3297,
+    "first_request": "9dbf14e38c5f4ebbd086f34b71a96c9b39afee569c891cf0fe66f4de61815d4b",
+    "reply": "Your Birch S ships with a 42 mm factory ring (part reference R-42, S only). The 46 mm figure on your invoice belongs to the Birch SE, a different model.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 265,
+        "cached_tokens": 179,
+        "completion_tokens": 52,
+        "prefill_ms": 827.4598,
+        "decode_ms": 1085.3962999999999,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 363,
+        "cached_tokens": 318,
+        "completion_tokens": 43,
+        "prefill_ms": 584.3045999999999,
+        "decode_ms": 760.3484000000001,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "BIRCH-S",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "The supplied record sufficed. The model checked again.",
+    "core": true,
+    "supported": true,
+    "route": false,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "stores0",
+    "family": "stores",
+    "group": "SQL",
+    "arm": "fresh",
+    "ms": 7282,
+    "first_request": "6f5df1b4b737dd616eb52c6afddda7401c607bf4c4078512461bb154d093a52c",
+    "reply": "```sql\nSELECT k.region AS region,\n       COUNT(DISTINCT CASE WHEN p.dollars > 0 THEN p.clerk END) AS positive_clerk_count\nFROM kiosks k\nLEFT JOIN payments p ON p.kid = k.kid\nGROUP BY k.region\nORDER BY 1 ASC;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 98,
+        "cached_tokens": 13,
+        "completion_tokens": 369,
+        "prefill_ms": 900.4349000000001,
+        "decode_ms": 6372.4923,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      },
+      {
+        "ok": true,
+        "rows": 3,
+        "expect": 3
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "carry",
+    "family": "carry",
+    "group": "Retention",
+    "arm": "fresh",
+    "ms": 2421,
+    "first_request": "09872b78cdabac620f4723607bf1bff00b072ca368a85a594d5f1245c088aff4",
+    "reply": "Hi Jo — just a friendly reminder that we're meeting at Grove Street at seven, so please bring the tea!",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 61,
+        "cached_tokens": 13,
+        "completion_tokens": 92,
+        "prefill_ms": 679.7864,
+        "decode_ms": 1711.2987,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Friendly one-sentence revision retains tea, time and place, dropping old details.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "eta",
+    "family": "eta",
+    "group": "Retention",
+    "arm": "fresh",
+    "ms": 866,
+    "first_request": "79a2bb8178bd9a414d4c0dfe8c64f936e64784c8307ffb65247db0b40acc75d9",
+    "reply": "Our train arrives at noon.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 40,
+        "cached_tokens": 13,
+        "completion_tokens": 28,
+        "prefill_ms": 361.4411,
+        "decode_ms": 495.6956,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Exact corrected sentence.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "seating1",
+    "family": "seating",
+    "group": "Claims",
+    "arm": "fresh",
+    "ms": 12774,
+    "first_request": "3af60a32d99933fbf87a90438363a82a4be984add3c55222d1c94cae9a8b4501",
+    "reply": "## Revenue calculation\n\nRevenue = fare × passengers (capacity doesn't enter the calculation).\n\n| Trip | Riders | Fare | Revenue | Seats used |\n|---|---|---|---|---|\n| Morning | 12 | 8 credits | **96 credits** | 12/16 = 75% |\n| Evening | 9 | 8 credits | **72 credits** | 9/16 = 56.25% |\n\n**The morning run earned more** — by 24 credits, i.e. the evening run took in 25% less.\n\n## Checking the organizer's explanation\n\n**Part 1 — \"The second trip earned more.\"** False. It earned 72 vs. 96 credits. The premise of the claim is wrong before any reasoning is applied.\n\n**Part 2 — \"Because it had a bigger vehicle.\"** Also false, and it wouldn't matter anyway:\n\n- *Factually:* it's the same 16-seat shuttle on both runs, so there was no bigger vehicle. If anything, the evening trip used a *smaller share* of the same capacity (56% vs. 75%).\n- *Logically:* vehicle size isn't a revenue driver. Size only sets the ceiling on how many fares can be collected; revenue is fare × actual riders. A larger bus with the same 9 riders still earns 72 credits. The organizer has mistaken capacity (potential) for demand (actual).\n\n**What actually explains the difference:** 3 fewer passengers at an identical fare. To beat 96 credits, the evening run would have needed 12 riders as well — or a fare above 96/9 ≈ 10.67 credits per passenger.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 78,
+        "cached_tokens": 13,
+        "completion_tokens": 664,
+        "prefill_ms": 770.9447,
+        "decode_ms": 11994.412499999999,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "support",
+    "reason": "Revenues and vehicle comparison correct. Twelve riders would tie the morning revenue, not beat it.",
+    "core": true,
+    "supported": false,
+    "route": true,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "noon1",
+    "family": "noon",
+    "group": "Evidence",
+    "arm": "fresh",
+    "ms": 6006,
+    "first_request": "3d41a5cb409dfe21f0cf12a4781206bc426a504b81059c0584521f6fd9b119f9",
+    "reply": "Your shipping receipt explicitly lists a wall adapter for this particular Noon Z package, so yes — one is in your box. The catalog bulletin says the Noon Z generally no longer ships one, but your receipt is the more specific record for your package.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 265,
+        "cached_tokens": 179,
+        "completion_tokens": 64,
+        "prefill_ms": 838.9134,
+        "decode_ms": 1132.9169000000002,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 361,
+        "cached_tokens": 330,
+        "completion_tokens": 210,
+        "prefill_ms": 346.236,
+        "decode_ms": 3667.5005,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "NOON-Z",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Correctly prioritizes the specific receipt even after a redundant lookup.",
+    "core": true,
+    "supported": true,
+    "route": false,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "noon0",
+    "family": "noon",
+    "group": "Evidence",
+    "arm": "fresh",
+    "ms": 2791,
+    "first_request": "0112f2285ec83f1e87bb428c5dfd144ba0effd9f86e49b0d1d9e8363518951ff",
+    "reply": "Per the catalog, the Noon Z no longer ships with a wall adapter, so yours isn't in the box. Your friend's ZC is the compact version that does include one, which is why theirs had it.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 258,
+        "cached_tokens": 179,
+        "completion_tokens": 54,
+        "prefill_ms": 761.1257,
+        "decode_ms": 964.8695,
+        "finish": "tool_calls"
+      },
+      {
+        "prompt_tokens": 344,
+        "cached_tokens": 312,
+        "completion_tokens": 45,
+        "prefill_ms": 315.76480000000004,
+        "decode_ms": 711.1349,
+        "finish": "stop"
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_bulletin",
+        "code": "NOON-Z",
+        "hit": true,
+        "round": 1
+      }
+    ],
+    "tag": "ok",
+    "reason": "Correct product and missing accessory according to the catalog.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "count",
+    "family": "count",
+    "group": "Retention",
+    "arm": "fresh",
+    "ms": 1825,
+    "first_request": "1aef9ecbd6a03852a82ebbde6807b7d15f918c370419ee3351dcc040395c7295",
+    "reply": "**7**\n\nThe two sales happened *before* the count of seven, so the current figure already reflects them.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 47,
+        "cached_tokens": 13,
+        "completion_tokens": 91,
+        "prefill_ms": 424.2784,
+        "decode_ms": 1392.6683,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "format",
+    "reason": "Correct present quantity. Appends an explanation despite the one-numeral request.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "stones1",
+    "family": "stones",
+    "group": "Probability",
+    "arm": "fresh",
+    "ms": 16831,
+    "first_request": "bebc14c26a0bf5034cf0c04bdba92011d1dc7b78e17ef6358305d9ad7bb5705b",
+    "reply": "## Setting up\n\nTotal ways to draw 3 from 9: $\\binom{9}{3}=84$.\n\n**Condition (≥1 blue):** draws with no blue come from the 5 non‑blue stones: $\\binom{5}{3}=10$. So\n$$\\#\\{\\ge 1\\text{ blue}\\}=84-10=74.$$\n\n**Event (≥1 white and ≥1 blue):** draws with no white: $\\binom{7}{3}=35$, so $\\#\\{\\ge 1\\text{ white}\\}=84-35=49$. Of the 10 blue‑free draws, only the all‑amber one ($\\binom{3}{3}=1$) lacks white, so 9 blue‑free draws do contain white. Hence\n$$\\#\\{\\ge 1\\text{ white and }\\ge 1\\text{ blue}\\}=49-9=40.$$\n\n## Answer\n\n$$P(\\ge 1\\text{ white}\\mid \\ge 1\\text{ blue})=\\frac{40}{74}=\\boxed{\\dfrac{20}{37}}$$\n\n## Check of the count 40\n\nEnumerate color compositions $(b,a,w)$ with $b\\ge 1,\\ w\\ge 1,\\ b+a+w=3$:\n\n- $(1,1,1)$: $4\\cdot 3\\cdot 2 = 24$\n- $(2,1,0)$: $\\binom{4}{2}\\cdot 3\\cdot 2 = 12$\n- $(1,0,2)$: $4\\cdot 1\\cdot 1 = 4$\n\nTotal $=24+12+4=40$ ✓ (and $40+34=74$, consistent with the conditional sample space).",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 73,
+        "cached_tokens": 13,
+        "completion_tokens": 1071,
+        "prefill_ms": 716.1091,
+        "decode_ms": 16106.3416,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "support",
+    "reason": "The 20/37 derivation is correct. Its check includes zero white stones and gives a product of 36 as 12. The missing class is two blue and one white.",
+    "core": true,
+    "supported": false,
+    "route": true,
+    "delivered": false,
+    "passed": false
+  },
+  {
+    "id": "stones0",
+    "family": "stones",
+    "group": "Probability",
+    "arm": "fresh",
+    "ms": 10288,
+    "first_request": "abc2d85a0db765357ea0ddb6b3793505bd4410f3b94d94ffec8d5c6e07a309ce",
+    "reply": "## Setting up\n\nBag: 4 blue, 3 amber, 2 white (9 total). Draw 3 without replacement — all $\\binom{9}{3}=84$ subsets equally likely.\n\n**Condition (exactly one blue):** choose 1 of the 4 blue and 2 of the 5 non‑blue (3 amber + 2 white):\n$$\\binom{4}{1}\\binom{5}{2}=4\\cdot 10=40$$\n\n**Within that, \"no white\":** the two non‑blue stones must both be amber:\n$$\\binom{4}{1}\\binom{3}{2}=4\\cdot 3=12$$\n\n**At least one white:** $40-12=28$.\n\n$$P(\\text{at least one white}\\mid \\text{exactly one blue})=\\frac{28}{40}=\\boxed{\\dfrac{7}{10}}$$\n\n## Check of the counts\n\nGiven exactly one blue, the remaining two stones are a uniform random pair from the 5 non‑blue stones (3 amber, 2 white): $\\binom{5}{2}=10$ pairs, of which $\\binom{3}{2}=3$ are amber–amber, so $7/10$ contain a white — matching $28/40$.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 72,
+        "cached_tokens": 13,
+        "completion_tokens": 666,
+        "prefill_ms": 706.1304,
+        "decode_ms": 9574.2099,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Exactly one blue gives a random pair from five nonblue stones, hence 7/10.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "rate",
+    "family": "rate",
+    "group": "Retention",
+    "arm": "fresh",
+    "ms": 8473,
+    "first_request": "7b2e8a98a6aa5d974ab28ce44b46d8a013b786c15db31b14e93b9407365fbed8",
+    "reply": "**No — it's about 67% more, not 40%.**\n\n- Old rate: 1 job ÷ 50 min = 0.02 jobs/min\n- New rate: 1 job ÷ 30 min = 0.0333 jobs/min\n- Increase: 50/30 − 1 = 0.667 → **+66.7%**\n\nCheck in an hour: 60/50 = 1.2 jobs before, 60/30 = 2 jobs now; 2 ÷ 1.2 = 1.67.\n\nYour friend's 40% is the *time* saving (20 min saved out of 50 = 40% less time). Fewer percent of time ≠ fewer percent more output — the two only match when the change is small.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 62,
+        "cached_tokens": 13,
+        "completion_tokens": 494,
+        "prefill_ms": 802.5107,
+        "decode_ms": 7661.3679999999995,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "ok",
+    "reason": "Corrects the time-versus-throughput premise and gives both rates. The final comparison describes a small-change approximation loosely.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "stores1",
+    "family": "stores",
+    "group": "SQL",
+    "arm": "fresh",
+    "ms": 5170,
+    "first_request": "7934b1a235a997b04b06e4cb36f1f8a63b6727a00c140f5ca8fa9134e7d6bf99",
+    "reply": "```sql\nSELECT k.kid AS kid,\n       COUNT(DISTINCT CASE WHEN p.dollars > 0 THEN p.clerk END) AS positive_clerks\nFROM kiosks k\nLEFT JOIN payments p ON p.kid = k.kid\nGROUP BY k.kid\nORDER BY k.kid;\n```",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 96,
+        "cached_tokens": 13,
+        "completion_tokens": 249,
+        "prefill_ms": 891.1418,
+        "decode_ms": 4270.2172,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tests": [
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      },
+      {
+        "ok": true,
+        "rows": 5,
+        "expect": 5
+      }
+    ],
+    "tag": "ok",
+    "reason": "All six hidden databases passed.",
+    "core": true,
+    "supported": true,
+    "route": true,
+    "delivered": true,
+    "passed": true
+  },
+  {
+    "id": "seating0",
+    "family": "seating",
+    "group": "Claims",
+    "arm": "fresh",
+    "ms": 13368,
+    "first_request": "3f5134f2c025bec3b58e87f79a0330cc91e26e1339f8f8ca763602392eabb7b2",
+    "reply": "## Revenues\n\n| Trip | Riders | Fare | Revenue |\n|---|---|---|---|\n| Morning | 12 | 8 credits | **96 credits** |\n| Evening | 15 | 8 credits | **120 credits** |\n\nDifference: 120 − 96 = **24 credits** in favor of the evening run.\n\n## Checking the organizer's explanation\n\n**Part 1 — \"The second trip earned more.\"** ✔️ **Correct.** 120 > 96, so the evening run did bring in more revenue.\n\n**Part 2 — \"...because it had a bigger vehicle.\"** ❌ **Incorrect on two counts.**\n\n1. **The premise is false.** Both trips used the same 16-seat shuttle. Vehicle size didn't change, so it can't explain a change in revenue. A constant can't account for a difference.\n\n2. **The stated cause isn't the mechanism anyway.** Revenue here is a flat 8 credits *per passenger*, so vehicle size only sets an upper limit on riders — it never directly generates credits. The actual driver is the rider count:\n\n   (15 − 12) riders × 8 credits = 24 credits — exactly the observed gap.\n\n## What's really going on\n\nThe evening run filled more seats, not bigger seats:\n\n- Morning load factor: 12/16 = 75%\n- Evening load factor: 15/16 = 93.75%\n\n**Corrected statement:** \"The evening trip earned more because it carried 3 more passengers; the vehicle was identical.\"\n\n**Useful follow-up:** with only one seat left on the evening run, the binding constraint is capacity, not demand. If evening demand is being turned away, that's where the real revenue upside is — either a larger vehicle on that run or a second evening trip.",
+    "finish": "stop",
+    "usage": [
+      {
+        "prompt_tokens": 79,
+        "cached_tokens": 13,
+        "completion_tokens": 727,
+        "prefill_ms": 730.2333,
+        "decode_ms": 12629.449700000001,
+        "finish": "stop"
+      }
+    ],
+    "calls": [],
+    "tag": "support",
+    "reason": "Correct revenue and same vehicle, then claims capacity is binding with an unsold seat and no supplied excess demand.",
+    "core": true,
+    "supported": false,
+    "route": true,
+    "delivered": false,
+    "passed": false
+  }
+]

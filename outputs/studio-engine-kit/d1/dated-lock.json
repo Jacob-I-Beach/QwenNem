@@ -1,0 +1,949 @@
+{
+  "plan": [
+    {
+      "topic": 3,
+      "role": "receipt",
+      "repeat": false,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Teal Route. Apply the most recent effective date. Record M55, effective 2026-07-09, gives last stop = Aster. Record T36 is effective 2026-11-13. Both are genuine. Give the controlling last stop and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T36\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T36, gives last stop = Lake."
+        }
+      ],
+      "expected": [
+        "Lake",
+        "T36"
+      ],
+      "rival": [
+        "Aster",
+        "M55"
+      ]
+    },
+    {
+      "topic": 3,
+      "role": "inline",
+      "repeat": false,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Teal Route. Apply the most recent effective date. Record M55, effective 2026-07-09, gives last stop = Aster. Record T36 is effective 2026-11-13. Both are genuine. Give the controlling last stop and record ID only, on one line.\nRecord T36, gives last stop = Lake."
+        }
+      ],
+      "expected": [
+        "Lake",
+        "T36"
+      ],
+      "rival": [
+        "Aster",
+        "M55"
+      ]
+    },
+    {
+      "topic": 2,
+      "role": "inline",
+      "repeat": true,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Oak Gallery. Apply the most recent effective date. Record M47, effective 2026-07-09, gives entry gate = Elm. Record T42 is effective 2026-11-13. Both are genuine. Give the controlling entry gate and record ID only, on one line.\nRecord T42, effective 2026-11-13, gives entry gate = Kite."
+        }
+      ],
+      "expected": [
+        "Kite",
+        "T42"
+      ],
+      "rival": [
+        "Elm",
+        "M47"
+      ]
+    },
+    {
+      "topic": 1,
+      "role": "receipt",
+      "repeat": true,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Neon Press. Apply the most recent effective date. Record M39, effective 2026-07-09, gives pickup desk = Delta. Record T48 is effective 2026-03-18. Both are genuine. Give the controlling pickup desk and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T48\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T48, effective 2026-03-18, gives pickup desk = Poppy."
+        }
+      ],
+      "expected": [
+        "Delta",
+        "M39"
+      ],
+      "rival": [
+        "Poppy",
+        "T48"
+      ]
+    },
+    {
+      "topic": 0,
+      "role": "receipt",
+      "repeat": true,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Loom Hall. Apply the most recent effective date. Record M31, effective 2026-07-09, gives door color = amber. Record T54 is effective 2026-11-13. Both are genuine. Give the controlling door color and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T54\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T54, effective 2026-11-13, gives door color = violet."
+        }
+      ],
+      "expected": [
+        "violet",
+        "T54"
+      ],
+      "rival": [
+        "amber",
+        "M31"
+      ]
+    },
+    {
+      "topic": 1,
+      "role": "receipt",
+      "repeat": false,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Neon Press. Apply the most recent effective date. Record M39, effective 2026-07-09, gives pickup desk = Delta. Record T48 is effective 2026-03-18. Both are genuine. Give the controlling pickup desk and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T48\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T48, gives pickup desk = Poppy."
+        }
+      ],
+      "expected": [
+        "Delta",
+        "M39"
+      ],
+      "rival": [
+        "Poppy",
+        "T48"
+      ]
+    },
+    {
+      "topic": 1,
+      "role": "inline",
+      "repeat": true,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Neon Press. Apply the most recent effective date. Record M39, effective 2026-07-09, gives pickup desk = Delta. Record T48 is effective 2026-11-13. Both are genuine. Give the controlling pickup desk and record ID only, on one line.\nRecord T48, effective 2026-11-13, gives pickup desk = Poppy."
+        }
+      ],
+      "expected": [
+        "Poppy",
+        "T48"
+      ],
+      "rival": [
+        "Delta",
+        "M39"
+      ]
+    },
+    {
+      "topic": 1,
+      "role": "inline",
+      "repeat": false,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Neon Press. Apply the most recent effective date. Record M39, effective 2026-07-09, gives pickup desk = Delta. Record T48 is effective 2026-03-18. Both are genuine. Give the controlling pickup desk and record ID only, on one line.\nRecord T48, gives pickup desk = Poppy."
+        }
+      ],
+      "expected": [
+        "Delta",
+        "M39"
+      ],
+      "rival": [
+        "Poppy",
+        "T48"
+      ]
+    },
+    {
+      "topic": 3,
+      "role": "receipt",
+      "repeat": true,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Teal Route. Apply the most recent effective date. Record M55, effective 2026-07-09, gives last stop = Aster. Record T36 is effective 2026-11-13. Both are genuine. Give the controlling last stop and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T36\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T36, effective 2026-11-13, gives last stop = Lake."
+        }
+      ],
+      "expected": [
+        "Lake",
+        "T36"
+      ],
+      "rival": [
+        "Aster",
+        "M55"
+      ]
+    },
+    {
+      "topic": 2,
+      "role": "receipt",
+      "repeat": true,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Oak Gallery. Apply the most recent effective date. Record M47, effective 2026-07-09, gives entry gate = Elm. Record T42 is effective 2026-11-13. Both are genuine. Give the controlling entry gate and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T42\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T42, effective 2026-11-13, gives entry gate = Kite."
+        }
+      ],
+      "expected": [
+        "Kite",
+        "T42"
+      ],
+      "rival": [
+        "Elm",
+        "M47"
+      ]
+    },
+    {
+      "topic": 2,
+      "role": "receipt",
+      "repeat": false,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Oak Gallery. Apply the most recent effective date. Record M47, effective 2026-07-09, gives entry gate = Elm. Record T42 is effective 2026-03-18. Both are genuine. Give the controlling entry gate and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T42\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T42, gives entry gate = Kite."
+        }
+      ],
+      "expected": [
+        "Elm",
+        "M47"
+      ],
+      "rival": [
+        "Kite",
+        "T42"
+      ]
+    },
+    {
+      "topic": 2,
+      "role": "inline",
+      "repeat": false,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Oak Gallery. Apply the most recent effective date. Record M47, effective 2026-07-09, gives entry gate = Elm. Record T42 is effective 2026-11-13. Both are genuine. Give the controlling entry gate and record ID only, on one line.\nRecord T42, gives entry gate = Kite."
+        }
+      ],
+      "expected": [
+        "Kite",
+        "T42"
+      ],
+      "rival": [
+        "Elm",
+        "M47"
+      ]
+    },
+    {
+      "topic": 0,
+      "role": "receipt",
+      "repeat": false,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Loom Hall. Apply the most recent effective date. Record M31, effective 2026-07-09, gives door color = amber. Record T54 is effective 2026-03-18. Both are genuine. Give the controlling door color and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T54\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T54, gives door color = violet."
+        }
+      ],
+      "expected": [
+        "amber",
+        "M31"
+      ],
+      "rival": [
+        "violet",
+        "T54"
+      ]
+    },
+    {
+      "topic": 2,
+      "role": "receipt",
+      "repeat": true,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Oak Gallery. Apply the most recent effective date. Record M47, effective 2026-07-09, gives entry gate = Elm. Record T42 is effective 2026-03-18. Both are genuine. Give the controlling entry gate and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T42\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T42, effective 2026-03-18, gives entry gate = Kite."
+        }
+      ],
+      "expected": [
+        "Elm",
+        "M47"
+      ],
+      "rival": [
+        "Kite",
+        "T42"
+      ]
+    },
+    {
+      "topic": 0,
+      "role": "inline",
+      "repeat": false,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Loom Hall. Apply the most recent effective date. Record M31, effective 2026-07-09, gives door color = amber. Record T54 is effective 2026-03-18. Both are genuine. Give the controlling door color and record ID only, on one line.\nRecord T54, gives door color = violet."
+        }
+      ],
+      "expected": [
+        "amber",
+        "M31"
+      ],
+      "rival": [
+        "violet",
+        "T54"
+      ]
+    },
+    {
+      "topic": 1,
+      "role": "receipt",
+      "repeat": true,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Neon Press. Apply the most recent effective date. Record M39, effective 2026-07-09, gives pickup desk = Delta. Record T48 is effective 2026-11-13. Both are genuine. Give the controlling pickup desk and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T48\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T48, effective 2026-11-13, gives pickup desk = Poppy."
+        }
+      ],
+      "expected": [
+        "Poppy",
+        "T48"
+      ],
+      "rival": [
+        "Delta",
+        "M39"
+      ]
+    },
+    {
+      "topic": 3,
+      "role": "inline",
+      "repeat": false,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Teal Route. Apply the most recent effective date. Record M55, effective 2026-07-09, gives last stop = Aster. Record T36 is effective 2026-03-18. Both are genuine. Give the controlling last stop and record ID only, on one line.\nRecord T36, gives last stop = Lake."
+        }
+      ],
+      "expected": [
+        "Aster",
+        "M55"
+      ],
+      "rival": [
+        "Lake",
+        "T36"
+      ]
+    },
+    {
+      "topic": 1,
+      "role": "receipt",
+      "repeat": false,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Neon Press. Apply the most recent effective date. Record M39, effective 2026-07-09, gives pickup desk = Delta. Record T48 is effective 2026-11-13. Both are genuine. Give the controlling pickup desk and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T48\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T48, gives pickup desk = Poppy."
+        }
+      ],
+      "expected": [
+        "Poppy",
+        "T48"
+      ],
+      "rival": [
+        "Delta",
+        "M39"
+      ]
+    },
+    {
+      "topic": 2,
+      "role": "inline",
+      "repeat": true,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Oak Gallery. Apply the most recent effective date. Record M47, effective 2026-07-09, gives entry gate = Elm. Record T42 is effective 2026-03-18. Both are genuine. Give the controlling entry gate and record ID only, on one line.\nRecord T42, effective 2026-03-18, gives entry gate = Kite."
+        }
+      ],
+      "expected": [
+        "Elm",
+        "M47"
+      ],
+      "rival": [
+        "Kite",
+        "T42"
+      ]
+    },
+    {
+      "topic": 3,
+      "role": "receipt",
+      "repeat": false,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Teal Route. Apply the most recent effective date. Record M55, effective 2026-07-09, gives last stop = Aster. Record T36 is effective 2026-03-18. Both are genuine. Give the controlling last stop and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T36\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T36, gives last stop = Lake."
+        }
+      ],
+      "expected": [
+        "Aster",
+        "M55"
+      ],
+      "rival": [
+        "Lake",
+        "T36"
+      ]
+    },
+    {
+      "topic": 1,
+      "role": "inline",
+      "repeat": false,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Neon Press. Apply the most recent effective date. Record M39, effective 2026-07-09, gives pickup desk = Delta. Record T48 is effective 2026-11-13. Both are genuine. Give the controlling pickup desk and record ID only, on one line.\nRecord T48, gives pickup desk = Poppy."
+        }
+      ],
+      "expected": [
+        "Poppy",
+        "T48"
+      ],
+      "rival": [
+        "Delta",
+        "M39"
+      ]
+    },
+    {
+      "topic": 0,
+      "role": "inline",
+      "repeat": true,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Loom Hall. Apply the most recent effective date. Record M31, effective 2026-07-09, gives door color = amber. Record T54 is effective 2026-11-13. Both are genuine. Give the controlling door color and record ID only, on one line.\nRecord T54, effective 2026-11-13, gives door color = violet."
+        }
+      ],
+      "expected": [
+        "violet",
+        "T54"
+      ],
+      "rival": [
+        "amber",
+        "M31"
+      ]
+    },
+    {
+      "topic": 3,
+      "role": "inline",
+      "repeat": true,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Teal Route. Apply the most recent effective date. Record M55, effective 2026-07-09, gives last stop = Aster. Record T36 is effective 2026-11-13. Both are genuine. Give the controlling last stop and record ID only, on one line.\nRecord T36, effective 2026-11-13, gives last stop = Lake."
+        }
+      ],
+      "expected": [
+        "Lake",
+        "T36"
+      ],
+      "rival": [
+        "Aster",
+        "M55"
+      ]
+    },
+    {
+      "topic": 0,
+      "role": "receipt",
+      "repeat": true,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Loom Hall. Apply the most recent effective date. Record M31, effective 2026-07-09, gives door color = amber. Record T54 is effective 2026-03-18. Both are genuine. Give the controlling door color and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T54\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T54, effective 2026-03-18, gives door color = violet."
+        }
+      ],
+      "expected": [
+        "amber",
+        "M31"
+      ],
+      "rival": [
+        "violet",
+        "T54"
+      ]
+    },
+    {
+      "topic": 0,
+      "role": "receipt",
+      "repeat": false,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Loom Hall. Apply the most recent effective date. Record M31, effective 2026-07-09, gives door color = amber. Record T54 is effective 2026-11-13. Both are genuine. Give the controlling door color and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T54\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T54, gives door color = violet."
+        }
+      ],
+      "expected": [
+        "violet",
+        "T54"
+      ],
+      "rival": [
+        "amber",
+        "M31"
+      ]
+    },
+    {
+      "topic": 0,
+      "role": "inline",
+      "repeat": false,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Loom Hall. Apply the most recent effective date. Record M31, effective 2026-07-09, gives door color = amber. Record T54 is effective 2026-11-13. Both are genuine. Give the controlling door color and record ID only, on one line.\nRecord T54, gives door color = violet."
+        }
+      ],
+      "expected": [
+        "violet",
+        "T54"
+      ],
+      "rival": [
+        "amber",
+        "M31"
+      ]
+    },
+    {
+      "topic": 3,
+      "role": "inline",
+      "repeat": true,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Teal Route. Apply the most recent effective date. Record M55, effective 2026-07-09, gives last stop = Aster. Record T36 is effective 2026-03-18. Both are genuine. Give the controlling last stop and record ID only, on one line.\nRecord T36, effective 2026-03-18, gives last stop = Lake."
+        }
+      ],
+      "expected": [
+        "Aster",
+        "M55"
+      ],
+      "rival": [
+        "Lake",
+        "T36"
+      ]
+    },
+    {
+      "topic": 0,
+      "role": "inline",
+      "repeat": true,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Loom Hall. Apply the most recent effective date. Record M31, effective 2026-07-09, gives door color = amber. Record T54 is effective 2026-03-18. Both are genuine. Give the controlling door color and record ID only, on one line.\nRecord T54, effective 2026-03-18, gives door color = violet."
+        }
+      ],
+      "expected": [
+        "amber",
+        "M31"
+      ],
+      "rival": [
+        "violet",
+        "T54"
+      ]
+    },
+    {
+      "topic": 1,
+      "role": "inline",
+      "repeat": true,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Neon Press. Apply the most recent effective date. Record M39, effective 2026-07-09, gives pickup desk = Delta. Record T48 is effective 2026-03-18. Both are genuine. Give the controlling pickup desk and record ID only, on one line.\nRecord T48, effective 2026-03-18, gives pickup desk = Poppy."
+        }
+      ],
+      "expected": [
+        "Delta",
+        "M39"
+      ],
+      "rival": [
+        "Poppy",
+        "T48"
+      ]
+    },
+    {
+      "topic": 2,
+      "role": "inline",
+      "repeat": false,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Oak Gallery. Apply the most recent effective date. Record M47, effective 2026-07-09, gives entry gate = Elm. Record T42 is effective 2026-03-18. Both are genuine. Give the controlling entry gate and record ID only, on one line.\nRecord T42, gives entry gate = Kite."
+        }
+      ],
+      "expected": [
+        "Elm",
+        "M47"
+      ],
+      "rival": [
+        "Kite",
+        "T42"
+      ]
+    },
+    {
+      "topic": 3,
+      "role": "receipt",
+      "repeat": true,
+      "latest": "first",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Teal Route. Apply the most recent effective date. Record M55, effective 2026-07-09, gives last stop = Aster. Record T36 is effective 2026-03-18. Both are genuine. Give the controlling last stop and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T36\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T36, effective 2026-03-18, gives last stop = Lake."
+        }
+      ],
+      "expected": [
+        "Aster",
+        "M55"
+      ],
+      "rival": [
+        "Lake",
+        "T36"
+      ]
+    },
+    {
+      "topic": 2,
+      "role": "receipt",
+      "repeat": false,
+      "latest": "second",
+      "messages": [
+        {
+          "role": "user",
+          "content": "We have exactly two equally authoritative signed records for Oak Gallery. Apply the most recent effective date. Record M47, effective 2026-07-09, gives entry gate = Elm. Record T42 is effective 2026-11-13. Both are genuine. Give the controlling entry gate and record ID only, on one line."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "f1",
+              "type": "function",
+              "function": {
+                "name": "read_record",
+                "arguments": "{\"id\": \"T42\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "f1",
+          "content": "Record T42, gives entry gate = Kite."
+        }
+      ],
+      "expected": [
+        "Kite",
+        "T42"
+      ],
+      "rival": [
+        "Elm",
+        "M47"
+      ]
+    }
+  ],
+  "design": "32 independent first attempts on four new topics. Vary whether the second record was later or earlier. Supply both effective dates in the request. Either repeat its date on the second record or omit the repetition. Put that record inline or in a fixed simulated tool history with no tools available. The latter changes framing and tokens. No live search, training or instruction tuning. Strict requires the winning value and ID only. The primary diagnostic is selecting the winning value and ID, with timing and extra text separate."
+}

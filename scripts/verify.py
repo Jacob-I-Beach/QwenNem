@@ -79,7 +79,8 @@ def main():
                          ('studio-engine-kit/browser-view', 'verify.py'),
                          ('studio-engine-kit/task-control', 'verify.py'),
                          ('studio-engine-kit/cross-app', 'verify.py'),
-                         ('studio-engine-kit/d0', 'verify.py')]:
+                         ('studio-engine-kit/d0', 'verify.py'),
+                         ('studio-engine-kit/d1', 'verify.py')]:
         location = OUT / area
         print(f'\n{area}', flush=True)
         subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],

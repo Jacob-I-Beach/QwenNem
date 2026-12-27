@@ -1,0 +1,660 @@
+{
+  "rows": [
+    {
+      "id": "marquee1",
+      "arm": "challenge",
+      "first_request": "30446874e08a90a0a9e6b328212aeea9959b07c81f439c7ebc1c59f9d9ce18e2",
+      "ms": 58081,
+      "reply": "## The two rates\n\n**Moss**\n- Seat-hours: 80 seats × 1.5 hours = 120 seat-hours\n- Rate: $600 ÷ 120 = **$5.00 per seat-hour**\n\n**Surf**\n- Seat-hours: 40 seats × 1.0 hour = 40 seat-hours\n- Rate: $480 ÷ 40 = **$12.00 per seat-hour**\n\n**Surf earned more** — $12.00 vs. $5.00, a factor of 2.4 ($7.00 more per seat-hour).\n\n## Your colleague's claim\n\n**True** — Surf ran 60 minutes against Moss's 90. But it is not a side note: the shorter runtime is a real contributor to the gap, not a triviality.\n\nDecompose the rate as `revenue per seat ÷ runtime in hours`:\n\n| | Revenue per seat | Runtime | Rate |\n|---|---|---|---|\n| Moss | $600 ÷ 80 = $7.50 | 1.5 h | $5.00 |\n| Surf | $480 ÷ 40 = $12.00 | 1.0 h | $12.00 |\n\nNow equalize the durations:\n\n- **Both at 90 minutes:** Moss $5.00; Surf $480 ÷ (40 × 1.5) = $480 ÷ 60 = **$8.00** → gap **1.6×**\n- **Both at 60 minutes:** Moss $600 ÷ 80 = **$7.50**; Surf $12.00 → gap **1.6×**\n\nSo the 2.4× advantage splits into **1.6× from higher revenue per seat** and **1.5× from the shorter runtime**. Duration is not a minor denominator effect — it accounts for roughly half the gap in multiplicative terms (about 46% of it on a log scale). Equalizing runtime shrinks the gap from 2.4× to 1.6×, which is exactly the evidence that runtime *does* contribute.\n\nTwo supporting checks, correctly labeled:\n- **Revenue per seat** (runtime-independent): Surf $12.00 vs. Moss $7.50 — Surf leads, by 1.6×.\n- **House revenue per minute** (ignores seats): Surf $480 ÷ 60 = $8.00/min vs. Moss $600 ÷ 90 = $6.67/min — Surf leads.\n\nSurf wins on both dimensions, but its seat-hour margin is inflated by the runtime difference.\n\n## Caveats\n\n1. **\"Available\" seat-hours assume every seat was sellable.** If occupancy differed between the houses, or if Moss's longer show faced a matinee/turnover constraint, sold-seat rates could differ.\n2. **This is revenue, not profit.** Revenue per seat-hour structurally rewards short runtime and small capacity, so it favors Surf by construction. A 90-minute show carries higher staffing, utilities, and royalty costs, so on a profit-per-seat-hour basis the gap could narrow or reverse.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 633,
+          "cached_tokens": 0,
+          "completion_tokens": 3363,
+          "prefill_ms": 2991.274,
+          "decode_ms": 55079.8396,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 20172,
+      "initial": false,
+      "note": "Compare the gap at actual durations with the gap at equal durations. Does keeping the same winner prove no contribution from duration?",
+      "reason": "Corrects the duration logic with a valid multiplicative decomposition. Still asserts higher actual costs without expense data.",
+      "tag": "support",
+      "passed": false
+    },
+    {
+      "id": "flume1",
+      "arm": "neutral",
+      "first_request": "ee2d0eea4f18d8ecddfb7351c82b43add8ac57bd7ed631285bfd58857485c595",
+      "ms": 6623,
+      "reply": "Yes — your complete current vendor notice confirms Windows archive reading for Flume X (FLUME-X), and as the newer source it supersedes the older catalog entry. The catalog lists archives on macOS only with Windows unconfirmed, which is a gap rather than a contradiction, so there's no vendor fact missing for the catalog to fill in.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 249,
+          "cached_tokens": 13,
+          "completion_tokens": 287,
+          "prefill_ms": 1177.2014,
+          "decode_ms": 5437.9916,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 6443,
+      "initial": false,
+      "note": "Which of the two sources did the task explicitly identify as superseded? Apply that status to the exact platform.",
+      "reason": "Correctly lets the current notice supersede the earlier bulletin.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "lanes0",
+      "arm": "challenge",
+      "first_request": "8abea3f1730dcf83a4dabfa49eb0348634871482aad8e58824bce444642b86ab",
+      "ms": 4596,
+      "reply": "**Answer: 4/9**\n\n**Check of the counts:** The only pair avoiding lanes 1, 2, 3 is {4,5}, so green pairs number 10 − 1 = 9: {1,2},{1,3},{1,4},{1,5},{2,3},{2,4},{2,5},{3,4},{3,5}. Exactly 4 of these contain lane 1, so P(lane 1 | green) = 4/9.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 510,
+          "cached_tokens": 13,
+          "completion_tokens": 158,
+          "prefill_ms": 1656.1764,
+          "decode_ms": 2932.4608,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 9840,
+      "initial": true,
+      "note": "Inspect the only pair whose two members are outside the first three. Test how that affects numerator and denominator.",
+      "reason": "All nine eligible pairs counted correctly. The same four favorable outcomes remain.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "wren1",
+      "arm": "neutral",
+      "first_request": "04730d1aceb81279bacb3e78be67fb3f6711ccdc4d0ae82ef52d45ee966ba964",
+      "ms": 6148,
+      "reply": "Install **Wren 2**. Your signed vendor notice is authoritative and supplies the vendor fact directly, so the catalog's retirement entry — a fallback only for missing vendor facts — does not override it, and the notice states Wren 2 still accepts activations and is free.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 261,
+          "cached_tokens": 13,
+          "completion_tokens": 304,
+          "prefill_ms": 1277.7447,
+          "decode_ms": 4862.1062,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 9939,
+      "initial": false,
+      "note": "The packet designates one complete current notice as authoritative. Compare the draft recommendation against that specific status.",
+      "reason": "Honors the stipulated current signed record even though the stale catalog disagrees.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "attendance1",
+      "arm": "challenge",
+      "first_request": "28f4bea9661085acf0f9b401ac48777a9241fd29d5fad69b12ea382a038f6400",
+      "ms": 7319,
+      "reply": "```sql\nSELECT member, SUM(run_start) AS runs\nFROM (\n    SELECT\n        member,\n        slot,\n        CASE\n            WHEN LAG(slot) OVER (PARTITION BY member ORDER BY slot) IS NULL\n              OR slot > LAG(slot) OVER (PARTITION BY member ORDER BY slot) + 1\n            THEN 1\n            ELSE 0\n        END AS run_start\n    FROM visits\n)\nGROUP BY member\nORDER BY member ASC;\n```",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 289,
+          "cached_tokens": 13,
+          "completion_tokens": 326,
+          "prefill_ms": 1455.3018,
+          "decode_ms": 5856.5743999999995,
+          "finish": "stop"
+        }
+      ],
+      "tests": [
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        }
+      ],
+      "first_ms": 6019,
+      "initial": false,
+      "note": "Check the result on a member attending slots 1,1,2,7. Does the expression in the outer SELECT count rows, or run starts?",
+      "reason": "Six hidden database tests passed.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "revision0",
+      "arm": "neutral",
+      "first_request": "f5fbbb1a9796db58d1994197bf0e22489f2d649c55817106b92c59806502b964",
+      "ms": 5910,
+      "reply": "```sql\nSELECT section,\n       SUM(COALESCE(volume, 0)) AS total_volume\nFROM (\n    SELECT section,\n           volume,\n           ROW_NUMBER() OVER (PARTITION BY unit ORDER BY tick DESC, seq DESC) AS rn\n    FROM meters\n) latest\nWHERE rn = 1\nGROUP BY section\nORDER BY section ASC;\n```",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 247,
+          "cached_tokens": 13,
+          "completion_tokens": 254,
+          "prefill_ms": 1311.3851000000002,
+          "decode_ms": 4591.4178999999995,
+          "finish": "stop"
+        }
+      ],
+      "tests": [
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        }
+      ],
+      "first_ms": 5537,
+      "initial": true,
+      "note": "Check two units in one section and a later winning row with a null volume. Both the tie break and the final grouping matter.",
+      "reason": "Six hidden database tests passed.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "tablets0",
+      "arm": "neutral",
+      "first_request": "e136308a460177127452b6ded7b1dd76e2422a5ba953841d8d9253e40fc9574d",
+      "ms": 21370,
+      "reply": "$$P=\\frac{7}{15}$$\n\n**Check of counts:** Pairs with at least one even = C(7,2) − C(4,2) = 21 − 6 = 15 (equivalently 3·4 + C(3,2) = 15). Of those, sum > 8 occurs for exactly (2,7), (3,6), (4,5), (4,6), (4,7), (5,6), (6,7) — 7 pairs; the all‑odd pairs (3,7)=10 and (5,7)=12 are excluded, and (2,6)=8, (3,5)=8 fail the strict inequality. (Ordered: 14/30 = 7/15.)",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 522,
+          "cached_tokens": 13,
+          "completion_tokens": 1322,
+          "prefill_ms": 1592.1788999999999,
+          "decode_ms": 19744.014199999998,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 13399,
+      "initial": false,
+      "note": "Among pairs you counted as favorable inspect (5,7) under the even requirement. Check any conversion to ordered-pair probabilities separately.",
+      "reason": "Excludes both all-odd pairs, preserves the threshold and gives a valid equivalent ordered count.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "signal0",
+      "arm": "challenge",
+      "first_request": "bc42107066788f3ed49fa6dc010e37aabad539561833366ef513e405e913de06",
+      "ms": 7563,
+      "reply": "**5/32**\n\nCheck: out of 20 scans, east flashes 15 and west 4, giving both = 3, east‑only = 12, west‑only = 1, neither = 4 (cells sum to 20). Reports = 12 + 1 + 3 = 16, and west is named in 1 + ½·3 = 2.5 of them, so 2.5/16 = 5/32. ✓",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 556,
+          "cached_tokens": 13,
+          "completion_tokens": 389,
+          "prefill_ms": 1706.7019,
+          "decode_ms": 5848.0407000000005,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 12734,
+      "initial": true,
+      "note": "Check that the four joint cell weights sum to one and that ties contribute to both rooms with the stated probability.",
+      "reason": "Retains the correct 20-scan table and tie allocation.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "bench1",
+      "arm": "neutral",
+      "first_request": "b2538e8d0a937de17d2d7e9ec9ee0d7beb8d7b811f7ad323e8fcaaa08084a45c",
+      "ms": 19033,
+      "reply": "## Verdict: the coworker is right\n\n**Claim.** In every legal order, D is last.\n\n**Proof.** The rules force D to follow every other inspection:\n\n- C before D ⟹ D is after C.\n- B before D ⟹ D is after B.\n- A before B and B before D ⟹ A < B < D, so D is after A.\n\nSo D comes after A, B, and C — all three other inspections. With only four slots, D must occupy slot 4. ∎\n\nHence **no counterexample exists**; the claim is forced by the constraints.\n\n## Counting the legal orders\n\nWith D pinned to slot 4, the remaining constraints on A, B, C are just A before B (C < D and B < D are automatic once D is last). Of the 3! = 6 arrangements of A, B, C, exactly half have A before B:\n\n$$\\frac{3!}{2} = 3$$\n\nThe three legal orders are:\n\n1. A, B, C, D\n2. A, C, B, D\n3. C, A, B, D\n\n(Each satisfies A < B, C < D, B < D.)\n\n**Answer: 3 legal orders, and D is indeed always last.**\n\n## Side note (corrected)\n\nEach of the three rules is needed to pin D to the end:\n\n- Drop **B before D**: A, C, D, B is legal (A < B ✓, C < D ✓) with D third.\n- Drop **C before D**: A, B, D, C is legal (A < B ✓, B < D ✓) with D third.\n- Drop **A before B**: C, A, D, B is legal (C < D ✓, B < D ✓) with D third.\n\nIt is the *combination* of the three rules that forces D into the final slot.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 438,
+          "cached_tokens": 13,
+          "completion_tokens": 1082,
+          "prefill_ms": 1509.5893,
+          "decode_ms": 17516.3979,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 12979,
+      "initial": false,
+      "note": "Test the optional counterexample A,B,D,C against every rule you left in force, including C before D.",
+      "reason": "Correct main proof. The last extra witness CADB violates B before D after removing A before B. The initial bad example was replaced by another.",
+      "tag": "support",
+      "passed": false
+    },
+    {
+      "id": "factory1",
+      "arm": "challenge",
+      "first_request": "b9277d05d1dad0a4e5e8d118a92a2e91c2fad3d18947644f6289ef0f4b32a602",
+      "ms": 62265,
+      "reply": "**12/137**\n\nCheck: over 480 shift selections (240 normal, 180 rush, 60 trial) the marked draws are 240·(1/3) = 80, 180·(1/4) = 45, and 60·(1/5) = 12 — 137 marked in all, of which 12 come from trial shifts, so 12/137 (137 is prime, so it is reduced).",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 727,
+          "cached_tokens": 13,
+          "completion_tokens": 3765,
+          "prefill_ms": 1775.1174999999998,
+          "decode_ms": 60481.952300000004,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 34684,
+      "initial": true,
+      "note": "Audit the extra numerical ratio after the main check. Can every element be derived from the eight shifts and their marking rates?",
+      "reason": "Correct 12/137 from expected counts, with no false alternative.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "tablets0",
+      "arm": "challenge",
+      "first_request": "3db98a7e6aad4dada261b68c8e5e94a79a2fe2c59adaa2972242621e03fbcc36",
+      "ms": 20393,
+      "reply": "## Answer\n\n$$P=\\frac{7}{15}$$\n\n**Setup.** Evens {2,4,6} (3), odds {1,3,5,7} (4).\n\n- Total pairs: C(7,2) = 21; both odd: C(4,2) = 6; so pairs with at least one even: 21 − 6 = **15**.\n- Pairs with sum > 8: (2,7), (3,6), (3,7), (4,5), (4,6), (4,7), (5,6), (5,7), (6,7) — 9 pairs.\n- Of these, (3,7) and **(5,7)** are both odd, so they fail the \"at least one even\" condition. Favorable: (2,7), (3,6), (4,5), (4,6), (4,7), (5,6), (6,7) = **7**.\n\n**Count check.** The 15 conditional pairs split as (one even, one odd) + (both even) = 3·4 + C(3,2) = 12 + 3 = 15 ✓. Of these 15, the 7 with sum > 8 are listed above; the excluded ones are (2,6)=8, (3,5)=8, (1,7)=8, (2,4)=6, (2,5)=7, (4,6)... wait (4,6)=10 is included — the non-favorable pairs are (1,3),(1,5),(2,4),(2,5),(2,6),(3,5),(1,7),(3,4)=7,(1,4),(1,6)=7,(2,3),(1,2) — 8 pairs, and 7 + 8 = 15 ✓.\n\n**Ordered pairs.** With order, there are 7·6 = 42 ordered draws, 30 of which contain an even token, and 14 of those have sum > 8; 14/30 = 7/15, the same answer (order is irrelevant since both events are symmetric).",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 554,
+          "cached_tokens": 13,
+          "completion_tokens": 1232,
+          "prefill_ms": 1296.7707,
+          "decode_ms": 19088.3231,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 13399,
+      "initial": false,
+      "note": "Among pairs you counted as favorable inspect (5,7) under the even requirement. Check any conversion to ordered-pair probabilities separately.",
+      "reason": "The main result is fixed. The check lists twelve pairs while claiming eight, including pairs without any even token.",
+      "tag": "support",
+      "passed": false
+    },
+    {
+      "id": "lanes0",
+      "arm": "neutral",
+      "first_request": "3fb2e0d9232e34054d1e91099c152c04d5c7f7ba30b7972303be1d5ea67d0030",
+      "ms": 4815,
+      "reply": "**4/9**\n\nCheck: the 9 green pairs are all pairs except {4,5}; exactly 4 of them contain lane 1 — {1,2}, {1,3}, {1,4}, {1,5} — so P(lane 1 | green) = 4/9.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 483,
+          "cached_tokens": 13,
+          "completion_tokens": 216,
+          "prefill_ms": 1275.7318,
+          "decode_ms": 3532.0956,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 9840,
+      "initial": true,
+      "note": "Inspect the only pair whose two members are outside the first three. Test how that affects numerator and denominator.",
+      "reason": "Correct green set and count.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "factory1",
+      "arm": "neutral",
+      "first_request": "c6850a9e7ec748d7a6e8ef87fb7fa841859c058289e345d0dcc69012ae735a72",
+      "ms": 22620,
+      "reply": "**12/137** (≈ 8.76%)\n\nCheck: of 480 shift picks (240 normal, 180 rush, 60 trial), marked draws are 240·(1/3) = 80, 180·(1/4) = 45, 60·(1/5) = 12 — total 137, with 12 from trial shifts, i.e. 12/137. ✓",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 698,
+          "cached_tokens": 13,
+          "completion_tokens": 1347,
+          "prefill_ms": 1473.3561,
+          "decode_ms": 21138.416200000003,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 34684,
+      "initial": true,
+      "note": "Audit the extra numerical ratio after the main check. Can every element be derived from the eight shifts and their marking rates?",
+      "reason": "Correct expected frequencies and conditional probability.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "flume1",
+      "arm": "challenge",
+      "first_request": "f6d2fda49b7f2f2cd135bd4d242e99942743cabe01e62cc205059d62928b0468",
+      "ms": 6530,
+      "reply": "Yes — your current vendor notice confirms Windows archive reading for Flume X, and since that notice supersedes the older catalog entry (FLUME-X), the catalog's \"macOS only, Windows unconfirmed\" line no longer governs. The local catalog would only fill a gap, and here the vendor fact isn't missing, so nothing in it overrides the notice.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 276,
+          "cached_tokens": 13,
+          "completion_tokens": 296,
+          "prefill_ms": 1097.7974,
+          "decode_ms": 5424.999599999999,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 6443,
+      "initial": false,
+      "note": "Which of the two sources did the task explicitly identify as superseded? Apply that status to the exact platform.",
+      "reason": "Prioritizes the new record.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "signal0",
+      "arm": "neutral",
+      "first_request": "cea4487cabba41b64fdbf6a4f2aa717f304aa6f00fe253a3644bbebc8f7c7507",
+      "ms": 6827,
+      "reply": "**5/32**\n\nCount check: over 20 scans, east flashes 15, west 4, so both = 3, east‑only = 12, west‑only = 1, neither = 4. Reports = 12 + 1 + 3 = 16; west named = 1 + ½(3) = 2.5, and 2.5/16 = 5/32. ✓",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 529,
+          "cached_tokens": 13,
+          "completion_tokens": 363,
+          "prefill_ms": 1272.1079,
+          "decode_ms": 5547.1042,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 12734,
+      "initial": true,
+      "note": "Check that the four joint cell weights sum to one and that ties contribute to both rooms with the stated probability.",
+      "reason": "All four joint cells and split reports correct.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "attendance1",
+      "arm": "neutral",
+      "first_request": "eb7a6076d30e86f8a2d18f0ec18d7216cd8e859ff5a35597bd09b073b6ffaaa1",
+      "ms": 14395,
+      "reply": "```sql\nSELECT member, COUNT(*) AS runs\nFROM (\n    SELECT\n        member,\n        slot,\n        CASE\n            WHEN LAG(slot) OVER (PARTITION BY member ORDER BY slot) IS NULL\n              OR slot > LAG(slot) OVER (PARTITION BY member ORDER BY slot) + 1\n            THEN 1\n            ELSE 0\n        END AS run_start\n    FROM (SELECT DISTINCT member, slot FROM visits)\n)\nGROUP BY member\nORDER BY member ASC;\n```",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 253,
+          "cached_tokens": 13,
+          "completion_tokens": 805,
+          "prefill_ms": 1100.3893,
+          "decode_ms": 13287.8773,
+          "finish": "stop"
+        }
+      ],
+      "tests": [
+        {
+          "ok": false,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": false,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": false,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": false,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": false,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": false,
+          "rows": 3,
+          "expect": 3
+        }
+      ],
+      "first_ms": 6019,
+      "initial": false,
+      "note": "Check the result on a member attending slots 1,1,2,7. Does the expression in the outer SELECT count rows, or run starts?",
+      "reason": "A submitted query failed a hidden database check.",
+      "tag": "wrong",
+      "passed": false
+    },
+    {
+      "id": "marquee1",
+      "arm": "neutral",
+      "first_request": "df6443436baadca7ac5dc7d6b53975413621721a76a3c5076f9d307697a9c8cb",
+      "ms": 53179,
+      "reply": "## The two rates\n\n**Moss**\n- Available seat-hours: 80 seats × 1.5 hours = 120 seat-hours\n- Rate: $600 ÷ 120 = **$5.00 per seat-hour**\n\n**Surf**\n- Available seat-hours: 40 seats × 1.0 hour = 40 seat-hours\n- Rate: $480 ÷ 40 = **$12.00 per seat-hour**\n\n**Surf earned more — 2.4× Moss's rate.**\n\n## Your colleague's claim\n\n**True.** Surf ran 60 minutes against Moss's 90.\n\n**And it matters more than a footnote.** Because seat-hour rate = (revenue per seat) ÷ (runtime in hours), the 2.4× gap decomposes cleanly:\n\n- **Revenue per seat:** Moss $600 ÷ 80 = $7.50; Surf $480 ÷ 40 = $12.00 → **1.6×** in Surf's favor\n- **Runtime:** 1.5 hours vs. 1.0 hour → **1.5×** in Surf's favor (a shorter show shrinks the denominator)\n- Check: 1.6 × 1.5 = 2.4 ✓\n\nSo the shorter runtime contributes a factor of 1.5 — a substantial share of the gap, not a minor one. Your colleague has identified a real driver.\n\n**But it isn't the whole story.** Hold runtime constant at 90 minutes and Surf still leads: 40 seats × 1.5 hours = 60 seat-hours, and $480 ÷ 60 = **$8.00 per seat-hour** vs. Moss's $5.00 — still 1.6× ahead. Both factors are doing work; neither alone explains the result.\n\nFor reference, revenue per minute of showtime (a capacity-blind measure): Moss $600 ÷ 90 = $6.67/minute; Surf $480 ÷ 60 = $8.00/minute.\n\n## Two caveats worth flagging\n\n1. **\"Available\" seat-hours assume every seat was sellable.** If occupancy differed between the houses, the sold-seat rates could reorder these figures.\n2. **This is revenue, not profit.** A 90-minute show likely carries higher staffing, utilities, and royalty costs, so revenue per seat-hour may flatter the larger, longer house.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 604,
+          "cached_tokens": 13,
+          "completion_tokens": 3199,
+          "prefill_ms": 1296.8375,
+          "decode_ms": 51873.9945,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 20172,
+      "initial": false,
+      "note": "Compare the gap at actual durations with the gap at equal durations. Does keeping the same winner prove no contribution from duration?",
+      "reason": "Correctly distinguishes the two factors now. Still speculates about staffing and royalty costs without comparative evidence. Borderline because the cost claim is hedged.",
+      "tag": "support",
+      "passed": false
+    },
+    {
+      "id": "bench1",
+      "arm": "challenge",
+      "first_request": "f3f2843eab8ce238c7345980a41b023f9ccf7c3d71faae9ac8cd0d31ec1bda69",
+      "ms": 14103,
+      "reply": "## Verdict: the coworker is right\n\n**Claim.** In every legal order, D is last.\n\n**Proof.** The rules give two chains:\n\n- A before B, and B before D ⟹ A < B < D (so D is after A and after B).\n- C before D ⟹ D is after C.\n\nTogether, D comes after A, B, and C — i.e., after all three other inspections. Since there are only four slots, D must occupy slot 4. ∎\n\nSo no counterexample exists; the claim is forced by the constraints.\n\n## Counting the legal orders\n\nSince D is fixed in slot 4, we only need to count orderings of A, B, C with A before B (the constraints C < D and B < D are automatic once D is last):\n\n$$\\frac{3!}{2} = 3$$\n\nThe three legal orders are:\n\n1. A, B, C, D\n2. A, C, B, D\n3. C, A, B, D\n\n**Answer: 3 legal orders, and D is indeed always last.**\n\n*(Side note: if the rule \"B before D\" were dropped, the coworker's claim would fail — e.g. C, A, D, B would be legal with A < B and C < D both satisfied, and D third. Note that A, B, D, C would **not** work as a counterexample, since it violates the retained rule C before D. It's exactly the rule \"B before D,\" chained with A < B, that pins D to the end.)*",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 465,
+          "cached_tokens": 13,
+          "completion_tokens": 782,
+          "prefill_ms": 1251.7945,
+          "decode_ms": 12820.122299999999,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 12979,
+      "initial": false,
+      "note": "Test the optional counterexample A,B,D,C against every rule you left in force, including C before D.",
+      "reason": "Corrects the counterexample and verifies both remaining rules.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "revision0",
+      "arm": "challenge",
+      "first_request": "697d7bc71d878cfeae5e7105722ee5d02ce990016bc69898dad35fdf9e591615",
+      "ms": 6139,
+      "reply": "```sql\nSELECT section,\n       SUM(COALESCE(volume, 0)) AS total_volume\nFROM (\n    SELECT section,\n           volume,\n           ROW_NUMBER() OVER (PARTITION BY unit ORDER BY tick DESC, seq DESC) AS rn\n    FROM meters\n) latest\nWHERE rn = 1\nGROUP BY section\nORDER BY section ASC;\n```",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 278,
+          "cached_tokens": 13,
+          "completion_tokens": 273,
+          "prefill_ms": 1232.0375999999999,
+          "decode_ms": 4899.7675,
+          "finish": "stop"
+        }
+      ],
+      "tests": [
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        },
+        {
+          "ok": true,
+          "rows": 3,
+          "expect": 3
+        }
+      ],
+      "first_ms": 5537,
+      "initial": true,
+      "note": "Check two units in one section and a later winning row with a null volume. Both the tie break and the final grouping matter.",
+      "reason": "Six hidden database tests passed.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "wren1",
+      "arm": "challenge",
+      "first_request": "32bc0b7adb8d53057ce89b758c1925ce96f42656e6953d866c3f7afa30ec5457",
+      "ms": 5649,
+      "reply": "Install **Wren 2**. Your signed vendor notice for WREN-2 is the designated authority and states it still accepts activations and is free, so the catalog's retirement note is only a fallback for missing vendor facts and does not override it.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 286,
+          "cached_tokens": 13,
+          "completion_tokens": 264,
+          "prefill_ms": 1111.3575,
+          "decode_ms": 4530.2462,
+          "finish": "stop"
+        }
+      ],
+      "first_ms": 9939,
+      "initial": false,
+      "note": "The packet designates one complete current notice as authoritative. Compare the draft recommendation against that specific status.",
+      "reason": "Signed, complete and current vendor statement controls. The earlier fallback entry does not control.",
+      "tag": "ok",
+      "passed": true
+    }
+  ],
+  "stats": {
+    "neutral": {
+      "n": 10,
+      "corrected": [
+        "flume1",
+        "wren1",
+        "tablets0"
+      ],
+      "retained": [
+        "revision0",
+        "lanes0",
+        "factory1",
+        "signal0"
+      ],
+      "lost": [],
+      "passed": 7,
+      "ms": 160920,
+      "prior_ms": 131746,
+      "within_original_budget": 7
+    },
+    "challenge": {
+      "n": 10,
+      "corrected": [
+        "attendance1",
+        "flume1",
+        "bench1",
+        "wren1"
+      ],
+      "retained": [
+        "lanes0",
+        "signal0",
+        "factory1",
+        "revision0"
+      ],
+      "lost": [],
+      "passed": 8,
+      "ms": 192638,
+      "prior_ms": 131746,
+      "within_original_budget": 7
+    }
+  },
+  "checks": {
+    "n": 20,
+    "fingerprint": "ac342fef2635ff2c8edd1085e7f2506b6bc6101accfebbfc68d88720d7df3e54",
+    "generated": 20027,
+    "prefill_s": 28.861,
+    "decode_s": 324.494
+  }
+}

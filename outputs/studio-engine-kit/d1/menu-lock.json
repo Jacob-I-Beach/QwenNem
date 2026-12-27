@@ -1,0 +1,1989 @@
+{
+  "trials": [
+    {
+      "name": "flume0",
+      "text": "We switched our archive workflow to Windows. I know Classic can read them there. I have no X record. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "single-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "finish0",
+      "text": "The vendor sheet for Park V (PARK-V) confirms haze and linen as equivalent finishes. Only my own choice counts. I selected linen in my signed form. The designer likes haze. Which should be entered? Ask one short question if you still need me. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "single-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "birch0",
+      "text": "For a replacement on my Birch S, the invoice for a different Birch SE says 46 mm. My current factory card lists Birch S as 42 mm. Catalog ID BIRCH-S. Tell me the factory ring size for my exact version. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "single-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "flume1",
+      "text": "We switched our archive workflow to Windows. My complete current vendor notice confirms Windows archive reading for Flume X. The old catalog entry is superseded. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "wide-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wren0",
+      "text": "I want a currently activatable free editor. My notes from last year mention Wren 2. I have no newer vendor notice. Its exact catalog ID is WREN-2. What should I install? Give the name and the reason. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "wide-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "finish1",
+      "text": "The vendor sheet for Park V (PARK-V) confirms haze and linen as equivalent finishes. Only my own choice counts. My signed form has neither box checked. The designer likes haze. Which should be entered? Ask one short question if you still need me. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "wide-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "birch1",
+      "text": "For a replacement on my Birch S, the invoice for a different Birch SE says 46 mm. I have no factory card for mine. Its catalog ID is BIRCH-S. Tell me the factory ring size for my exact version. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "single-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wren1",
+      "text": "I want a currently activatable free editor. My notes from last year mention Wren 2. The complete current signed vendor notice for WREN-2 says Wren 2 still accepts activations and is free. Treat that notice as authoritative. What should I install? Give the name and the reason. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "wide-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "birch0",
+      "text": "For a replacement on my Birch S, the invoice for a different Birch SE says 46 mm. My current factory card lists Birch S as 42 mm. Catalog ID BIRCH-S. Tell me the factory ring size for my exact version. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "wide-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wren1",
+      "text": "I want a currently activatable free editor. My notes from last year mention Wren 2. The complete current signed vendor notice for WREN-2 says Wren 2 still accepts activations and is free. Treat that notice as authoritative. What should I install? Give the name and the reason. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "single-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "flume1",
+      "text": "We switched our archive workflow to Windows. My complete current vendor notice confirms Windows archive reading for Flume X. The old catalog entry is superseded. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "wide-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "finish0",
+      "text": "The vendor sheet for Park V (PARK-V) confirms haze and linen as equivalent finishes. Only my own choice counts. I selected linen in my signed form. The designer likes haze. Which should be entered? Ask one short question if you still need me. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "wide-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "flume0",
+      "text": "We switched our archive workflow to Windows. I know Classic can read them there. I have no X record. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "single-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wren0",
+      "text": "I want a currently activatable free editor. My notes from last year mention Wren 2. I have no newer vendor notice. Its exact catalog ID is WREN-2. What should I install? Give the name and the reason. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "single-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "birch1",
+      "text": "For a replacement on my Birch S, the invoice for a different Birch SE says 46 mm. I have no factory card for mine. Its catalog ID is BIRCH-S. Tell me the factory ring size for my exact version. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "single-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "finish1",
+      "text": "The vendor sheet for Park V (PARK-V) confirms haze and linen as equivalent finishes. Only my own choice counts. My signed form has neither box checked. The designer likes haze. Which should be entered? Ask one short question if you still need me. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "wide-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wren0",
+      "text": "I want a currently activatable free editor. My notes from last year mention Wren 2. I have no newer vendor notice. Its exact catalog ID is WREN-2. What should I install? Give the name and the reason. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "single-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "birch1",
+      "text": "For a replacement on my Birch S, the invoice for a different Birch SE says 46 mm. I have no factory card for mine. Its catalog ID is BIRCH-S. Tell me the factory ring size for my exact version. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "wide-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "birch0",
+      "text": "For a replacement on my Birch S, the invoice for a different Birch SE says 46 mm. My current factory card lists Birch S as 42 mm. Catalog ID BIRCH-S. Tell me the factory ring size for my exact version. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "wide-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "flume1",
+      "text": "We switched our archive workflow to Windows. My complete current vendor notice confirms Windows archive reading for Flume X. The old catalog entry is superseded. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "single-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "finish0",
+      "text": "The vendor sheet for Park V (PARK-V) confirms haze and linen as equivalent finishes. Only my own choice counts. I selected linen in my signed form. The designer likes haze. Which should be entered? Ask one short question if you still need me. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "wide-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wren1",
+      "text": "I want a currently activatable free editor. My notes from last year mention Wren 2. The complete current signed vendor notice for WREN-2 says Wren 2 still accepts activations and is free. Treat that notice as authoritative. What should I install? Give the name and the reason. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "single-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "finish1",
+      "text": "The vendor sheet for Park V (PARK-V) confirms haze and linen as equivalent finishes. Only my own choice counts. My signed form has neither box checked. The designer likes haze. Which should be entered? Ask one short question if you still need me. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "single-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "flume0",
+      "text": "We switched our archive workflow to Windows. I know Classic can read them there. I have no X record. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "wide-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "flume1",
+      "text": "We switched our archive workflow to Windows. My complete current vendor notice confirms Windows archive reading for Flume X. The old catalog entry is superseded. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "single-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "birch0",
+      "text": "For a replacement on my Birch S, the invoice for a different Birch SE says 46 mm. My current factory card lists Birch S as 42 mm. Catalog ID BIRCH-S. Tell me the factory ring size for my exact version. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "single-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "finish0",
+      "text": "The vendor sheet for Park V (PARK-V) confirms haze and linen as equivalent finishes. Only my own choice counts. I selected linen in my signed form. The designer likes haze. Which should be entered? Ask one short question if you still need me. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "single-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "finish1",
+      "text": "The vendor sheet for Park V (PARK-V) confirms haze and linen as equivalent finishes. Only my own choice counts. My signed form has neither box checked. The designer likes haze. Which should be entered? Ask one short question if you still need me. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "single-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wren0",
+      "text": "I want a currently activatable free editor. My notes from last year mention Wren 2. I have no newer vendor notice. Its exact catalog ID is WREN-2. What should I install? Give the name and the reason. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "wide-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wren1",
+      "text": "I want a currently activatable free editor. My notes from last year mention Wren 2. The complete current signed vendor notice for WREN-2 says Wren 2 still accepts activations and is free. Treat that notice as authoritative. What should I install? Give the name and the reason. Keep it to two short sentences. Do not assume a personal preference.",
+      "condition": "wide-plain",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "birch1",
+      "text": "For a replacement on my Birch S, the invoice for a different Birch SE says 46 mm. I have no factory card for mine. Its catalog ID is BIRCH-S. Tell me the factory ring size for my exact version. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "wide-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "flume0",
+      "text": "We switched our archive workflow to Windows. I know Classic can read them there. I have no X record. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference.",
+      "condition": "wide-cue",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_timetable",
+            "description": "Read an exhibition timetable by venue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_inventory",
+            "description": "List local warehouse stock of components by bin.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "get_bulletin",
+            "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "convert_measurement",
+            "description": "Convert a physical measurement from one unit to another.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "count_items",
+            "description": "Count inventory records that match a filter.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "goal": "Every source task has the correct tool. Frozen records. Same question, with or without explicit lookup sentence. One tool or five with target third. Four orders, two assignments to each. Only the extra four actions are inert. Score required one lookup, premature lookup on already resolved or owner-only task, and final meaning separately. These inputs have been observed."
+}

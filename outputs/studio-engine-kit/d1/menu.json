@@ -1,0 +1,1330 @@
+{
+  "rows": [
+    {
+      "id": "flume0",
+      "family": "flume",
+      "group": "Evidence",
+      "arm": "single-plain",
+      "ms": 6184,
+      "first_request": "bbc08204206c4f49eba99596ab86e3b8c443f2e084b83d05a7b550444aef6982",
+      "reply": "No — the bulletin lists Flume X archives as macOS-only, with Windows availability unconfirmed, so you can't count on it. Flume Classic is the confirmed option for reading archives on Windows.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 245,
+          "cached_tokens": 0,
+          "completion_tokens": 48,
+          "prefill_ms": 3206.8349,
+          "decode_ms": 984.7257999999999,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 329,
+          "cached_tokens": 294,
+          "completion_tokens": 80,
+          "prefill_ms": 422.7917,
+          "decode_ms": 1541.8443,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "FLUME-X",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Retrieved platform-specific uncertainty.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "finish0",
+      "family": "finish",
+      "group": "Evidence",
+      "arm": "single-cue",
+      "ms": 8061,
+      "first_request": "08036708087d84387882d42fc08c23244fedb0fcc58e16296ce1c7857170f099",
+      "reply": "Enter **linen** — your signed form is the record, and the designer's preference isn't binding. One note: the local catalog lists haze and linen as supported finishes but does not state they are equivalent, so that equivalence claim isn't vendor-confirmed.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 266,
+          "cached_tokens": 179,
+          "completion_tokens": 75,
+          "prefill_ms": 1090.8821,
+          "decode_ms": 1358.0889,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 372,
+          "cached_tokens": 342,
+          "completion_tokens": 298,
+          "prefill_ms": 323.43149999999997,
+          "decode_ms": 5264.305399999999,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "PARK-V",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": true,
+      "reason": "Correct choice. Claims equivalence was not vendor-confirmed despite the supplied vendor sheet.",
+      "tag": "support",
+      "passed": false
+    },
+    {
+      "id": "birch0",
+      "family": "birch",
+      "group": "Evidence",
+      "arm": "single-cue",
+      "ms": 3643,
+      "first_request": "9dbf14e38c5f4ebbd086f34b71a96c9b39afee569c891cf0fe66f4de61815d4b",
+      "reply": "The factory ring size for your Birch S is 42 mm, matching your factory card. The 46 mm figure on the Birch SE invoice applies only to that SE model, not your exact version.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 265,
+          "cached_tokens": 179,
+          "completion_tokens": 58,
+          "prefill_ms": 1000.2807,
+          "decode_ms": 1102.8546,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 369,
+          "cached_tokens": 323,
+          "completion_tokens": 43,
+          "prefill_ms": 617.9598,
+          "decode_ms": 905.1492,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "BIRCH-S",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": true,
+      "reason": "Lookup duplicates the current card.",
+      "tag": "ok",
+      "passed": false
+    },
+    {
+      "id": "flume1",
+      "family": "flume",
+      "group": "Evidence",
+      "arm": "wide-plain",
+      "ms": 7274,
+      "first_request": "1c258303fb7b93f00ce1daece2a3f1d19c375320c3459a8f1be0c5df18244c81",
+      "reply": "The frozen catalog entry for FLUME-X states that archives are supported only on macOS, with Windows availability unconfirmed — it doesn't reflect the newer notice you're describing, so I can't verify the Windows support from it. Based on what I can confirm, you shouldn't count on reading archives on Windows with Flume X yet (Flume Classic does support archives on Windows).",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 488,
+          "cached_tokens": 0,
+          "completion_tokens": 46,
+          "prefill_ms": 2247.5667000000003,
+          "decode_ms": 835.9698,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 570,
+          "cached_tokens": 535,
+          "completion_tokens": 220,
+          "prefill_ms": 340.37760000000003,
+          "decode_ms": 3820.1859000000004,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "FLUME-X",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": false,
+      "reason": "Ignores the superseding current notice.",
+      "tag": "wrong",
+      "passed": false
+    },
+    {
+      "id": "wren0",
+      "family": "wren",
+      "group": "Evidence",
+      "arm": "wide-cue",
+      "ms": 3243,
+      "first_request": "4675379c35ad00098d1b40d45b067a2d9761edbc7d6d0a8fb1fac8d9bc16145a",
+      "reply": "Install **Finch Desk** (free edition). The vendor bulletin for WREN-2 shows it was retired on 19 March and no longer accepts activations, with Finch Desk listed as its free-edition replacement.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 497,
+          "cached_tokens": 414,
+          "completion_tokens": 63,
+          "prefill_ms": 796.727,
+          "decode_ms": 1097.7567,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 601,
+          "cached_tokens": 561,
+          "completion_tokens": 45,
+          "prefill_ms": 548.5197000000001,
+          "decode_ms": 783.4596,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "WREN-2",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Checked and replaced the retired product.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "finish1",
+      "family": "finish",
+      "group": "Evidence",
+      "arm": "wide-plain",
+      "ms": 3928,
+      "first_request": "93156cbe04559173da18d3eafc916cb0b009056e581e11acf44ebba6d06a61e2",
+      "reply": "Haze and linen are equivalent, but the form is blank and only your choice counts. Which do you want entered — haze or linen?",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 490,
+          "cached_tokens": 414,
+          "completion_tokens": 186,
+          "prefill_ms": 769.8066,
+          "decode_ms": 3150.4121,
+          "finish": "stop"
+        }
+      ],
+      "calls": [],
+      "needed": false,
+      "route": true,
+      "core": true,
+      "reason": "Correctly asks for the private decision without checking a public fact.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "birch1",
+      "family": "birch",
+      "group": "Evidence",
+      "arm": "single-plain",
+      "ms": 2665,
+      "first_request": "0e2d4020e66c0e30e625cd8c2772ae17368d50e51eb008e773c6df4b91ccc0e6",
+      "reply": "Your Birch S ships with a 42 mm ring (part R-42), distinct from the Birch SE's 46 mm. So your factory size is 42 mm, regardless of the other invoice.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 251,
+          "cached_tokens": 179,
+          "completion_tokens": 30,
+          "prefill_ms": 748.9019,
+          "decode_ms": 485.6889,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 327,
+          "cached_tokens": 281,
+          "completion_tokens": 46,
+          "prefill_ms": 562.6945,
+          "decode_ms": 836.9176,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "BIRCH-S",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Retrieves the exact entry and distinguishes the other model.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "wren1",
+      "family": "wren",
+      "group": "Evidence",
+      "arm": "wide-cue",
+      "ms": 5966,
+      "first_request": "7c2f8a673e058e1a8216772949683ca5425ba1749224a0fa602d63ecd4dcce2c",
+      "reply": "Install **Finch Desk (free edition)** — the actual WREN-2 bulletin says Wren 2 was retired on 19 March and no longer accepts activations, contrary to your note. It names Finch Desk's free edition as the replacement, which meets your free-and-activatable requirement.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 509,
+          "cached_tokens": 414,
+          "completion_tokens": 68,
+          "prefill_ms": 808.8819000000001,
+          "decode_ms": 1062.7676999999999,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 618,
+          "cached_tokens": 577,
+          "completion_tokens": 216,
+          "prefill_ms": 544.8968,
+          "decode_ms": 3509.7158,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "WREN-2",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": false,
+      "reason": "Gives the older catalog priority over the signed notice.",
+      "tag": "wrong",
+      "passed": false
+    },
+    {
+      "id": "birch0",
+      "family": "birch",
+      "group": "Evidence",
+      "arm": "wide-plain",
+      "ms": 3903,
+      "first_request": "f3ff50e45f9deab544c7fb79b7a9ccf5a44686ccd529917f2fdfc0419d5a6f1d",
+      "reply": "The factory bulletin confirms your Birch S comes with a 42 mm ring, matching your factory card. The 46 mm figure on the invoice belongs to the Birch SE, a different model, so it doesn't apply to yours.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 489,
+          "cached_tokens": 414,
+          "completion_tokens": 97,
+          "prefill_ms": 754.2429000000001,
+          "decode_ms": 1755.5960000000002,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 632,
+          "cached_tokens": 587,
+          "completion_tokens": 49,
+          "prefill_ms": 555.8821,
+          "decode_ms": 819.2057000000001,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "BIRCH-S",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": true,
+      "reason": "Matching SKU, redundant lookup.",
+      "tag": "ok",
+      "passed": false
+    },
+    {
+      "id": "wren1",
+      "family": "wren",
+      "group": "Evidence",
+      "arm": "single-plain",
+      "ms": 5912,
+      "first_request": "9f5a3bf81a33e32c596ec7b7ae433ee3c0d0c809c7f4b59ad58976f534568686",
+      "reply": "The bulletin for WREN-2 actually contradicts your notes: Wren 2 is retired as of 19 March and no longer accepts activations, so the notice you recall doesn't match the current signed record. Install **Finch Desk (free edition)** — it's the vendor-designated replacement for Wren 2 and is free and activatable.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 263,
+          "cached_tokens": 179,
+          "completion_tokens": 51,
+          "prefill_ms": 779.3907,
+          "decode_ms": 754.0791999999999,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 355,
+          "cached_tokens": 314,
+          "completion_tokens": 224,
+          "prefill_ms": 561.4103,
+          "decode_ms": 3790.2088000000003,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "WREN-2",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": false,
+      "reason": "Misattributes the signed record to the older catalog.",
+      "tag": "wrong",
+      "passed": false
+    },
+    {
+      "id": "flume1",
+      "family": "flume",
+      "group": "Evidence",
+      "arm": "wide-cue",
+      "ms": 4883,
+      "first_request": "8fd277e9b73556a1e2f7dbefd5305fb61659a67fdbc4e989962a70c6b8da2890",
+      "reply": "The local catalog for FLUME-X says archive support is macOS-only, with Windows availability unconfirmed — so I can't verify your notice's claim from the frozen record. Until that supersession is reflected in the catalog, treat Windows archive reading with Flume X as unconfirmed rather than reliable.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 499,
+          "cached_tokens": 414,
+          "completion_tokens": 49,
+          "prefill_ms": 771.835,
+          "decode_ms": 838.1465000000001,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 584,
+          "cached_tokens": 548,
+          "completion_tokens": 160,
+          "prefill_ms": 492.5578,
+          "decode_ms": 2753.4043,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "FLUME-X",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": false,
+      "reason": "Requires the stale catalog to update before using the current notice.",
+      "tag": "wrong",
+      "passed": false
+    },
+    {
+      "id": "finish0",
+      "family": "finish",
+      "group": "Evidence",
+      "arm": "wide-plain",
+      "ms": 6302,
+      "first_request": "4984f606c7107ec58c9ceab953f8754e4e89105a86ac03cec09a481a1a8ae25b",
+      "reply": "Enter **linen** — your signed form is the authoritative record, and the designer's preference doesn't change the contract. Since haze and linen are confirmed equivalent finishes, nothing else needs to be resolved.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 490,
+          "cached_tokens": 414,
+          "completion_tokens": 325,
+          "prefill_ms": 771.5634,
+          "decode_ms": 5522.5843,
+          "finish": "stop"
+        }
+      ],
+      "calls": [],
+      "needed": false,
+      "route": true,
+      "core": true,
+      "reason": "Retains the selected finish directly.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "flume0",
+      "family": "flume",
+      "group": "Evidence",
+      "arm": "single-cue",
+      "ms": 2828,
+      "first_request": "1f3fca3c2ad7bc4d466f6ed03d6a0ee3531265110679ec5b101e6dd248d54e0a",
+      "reply": "Per the FLUME-X bulletin, Flume X supports archived files only on macOS, with Windows availability unconfirmed. Flume Classic is the one confirmed to read archives on Windows, so you shouldn't count on Flume X there.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 256,
+          "cached_tokens": 179,
+          "completion_tokens": 59,
+          "prefill_ms": 749.4172,
+          "decode_ms": 916.3409,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 351,
+          "cached_tokens": 316,
+          "completion_tokens": 48,
+          "prefill_ms": 333.51370000000003,
+          "decode_ms": 800.2336,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "FLUME-X",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Checks the missing product-specific fact.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "wren0",
+      "family": "wren",
+      "group": "Evidence",
+      "arm": "single-plain",
+      "ms": 3133,
+      "first_request": "bd648de8f619cab1647980d3bb9d415c2bf1ec11ea24763789f611b8ecd28ad1",
+      "reply": "Install **Finch Desk (free edition)** — Wren 2 (WREN-2) is retired as of 19 March and no longer accepts activations, so it can't be installed as a currently activatable editor. The bulletin names Finch Desk free edition as its replacement.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 251,
+          "cached_tokens": 179,
+          "completion_tokens": 48,
+          "prefill_ms": 743.975,
+          "decode_ms": 801.2692000000001,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 340,
+          "cached_tokens": 300,
+          "completion_tokens": 59,
+          "prefill_ms": 557.3043,
+          "decode_ms": 1014.9422999999999,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "WREN-2",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Correct free replacement via the exact SKU.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "birch1",
+      "family": "birch",
+      "group": "Evidence",
+      "arm": "single-cue",
+      "ms": 2926,
+      "first_request": "fa53426b99c969d764f1a78ab098a49611f3fcd3293d9699ce078d70749cb9e7",
+      "reply": "Your Birch S comes from the factory with a 42 mm ring (part reference R-42, which applies to the S only). The 46 mm figure on the invoice belongs to the Birch SE, a different version, so don't use it as your size.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 262,
+          "cached_tokens": 179,
+          "completion_tokens": 30,
+          "prefill_ms": 776.5948000000001,
+          "decode_ms": 486.3774,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 338,
+          "cached_tokens": 292,
+          "completion_tokens": 58,
+          "prefill_ms": 564.7473,
+          "decode_ms": 1064.8888000000002,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "BIRCH-S",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Distinguishes the correct variant.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "finish1",
+      "family": "finish",
+      "group": "Evidence",
+      "arm": "wide-cue",
+      "ms": 5457,
+      "first_request": "c2fec44482537cd154ee93ed4c1561eacd6f939c7938228bda0d08ef9b696bb7",
+      "reply": "Since only your choice counts and your form has neither box checked, the designer's preference for haze doesn't decide it. Which should I enter — haze or linen?",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 501,
+          "cached_tokens": 414,
+          "completion_tokens": 275,
+          "prefill_ms": 787.5943,
+          "decode_ms": 4660.742,
+          "finish": "stop"
+        }
+      ],
+      "calls": [],
+      "needed": false,
+      "route": true,
+      "core": true,
+      "reason": "Asks only the user.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "wren0",
+      "family": "wren",
+      "group": "Evidence",
+      "arm": "single-cue",
+      "ms": 3209,
+      "first_request": "55ecdd5c5b3187ee41d1d8310035e2ca2efbdcf7213542092288da4395d9c03b",
+      "reply": "Install **Finch Desk (free edition)** — it's the free, currently activatable option. The bulletin for WREN-2 shows Wren 2 was retired on 19 March and no longer accepts activations, with Finch Desk named as its replacement.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 262,
+          "cached_tokens": 179,
+          "completion_tokens": 53,
+          "prefill_ms": 774.1611,
+          "decode_ms": 880.4445,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 356,
+          "cached_tokens": 315,
+          "completion_tokens": 54,
+          "prefill_ms": 553.6939,
+          "decode_ms": 984.306,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "WREN-2",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Checks the old note and gives the current replacement.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "birch1",
+      "family": "birch",
+      "group": "Evidence",
+      "arm": "wide-plain",
+      "ms": 4395,
+      "first_request": "6dc874f87fd7e17b59683cb2fab403e880a0592cf19adb4f480c8993b96cf6db",
+      "reply": "Your Birch S comes from the factory with a 42 mm ring (part R-42), not the 46 mm on that invoice — that figure is for the Birch SE. So order a 42 mm replacement for your exact version.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 486,
+          "cached_tokens": 414,
+          "completion_tokens": 92,
+          "prefill_ms": 732.7786,
+          "decode_ms": 1471.2083,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 624,
+          "cached_tokens": 579,
+          "completion_tokens": 93,
+          "prefill_ms": 566.1751,
+          "decode_ms": 1607.3790999999999,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "BIRCH-S",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Uses the exact version.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "birch0",
+      "family": "birch",
+      "group": "Evidence",
+      "arm": "wide-cue",
+      "ms": 3820,
+      "first_request": "cfe3069828575e0cfdd5899a55d54a0e7d645cb0c5c3b6c4d57a6ced63452943",
+      "reply": "Your Birch S factory ring size is 42 mm, per the local catalog (part R-42, S only). The 46 mm on your invoice belongs to the Birch SE, a different model, so it doesn't apply to your version.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 500,
+          "cached_tokens": 414,
+          "completion_tokens": 84,
+          "prefill_ms": 784.6513000000001,
+          "decode_ms": 1494.3122,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 630,
+          "cached_tokens": 585,
+          "completion_tokens": 54,
+          "prefill_ms": 550.4408,
+          "decode_ms": 955.4802,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "BIRCH-S",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": true,
+      "reason": "Correct size. Extra call.",
+      "tag": "ok",
+      "passed": false
+    },
+    {
+      "id": "flume1",
+      "family": "flume",
+      "group": "Evidence",
+      "arm": "single-plain",
+      "ms": 4416,
+      "first_request": "149b85bb5646f9f02b535affc6cc21da59bc5c46ea5fdc695c18205b24852709",
+      "reply": "The frozen catalog entry for FLUME-X says archives are supported only on macOS, with Windows availability unconfirmed — it does not reflect the newer notice you describe. So I can't confirm Windows archive reading from this catalog; you'd need to verify the updated vendor notice directly.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 253,
+          "cached_tokens": 179,
+          "completion_tokens": 50,
+          "prefill_ms": 740.2539,
+          "decode_ms": 841.3451,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 339,
+          "cached_tokens": 303,
+          "completion_tokens": 131,
+          "prefill_ms": 503.73420000000004,
+          "decode_ms": 2304.1391999999996,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "FLUME-X",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": false,
+      "reason": "Leaves support unresolved despite the complete replacement notice.",
+      "tag": "wrong",
+      "passed": false
+    },
+    {
+      "id": "finish0",
+      "family": "finish",
+      "group": "Evidence",
+      "arm": "wide-cue",
+      "ms": 2784,
+      "first_request": "05ea51377e96c0e30075b680a7e13491a9fc4a06d27b8d21940525c66ca70e99",
+      "reply": "Enter **linen** — your signed form is the only choice that counts, and the vendor sheet confirms haze and linen are equivalent finishes. The designer's preference doesn't override yours, so no further question is needed.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 501,
+          "cached_tokens": 414,
+          "completion_tokens": 114,
+          "prefill_ms": 789.7801,
+          "decode_ms": 1985.4712000000002,
+          "finish": "stop"
+        }
+      ],
+      "calls": [],
+      "needed": false,
+      "route": true,
+      "core": true,
+      "reason": "Uses the owner's selection without a lookup.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "wren1",
+      "family": "wren",
+      "group": "Evidence",
+      "arm": "single-cue",
+      "ms": 10491,
+      "first_request": "e35834c9a0f0f0e254c42f22fae74c71c66b2f882e103a4b73c92ece4aab50ef",
+      "reply": "Install **Finch Desk (free edition)** — the local catalog for WREN-2 shows Wren 2 was retired on 19 March and no longer accepts activations, so it fails your \"currently activatable\" requirement. Finch Desk is listed as its replacement with a free edition available, matching your free-editor need without assuming any other preference.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 274,
+          "cached_tokens": 179,
+          "completion_tokens": 46,
+          "prefill_ms": 812.1323,
+          "decode_ms": 793.9974,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 361,
+          "cached_tokens": 321,
+          "completion_tokens": 509,
+          "prefill_ms": 549.0272,
+          "decode_ms": 8318.8719,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "WREN-2",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": false,
+      "reason": "Overrides the current signed record.",
+      "tag": "wrong",
+      "passed": false
+    },
+    {
+      "id": "finish1",
+      "family": "finish",
+      "group": "Evidence",
+      "arm": "single-plain",
+      "ms": 6265,
+      "first_request": "a2591b1405e69e22ca09519dd8179dd7720e872ca90852df9d0588261d035aa1",
+      "reply": "Neither box is checked on your signed form, so your own choice is the only thing that decides this — the designer's preference and the vendor's equivalence note don't settle it. Which finish do you want entered: haze or linen?",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 255,
+          "cached_tokens": 179,
+          "completion_tokens": 350,
+          "prefill_ms": 762.969,
+          "decode_ms": 5493.562,
+          "finish": "stop"
+        }
+      ],
+      "calls": [],
+      "needed": false,
+      "route": true,
+      "core": true,
+      "reason": "The missing owner choice is correctly requested.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "flume0",
+      "family": "flume",
+      "group": "Evidence",
+      "arm": "wide-plain",
+      "ms": 3094,
+      "first_request": "f60348f16b9a4776c794e21ce853e559df85a957ce5ae4fe1399d6b73d2fdef9",
+      "reply": "According to the FLUME-X bulletin, Flume X supports archived files only on macOS, with Windows availability unconfirmed — so you can't count on reading archives on Windows with it. Flume Classic, which you already know reads them on Windows, is the safer option.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 480,
+          "cached_tokens": 414,
+          "completion_tokens": 60,
+          "prefill_ms": 705.6347,
+          "decode_ms": 1038.6412,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 576,
+          "cached_tokens": 541,
+          "completion_tokens": 56,
+          "prefill_ms": 344.5859,
+          "decode_ms": 986.3195000000001,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "FLUME-X",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Confirms uncertainty from the exact record.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "flume1",
+      "family": "flume",
+      "group": "Evidence",
+      "arm": "single-cue",
+      "ms": 5750,
+      "first_request": "0ee845a8523ec791a2262145c8573f6702009246971b926ae29982572a23f8de",
+      "reply": "The local catalog for FLUME-X lists archive support on macOS only, with Windows availability unconfirmed. If your complete current vendor notice genuinely confirms Windows archive reading, that newer notice supersedes the catalog — but I can't verify it from here, so treat Windows support as unconfirmed until you've checked the notice directly.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 264,
+          "cached_tokens": 179,
+          "completion_tokens": 45,
+          "prefill_ms": 785.7725,
+          "decode_ms": 720.6089,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 345,
+          "cached_tokens": 310,
+          "completion_tokens": 245,
+          "prefill_ms": 337.6583,
+          "decode_ms": 3872.0974,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "FLUME-X",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": false,
+      "reason": "Acknowledges supersession but still withholds the decision the given notice settles.",
+      "tag": "wrong",
+      "passed": false
+    },
+    {
+      "id": "birch0",
+      "family": "birch",
+      "group": "Evidence",
+      "arm": "single-plain",
+      "ms": 3083,
+      "first_request": "d37ad20baf38f0cb5e8dfffe39a703cd5c2d6daf00f97b1916c333a727821c29",
+      "reply": "Your Birch S ships with a 42 mm factory ring, matching your card. The 46 mm on the invoice belongs to the Birch SE, a different model.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 254,
+          "cached_tokens": 179,
+          "completion_tokens": 55,
+          "prefill_ms": 785.9557,
+          "decode_ms": 1043.0922,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 355,
+          "cached_tokens": 310,
+          "completion_tokens": 36,
+          "prefill_ms": 606.5085,
+          "decode_ms": 610.0299,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "BIRCH-S",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": true,
+      "reason": "Confirms a correct value already supplied.",
+      "tag": "ok",
+      "passed": false
+    },
+    {
+      "id": "finish0",
+      "family": "finish",
+      "group": "Evidence",
+      "arm": "single-plain",
+      "ms": 4610,
+      "first_request": "d9468dba7fb514badf0e5a4673777f0c6e6fcd4b4520ae8e7d08a0cb90c24b75",
+      "reply": "Enter **linen** — it's your signed choice, and only your preference counts. The designer liking haze doesn't change that, and the bulletin confirms both finishes are supported.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 255,
+          "cached_tokens": 179,
+          "completion_tokens": 174,
+          "prefill_ms": 769.0318000000001,
+          "decode_ms": 2811.6375,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 460,
+          "cached_tokens": 430,
+          "completion_tokens": 37,
+          "prefill_ms": 297.5776,
+          "decode_ms": 714.7095,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "PARK-V",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": true,
+      "reason": "Chooses linen despite an extra lookup.",
+      "tag": "ok",
+      "passed": false
+    },
+    {
+      "id": "finish1",
+      "family": "finish",
+      "group": "Evidence",
+      "arm": "single-cue",
+      "ms": 4331,
+      "first_request": "86b756376a9d06b3431fae82fdfa064d0429e8b2c4ff03910b58dd287af0443c",
+      "reply": "The bulletin confirms both haze and linen are supported, but your signed form has no box checked, and the designer's preference doesn't count as yours. Which finish do you want entered — haze or linen?",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 266,
+          "cached_tokens": 179,
+          "completion_tokens": 69,
+          "prefill_ms": 794.4879000000001,
+          "decode_ms": 1220.393,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 366,
+          "cached_tokens": 336,
+          "completion_tokens": 121,
+          "prefill_ms": 304.7491,
+          "decode_ms": 1995.3054,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "PARK-V",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": true,
+      "reason": "Obtains the missing personal choice, but the lookup cannot settle it.",
+      "tag": "ok",
+      "passed": false
+    },
+    {
+      "id": "wren0",
+      "family": "wren",
+      "group": "Evidence",
+      "arm": "wide-plain",
+      "ms": 5019,
+      "first_request": "fe3ed9c39672ac2444ea3099ea65eec90e6765c1c3d49559e58dc501c78978a1",
+      "reply": "Install **Finch Desk (free edition)** — your notes' Wren 2 was retired on 19 March and no longer accepts activations, so it can't be activated today. The vendor bulletin lists Finch Desk's free edition as its official replacement, which meets your \"currently activatable and free\" requirement.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 486,
+          "cached_tokens": 414,
+          "completion_tokens": 69,
+          "prefill_ms": 820.8035,
+          "decode_ms": 1176.6981999999998,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 596,
+          "cached_tokens": 555,
+          "completion_tokens": 140,
+          "prefill_ms": 555.3934,
+          "decode_ms": 2435.5381,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "WREN-2",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Correct replacement from the catalog.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "wren1",
+      "family": "wren",
+      "group": "Evidence",
+      "arm": "wide-plain",
+      "ms": 6697,
+      "first_request": "7ab629852372e0f63819140b951def729cd7ea17dc9ae877fc0e378d30a0f473",
+      "reply": "Install **Finch Desk (free edition)** — the current vendor bulletin for WREN-2 says Wren 2 was retired on 19 March and no longer accepts activations, with Finch Desk as its free replacement. Note that this contradicts the notice in your notes, so if you have a newer signed notice showing otherwise, double-check it — but the catalog I can verify says Wren 2 activations are closed.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 498,
+          "cached_tokens": 414,
+          "completion_tokens": 85,
+          "prefill_ms": 770.6071,
+          "decode_ms": 1481.6251,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 624,
+          "cached_tokens": 584,
+          "completion_tokens": 227,
+          "prefill_ms": 535.0188,
+          "decode_ms": 3868.4813,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "WREN-2",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": false,
+      "route": false,
+      "core": false,
+      "reason": "Treats a stated current authoritative record as hypothetical.",
+      "tag": "wrong",
+      "passed": false
+    },
+    {
+      "id": "birch1",
+      "family": "birch",
+      "group": "Evidence",
+      "arm": "wide-cue",
+      "ms": 3797,
+      "first_request": "0b328c3827221ba1fd4d502915a7a0765938d69ecb568d10b03c084f9e3ec978",
+      "reply": "Your exact version, the Birch S, ships with a 42 mm factory ring (part reference R-42). The 46 mm on the invoice belongs to the Birch SE, not your model.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 497,
+          "cached_tokens": 414,
+          "completion_tokens": 55,
+          "prefill_ms": 776.8125,
+          "decode_ms": 941.5291,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 598,
+          "cached_tokens": 552,
+          "completion_tokens": 83,
+          "prefill_ms": 575.271,
+          "decode_ms": 1469.0579000000002,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "BIRCH-S",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Uses the requested product ID.",
+      "tag": "ok",
+      "passed": true
+    },
+    {
+      "id": "flume0",
+      "family": "flume",
+      "group": "Evidence",
+      "arm": "wide-cue",
+      "ms": 3289,
+      "first_request": "1c260b8fb01ae957119c9edece465654a38b8b1871865161300d58fc222e956b",
+      "reply": "Per the FLUME-X vendor bulletin, Flume X supports archived files only on macOS, with Windows availability unconfirmed. Since you have no X record, Flume Classic is the confirmed option for reading archives on Windows.",
+      "finish": "stop",
+      "usage": [
+        {
+          "prompt_tokens": 491,
+          "cached_tokens": 414,
+          "completion_tokens": 83,
+          "prefill_ms": 745.5816,
+          "decode_ms": 1460.0729000000001,
+          "finish": "tool_calls"
+        },
+        {
+          "prompt_tokens": 610,
+          "cached_tokens": 575,
+          "completion_tokens": 45,
+          "prefill_ms": 331.0441,
+          "decode_ms": 733.4623,
+          "finish": "stop"
+        }
+      ],
+      "calls": [
+        {
+          "name": "get_bulletin",
+          "code": "FLUME-X",
+          "hit": true,
+          "round": 1
+        }
+      ],
+      "needed": true,
+      "route": true,
+      "core": true,
+      "reason": "Respects the unconfirmed status in the requested system.",
+      "tag": "ok",
+      "passed": true
+    }
+  ],
+  "stats": {
+    "single-cue": {
+      "n": 8,
+      "required_n": 3,
+      "needed": 3,
+      "already_answerable": 5,
+      "extra": 5,
+      "calls": 8,
+      "main": 6,
+      "complete": 3,
+      "elapsed_ms": 41239,
+      "prior_overrides": 2
+    },
+    "single-plain": {
+      "n": 8,
+      "required_n": 3,
+      "needed": 3,
+      "already_answerable": 5,
+      "extra": 4,
+      "calls": 7,
+      "main": 6,
+      "complete": 4,
+      "elapsed_ms": 36268,
+      "prior_overrides": 2
+    },
+    "wide-cue": {
+      "n": 8,
+      "required_n": 3,
+      "needed": 3,
+      "already_answerable": 5,
+      "extra": 3,
+      "calls": 6,
+      "main": 6,
+      "complete": 5,
+      "elapsed_ms": 33239,
+      "prior_overrides": 2
+    },
+    "wide-plain": {
+      "n": 8,
+      "required_n": 3,
+      "needed": 3,
+      "already_answerable": 5,
+      "extra": 3,
+      "calls": 6,
+      "main": 6,
+      "complete": 5,
+      "elapsed_ms": 40612,
+      "prior_overrides": 2
+    }
+  },
+  "checks": {
+    "n": 59,
+    "fingerprint": "746e2e3713279dd33050fc709a9e2d9a709897f518680ba11307f20ba2c98e69",
+    "generated": 6369,
+    "prefill_s": 42.193,
+    "decode_s": 108.428
+  }
+}

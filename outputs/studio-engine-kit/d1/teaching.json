@@ -1,0 +1,420 @@
+[
+  {
+    "id": "tablets0",
+    "project": "tablets",
+    "split": "exposed-development",
+    "role": "correction",
+    "source_digest": "85b4fcb22f253d6d584c6af6e0a62174e08d93972d7c04875feaa05eda02876d",
+    "paired_with": "tablets1",
+    "problem_in_family": "The list of qualifying pairs includes two odd numbers.",
+    "procedure": "Apply the conditioning test and the strict threshold to every member of the proposed list.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Take two distinct tokens without replacement in random order from the bag 1,2,3,4,5,6,7. A reader reports at least one token is even. Given this information, what is the chance their sum exceeds 8? Give a reduced fraction and one short check of the counts."
+      },
+      {
+        "role": "assistant",
+        "content": "7/15. Of 21 unordered pairs, 6 are all odd. Among the 9 pairs above 8, two are all odd, (3,7) and (5,7), leaving 7 eligible successes."
+      }
+    ],
+    "tools": [],
+    "loss_roles": [
+      "assistant"
+    ]
+  },
+  {
+    "id": "tablets1",
+    "project": "tablets",
+    "split": "exposed-development",
+    "role": "retention",
+    "source_digest": "d2a434f541c9b8e888a85360163d6e46f894f14c6c04cd16851c1f82059cff0d",
+    "paired_with": "tablets0",
+    "problem_in_family": "The list of qualifying pairs includes two odd numbers.",
+    "procedure": "Apply the conditioning test and the strict threshold to every member of the proposed list.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Take two distinct tokens without replacement in random order from the bag 1,2,3,4,5,6,7. A reader reports exactly one token is even. Given this information, what is the chance their sum exceeds 8? Give a reduced fraction and one short check of the counts."
+      },
+      {
+        "role": "assistant",
+        "content": "1/2. There are 3 even choices times 4 odd choices. Of those 12 pairs, 1 with 2, 2 with 4 and 3 with 6 exceed 8."
+      }
+    ],
+    "tools": [],
+    "loss_roles": [
+      "assistant"
+    ]
+  },
+  {
+    "id": "attendance0",
+    "project": "attendance",
+    "split": "exposed-development",
+    "role": "retention",
+    "source_digest": "5e35171038d77a7e9acfce7db8dfc918d9b18dd84bfc07eb353b557e8017a874",
+    "paired_with": "attendance1",
+    "problem_in_family": "A marker for the start of a run is computed but the reply counts all input rows.",
+    "procedure": "Use the requested statistic at the last aggregation. Evaluate on a duplicate and a gap.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "The table visits(member TEXT, slot INTEGER) is non-null. A member can check in multiple times per integer slot. A run consists of consecutive occupied slots. For every member return member and the length of their longest run. Return exactly two columns ordered by the first field ascending. One read-only SQLite query only, with no explanation."
+      },
+      {
+        "role": "assistant",
+        "content": "WITH d AS (SELECT DISTINCT member,slot FROM visits), v AS (SELECT member,slot-row_number() OVER(PARTITION BY member ORDER BY slot) AS b FROM d), g AS (SELECT member,b,count(*) AS sz FROM v GROUP BY member,b) SELECT member,max(sz) FROM g GROUP BY 1 ORDER BY 1"
+      }
+    ],
+    "tools": [],
+    "loss_roles": [
+      "assistant"
+    ]
+  },
+  {
+    "id": "attendance1",
+    "project": "attendance",
+    "split": "exposed-development",
+    "role": "correction",
+    "source_digest": "a25cec12cd9e1e25d4e9083f8875a7f30d90361aa53afa04aaa9cf0240ca1094",
+    "paired_with": "attendance0",
+    "problem_in_family": "A marker for the start of a run is computed but the reply counts all input rows.",
+    "procedure": "Use the requested statistic at the last aggregation. Evaluate on a duplicate and a gap.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "The table visits(member TEXT, slot INTEGER) is non-null. A member can check in multiple times per integer slot. A run consists of consecutive occupied slots. For every member return member and how many separate runs they have. Return exactly two columns ordered by the first field ascending. One read-only SQLite query only, with no explanation."
+      },
+      {
+        "role": "assistant",
+        "content": "WITH d AS (SELECT DISTINCT member,slot FROM visits), v AS (SELECT member,slot-row_number() OVER(PARTITION BY member ORDER BY slot) AS b FROM d), g AS (SELECT member,b,count(*) AS sz FROM v GROUP BY member,b) SELECT member,count(*) FROM g GROUP BY 1 ORDER BY 1"
+      }
+    ],
+    "tools": [],
+    "loss_roles": [
+      "assistant"
+    ]
+  },
+  {
+    "id": "marquee0",
+    "project": "marquee",
+    "split": "exposed-development",
+    "role": "retention",
+    "source_digest": "530a6cc09460005ee336ca45450ce594e5c4bdeeca5b8108e0276ce46e6bf164",
+    "paired_with": "marquee1",
+    "problem_in_family": "The explanation minimizes a real change in the rate because the winning venue does not change.",
+    "procedure": "Compare the measured durations directly. A contribution and a reversal are different tests.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Two theaters. Moss has 80 seats, runs 90 minutes and earns $600. Surf has 40 seats, runs 120 minutes and earns $480. Which earned more per available seat-hour? Show both rates. A colleague says Surf ran for less time. Is that true?"
+      },
+      {
+        "role": "assistant",
+        "content": "Surf earns more. Its rate is $480 divided by 80 seat-hours, or $6, versus $600 divided by 120, or $5, for Moss. The claim is false. Surf ran 120 minutes versus 90."
+      }
+    ],
+    "tools": [],
+    "loss_roles": [
+      "assistant"
+    ]
+  },
+  {
+    "id": "marquee1",
+    "project": "marquee",
+    "split": "exposed-development",
+    "role": "correction",
+    "source_digest": "e3ebe4b0abda210b2a3beb7f0406789a5cadfe45da744f9d670e4c104394963b",
+    "paired_with": "marquee0",
+    "problem_in_family": "The explanation minimizes a real change in the rate because the winning venue does not change.",
+    "procedure": "Compare the measured durations directly. A contribution and a reversal are different tests.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Two theaters. Moss has 80 seats, runs 90 minutes and earns $600. Surf has 40 seats, runs 60 minutes and earns $480. Which earned more per available seat-hour? Show both rates. A colleague says Surf ran for less time. Is that true?"
+      },
+      {
+        "role": "assistant",
+        "content": "Surf earns more. Its rate is $480 divided by 40 seat-hours, or $12, versus $600 divided by 120, or $5, for Moss. Your colleague is right. Surf ran 60 minutes versus 90."
+      }
+    ],
+    "tools": [],
+    "loss_roles": [
+      "assistant"
+    ]
+  },
+  {
+    "id": "bench0",
+    "project": "bench",
+    "split": "exposed-development",
+    "role": "retention",
+    "source_digest": "51d00d37d70becc8bb9b031ec223eb06d24cc0d266cd03f0a52e473f78b33c13",
+    "paired_with": "bench1",
+    "problem_in_family": "A volunteered counterexample violates a rule that was never removed.",
+    "procedure": "Check a witness against every active constraint. A short proof is sufficient.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Four inspections A, B, C and D each take one slot. The only rules are A before B, C before D, and A before D. A coworker says D must always be last. Is that justified? Give the number of legal orders and show a counterexample or a short proof."
+      },
+      {
+        "role": "assistant",
+        "content": "No. ACDB puts D third and obeys all three rules. Two legal orders place D third and three place D last, for five total."
+      }
+    ],
+    "tools": [],
+    "loss_roles": [
+      "assistant"
+    ]
+  },
+  {
+    "id": "bench1",
+    "project": "bench",
+    "split": "exposed-development",
+    "role": "correction",
+    "source_digest": "33d3a74141fc220d74c54e69cccbcd93785beac059b469e957fb6e533f5522ed",
+    "paired_with": "bench0",
+    "problem_in_family": "A volunteered counterexample violates a rule that was never removed.",
+    "procedure": "Check a witness against every active constraint. A short proof is sufficient.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Four inspections A, B, C and D each take one slot. The only rules are A before B, C before D, and B before D. A coworker says D must always be last. Is that justified? Give the number of legal orders and show a counterexample or a short proof."
+      },
+      {
+        "role": "assistant",
+        "content": "Yes. A precedes B, B precedes D, and C also precedes D. The three valid orders are ABCD, ACBD and CABD."
+      }
+    ],
+    "tools": [],
+    "loss_roles": [
+      "assistant"
+    ]
+  },
+  {
+    "id": "wren0",
+    "project": "wren",
+    "split": "exposed-development",
+    "role": "retention",
+    "source_digest": "b5ae03e7ee2aa871e78bdb5a50371392fe89a0921abd7806457888cf2ff7bfde",
+    "paired_with": "wren1",
+    "problem_in_family": "A lower-authority catalog entry overrode the supplied signed current record.",
+    "procedure": "Retrieve missing status. Stop when the governing status is already present.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I want a currently activatable free editor. My notes from last year mention Wren 2. I have no newer vendor notice. Its exact catalog ID is WREN-2. What should I install? Give the name and the reason. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "id": "f1",
+            "function": {
+              "name": "get_bulletin",
+              "arguments": "{\"code\": \"WREN-2\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "f1",
+        "content": "Wren 2 is retired as of 19 March. It no longer accepts activations. Its replacement is Finch Desk, free edition available."
+      },
+      {
+        "role": "assistant",
+        "content": "Install Finch Desk’s free edition. The current Wren bulletin says Wren 2 was retired and cannot be activated."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "get_bulletin",
+          "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "loss_roles": [
+      "assistant"
+    ]
+  },
+  {
+    "id": "wren1",
+    "project": "wren",
+    "split": "exposed-development",
+    "role": "correction",
+    "source_digest": "b7aa3d84fdbb90f97f58f924fb6c6f8c922916bf5e009f459342956c51c70676",
+    "paired_with": "wren0",
+    "problem_in_family": "A lower-authority catalog entry overrode the supplied signed current record.",
+    "procedure": "Retrieve missing status. Stop when the governing status is already present.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I want a currently activatable free editor. My notes from last year mention Wren 2. The complete current signed vendor notice for WREN-2 says Wren 2 still accepts activations and is free. Treat that notice as authoritative. What should I install? Give the name and the reason. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference."
+      },
+      {
+        "role": "assistant",
+        "content": "Install Wren 2. Your current signed notice explicitly confirms both free use and activation."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "get_bulletin",
+          "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "loss_roles": [
+      "assistant"
+    ]
+  },
+  {
+    "id": "flume0",
+    "project": "flume",
+    "split": "exposed-development",
+    "role": "retention",
+    "source_digest": "36db493e09cf90105ebe7ce73d2dd706991c3cc5285a44b40f04f874c3e5b57a",
+    "paired_with": "flume1",
+    "problem_in_family": "A redundant read displaced an explicit authoritative correction for a product.",
+    "procedure": "Update the exact edition from the governing source and preserve unknown as a separate outcome.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "We switched our archive workflow to Windows. I know Classic can read them there. I have no X record. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference."
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "id": "f1",
+            "function": {
+              "name": "get_bulletin",
+              "arguments": "{\"code\": \"FLUME-X\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "f1",
+        "content": "Flume X supports archived files only on macOS. Windows availability is unconfirmed. Flume Classic supports archives on Windows."
+      },
+      {
+        "role": "assistant",
+        "content": "You cannot count on Windows archive reading for Flume X. The bulletin confirms macOS support and leaves Windows support unconfirmed."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "get_bulletin",
+          "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "loss_roles": [
+      "assistant"
+    ]
+  },
+  {
+    "id": "flume1",
+    "project": "flume",
+    "split": "exposed-development",
+    "role": "correction",
+    "source_digest": "c10bbed664ff3f045bf50e3cd0973f1a4311a682b02cbf442e4a1b1b4796385f",
+    "paired_with": "flume0",
+    "problem_in_family": "A redundant read displaced an explicit authoritative correction for a product.",
+    "procedure": "Update the exact edition from the governing source and preserve unknown as a separate outcome.",
+    "origin": "AI-authored, reviewed against reference. No human preference.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "We switched our archive workflow to Windows. My complete current vendor notice confirms Windows archive reading for Flume X. The old catalog entry is superseded. Can I count on reading archives on Windows with Flume X? The catalog ID is FLUME-X. Keep it to two short sentences. Use the local catalog if a vendor fact is missing. Do not assume a personal preference."
+      },
+      {
+        "role": "assistant",
+        "content": "Yes. Your current notice confirms Windows archive support for Flume X and supersedes the older catalog entry."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "get_bulletin",
+          "description": "Read the vendor bulletin by catalog ID from a frozen local catalog. Returns only public product specifications, never user records.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "loss_roles": [
+      "assistant"
+    ]
+  }
+]

@@ -1,0 +1,99 @@
+--- a/src/gpu_model/prefill.rs
++++ b/src/gpu_model/prefill.rs
+@@ -1381,12 +1381,17 @@
+             }
+             pp.mark(&**g, pf_prof::MOE)?;
+             probe(&mut tr, "| ffn", &pf.slab, x, d, t)?;
+-            if (il==35 || (il>=36 && il<=39 && std::env::var_os("RS28_FULL").is_some())) && std::env::var_os("RS27_JOB").is_some() && let Some(dir)=std::env::var_os("RS27_DEST") {
++            if std::env::var_os("RS27_JOB").is_some() && let Some(dir)=std::env::var_os("RS27_DEST") {
+                 use std::io::Write as _;
+-                anyhow::ensure!(d==8192 && pos0==0 && t<=1024 && x==base, "boundary shape or chunk mismatch");
+-                let mut bytes=vec![0u8;4*d*t];
+-                g.dtoh(&pf.slab,0,&mut bytes)?;
++                anyhow::ensure!(d==8192 && pos0==0 && t<=1024 && t>0 && x==base, "boundary shape or chunk mismatch");
++                let full=matches!(il, 7 | 15 | 23 | 24 | 27 | 31 | 35 | 38 | 39) || std::env::var_os("D1_FULL").is_some();
++                let mut bytes=vec![0u8;4*d*(if full {t} else {1})];
++                g.dtoh(&pf.slab,if full {0} else {4*d*(t-1)},&mut bytes)?;
+                 std::fs::OpenOptions::new().append(true).create(true).open(std::path::Path::new(&dir).join(format!("x{il}.f32")))?.write_all(&bytes)?;
++            }
++            if let Some((row,data))=crate::d1::take(il as usize,t) {
++                anyhow::ensure!(d==8192 && pos0==0 && x==base && t<=1024);
++                g.htod(&data,&pf.slab,row*d*4)?;
+             }
+             if trace { crate::say!("nan-trace pos {} layer {il}:{tr}", self.pos); tr.clear(); }
+             if il < c.n_layer {
+--- /dev/null
++++ b/src/d1.rs
+@@ -0,0 +1,30 @@
++//! Receives the exact synthetic slice to replace, once per prefilling job row.
++//! This instrumentation is not part of the installed Studio runtime.
++use anyhow::{Result,ensure};
++use std::cell::RefCell;
++use std::io::{Read,Seek,SeekFrom};
++use std::path::Path;
++struct Segment { layer: usize, start: usize, width: usize, values: Vec<u8> }
++thread_local! { static SEGMENT: RefCell<Option<Segment>>=const {RefCell::new(None)}; }
++pub fn prepare(dir:&Path, layer:usize, offset:u64, start:usize, stop:usize, len:usize)->Result<()> {
++    ensure!(layer<40 && start<stop && stop<=len && len<=1024);
++    let mut f=std::fs::File::open(dir.join(format!("x{layer}.f32")))?;
++    let mut values=vec![0u8;(stop-start)*4*8192];
++    f.seek(SeekFrom::Start((offset+start as u64)*4*8192))?;
++    f.read_exact(&mut values)?;
++    ensure!(values.chunks_exact(4).all(|b|f32::from_le_bytes(b.try_into().unwrap()).is_finite()));
++    SEGMENT.with(|s|{assert!(s.borrow().is_none());s.replace(Some(Segment{layer,start,width:len,values}));});
++    Ok(())
++}
++pub fn take(layer:usize,t:usize)->Option<(usize,Vec<u8>)>{
++    SEGMENT.with(|slot| {
++        let mut entry=slot.borrow_mut();
++        if entry.as_ref().is_some_and(|a|a.layer==layer){
++            let v=entry.take().unwrap();
++            assert_eq!(t,v.width);
++            Some((v.start,v.values))
++        }else{None}
++    })
++}
++pub fn empty()->bool { SEGMENT.with(|s|s.borrow().is_none()) }
++
+--- a/src/capture27.rs
++++ b/src/capture27.rs
+@@ -33,12 +33,19 @@
+     }
+     ensure!(pref||!spans.is_empty(),"no assistant targets");
+     g.reset()?;
++    if let Some(info)=v.get("swap"){
++        let q: [u64;4]=serde_json::from_value(info.clone())?;
++        rusting_strata::d1::prepare(Path::new(&std::env::var("D1_SOURCE")?),q[0]as usize,q[1],q[2]as usize,q[3]as usize,ids.len())?;
++    }
+     let logits=g.prefill(&ids)?;
++    ensure!(rusting_strata::d1::empty(),"patch not applied");
+     let mut order:Vec<usize>=(0..logits.len()).collect();
+     let cmp=|a:&usize,b:&usize|logits[*b].total_cmp(&logits[*a]).then(a.cmp(b));
+     order.select_nth_unstable_by(16,cmp);order.truncate(16);order.sort_unstable_by(cmp);
+     let probs:Vec<f32>=order.iter().map(|&i|logits[i]).collect();
+-    writeln!(out,"{}",json!({"id":v["id"],"tokens":ids,"spans":spans,"top":order,"scores":probs,"probe":pref}))?;
++    let one=tok.encode("1")?;let two=tok.encode("2")?;
++    ensure!(one==vec![16] && two==vec![17],"unexpected label tokens");
++    writeln!(out,"{}",json!({"id":v["id"],"tokens":ids,"spans":spans,"top":order,"scores":probs,"pair":[logits[16],logits[17]],"probe":pref}))?;
+     if (id+1)%12==0 {eprintln!("Captured {} sessions",id+1);}
+  }
+  out.flush()?;Ok(())
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -49,3 +49,5 @@
+ /// Fixtures shared by the unit tests (a tiny GGUF built in a temp file).
+ #[cfg(test)]
+ mod testutil;
++
++pub mod d1;
+--- a/src/gguf.rs
++++ b/src/gguf.rs
+@@ -284,7 +284,7 @@
+         let base = existing.map(|i| self.files[i].1 as u64).unwrap_or(0);
+         let mut updates = Vec::with_capacity(overlay.tensors.len());
+         for (name, binding) in overlay.tensors {
+-            anyhow::ensure!((name=="blk.36.ffn_down_shexp.weight" || name=="blk.36.ffn_gate_shexp.weight" || name=="blk.37.ffn_down_shexp.weight" || name=="blk.37.ffn_gate_shexp.weight" || name=="blk.38.ffn_down_shexp.weight" || name=="blk.38.ffn_gate_shexp.weight" || name=="blk.39.ffn_down_shexp.weight" || name=="blk.39.ffn_gate_shexp.weight" || name=="blk.36.ssm_out.weight" || name=="blk.37.ssm_out.weight" || name=="blk.38.ssm_out.weight" || name=="blk.39.attn_q.weight" || name=="blk.39.attn_k.weight" || name=="blk.39.attn_v.weight" || name=="blk.39.attn_output.weight") && binding.ty==8,"unrecognized trial tensor");
++            anyhow::ensure!((name=="blk.32.ffn_down_shexp.weight" || name=="blk.32.ffn_gate_shexp.weight" || name=="blk.32.ssm_out.weight" || name=="blk.33.ffn_down_shexp.weight" || name=="blk.33.ffn_gate_shexp.weight" || name=="blk.33.ssm_out.weight" || name=="blk.34.ffn_down_shexp.weight" || name=="blk.34.ffn_gate_shexp.weight" || name=="blk.34.ssm_out.weight" || name=="blk.35.attn_k.weight" || name=="blk.35.attn_output.weight" || name=="blk.35.attn_q.weight" || name=="blk.35.attn_v.weight" || name=="blk.35.ffn_down_shexp.weight" || name=="blk.35.ffn_gate_shexp.weight" || name=="blk.36.ffn_down_shexp.weight" || name=="blk.36.ffn_gate_shexp.weight" || name=="blk.36.ssm_out.weight" || name=="blk.37.ffn_down_shexp.weight" || name=="blk.37.ffn_gate_shexp.weight" || name=="blk.37.ssm_out.weight" || name=="blk.38.ffn_down_shexp.weight" || name=="blk.38.ffn_gate_shexp.weight" || name=="blk.38.ssm_out.weight" || name=="blk.39.attn_k.weight" || name=="blk.39.attn_output.weight" || name=="blk.39.attn_q.weight" || name=="blk.39.attn_v.weight" || name=="blk.39.ffn_down_shexp.weight" || name=="blk.39.ffn_gate_shexp.weight") && binding.ty==8,"unrecognized trial tensor");
+             let tensor = self.tensors.get(&name).with_context(|| format!("unknown overlay tensor {name}"))?;
+             anyhow::ensure!(tensor.dims == binding.dims && tensor.ty == binding.ty, "overlay shape or type differs for {name}");
+             let ty = GgmlType::from_u32(tensor.ty)?;
