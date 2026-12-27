@@ -1,0 +1,70 @@
+diff --git a/src/gpu_model/prefill.rs b/src/gpu_model/prefill.rs
+index c20a41a..5d8e076 100644
+--- a/src/gpu_model/prefill.rs
++++ b/src/gpu_model/prefill.rs
+@@ -223,6 +223,34 @@ impl Scratch {
+     }
+ }
+
++// Experimental only. Keep a block-aligned fork before a long prompt's
++// final question, never a replacement for the ordinary history state.
++fn studio_fork_rows(from: usize, keep: usize, chunk: usize) -> Option<usize> {
++    if !(256..=8192).contains(&chunk) || keep.saturating_sub(from) < 32768 { return None; }
++    let length = (keep - from - 1024) / chunk * chunk;
++    Some(from + length)
++}
++
++#[cfg(test)]
++mod studio_fork_tests {
++    use super::*;
++    #[test]
++    fn leaves_a_real_suffix_in_regular_chunks() {
++        assert_eq!(studio_fork_rows(32,131192,4096), Some(127008));
++        for size in [0, 256, 1024, 4096, 7168, 99999] {
++            for keep in [0, 1, 8192, 32768, 81925, 131192, 264000] {
++                for start in [0, 32, 15327, keep] {
++                    if let Some(pos) = studio_fork_rows(start, keep, size) {
++                        assert!(pos > start && pos+1024 <= keep && keep-pos < size+1024);
++                        assert_eq!((pos-start)%size,0);
++                        assert!(studio_fork_rows(pos,keep,size).is_none());
++                    }
++                }
++            }
++        }
++    }
++}
++
+ impl GpuModel<'_> {
+     /// Run `tokens` from the current position; returns the logits after the last one. Short prompts (and models
+     /// loaded without a prefill chunk) go through the decode step.
+@@ -524,7 +552,29 @@ impl GpuModel<'_> {
+             self.prefill_with(&tokens[reused..sys], between)?;
+             self.stash(&tokens[..sys])?;
+         }
+-        let from = reused.max(sys);
++        let mut from = reused.max(sys);
++        if self.cache_ram >= 1 << 30 && self.next.is_none() && self.rpc.is_empty()
++            && !self.windowed(self.cur) && self.pf_auto.is_none() && self.pf_arena.is_none()
++            && std::env::var("STRATA_STUDIO_FORK").as_deref()==Ok("1")
++        {
++            let chunk = self.pf.as_ref().map_or(0, |p|p.chunk);
++            if let Some(pos) = studio_fork_rows(from, keep, chunk) {
++                let available = self.cache_ram.saturating_sub(self.parked.iter().map(|p|p.bytes()).sum());
++                let budget = available.min(self.cache_ram/2);
++                let start = std::time::Instant::now();
++                self.prefill_with(&tokens[from..pos], between)?;
++                let save = std::time::Instant::now();
++                self.save_state()?;
++                (self.saved_ids,self.saved_owner)=(tokens[..pos].to_vec(),self.owner);
++                if let Some(mut pk) = self.snapshot_saved(budget)? {
++                    pk.sys=true;
++                    let bytes=pk.bytes();
++                    self.insert_parked(pk);
++                    crate::say!("STUDIO_FORK rows={pos} bytes={bytes} save_ms={} elapsed_ms={}",save.elapsed().as_millis(),start.elapsed().as_millis());
++                }
++                from = pos;
++            }
++        }
+         if keep > from {
+             self.prefill_with(&tokens[from..keep], between)?;
+             self.save_state()?;

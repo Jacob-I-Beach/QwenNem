@@ -1,0 +1,209 @@
+diff --git a/src/gpu_model.rs b/src/gpu_model.rs
+index 1a0b4f8..d74e254 100644
+--- a/src/gpu_model.rs
++++ b/src/gpu_model.rs
+@@ -906,6 +906,9 @@ pub struct GpuModel<'a> {
+     pub short: usize,
+     /// Prefill scratch (None: prompts go through `step`).
+     pf: Option<prefill::Scratch>,
++    // Retry this size on the next uncached image if unexpected pressure
++    // forced a smaller text workspace after a previous loan.
++    studio_restore: usize,
+     pf_auto: Option<PfAuto>,
+     pf_arena: Option<Buf>,
+     /// Scratch of `step_batch` (`--parallel` above `STEP_ROWS` on a plain dense model).
+@@ -1037,6 +1040,100 @@ fn after_cache_shrink<T>(ready: anyhow::Result<()>, run: impl FnOnce() -> anyhow
+     result.and_then(|value| restored.map(|()| value))
+ }
+
++// A fixed, non-shared prefill slab is scratch. Never detach an arena,
++// model weight, expert pool or any KV/recurrent state for a vision request.
++fn studio_lend(need: usize, free: usize, reserve: usize, scratch: usize) -> bool {
++    let required = need.saturating_add(reserve);
++    need != 0 && scratch != 0 && free < required && free.saturating_add(scratch) >= required
++}
++
++fn studio_rebuild<T>(wanted: &mut usize, mut allocate: impl FnMut(usize) -> anyhow::Result<T>,
++    mut sync: impl FnMut() -> anyhow::Result<()>) -> anyhow::Result<(usize, T)> {
++    let mut rows = *wanted;
++    loop {
++        match allocate(rows) {
++            Ok(s) => {
++                if rows == *wanted { *wanted = 0; }
++                return Ok((rows, s));
++            }
++            Err(e) if rows >= 512 && !crate::serve::gpu_dead(&e) && crate::vision::projector::is_oom_error(&e) => {
++                sync()?;
++                rows = (rows / 2 / 256 * 256).max(256);
++            }
++            Err(e) => return Err(e).context("restoring prefill workspace after vision"),
++        }
++    }
++}
++
++fn studio_vision_scope<T>(encode: impl FnOnce() -> anyhow::Result<T>,
++    restore: impl FnOnce() -> anyhow::Result<()>) -> anyhow::Result<T> {
++    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(encode));
++    let rebuilt = restore();
++    match result {
++        Ok(Ok(value)) => rebuilt.map(|()| value),
++        Ok(Err(error)) => {
++            if let Err(other) = rebuilt {
++                if crate::serve::gpu_dead(&other) { return Err(other); }
++                crate::say!("vision workspace restore failed: {other:#}");
++            }
++            Err(error)
++        }
++        Err(payload) => std::panic::resume_unwind(payload),
++    }
++}
++
++#[cfg(test)]
++mod studio_vision_tests {
++    use super::*;
++    #[test]
++    fn budget_honors_reserve_and_skips_noop_and_shortfall() {
++        assert!(studio_lend(200, 530, 512, 1160));
++        assert!(!studio_lend(0, 210, 512, 1160));
++        assert!(!studio_lend(200, 712, 512, 1160));
++        assert!(!studio_lend(200, 300, 512, 411));
++        assert!(studio_lend(200, 300, 512, 412));
++        assert!(!studio_lend(usize::MAX, 10, 100, 20));
++    }
++    #[test]
++    fn fatal_restore_failure_must_survive_bad_input() {
++        let e = studio_vision_scope::<()>(|| anyhow::bail!("image error"),
++            || Err(crate::serve::GpuLost.into())).unwrap_err();
++        assert!(crate::serve::gpu_dead(&e));
++    }
++    #[test]
++    fn reduced_workspace_retains_target_and_retries() {
++        let mut target = 4096;
++        let mut attempts = vec![];
++        let mut fences = 0;
++        let (rows, _) = studio_rebuild(&mut target, |n| {
++            attempts.push(n);
++            anyhow::ensure!(n <= 1024, "out of memory");
++            Ok(())
++        }, || { fences += 1; Ok(()) }).unwrap();
++        assert_eq!((rows, target, fences), (1024,4096,2));
++        assert_eq!(attempts, vec![4096,2048,1024]);
++        assert_eq!(studio_rebuild(&mut target, |n| Ok(n), || Ok(())).unwrap().0,4096);
++        assert_eq!(target,0);
++        target=4096;
++        let error=studio_rebuild::<()>(&mut target, |_| Err(crate::serve::GpuLost.into()), || Ok(())).unwrap_err();
++        assert!(crate::serve::gpu_dead(&error));
++        assert_eq!(target,4096);
++    }
++    #[test]
++    fn restoration_on_all_exit_paths() {
++        let mut count = 0;
++        let mut restore = || { count += 1; Ok(()) };
++        assert_eq!(studio_vision_scope(|| Ok(3), &mut restore).unwrap(), 3);
++        assert!(studio_vision_scope::<()>(|| anyhow::bail!("bad image"), &mut restore).is_err());
++        let fault = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++            let _ = studio_vision_scope::<()>(|| panic!("fixture"), &mut restore);
++        }));
++        assert!(fault.is_err());
++        assert_eq!(count, 3);
++        assert!(studio_vision_scope(|| Ok(()), || anyhow::bail!("restore")).is_err());
++    }
++}
++
+ fn image_reuse_keys(tokens: &[u32], keep: usize, draft_head: bool) -> &[u32] {
+     if draft_head { return &[]; }
+     &tokens[..keep.min(tokens.len().saturating_sub(1))]
+@@ -1963,7 +2060,7 @@ impl<'a> GpuModel<'a> {
+         let pf_auto = pf.is_some().then_some(PfAuto { min: pf_min, max: pf_max }).filter(|_| auto.is_some() && pf_arena.is_some());
+         let _ = &mut ext_draft;
+         crate::weights::trim_working_set();
+-        Ok(GpuModel { m, gpu, layers, output_norm, output_hc, output, ple_ring, qsa, ple_prev: [-1, -1], saved_ple_prev: [-1, -1], ple_undo: ([-1, -1], vec![]), bufs, x, worker, logits, amax, ids, slots, step_buf, rope_buf, rope_offset: 0, hada, mrope: false, mrope_buf: gpu_mrope, pf_mrope: None, pf_mrope_buf: None, ctx, pos: 0, saved, saved_pos: 0, saved_ids: vec![], reply_base: vec![], reply_mark: 0, reply_kept: false, sys: None, parked: vec![], owner: 0, saved_owner: 0, sys_owner: 0, cache_ram: 0, cache, adapt_every, adapt_swaps, keep_decode_set, hits: 0, misses: 0, tokens: 0, mailbox_writes: Default::default(), mailbox_reads: Default::default(), pids, dense_pf, host_exp, hc_defer: Default::default(), hc_pend: Default::default(), hc_cnt, cpu_time: Duration::ZERO, resumed: Default::default(), lora_applied: Default::default(), lora_down, lora_tmp, lora_host, lora_host_deltas: lora_host || std::env::var_os("STRATA_LORA_HOST").is_some(), drafts: (0, 0), split_time: Default::default(), k, nsnap, short: 32, pf, pf_auto, pf_arena, prompt_cache_path: None, bt, mtp, dflash, ext_draft, ext_draft_pend: Vec::new(), drafts_off: None, mhc_ones, graph_tag: 0, ngram: None, first: range.start, next: None, rpc: Vec::new(), vram_margin,
++        Ok(GpuModel { m, gpu, layers, output_norm, output_hc, output, ple_ring, qsa, ple_prev: [-1, -1], saved_ple_prev: [-1, -1], ple_undo: ([-1, -1], vec![]), bufs, x, worker, logits, amax, ids, slots, step_buf, rope_buf, rope_offset: 0, hada, mrope: false, mrope_buf: gpu_mrope, pf_mrope: None, pf_mrope_buf: None, ctx, pos: 0, saved, saved_pos: 0, saved_ids: vec![], reply_base: vec![], reply_mark: 0, reply_kept: false, sys: None, parked: vec![], owner: 0, saved_owner: 0, sys_owner: 0, cache_ram: 0, cache, adapt_every, adapt_swaps, keep_decode_set, hits: 0, misses: 0, tokens: 0, mailbox_writes: Default::default(), mailbox_reads: Default::default(), pids, dense_pf, host_exp, hc_defer: Default::default(), hc_pend: Default::default(), hc_cnt, cpu_time: Duration::ZERO, resumed: Default::default(), lora_applied: Default::default(), lora_down, lora_tmp, lora_host, lora_host_deltas: lora_host || std::env::var_os("STRATA_LORA_HOST").is_some(), drafts: (0, 0), split_time: Default::default(), k, nsnap, short: 32, pf, studio_restore: 0, pf_auto, pf_arena, prompt_cache_path: None, bt, mtp, dflash, ext_draft, ext_draft_pend: Vec::new(), drafts_off: None, mhc_ones, graph_tag: 0, ngram: None, first: range.start, next: None, rpc: Vec::new(), vram_margin,
+                       cur: 0, seqs, kv_cap: if grow { vec![kv0; ns] } else { vec![] }, kv0,
+                       kv_win: if grow { vec![0; ns] } else { vec![] }, kv_drop: if grow { vec![0; ns] } else { vec![] },
+                       kv_window_on: std::env::var_os("STRATA_KV_WINDOW").is_some_and(|v| v != "0"), rows: vec![], row_keys: HashMap::new(), row_tokens: 0, cpu_frac: 0.5, cpu_unsampled: 0, kv_stage, hand: Vec::new() })
+@@ -2837,10 +2934,49 @@ impl<'a> GpuModel<'a> {
+     /// Temporarily shrink GPU 0's expert cache so at least `need` bytes of VRAM are free while `f` runs (e.g.
+     /// vision encoding when `--vram-margin 0` left GPU 0 full), then grow the cache back to its previous budget.
+     pub fn with_vram_room<T>(&mut self, need: usize, f: impl FnOnce() -> anyhow::Result<T>) -> anyhow::Result<T> {
+-        let Some(cache) = self.cache.as_mut().filter(|_| need > 0) else { return f(); };
++        if need == 0 || self.cache.is_none() { return f(); }
+         self.gpu.sync_freed()?;
+         let free = self.gpu.mem_info()?.0;
+-        if free >= need { return f(); }
++        let trace = std::env::var_os("STRATA_STUDIO_VISION_TRACE").is_some();
++        let scratch = self.pf.as_ref().map_or(0, |p| p.bytes());
++        let fixed = self.next.is_none() && self.pf_auto.is_none() && self.pf_arena.is_none()
++            && self.gpu.name() == "cuda" && std::env::var("STRATA_STUDIO_VISION").as_deref() == Ok("idle");
++        let lend = fixed && (self.studio_restore != 0 || studio_lend(need, free, self.vram_margin, scratch));
++        let slots = self.cache.as_ref().map_or(0, |c| c.slots());
++        if trace {
++            crate::say!("STUDIO_VISION idle={} lend={} need={} free={} reserve={} scratch={} slots={}",
++                u8::from(fixed), u8::from(lend), need, free, self.vram_margin, scratch, slots);
++        }
++        if lend {
++            let start = std::time::Instant::now();
++            self.gpu.graph_clear()?;
++            let chunk = self.studio_restore.max(self.pf.as_ref().map_or(0, |p| p.chunk));
++            self.studio_restore = chunk;
++            drop(self.pf.take());
++            let ready = self.gpu.sync_freed();
++            let released = start.elapsed();
++            return studio_vision_scope(|| ready.and_then(|_| f()), || {
++                let t = std::time::Instant::now();
++                let sync = crate::vision::projector::studio_finish_vision();
++                if sync.as_ref().err().is_some_and(crate::serve::gpu_dead) { return sync; }
++                let (rows, restored) = studio_rebuild(&mut self.studio_restore,
++                    |n| prefill::Scratch::new(self.m, &*self.gpu, n), || self.gpu.sync_freed())?;
++                self.pf = Some(restored);
++                self.gpu.sync_freed()?;
++                if rows != chunk {
++                    crate::say!("vision workspace: using {rows} instead of {chunk} prefill rows, retry at next uncached image");
++                }
++                let after = self.cache.as_ref().map_or(0, |c| c.slots());
++                if trace {
++                    crate::say!("STUDIO_VISION chunk={} restored={} slots={} release_us={} restore_us={}",
++                        chunk, rows, after, released.as_micros(), t.elapsed().as_micros());
++                }
++                anyhow::ensure!(slots == after, "vision changed expert count");
++                sync
++            });
++        }
++        if fixed || free >= need { return f(); }
++        let Some(cache) = self.cache.as_mut() else { return f(); };
+         let prev_budget = cache.slot_bytes_total();
+         let want = (prev_budget + free).saturating_sub(need);
+         if !cache.resize(self.m, &*self.gpu, want)? { return f(); }
+diff --git a/src/vision/projector.rs b/src/vision/projector.rs
+index 3319813..60d590e 100644
+--- a/src/vision/projector.rs
++++ b/src/vision/projector.rs
+@@ -249,6 +249,9 @@ fn encode_qwen3vl(p: &VisionProjector, img: &PreprocessedImage, img1: Option<&Pr
+     let scale = 1.0 / (c.d_head as f32).sqrt();
+     static BLOCKS_OFF: AtomicBool = AtomicBool::new(false);
+     let on = on_gpu(&BLOCKS_OFF, |b| qwen3vl_blocks_gpu(b, p, &mut x, n_patches, mx)).is_some();
++    if std::env::var_os("STRATA_STUDIO_VISION_TRACE").is_some() {
++        crate::say!("STUDIO_VISION blocks_gpu={} patches={}", u8::from(on), n_patches);
++    }
+     for il in (0..c.n_layer).filter(|_| !on) {
+         let ln1w = p.model.to_f32(&format!("v.blk.{il}.ln1.weight"))?;
+         let ln1b = p.model.to_f32(&format!("v.blk.{il}.ln1.bias"))?;
+@@ -838,7 +841,17 @@ pub fn use_gpu(kind: Option<String>, device: usize, margin: usize) {
+ /// Whether GPU vision encoding is enabled (`use_gpu` was called and `STRATA_VISION_CPU` is not set).
+ pub fn gpu_enabled() -> bool { GPU_ENABLED.load(Relaxed) }
+
+-fn is_oom_error(e: &anyhow::Error) -> bool {
++/// Complete frees on the projection stream before another backend tries to
++/// rebuild its own workspace. Do not open a device for a CPU-only encode.
++pub(crate) fn studio_finish_vision() -> anyhow::Result<()> {
++    let g = GPU.lock().unwrap_or_else(|e| e.into_inner());
++    if let Some(Some(b)) = g.backend.as_ref() {
++        b.sync_freed()?;
++    }
++    Ok(())
++}
++
++pub(crate) fn is_oom_error(e: &anyhow::Error) -> bool {
+     if let Some(err) = e.downcast_ref::<cudarc::driver::result::DriverError>() {
+         return err.0 == cudarc::driver::sys::CUresult::CUDA_ERROR_OUT_OF_MEMORY;
+     }
