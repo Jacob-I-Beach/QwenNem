@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Windows Studio field check
 
+[Inkling on the RTX 4060](outputs/studio-inkling.md) · [Compare 72 answers](outputs/studio-engine-kit/inkling/index.html) · [Verify the results](outputs/studio-engine-kit/inkling/README.md)
+
 [D3.5 · Studio agent research](outputs/studio-agent-research.md) · [Interactive field guide](outputs/studio-engine-kit/agent-research/index.html) · [Model choices and switching](outputs/studio-model-switching.md) · [Sources and proposed tests](outputs/studio-engine-kit/agent-research/README.md)
 
 [D3 · When is a tool worth using?](outputs/studio-d3.md) · [Explore the four checkpoints](outputs/studio-engine-kit/d3/index.html) · [Verify offline](outputs/studio-engine-kit/d3/README.md)

@@ -1,5 +1,9 @@
 # Changing models without losing the work
 
+**December 28 update.** The [first hardware comparison](studio-inkling.md) supports an optional original Inkling 2 Mini at 64K. Keep Qwen as the default and preserve its own context choices. The two Inkling releases share a storage slot. Reconstructing the other variant requires a separate verified offline operation. The Studio menu changes between Qwen and the installed Inkling, never between both Inkling files. The conditions below describe the broader daily qualification plan. Several, including 128K Inkling, physical phone testing and comprehensive workflow parity, remain open.
+
+## Original design record
+
 December 27, 2026 · Qwen Studio · Research and implementation design
 
 [Model comparison](studio-engine-kit/agent-research/index.html#models) · [File identities and exact sizes](studio-engine-kit/agent-research/artifacts.json) · [Agent research](studio-agent-research.md)

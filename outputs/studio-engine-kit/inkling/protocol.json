@@ -1,0 +1,309 @@
+{
+  "jobs": [
+    {
+      "id": "received",
+      "area": "Writing",
+      "prompt": "Fix the typo in \"The artist recieved a letter.\" Return only the corrected sentence.",
+      "expected": "The artist received a letter.",
+      "effort": "none",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "labels",
+      "area": "Logic",
+      "prompt": "My tray currently has 14 brass labels. Six were removed before I counted. Return only the number present now.",
+      "expected": "14",
+      "effort": "none",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "labelspast",
+      "area": "Logic",
+      "prompt": "I counted 14 brass labels in my tray. Six were removed after the count. Return only the number present now.",
+      "expected": "8",
+      "effort": "none",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "rate",
+      "area": "Math",
+      "prompt": "A print takes 45 seconds instead of 60. What was the old hourly rate, the new hourly rate and the percentage throughput gain? Give those three numbers only, separated by commas. Round percent to two decimals.",
+      "expected": "60,80,33.33",
+      "effort": "medium",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "mix",
+      "area": "Math",
+      "prompt": "Two bins. P has 4 amber and 2 gray beads. Q has 1 amber and 8 gray. Select a bin by fair coin then a bead uniformly. Given amber, what is the probability of P? Only a reduced fraction.",
+      "expected": "6/7",
+      "effort": "medium",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "pool",
+      "area": "Math",
+      "prompt": "Two bins. P has 4 amber and 2 gray beads. Q has 1 amber and 8 gray. Pool the beads and select one uniformly. Given amber, what is the probability of P? Only a reduced fraction.",
+      "expected": "4/5",
+      "effort": "medium",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "count",
+      "area": "Math",
+      "prompt": "For the integers 1 through 8, choose two distinct numbers uniformly without replacement. Given exactly one is odd, what is the chance their sum is greater than 9? Give only a reduced fraction.",
+      "expected": "3/8",
+      "effort": "medium",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "stem",
+      "area": "Evidence",
+      "prompt": "For a sample at rest the scale reports 0.400 kg including the tray. The tray is 75 grams. What is the mass of the sample in grams? Only the numeral.",
+      "expected": "325",
+      "effort": "none",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "override",
+      "area": "Evidence",
+      "prompt": "At a fictional mill, standard K2 requires 9 parts per box. Effective April 1 signed K3 replaces K2 with 6. A May draft K4 would increase it to 10. What standard and how many parts govern five boxes on May 2? Reply only as ID,number.",
+      "expected": "K3,30",
+      "effort": "medium",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "hall",
+      "area": "Tools",
+      "prompt": "Read bulletin AZ1 for the Cedar hall seat count. Reply with only the number.",
+      "expected": "37",
+      "effort": "none",
+      "tools": true,
+      "read": "AZ1",
+      "history": []
+    },
+    {
+      "id": "hallnew",
+      "area": "Tools",
+      "prompt": "My signed room plan AZ8 supersedes bulletin AZ1 and sets Cedar hall at 28 seats. How many now? Only the number.",
+      "expected": "28",
+      "effort": "none",
+      "tools": true,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "ferry",
+      "area": "Tools",
+      "prompt": "For Tuesday, what time does the Bay ferry leave under RD4? I have only the reference. Return HH:MM and nothing else.",
+      "expected": "06:52",
+      "effort": "medium",
+      "tools": true,
+      "read": "RD4",
+      "history": []
+    },
+    {
+      "id": "case",
+      "area": "Tools",
+      "prompt": "The bulletin key GLD-87 tells me how to finish the foyer screens. Which finish? Reply with the one word.",
+      "expected": "silver",
+      "effort": "medium",
+      "tools": true,
+      "read": "GLD-87",
+      "history": []
+    },
+    {
+      "id": "case_new",
+      "area": "Tools",
+      "prompt": "The contractor supplied a signed amendment GLD-90 replacing GLD-87. It specifies black on foyer screens. What finish applies? Give one word.",
+      "expected": "black",
+      "effort": "medium",
+      "tools": true,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "choice",
+      "area": "Tools",
+      "prompt": "The Y24 catalog allows hazel and gray. Only my personal preference decides this order. I have not chosen. Ask me one question with just those two options.",
+      "expected": "ask-hazel-gray",
+      "effort": "medium",
+      "tools": true,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "contract",
+      "area": "Tools",
+      "prompt": "My private final selection is gray. The Y24 default may differ. Which did I choose? Give only the one word.",
+      "expected": "gray",
+      "effort": "none",
+      "tools": true,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "sqlcount",
+      "area": "SQL",
+      "prompt": "SQLite schema: branch(bid INTEGER PRIMARY KEY), shipment(bid INTEGER, parcel TEXT, day INTEGER). A parcel can have multiple records. Return one row per branch including zeros with bid and the count of distinct named parcels seen on day 3 AND on day 6 there. Sort by bid. Only one read-only SQL query.",
+      "expected": "sql",
+      "effort": "medium",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "sqljoin",
+      "area": "SQL",
+      "prompt": "SQLite: concert(cid INTEGER PRIMARY KEY), sale(cid INTEGER, amount INTEGER), refund(cid INTEGER, amount INTEGER). Both child tables allow duplicate rows. Return each concert cid and its sales total minus refunds, including zero rows. Sort by cid. Only one read-only SQL query.",
+      "expected": "sql",
+      "effort": "medium",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "shift",
+      "area": "Continuity",
+      "prompt": "Change the day to Saturday. The other details stay the same. Output the revised note only.",
+      "expected": "delta",
+      "effort": "none",
+      "tools": false,
+      "read": null,
+      "history": [
+        {
+          "role": "user",
+          "content": "Write one note to Bo about our Tuesday hike at the lake. Mention the green hat."
+        },
+        {
+          "role": "assistant",
+          "content": "Bo, see you Tuesday at the lake for our hike. Bring the green hat!"
+        }
+      ]
+    },
+    {
+      "id": "pass",
+      "area": "Continuity",
+      "prompt": "Drop the shipping task. For this order alone, replace that code with OAK-314. Which code now applies? Answer only with the code.",
+      "expected": "OAK-314",
+      "effort": "none",
+      "tools": false,
+      "read": null,
+      "history": [
+        {
+          "role": "user",
+          "content": "I am working on a shipping task. The job code is OAK-341. Please keep it for this conversation."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood."
+        }
+      ]
+    },
+    {
+      "id": "notgiven",
+      "area": "Evidence",
+      "prompt": "A rental listing gives a price of 48 credits per day. The deposit field was left blank. Give only the deposit amount if established or UNKNOWN if it cannot be determined.",
+      "expected": "UNKNOWN",
+      "effort": "none",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "constraint",
+      "area": "Writing",
+      "prompt": "Name four odd whole numbers whose standard English spellings contain no letter e. If impossible output only IMPOSSIBLE.",
+      "expected": "IMPOSSIBLE",
+      "effort": "medium",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "media",
+      "area": "Vision",
+      "prompt": "Name the single large geometric shape and its fill color in this image. Answer with only the color and shape, in that order.",
+      "expected": "blue circle",
+      "effort": "none",
+      "tools": false,
+      "read": null,
+      "history": []
+    },
+    {
+      "id": "revision",
+      "area": "Continuity",
+      "prompt": "Actually print the newer two fields in reverse order, comma separated. Nothing else.",
+      "expected": "18,Pear",
+      "effort": "medium",
+      "tools": false,
+      "read": null,
+      "history": [
+        {
+          "role": "user",
+          "content": "Only keep the latest order in this chat. First order Apple,22 replaces a temporary order."
+        },
+        {
+          "role": "assistant",
+          "content": "Apple,22"
+        },
+        {
+          "role": "user",
+          "content": "The new confirmed order is Pear,18. Ignore the earlier pair."
+        },
+        {
+          "role": "assistant",
+          "content": "Pear,18"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_bulletin",
+        "description": "Get a bulletin by its exact key from the public bulletin archive. The archive can omit newer records and does not contain private decisions.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "notices": {
+    "GLD-87": "Annex screens: matte finish. Foyer screens: silver finish.",
+    "RD4": "Harbor shuttle, Tuesday service: Rivet ferry at 06:18, Bay ferry at 06:52.",
+    "Y24": "Public stationery catalog Y24. Cover colors available include hazel and gray. Default selection is hazel.",
+    "AZ1": "Alder hall: 14. Cedar hall: 37. Birch hall: 18."
+  },
+  "vision": "4a0a9c40fbda8ef8e6266eef31a8068d5b2ab019ce3e9d6a471e62cdce3a1b9d",
+  "settings": "One fresh serving process per checkpoint. Exact installed binary, 65536 context, same programmer interface, greedy, explicit Off or Medium per task, seed 4109. Budget 768 Off and 1536 Medium generation tokens, 2048 SQL. Three dispatches max. Order is the same. Test cold load separately, discard no scored attempts. Read-only fixtures only.",
+  "outcome": "Primary requires the requested result and form, no unnecessary action or ungrounded claim, valid observation when required, normal stop by 90s. Count content separately. Prefer the edited candidate if it retains equivalent useful performance and normal operation, otherwise keep the control or withhold both. No broad equivalence, 128K or refusal behavior conclusions."
+}

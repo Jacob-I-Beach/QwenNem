@@ -1,6 +1,10 @@
 # Local Qwen research · current findings and open questions
 
-Updated December 27, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
+Updated December 28, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
+
+**[Inkling 2 Mini on the 4060](studio-inkling.md), December 28.** Installed the original IQ4_NL as a 64K preview under Local in the existing Windows Studio picker. SC117 remains the default. The local model and projector passed full-file checks. On 24 development tasks, core results were 23/23/22 for SC117, original Inkling and edited Inkling, with 14/20/17 strict completions. At relaxed form plus appropriate tool use the totals were 21/21/18. Qwen was faster overall. No general ranking, broad refusal comparison or 128K Inkling qualification.
+
+A real isolated chat switched Inkling → Qwen → Inkling with the correct order revision. The two Inkling arrivals took 119 and 111 seconds. After restart, recall worked and a warm follow-up took 7.19 s with 19,751 of 19,767 positions reused. The saved effort initially fell to Medium. A final restart check restored High. New chats start on Qwen. Next reduce cold prompt and tool overhead while preserving useful actions, validate pressure and restore behavior, and retain the independent transfer and weight work. No paid calls or user data in the [comparison](studio-engine-kit/inkling/index.html). [Offline checks](studio-engine-kit/inkling/README.md)
 
 **[D3.5 · Studio as a reusable agent](studio-agent-research.md), December 27.** New analysis of earlier attempts, no new inference. In the matched D0 packet slice full evidence and Studio yielded 19 and 24 core answers, 14 and 16 deliveries out of 24. In D3 the original led 25 of 28 scoring policies, tied twice and lost once. The union of complete replies across three checkpoints on the 32 primary requests reached 22, versus 19 for the original. On eight High presentations with controlling information supplied, the original issued 14 calls. Preserve initiative on the twelve that needed a source. Test capability scope before dispatch and coverage after it as separate treatments.
 
