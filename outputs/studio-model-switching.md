@@ -1,5 +1,7 @@
 # Changing models without losing the work
 
+**Field follow-up, December 28.** [Chart recovery, capability routing and context qualification](studio-research-recovery.md). Inkling remains at 64K in daily use. A larger model header, a GPU allocation and usable evidence recall are separate measurements. CPU-verified larger fixtures are ready for the next GPU window.
+
 **Later December 28 update.** [Opening costs and selective discovery](studio-lean-opening.md). In the three-turn paired example the return from Qwen to Inkling reused 12,288 positions. The temporary prefix does not survive closing Studio.
 
 **December 28 update.** The [first hardware comparison](studio-inkling.md) supports an optional original Inkling 2 Mini at 64K. Keep Qwen as the default and preserve its own context choices. The two Inkling releases share a storage slot. Reconstructing the other variant requires a separate verified offline operation. The Studio menu changes between Qwen and the installed Inkling, never between both Inkling files. The conditions below describe the broader daily qualification plan. Several, including 128K Inkling, physical phone testing and comprehensive workflow parity, remain open.
