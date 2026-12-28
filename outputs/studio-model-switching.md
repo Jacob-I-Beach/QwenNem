@@ -1,5 +1,7 @@
 # Changing models without losing the work
 
+**Verified Local profiles, December 28.** [Engine controls, long reading and the new-chat selector](studio-portable-profiles.md). Studio owns tools and continuity. The installed profile sets the engine, approved files and supported capacities. Only complete local bundles qualify. Keep active and selected models distinct. [Qualification procedure](studio-engine-kit/portable-profiles/profiles.md)
+
 **Field follow-up, December 28.** [Chart recovery, capability routing and context qualification](studio-research-recovery.md). Inkling remains at 64K in daily use. A larger model header, a GPU allocation and usable evidence recall are separate measurements. CPU-verified larger fixtures are ready for the next GPU window.
 
 **Later December 28 update.** [Opening costs and selective discovery](studio-lean-opening.md). In the three-turn paired example the return from Qwen to Inkling reused 12,288 positions. The temporary prefix does not survive closing Studio.

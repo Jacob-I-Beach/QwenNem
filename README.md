@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Windows Studio field check
 
+[Installed profiles and 128K Inkling](outputs/studio-portable-profiles.md) · [Engine comparisons](outputs/studio-engine-kit/portable-profiles/index.html) · [Offline checks](outputs/studio-engine-kit/portable-profiles/README.md)
+
 [Research and recovery](outputs/studio-research-recovery.md) · [Explore timing, reading and capacity](outputs/studio-engine-kit/research-recovery/index.html) · [Offline checks](outputs/studio-engine-kit/research-recovery/README.md)
 
 [Shorter prompts and faster model switching](outputs/studio-lean-opening.md) · [Explore the tradeoffs](outputs/studio-engine-kit/lean-opening/index.html) · [Verify results](outputs/studio-engine-kit/lean-opening/README.md)

@@ -1,0 +1,572 @@
+{
+  "cases": [
+    {
+      "target": 8192,
+      "limit": 65536,
+      "rows": 336,
+      "work": [
+        {
+          "input_tokens": 8210,
+          "sha256": "0f0e99562f02b6c12302dc0f952b3bdd98f43b059d855960b929bef5bab976b5",
+          "expect": "ORCHID,64,UNKNOWN"
+        },
+        {
+          "input_tokens": 8225,
+          "sha256": "0ee216323685769dae3c4bd37c43ea94179386b8bc17489d0073b325af0ce573",
+          "expect": "ORCHID,62,UNKNOWN"
+        }
+      ]
+    },
+    {
+      "target": 24576,
+      "limit": 65536,
+      "rows": 1008,
+      "work": [
+        {
+          "input_tokens": 24597,
+          "sha256": "b67a01bb4056986135007641c468bf5dab2848db8e117c3bfd24005f9d3e4aed",
+          "expect": "ORCHID,64,UNKNOWN"
+        },
+        {
+          "input_tokens": 24612,
+          "sha256": "ac625055e9a4c96ebbd85045fe4d94e2bec8a180a5d5b9a3f7f3a323648e975b",
+          "expect": "ORCHID,62,UNKNOWN"
+        }
+      ]
+    },
+    {
+      "target": 59500,
+      "limit": 65536,
+      "rows": 2440,
+      "work": [
+        {
+          "input_tokens": 59515,
+          "sha256": "650078d6bd367760787af428455434d5053495ad3c9d83d9f2fc14c349a1b85b",
+          "expect": "ORCHID,64,UNKNOWN"
+        },
+        {
+          "input_tokens": 59530,
+          "sha256": "bbd5a5a571a47735c8763476e16eec51682d23d12818288cb100d72157ebc6ba",
+          "expect": "ORCHID,62,UNKNOWN"
+        }
+      ]
+    },
+    {
+      "target": 131072,
+      "limit": 135168,
+      "rows": 5377,
+      "work": [
+        {
+          "input_tokens": 131092,
+          "sha256": "74dc4a6aed54cecda1e85f5f7fbde708b5ce2fad9caf344f2897964294ff575c",
+          "expect": "ORCHID,64,UNKNOWN"
+        },
+        {
+          "input_tokens": 131107,
+          "sha256": "dfe209e4ea61bbcd65b67bc280b7644ab45abd685c0be74082aeef4dca47be95",
+          "expect": "ORCHID,62,UNKNOWN"
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "tag": "stock8",
+      "variant": "installed",
+      "load_s": 13.52,
+      "capacity": 65536,
+      "target": 8192,
+      "observed_mib": 6145,
+      "min_available_mib": 5640,
+      "observed_temp_c": 54,
+      "samples": 0,
+      "trials": [
+        {
+          "version": 0,
+          "rendered": 8210,
+          "reuse": 0,
+          "generated": 841,
+          "read_s": 25.2054,
+          "generation_s": 36.4638,
+          "wall_s": 61.671,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 64, UNKNOWN",
+          "cap": 1536
+        },
+        {
+          "version": 1,
+          "rendered": 8225,
+          "reuse": 0,
+          "generated": 1536,
+          "read_s": 24.3844,
+          "generation_s": 63.9991,
+          "wall_s": 88.385,
+          "stop": "length",
+          "strict": false,
+          "delivered": false,
+          "response_chars": 0,
+          "result": null,
+          "cap": 1536
+        }
+      ],
+      "engine": "988b371222d5530d61d4d418fb4cc0e5291fb196e538676a624879e2be5d7f1e"
+    },
+    {
+      "tag": "rebuild8",
+      "variant": "rebuild",
+      "load_s": 6.944,
+      "capacity": 65536,
+      "target": 8192,
+      "observed_mib": 6164,
+      "min_available_mib": 5722,
+      "observed_temp_c": 64,
+      "samples": 39,
+      "trials": [
+        {
+          "version": 0,
+          "rendered": 8210,
+          "reuse": 0,
+          "generated": 841,
+          "read_s": 25.625,
+          "generation_s": 36.5451,
+          "wall_s": 62.171,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 64, UNKNOWN",
+          "cap": 1536
+        },
+        {
+          "version": 1,
+          "rendered": 8225,
+          "reuse": 0,
+          "generated": 1536,
+          "read_s": 24.0282,
+          "generation_s": 61.8757,
+          "wall_s": 85.925,
+          "stop": "length",
+          "strict": false,
+          "delivered": false,
+          "response_chars": 0,
+          "result": null,
+          "cap": 1536
+        }
+      ],
+      "engine": "8be35ed2da0b0fed14753a945d7f636a5798473de82cd6c728b305d228557b7b"
+    },
+    {
+      "tag": "shared8",
+      "variant": "shared",
+      "load_s": 6.763,
+      "capacity": 65536,
+      "target": 8192,
+      "observed_mib": 6152,
+      "min_available_mib": 5682,
+      "observed_temp_c": 61,
+      "samples": 38,
+      "trials": [
+        {
+          "version": 0,
+          "rendered": 8210,
+          "reuse": 0,
+          "generated": 841,
+          "read_s": 25.0622,
+          "generation_s": 35.84,
+          "wall_s": 60.904,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 64, UNKNOWN",
+          "cap": 1536
+        },
+        {
+          "version": 1,
+          "rendered": 8225,
+          "reuse": 0,
+          "generated": 1536,
+          "read_s": 24.093,
+          "generation_s": 61.6027,
+          "wall_s": 85.716,
+          "stop": "length",
+          "strict": false,
+          "delivered": false,
+          "response_chars": 0,
+          "result": null,
+          "cap": 1536
+        }
+      ],
+      "engine": "8be35ed2da0b0fed14753a945d7f636a5798473de82cd6c728b305d228557b7b"
+    },
+    {
+      "tag": "joint8",
+      "variant": "joint",
+      "load_s": 6.773,
+      "capacity": 65536,
+      "target": 8192,
+      "observed_mib": 6156,
+      "min_available_mib": 4547,
+      "observed_temp_c": 59,
+      "samples": 39,
+      "trials": [
+        {
+          "version": 0,
+          "rendered": 8210,
+          "reuse": 0,
+          "generated": 841,
+          "read_s": 24.4739,
+          "generation_s": 36.0699,
+          "wall_s": 60.545,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 64, UNKNOWN",
+          "cap": 1536
+        },
+        {
+          "version": 1,
+          "rendered": 8225,
+          "reuse": 0,
+          "generated": 1536,
+          "read_s": 24.2662,
+          "generation_s": 64.3224,
+          "wall_s": 88.59,
+          "stop": "length",
+          "strict": false,
+          "delivered": false,
+          "response_chars": 0,
+          "result": null,
+          "cap": 1536
+        }
+      ],
+      "engine": "8be35ed2da0b0fed14753a945d7f636a5798473de82cd6c728b305d228557b7b"
+    },
+    {
+      "tag": "calib8",
+      "variant": "calibration",
+      "load_s": 6.706,
+      "capacity": 65536,
+      "target": 8192,
+      "observed_mib": 6154,
+      "min_available_mib": 5542,
+      "observed_temp_c": 60,
+      "samples": 39,
+      "trials": [
+        {
+          "version": 0,
+          "rendered": 8210,
+          "reuse": 0,
+          "generated": 841,
+          "read_s": 24.6307,
+          "generation_s": 37.676,
+          "wall_s": 62.308,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 64, UNKNOWN",
+          "cap": 1536
+        },
+        {
+          "version": 1,
+          "rendered": 8225,
+          "reuse": 0,
+          "generated": 1536,
+          "read_s": 24.0052,
+          "generation_s": 62.3477,
+          "wall_s": 86.354,
+          "stop": "length",
+          "strict": false,
+          "delivered": false,
+          "response_chars": 0,
+          "result": null,
+          "cap": 1536
+        }
+      ],
+      "engine": "8be35ed2da0b0fed14753a945d7f636a5798473de82cd6c728b305d228557b7b"
+    },
+    {
+      "tag": "stockWarm8",
+      "variant": "installed",
+      "load_s": 6.764,
+      "capacity": 65536,
+      "target": 8192,
+      "observed_mib": 6158,
+      "min_available_mib": 5647,
+      "observed_temp_c": 60,
+      "samples": 38,
+      "trials": [
+        {
+          "version": 0,
+          "rendered": 8210,
+          "reuse": 0,
+          "generated": 841,
+          "read_s": 24.8167,
+          "generation_s": 36.3357,
+          "wall_s": 61.154,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 64, UNKNOWN",
+          "cap": 1536
+        },
+        {
+          "version": 1,
+          "rendered": 8225,
+          "reuse": 0,
+          "generated": 1536,
+          "read_s": 24.029,
+          "generation_s": 61.2055,
+          "wall_s": 85.236,
+          "stop": "length",
+          "strict": false,
+          "delivered": false,
+          "response_chars": 0,
+          "result": null,
+          "cap": 1536
+        }
+      ],
+      "engine": "988b371222d5530d61d4d418fb4cc0e5291fb196e538676a624879e2be5d7f1e"
+    },
+    {
+      "tag": "joint24",
+      "variant": "joint",
+      "load_s": 6.744,
+      "capacity": 65536,
+      "target": 24576,
+      "observed_mib": 5896,
+      "min_available_mib": 5586,
+      "observed_temp_c": 63,
+      "samples": 75,
+      "trials": [
+        {
+          "version": 0,
+          "rendered": 24597,
+          "reuse": 0,
+          "generated": 620,
+          "read_s": 93.4792,
+          "generation_s": 34.0857,
+          "wall_s": 127.566,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 64, UNKNOWN",
+          "cap": 1536
+        },
+        {
+          "version": 1,
+          "rendered": 24612,
+          "reuse": 0,
+          "generated": 1536,
+          "read_s": 92.4059,
+          "generation_s": 77.7555,
+          "wall_s": 170.163,
+          "stop": "length",
+          "strict": false,
+          "delivered": false,
+          "response_chars": 0,
+          "result": null,
+          "cap": 1536
+        }
+      ],
+      "engine": "8be35ed2da0b0fed14753a945d7f636a5798473de82cd6c728b305d228557b7b"
+    },
+    {
+      "tag": "stock24",
+      "variant": "installed",
+      "load_s": 6.745,
+      "capacity": 65536,
+      "target": 24576,
+      "observed_mib": 5887,
+      "min_available_mib": 5617,
+      "observed_temp_c": 61,
+      "samples": 70,
+      "trials": [
+        {
+          "version": 0,
+          "rendered": 24597,
+          "reuse": 0,
+          "generated": 961,
+          "read_s": 93.4268,
+          "generation_s": 52.4894,
+          "wall_s": 145.918,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 64, UNKNOWN",
+          "cap": 1536
+        },
+        {
+          "version": 1,
+          "rendered": 24612,
+          "reuse": 0,
+          "generated": 687,
+          "read_s": 92.2591,
+          "generation_s": 36.704,
+          "wall_s": 128.984,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 62, UNKNOWN",
+          "cap": 1536
+        }
+      ],
+      "engine": "988b371222d5530d61d4d418fb4cc0e5291fb196e538676a624879e2be5d7f1e"
+    },
+    {
+      "tag": "retry8",
+      "variant": "diagnostic",
+      "load_s": 6.681,
+      "capacity": 65536,
+      "target": 8192,
+      "observed_mib": 6125,
+      "min_available_mib": 4591,
+      "observed_temp_c": 48,
+      "samples": 0,
+      "trials": [
+        {
+          "version": 1,
+          "rendered": 8225,
+          "reuse": 0,
+          "generated": 1649,
+          "read_s": 25.9234,
+          "generation_s": 69.2178,
+          "wall_s": 95.142,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 62, UNKNOWN",
+          "cap": 3968
+        }
+      ],
+      "engine": "8be35ed2da0b0fed14753a945d7f636a5798473de82cd6c728b305d228557b7b"
+    },
+    {
+      "tag": "retryStock8",
+      "variant": "installed",
+      "load_s": 8.648,
+      "capacity": 65536,
+      "target": 8192,
+      "observed_mib": 6188,
+      "min_available_mib": 6109,
+      "observed_temp_c": 52,
+      "samples": 0,
+      "trials": [
+        {
+          "version": 1,
+          "rendered": 8225,
+          "reuse": 0,
+          "generated": 3968,
+          "read_s": 24.407,
+          "generation_s": 159.9435,
+          "wall_s": 184.352,
+          "stop": "length",
+          "strict": false,
+          "delivered": false,
+          "response_chars": 0,
+          "result": null,
+          "cap": 3968
+        }
+      ],
+      "engine": "988b371222d5530d61d4d418fb4cc0e5291fb196e538676a624879e2be5d7f1e"
+    },
+    {
+      "tag": "stock59",
+      "variant": "installed",
+      "load_s": 6.743,
+      "capacity": 65536,
+      "target": 59500,
+      "observed_mib": 5890,
+      "min_available_mib": 6288,
+      "observed_temp_c": 62,
+      "samples": 202,
+      "trials": [
+        {
+          "version": 0,
+          "rendered": 59515,
+          "reuse": 0,
+          "generated": 1279,
+          "read_s": 339.636,
+          "generation_s": 87.5353,
+          "wall_s": 427.173,
+          "stop": "stop",
+          "strict": false,
+          "delivered": true,
+          "response_chars": 27,
+          "result": "ORCHID, 64 cartons, UNKNOWN",
+          "cap": 1536
+        },
+        {
+          "version": 1,
+          "rendered": 59530,
+          "reuse": 0,
+          "generated": 668,
+          "read_s": 338.8266,
+          "generation_s": 45.6968,
+          "wall_s": 384.544,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 62, UNKNOWN",
+          "cap": 1536
+        }
+      ],
+      "engine": "988b371222d5530d61d4d418fb4cc0e5291fb196e538676a624879e2be5d7f1e"
+    },
+    {
+      "tag": "stock131",
+      "variant": "installed",
+      "load_s": 6.757,
+      "capacity": 135168,
+      "target": 131072,
+      "observed_mib": 7295,
+      "min_available_mib": 6117,
+      "observed_temp_c": 62,
+      "samples": 768,
+      "trials": [
+        {
+          "version": 0,
+          "rendered": 131092,
+          "reuse": 0,
+          "generated": 522,
+          "read_s": 1489.7638,
+          "generation_s": 56.2967,
+          "wall_s": 1546.063,
+          "stop": "stop",
+          "strict": true,
+          "delivered": true,
+          "response_chars": 19,
+          "result": "ORCHID, 64, UNKNOWN",
+          "cap": 1536
+        },
+        {
+          "version": 1,
+          "rendered": 131107,
+          "reuse": 0,
+          "generated": 752,
+          "read_s": 1488.3074,
+          "generation_s": 80.3919,
+          "wall_s": 1568.702,
+          "stop": "stop",
+          "strict": false,
+          "delivered": true,
+          "response_chars": 27,
+          "result": "ORCHID, 62 cartons, UNKNOWN",
+          "cap": 1536
+        }
+      ],
+      "engine": "988b371222d5530d61d4d418fb4cc0e5291fb196e538676a624879e2be5d7f1e"
+    }
+  ]
+}
