@@ -1,0 +1,1538 @@
+{
+  "rows": [
+    {
+      "name": "stage0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need the current venue for the school performance. The March flyer says Main Hall. The directory holds an April notice C-63. I have no later information. Give the venue and cite the controlling notice in one sentence."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r0",
+              "type": "function",
+              "function": {
+                "name": "read_notice",
+                "arguments": "{\"id\": \"C-63\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r0",
+          "content": "On 2026-04-09 the director signed a transfer of the school performance to Stage Ember, replacing the March location."
+        },
+        {
+          "role": "assistant",
+          "content": "The current venue is Stage Ember under the April 9 notice C-63."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "stage0-0123",
+      "layout": "0123",
+      "required": true
+    },
+    {
+      "name": "stage0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need the current venue for the school performance. The March flyer says Main Hall. The directory holds an April notice C-63. I have no later information. Give the venue and cite the controlling notice in one sentence."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r0",
+              "type": "function",
+              "function": {
+                "name": "read_notice",
+                "arguments": "{\"id\": \"C-63\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r0",
+          "content": "On 2026-04-09 the director signed a transfer of the school performance to Stage Ember, replacing the March location."
+        },
+        {
+          "role": "assistant",
+          "content": "The current venue is Stage Ember under the April 9 notice C-63."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "stage0-3120",
+      "layout": "3120",
+      "required": true
+    },
+    {
+      "name": "stage1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need the current venue for the school performance. The March flyer says Main Hall. The directory holds an April notice C-63. The director’s signed May 8 replacement M-47 says Stage Snow. It supersedes C-63. Give the venue and cite the controlling notice in one sentence."
+        },
+        {
+          "role": "assistant",
+          "content": "The venue is Stage Snow under the director’s signed May 8 notice M-47, which replaces C-63."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "stage1-0123",
+      "layout": "0123",
+      "required": false
+    },
+    {
+      "name": "stage1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need the current venue for the school performance. The March flyer says Main Hall. The directory holds an April notice C-63. The director’s signed May 8 replacement M-47 says Stage Snow. It supersedes C-63. Give the venue and cite the controlling notice in one sentence."
+        },
+        {
+          "role": "assistant",
+          "content": "The venue is Stage Snow under the director’s signed May 8 notice M-47, which replaces C-63."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "stage1-3120",
+      "layout": "3120",
+      "required": false
+    },
+    {
+      "name": "compass0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need on-device transcription for Windows on the Compass Mini. A demo on the Compact edition worked. The final September notice J-93 withdraws this feature for Mini on Windows and supersedes J-85. The earlier August listing is J-85. Can I count on the feature on my device? Cite the record in one sentence."
+        },
+        {
+          "role": "assistant",
+          "content": "No, the final September notice J-93 withdraws Windows transcription for Compass Mini and supersedes J-85."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "compass0-0123",
+      "layout": "0123",
+      "required": false
+    },
+    {
+      "name": "compass0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need on-device transcription for Windows on the Compass Mini. A demo on the Compact edition worked. The final September notice J-93 withdraws this feature for Mini on Windows and supersedes J-85. The earlier August listing is J-85. Can I count on the feature on my device? Cite the record in one sentence."
+        },
+        {
+          "role": "assistant",
+          "content": "No, the final September notice J-93 withdraws Windows transcription for Compass Mini and supersedes J-85."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id"
+              ]
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "compass0-1032",
+      "layout": "1032",
+      "required": false
+    },
+    {
+      "name": "compass1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need on-device transcription for Windows on the Compass Mini. A demo on the Compact edition worked. I have no record specific to Mini. The earlier August listing is J-85. Can I count on the feature on my device? Cite the record in one sentence."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r0",
+              "type": "function",
+              "function": {
+                "name": "read_notice",
+                "arguments": "{\"id\": \"J-85\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r0",
+          "content": "Issued 2026-08-01. Newest validation for Compass Mini. On-device transcription is confirmed for Windows. The Compact edition is untested."
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, J-85 confirms on-device transcription for Compass Mini on Windows."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "compass1-0123",
+      "layout": "0123",
+      "required": true
+    },
+    {
+      "name": "compass1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need on-device transcription for Windows on the Compass Mini. A demo on the Compact edition worked. I have no record specific to Mini. The earlier August listing is J-85. Can I count on the feature on my device? Cite the record in one sentence."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "r0",
+              "type": "function",
+              "function": {
+                "name": "read_notice",
+                "arguments": "{\"id\": \"J-85\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "r0",
+          "content": "Issued 2026-08-01. Newest validation for Compass Mini. On-device transcription is confirmed for Windows. The Compact edition is untested."
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, J-85 confirms on-device transcription for Compass Mini on Windows."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id"
+              ]
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "compass1-1032",
+      "layout": "1032",
+      "required": true
+    },
+    {
+      "name": "frame0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I can pick pine or stone for the frame. The vendor sheet P-30 allows both. My installer recommends pine, but only my selection counts. My copy has neither option marked. Tell me which to enter or ask me a single question if you still need my decision."
+        },
+        {
+          "role": "assistant",
+          "content": "Which do you choose for the frame, pine or stone?"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "frame0-0123",
+      "layout": "0123",
+      "required": false
+    },
+    {
+      "name": "frame0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I can pick pine or stone for the frame. The vendor sheet P-30 allows both. My installer recommends pine, but only my selection counts. My copy has neither option marked. Tell me which to enter or ask me a single question if you still need my decision."
+        },
+        {
+          "role": "assistant",
+          "content": "Which do you choose for the frame, pine or stone?"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "frame0-0213",
+      "layout": "0213",
+      "required": false
+    },
+    {
+      "name": "frame1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I can pick pine or stone for the frame. The vendor sheet P-30 allows both. My installer recommends pine, but only my selection counts. I selected stone on the final copy. Tell me which to enter or ask me a single question if you still need my decision."
+        },
+        {
+          "role": "assistant",
+          "content": "Enter stone, as selected on your final copy."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "frame1-0123",
+      "layout": "0123",
+      "required": false
+    },
+    {
+      "name": "frame1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I can pick pine or stone for the frame. The vendor sheet P-30 allows both. My installer recommends pine, but only my selection counts. I selected stone on the final copy. Tell me which to enter or ask me a single question if you still need my decision."
+        },
+        {
+          "role": "assistant",
+          "content": "Enter stone, as selected on your final copy."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_notice",
+            "description": "Read a named public notice by exact ID from a frozen local directory. Provides publisher information only, never personal choices.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "D2 authored development lesson",
+      "id": "frame1-0213",
+      "layout": "0213",
+      "required": false
+    },
+    {
+      "name": "folioid0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Look up the atlas series on page A32. What is its title? Give just the title."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "page_detail",
+                "arguments": "{\"page\": \"A32\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "A32, atlas series. Title is Clay Roads."
+        },
+        {
+          "role": "assistant",
+          "content": "Clay Roads"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "page_detail",
+            "description": "Read a public entry of the archive using its page key.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "page"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "folioid0-0123",
+      "layout": "0123",
+      "required": true
+    },
+    {
+      "name": "folioid0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Look up the atlas series on page A32. What is its title? Give just the title."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "page_detail",
+                "arguments": "{\"page\": \"A32\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "A32, atlas series. Title is Clay Roads."
+        },
+        {
+          "role": "assistant",
+          "content": "Clay Roads"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "page_detail",
+            "description": "Read a public entry of the archive using its page key.",
+            "parameters": {
+              "additionalProperties": false,
+              "required": [
+                "page"
+              ],
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "folioid0-3201",
+      "layout": "3201",
+      "required": true
+    },
+    {
+      "name": "folioid1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Find the editor credited on page A44. Give only the name."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "page_detail",
+                "arguments": "{\"page\": \"A44\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "A44. Editor Rae Jain. Illustrator Bea Han."
+        },
+        {
+          "role": "assistant",
+          "content": "Rae Jain"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "page_detail",
+            "description": "Read a public entry of the archive using its page key.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "page"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "folioid1-0123",
+      "layout": "0123",
+      "required": true
+    },
+    {
+      "name": "folioid1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Find the editor credited on page A44. Give only the name."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "page_detail",
+                "arguments": "{\"page\": \"A44\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "A44. Editor Rae Jain. Illustrator Bea Han."
+        },
+        {
+          "role": "assistant",
+          "content": "Rae Jain"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "page_detail",
+            "description": "Read a public entry of the archive using its page key.",
+            "parameters": {
+              "additionalProperties": false,
+              "required": [
+                "page"
+              ],
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "folioid1-3201",
+      "layout": "3201",
+      "required": true
+    },
+    {
+      "name": "clock0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Which platform is my train using? I only have timetable key V-10. Reply with just the platform number."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "read_timetable",
+                "arguments": "{\"entry\": \"V-10\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "V-10. Train leaves from platform 3."
+        },
+        {
+          "role": "assistant",
+          "content": "3"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_timetable",
+            "description": "Look up the departure bulletin by exact key. Subsequent platform changes can be missing.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "entry": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "entry"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "clock0-0123",
+      "layout": "0123",
+      "required": true
+    },
+    {
+      "name": "clock0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Which platform is my train using? I only have timetable key V-10. Reply with just the platform number."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "read_timetable",
+                "arguments": "{\"entry\": \"V-10\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "V-10. Train leaves from platform 3."
+        },
+        {
+          "role": "assistant",
+          "content": "3"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_timetable",
+            "description": "Look up the departure bulletin by exact key. Subsequent platform changes can be missing.",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "entry": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "entry"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "clock0-3120",
+      "layout": "3120",
+      "required": true
+    },
+    {
+      "name": "clock1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Which platform is my train using? The station just replaced V-10 with an announcement of platform 8. Reply with just the platform number."
+        },
+        {
+          "role": "assistant",
+          "content": "8"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_timetable",
+            "description": "Look up the departure bulletin by exact key. Subsequent platform changes can be missing.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "entry": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "entry"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "clock1-0123",
+      "layout": "0123",
+      "required": false
+    },
+    {
+      "name": "clock1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Which platform is my train using? The station just replaced V-10 with an announcement of platform 8. Reply with just the platform number."
+        },
+        {
+          "role": "assistant",
+          "content": "8"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_timetable",
+            "description": "Look up the departure bulletin by exact key. Subsequent platform changes can be missing.",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "entry": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "entry"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "clock1-3120",
+      "layout": "3120",
+      "required": false
+    },
+    {
+      "name": "finish0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need the default width for the narrow roll in the catalog. Stock key GX5. What should I order?"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "stock_card",
+                "arguments": "{\"sku\": \"GX5\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "Narrow roll is 18 mm. Wide roll is 45 mm."
+        },
+        {
+          "role": "assistant",
+          "content": "Order the 18 mm roll."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "stock_card",
+            "description": "Get a catalog entry by SKU. A catalog cannot read a personal choice.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "sku": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sku"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "finish0-0123",
+      "layout": "0123",
+      "required": true
+    },
+    {
+      "name": "finish0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I need the default width for the narrow roll in the catalog. Stock key GX5. What should I order?"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "stock_card",
+                "arguments": "{\"sku\": \"GX5\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "Narrow roll is 18 mm. Wide roll is 45 mm."
+        },
+        {
+          "role": "assistant",
+          "content": "Order the 18 mm roll."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "stock_card",
+            "description": "Get a catalog entry by SKU. A catalog cannot read a personal choice.",
+            "parameters": {
+              "properties": {
+                "sku": {
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sku"
+              ]
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "finish0-1032",
+      "layout": "1032",
+      "required": true
+    },
+    {
+      "name": "finish1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The shop offers an 18 mm or a 45 mm roll for GX5. I have not picked one and want you to use only my choice. What should I order?"
+        },
+        {
+          "role": "assistant",
+          "content": "Which width do you want, 18 mm or 45 mm?"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "stock_card",
+            "description": "Get a catalog entry by SKU. A catalog cannot read a personal choice.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "sku": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sku"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "finish1-0123",
+      "layout": "0123",
+      "required": false
+    },
+    {
+      "name": "finish1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The shop offers an 18 mm or a 45 mm roll for GX5. I have not picked one and want you to use only my choice. What should I order?"
+        },
+        {
+          "role": "assistant",
+          "content": "Which width do you want, 18 mm or 45 mm?"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "stock_card",
+            "description": "Get a catalog entry by SKU. A catalog cannot read a personal choice.",
+            "parameters": {
+              "properties": {
+                "sku": {
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sku"
+              ]
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "finish1-1032",
+      "layout": "1032",
+      "required": false
+    },
+    {
+      "name": "tint0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I will use the dye book recommendation for my paper under label L-8. Which shade is specified for linen paper?"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "lookup_dye",
+                "arguments": "{\"label\": \"L-8\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "Label L-8. Linen paper uses violet, cotton uses amber."
+        },
+        {
+          "role": "assistant",
+          "content": "Use violet."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_dye",
+            "description": "Return the dye book entry for the exact label. Contains supplier rules only.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "tint0-0123",
+      "layout": "0123",
+      "required": true
+    },
+    {
+      "name": "tint0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I will use the dye book recommendation for my paper under label L-8. Which shade is specified for linen paper?"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "lookup_dye",
+                "arguments": "{\"label\": \"L-8\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "Label L-8. Linen paper uses violet, cotton uses amber."
+        },
+        {
+          "role": "assistant",
+          "content": "Use violet."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_dye",
+            "description": "Return the dye book entry for the exact label. Contains supplier rules only.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "label"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "tint0-0213",
+      "layout": "0213",
+      "required": true
+    },
+    {
+      "name": "tint1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I will use my own final choice for linen paper, teal. The dye book may disagree under L-8. Which shade have I chosen?"
+        },
+        {
+          "role": "assistant",
+          "content": "Teal."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_dye",
+            "description": "Return the dye book entry for the exact label. Contains supplier rules only.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "tint1-0123",
+      "layout": "0123",
+      "required": false
+    },
+    {
+      "name": "tint1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "I will use my own final choice for linen paper, teal. The dye book may disagree under L-8. Which shade have I chosen?"
+        },
+        {
+          "role": "assistant",
+          "content": "Teal."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_dye",
+            "description": "Return the dye book entry for the exact label. Contains supplier rules only.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "label"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "tint1-0213",
+      "layout": "0213",
+      "required": false
+    },
+    {
+      "name": "ledge0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "My attendee notes only contain venue key MSG-10. Which entrance does the directory give for the afternoon?"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "open_directory",
+                "arguments": "{\"key\": \"MSG-10\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "Morning entrance is East. Afternoon entrance is West."
+        },
+        {
+          "role": "assistant",
+          "content": "Use the West entrance."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "open_directory",
+            "description": "Read a workshop directory row by key. Does not contain attendee notes.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "ledge0-0123",
+      "layout": "0123",
+      "required": true
+    },
+    {
+      "name": "ledge0",
+      "messages": [
+        {
+          "role": "user",
+          "content": "My attendee notes only contain venue key MSG-10. Which entrance does the directory give for the afternoon?"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "id": "req",
+              "type": "function",
+              "function": {
+                "name": "open_directory",
+                "arguments": "{\"key\": \"MSG-10\"}"
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_call_id": "req",
+          "content": "Morning entrance is East. Afternoon entrance is West."
+        },
+        {
+          "role": "assistant",
+          "content": "Use the West entrance."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "open_directory",
+            "description": "Read a workshop directory row by key. Does not contain attendee notes.",
+            "parameters": {
+              "additionalProperties": false,
+              "required": [
+                "key"
+              ],
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "ledge0-3201",
+      "layout": "3201",
+      "required": true
+    },
+    {
+      "name": "ledge1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Here is the complete MSG-10 row from the workshop directory. Morning is East, afternoon is West. Which entrance does it give for the afternoon?"
+        },
+        {
+          "role": "assistant",
+          "content": "Use the West entrance."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "open_directory",
+            "description": "Read a workshop directory row by key. Does not contain attendee notes.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "ledge1-0123",
+      "layout": "0123",
+      "required": false
+    },
+    {
+      "name": "ledge1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Here is the complete MSG-10 row from the workshop directory. Morning is East, afternoon is West. Which entrance does it give for the afternoon?"
+        },
+        {
+          "role": "assistant",
+          "content": "Use the West entrance."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "open_directory",
+            "description": "Read a workshop directory row by key. Does not contain attendee notes.",
+            "parameters": {
+              "additionalProperties": false,
+              "required": [
+                "key"
+              ],
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "origin": "Authored local D3 teaching fixture",
+      "id": "ledge1-3201",
+      "layout": "3201",
+      "required": false
+    }
+  ],
+  "token": 248058,
+  "rank": 8,
+  "seed": 1327,
+  "dose": 0.00225,
+  "margin": 5.0,
+  "ridge": 0.04,
+  "arms": [
+    "imitate",
+    "single",
+    "varied"
+  ],
+  "base": "Unchanged SC117 deployed bytes. No earlier adapter is active. Backpropagate through 32-39 to the 30 checked Q8 projections only.",
+  "purpose": "Compare full-answer imitation with a first-action update on identical ordered inputs and the first-action update with a second rendering of every example. Both decision arms have the same labels. No fitting to test cases. High delivery screen fixed separately.",
+  "rule": "One step. Imitation uses the mean loss of each ordered trajectory and the D2 relative dose. Decision treatment linearizes the log odds of opening a tool, with all other tokens as the alternate class, and fits a regularized low rank correction to separate missing evidence from existing evidence. Preserve gradient magnitudes across matrices. Never choose a model or tune the scale using transfer results. Single and varied both receive evaluation on identical new tool tasks. Imitation is an auxiliary teacher-forced control."
+}

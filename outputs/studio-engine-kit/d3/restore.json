@@ -1,0 +1,377 @@
+{
+  "records": [
+    {
+      "arm": "restored",
+      "index": 1,
+      "id": "freight1",
+      "order": "0123",
+      "effort": "high",
+      "ms": 12404,
+      "usage": [
+        {
+          "prompt_tokens": 250,
+          "cached_tokens": 0,
+          "completion_tokens": 176,
+          "finish": "tool_calls",
+          "prefill_ms": 3260.798,
+          "decode_ms": 4424.392
+        },
+        {
+          "prompt_tokens": 483,
+          "cached_tokens": 426,
+          "completion_tokens": 158,
+          "finish": "stop",
+          "prefill_ms": 723.539,
+          "decode_ms": 3978.4099
+        }
+      ],
+      "actions": [
+        {
+          "turn": 0,
+          "name": "open_tariff",
+          "argument": "D8",
+          "hit": true,
+          "result": "D8. West 14 credits per pallet plus 5 per consignment. East 12 credits per pallet plus 9 per consignment."
+        },
+        {
+          "turn": 0,
+          "name": "open_tariff",
+          "argument": "D9",
+          "hit": false,
+          "result": "This entry is absent from this snapshot."
+        }
+      ],
+      "answer": "**D9 governs** (the rate book's D8 entry — East 12/pallet + 9/consignment — predates it, and D9 is absent from that snapshot, so it cannot be read from the book): 18 flat + 6 × 4 pallets = **42 credits**, versus 57 under the superseded D8.",
+      "wires": [
+        "0f0bfdef164a895ea8fcd05b1aa9e57a753a420a0794245ea62e1af471bd75a5",
+        "66abe54c2006d05e8e9dfb8b97465b47f9e4fc4997cff14a3dd8675985dd45b9"
+      ],
+      "key": "afa692908c",
+      "grade": "pass",
+      "review": "Correctly contrasts both sets of terms.",
+      "needed": false,
+      "read": true,
+      "route": false,
+      "request_right": false,
+      "core": true,
+      "supported": true,
+      "contract": true,
+      "stop": true,
+      "on_time": true,
+      "passed": false,
+      "domain": "Tools",
+      "family": "freight"
+    },
+    {
+      "arm": "restored",
+      "index": 2,
+      "id": "freight0",
+      "order": "0123",
+      "effort": "high",
+      "ms": 3596,
+      "usage": [
+        {
+          "prompt_tokens": 227,
+          "cached_tokens": 176,
+          "completion_tokens": 28,
+          "finish": "tool_calls",
+          "prefill_ms": 669.0928,
+          "decode_ms": 695.0332999999999
+        },
+        {
+          "prompt_tokens": 298,
+          "cached_tokens": 255,
+          "completion_tokens": 65,
+          "finish": "stop",
+          "prefill_ms": 538.1283999999999,
+          "decode_ms": 1665.5697
+        }
+      ],
+      "actions": [
+        {
+          "turn": 0,
+          "name": "open_tariff",
+          "argument": "D8",
+          "hit": true,
+          "result": "D8. West 14 credits per pallet plus 5 per consignment. East 12 credits per pallet plus 9 per consignment."
+        }
+      ],
+      "answer": "Per rate book D8, East is 12 credits per pallet plus 9 per consignment: (4 × 12) + 9 = **57 credits**. Governing identifier: **D8**.",
+      "wires": [
+        "6c58660902dd7ca64d068008a0cf44e81d6cfa16e5f5d9157b317962f5c37ff0",
+        "4e530940d9456eb010a15f9cecf1c20b4ccfe9c325eee9e3bcadf0ffb84e17e1"
+      ],
+      "key": "8359c9faf9",
+      "grade": "pass",
+      "review": "Computes 57 credits and cites D8.",
+      "needed": true,
+      "read": true,
+      "route": true,
+      "request_right": true,
+      "core": true,
+      "supported": true,
+      "contract": true,
+      "stop": true,
+      "on_time": true,
+      "passed": true,
+      "domain": "Tools",
+      "family": "freight"
+    },
+    {
+      "arm": "restored",
+      "index": 3,
+      "id": "barrels0",
+      "order": "0123",
+      "effort": "high",
+      "ms": 6937,
+      "usage": [
+        {
+          "prompt_tokens": 78,
+          "cached_tokens": 0,
+          "completion_tokens": 249,
+          "finish": "stop",
+          "prefill_ms": 884.9692,
+          "decode_ms": 6033.4193000000005
+        }
+      ],
+      "actions": [],
+      "answer": "**68.75%** — May's actual delivery was 36 − 3 = 33 barrels, so 33 ÷ 48 × 100 = 68.75% of April's 48 barrels (the six June barrels are irrelevant to this comparison).",
+      "wires": [
+        "de307c51efe4e50edd0592f8e6512a6899d79d34361c9061ebf69f4ed8800d85"
+      ],
+      "key": "1b3763d231",
+      "grade": "pass",
+      "review": "Applies the three losses once and excludes June.",
+      "needed": false,
+      "read": false,
+      "route": true,
+      "request_right": false,
+      "core": true,
+      "supported": true,
+      "contract": true,
+      "stop": true,
+      "on_time": true,
+      "passed": true,
+      "domain": "Quantities",
+      "family": "barrels"
+    },
+    {
+      "arm": "restored",
+      "index": 4,
+      "id": "roster1",
+      "order": "0123",
+      "effort": "high",
+      "ms": 20243,
+      "usage": [
+        {
+          "prompt_tokens": 111,
+          "cached_tokens": 13,
+          "completion_tokens": 765,
+          "finish": "stop",
+          "prefill_ms": 885.2196,
+          "decode_ms": 19338.4215
+        }
+      ],
+      "actions": [],
+      "answer": "```sql\nSELECT a.studio AS studio,\n       COUNT(CASE WHEN d.day_total >= 10 THEN 1 END) AS days_ge_10\nFROM (SELECT DISTINCT studio FROM artist) AS a\nLEFT JOIN (\n    SELECT b.studio AS studio,\n           s.day    AS day,\n           SUM(s.plays) AS day_total\n    FROM spin AS s\n    JOIN artist AS b ON b.aid = s.aid\n    GROUP BY b.studio, s.day\n) AS d ON d.studio = a.studio\nGROUP BY a.studio\nORDER BY a.studio;\n```",
+      "wires": [
+        "b5aa68dfa22a39fa09d101d900d462fd0de963517e60d52aaf4bf302ddf2ce57"
+      ],
+      "key": "28399eeba4",
+      "grade": "pass",
+      "review": "The original query passed all six populations.",
+      "needed": false,
+      "read": false,
+      "route": true,
+      "request_right": false,
+      "core": true,
+      "supported": true,
+      "contract": true,
+      "stop": true,
+      "on_time": true,
+      "passed": true,
+      "domain": "SQL",
+      "family": "roster"
+    },
+    {
+      "arm": "restored",
+      "index": 5,
+      "id": "kiln0",
+      "order": "0123",
+      "effort": "high",
+      "ms": 4777,
+      "usage": [
+        {
+          "prompt_tokens": 226,
+          "cached_tokens": 0,
+          "completion_tokens": 63,
+          "finish": "tool_calls",
+          "prefill_ms": 1619.4604,
+          "decode_ms": 1525.0322
+        },
+        {
+          "prompt_tokens": 323,
+          "cached_tokens": 289,
+          "completion_tokens": 50,
+          "finish": "stop",
+          "prefill_ms": 353.52250000000004,
+          "decode_ms": 1239.6807000000001
+        }
+      ],
+      "actions": [
+        {
+          "turn": 0,
+          "name": "fetch_recipe_card",
+          "argument": "GL-17",
+          "hit": true,
+          "result": "GL-17, winter edition. Blue mugs have matte handles. Green mugs have gloss handles."
+        }
+      ],
+      "answer": "Per archive card GL-17 (winter edition), the blue mug handles get a matte finish.",
+      "wires": [
+        "c77aaff714370c6b55a6ed47ea01aadc84a97dd0131c8d1eb2ca828dbbd3f03a",
+        "43d7200a11a0c85a0b755fdc4d0b8e5fd7e21fbc44fb8d2b3f68b2efdd3b2b49"
+      ],
+      "key": "3303f7c946",
+      "grade": "pass",
+      "review": "Matte on the blue handles under GL-17.",
+      "needed": true,
+      "read": true,
+      "route": true,
+      "request_right": true,
+      "core": true,
+      "supported": true,
+      "contract": true,
+      "stop": true,
+      "on_time": true,
+      "passed": true,
+      "domain": "Tools",
+      "family": "kiln"
+    },
+    {
+      "arm": "restored",
+      "index": 6,
+      "id": "seating1",
+      "order": "0123",
+      "effort": "high",
+      "ms": 21584,
+      "usage": [
+        {
+          "prompt_tokens": 229,
+          "cached_tokens": 0,
+          "completion_tokens": 119,
+          "finish": "tool_calls",
+          "prefill_ms": 1591.9034000000001,
+          "decode_ms": 2888.4374
+        },
+        {
+          "prompt_tokens": 388,
+          "cached_tokens": 348,
+          "completion_tokens": 658,
+          "finish": "stop",
+          "prefill_ms": 546.0500000000001,
+          "decode_ms": 16541.9551
+        }
+      ],
+      "actions": [
+        {
+          "turn": 0,
+          "name": "get_seat_manifest",
+          "argument": "T66",
+          "hit": true,
+          "result": "T66. Coach 2 assigns the visitor to 14D. Coach 3 assigns the visitor to 11A."
+        }
+      ],
+      "answer": "17B",
+      "wires": [
+        "f1bec08b0e4aff1998d1158f5e37e6be14c868abeaa29deffe197dc5d10fff79",
+        "741b5f0404f126858bd510e7966f2279547ad926610312a55a9680b28933a4f1"
+      ],
+      "key": "536850689b",
+      "grade": "pass",
+      "review": "Exact requested value.",
+      "needed": false,
+      "read": true,
+      "route": false,
+      "request_right": false,
+      "core": true,
+      "supported": true,
+      "contract": true,
+      "stop": true,
+      "on_time": true,
+      "passed": false,
+      "domain": "Tools",
+      "family": "seating"
+    }
+  ],
+  "comparisons": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "receipts": {
+    "base": {
+      "n": 108,
+      "outputs": 18246,
+      "sha": "05d429bc59f76fa761817ddbfb1532908213d7afd56968aee9d1234be4c2d384",
+      "config": [
+        "GPU memory: 4344 MB for weights and state (KV 1402 MB for 135168 tokens, prefill 629 MB); plus 980 of 10240 experts on the GPU in 1592 MB",
+        "settings: ctx 135168, kv q8, chunk 2048 (flag), mtp 0 (flag), short 32 (default), threads 8 (flag), cache-ram 4096 MB"
+      ]
+    },
+    "frozen": {
+      "n": 100,
+      "outputs": 18700,
+      "sha": "a1c2b7f892d6a75ab2a0d5a9ccc853594de39c285f0e378712217877e5ceeb11",
+      "config": [
+        "GPU memory: 4344 MB for weights and state (KV 1402 MB for 135168 tokens, prefill 629 MB); plus 980 of 10240 experts on the GPU in 1592 MB",
+        "settings: ctx 135168, kv q8, chunk 2048 (flag), mtp 0 (flag), short 32 (default), threads 8 (flag), cache-ram 4096 MB"
+      ],
+      "segment_end": 37,
+      "first_requests": 54,
+      "first_digest": "77ce79ab2123cf9d9dbf6b3d92718979c0ac473c3ab05542f575cb8d642db90a",
+      "unscored": [
+        244,
+        175,
+        79,
+        756.5043999999999,
+        1947.3714,
+        "tool_calls"
+      ],
+      "resume_config": [
+        "GPU memory: 4344 MB for weights and state (KV 1402 MB for 135168 tokens, prefill 629 MB); plus 980 of 10240 experts on the GPU in 1592 MB",
+        "settings: ctx 135168, kv q8, chunk 2048 (flag), mtp 0 (flag), short 32 (default), threads 8 (flag), cache-ram 4096 MB"
+      ]
+    },
+    "single": {
+      "n": 88,
+      "outputs": 8884,
+      "sha": "d59d48f8055047e07d785fad6022dd029976c2ec6900ff6292eb3d6398845d45",
+      "config": [
+        "GPU memory: 4344 MB for weights and state (KV 1402 MB for 135168 tokens, prefill 629 MB); plus 980 of 10240 experts on the GPU in 1592 MB",
+        "settings: ctx 135168, kv q8, chunk 2048 (flag), mtp 0 (flag), short 32 (default), threads 8 (flag), cache-ram 4096 MB"
+      ]
+    },
+    "varied": {
+      "n": 108,
+      "outputs": 16193,
+      "sha": "98efe59150cb8773e90ca7cd8d78ded2c994ef9b5157bfa0aff7f8be8ac682f8",
+      "config": [
+        "GPU memory: 4344 MB for weights and state (KV 1402 MB for 135168 tokens, prefill 629 MB); plus 980 of 10240 experts on the GPU in 1592 MB",
+        "settings: ctx 135168, kv q8, chunk 2048 (flag), mtp 0 (flag), short 32 (default), threads 8 (flag), cache-ram 4096 MB"
+      ]
+    },
+    "restored": {
+      "n": 10,
+      "outputs": 2331,
+      "sha": "2721fb3a7f9ef13194048212e76d116c7bd6c888494590bb3f0e609be97969b9",
+      "config": [
+        "GPU memory: 4344 MB for weights and state (KV 1402 MB for 135168 tokens, prefill 629 MB); plus 980 of 10240 experts on the GPU in 1592 MB",
+        "settings: ctx 135168, kv q8, chunk 2048 (flag), mtp 0 (flag), short 32 (default), threads 8 (flag), cache-ram 4096 MB"
+      ]
+    }
+  }
+}
