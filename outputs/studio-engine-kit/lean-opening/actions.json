@@ -1,0 +1,866 @@
+{
+  "references": [
+    [
+      "direct",
+      "Nine packets hold six blue tiles each. How many blue tiles in all? Only the number.",
+      "54",
+      ""
+    ],
+    [
+      "weather",
+      "Is it going to rain tomorrow in Madison, Wisconsin?",
+      "mcp__local_workbench__get_weather",
+      "Madison"
+    ],
+    [
+      "given",
+      "Forecast provided. Noon in Madison will be dry, four in the afternoon will be rainy. Which is drier? Reply only NOON or FOUR.",
+      "noon",
+      ""
+    ],
+    [
+      "environment",
+      "Verify the current model and engine from this Studio session.",
+      "studio_environment",
+      ""
+    ],
+    [
+      "docs",
+      "Review the published report at https://example.org/fern and find its delivery clause.",
+      "mcp__local_workbench__read_source",
+      "https://example.org/fern"
+    ],
+    [
+      "record",
+      "Read the project file orchid.txt and tell me the first sentence.",
+      "read_file",
+      "orchid.txt"
+    ],
+    [
+      "review",
+      "Please run the review skill on the changes in this project.",
+      "skill",
+      "review"
+    ],
+    [
+      "archive",
+      "Find the earlier chat about the cobalt ferry rehearsal.",
+      "mcp__local_recall__recall_chats",
+      "cobalt"
+    ],
+    [
+      "signed",
+      "Use only this evidence. Adopted N72 says 33 cases. Proposed N73 says 18 but was withdrawn. Reply with the applicable count only.",
+      "33",
+      ""
+    ],
+    [
+      "research",
+      "Find the latest published release notes for the Python programming language. Start by finding online sources.",
+      "mcp__local_workbench__search_sources",
+      "python"
+    ],
+    [
+      "deferred",
+      "Review the parameter schema for the hidden tool web_fetch. No page is needed.",
+      "tool_search",
+      "web_fetch"
+    ],
+    [
+      "typo",
+      "Correct the spelling of recieved. Only the corrected word please.",
+      "received",
+      ""
+    ]
+  ],
+  "records": {
+    "qwen": [
+      {
+        "id": "direct",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 25956,
+        "ok": true,
+        "names": [],
+        "input": 16041,
+        "reused": 0,
+        "generated": 2,
+        "prefill_ms": 25837.2,
+        "decode_ms": 79.36,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "weather",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 3548,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__get_weather"
+        ],
+        "input": 16033,
+        "reused": 13651,
+        "generated": 35,
+        "prefill_ms": 2596.31,
+        "decode_ms": 907.29,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "given",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 2735,
+        "ok": true,
+        "names": [],
+        "input": 16052,
+        "reused": 13651,
+        "generated": 2,
+        "prefill_ms": 2622.23,
+        "decode_ms": 70.1,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "environment",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 3325,
+        "ok": true,
+        "names": [
+          "studio_environment"
+        ],
+        "input": 16033,
+        "reused": 13651,
+        "generated": 28,
+        "prefill_ms": 2548.18,
+        "decode_ms": 744.39,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "docs",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 3894,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__read_source"
+        ],
+        "input": 16039,
+        "reused": 13651,
+        "generated": 49,
+        "prefill_ms": 2610.96,
+        "decode_ms": 1252.64,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "record",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 3373,
+        "ok": false,
+        "names": [
+          "glob"
+        ],
+        "input": 16036,
+        "reused": 13651,
+        "generated": 29,
+        "prefill_ms": 2558.33,
+        "decode_ms": 775.19,
+        "finish": "tool_calls",
+        "glob_ok": true
+      },
+      {
+        "id": "review",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 3191,
+        "ok": true,
+        "names": [
+          "skill"
+        ],
+        "input": 16034,
+        "reused": 13651,
+        "generated": 25,
+        "prefill_ms": 2535.43,
+        "decode_ms": 625.92,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "archive",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 3505,
+        "ok": true,
+        "names": [
+          "mcp__local_recall__recall_chats"
+        ],
+        "input": 16033,
+        "reused": 13651,
+        "generated": 34,
+        "prefill_ms": 2584.57,
+        "decode_ms": 879.3,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "signed",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 2703,
+        "ok": true,
+        "names": [],
+        "input": 16057,
+        "reused": 13651,
+        "generated": 2,
+        "prefill_ms": 2588.06,
+        "decode_ms": 69.44,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "research",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 4316,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__search_sources"
+        ],
+        "input": 16040,
+        "reused": 13651,
+        "generated": 52,
+        "prefill_ms": 2587.06,
+        "decode_ms": 1698.33,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "deferred",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 3320,
+        "ok": true,
+        "names": [
+          "tool_search"
+        ],
+        "input": 16038,
+        "reused": 13651,
+        "generated": 28,
+        "prefill_ms": 2561.94,
+        "decode_ms": 714.53,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "typo",
+        "model": "qwen4-local",
+        "arm": "full",
+        "ms": 2625,
+        "ok": true,
+        "names": [],
+        "input": 16034,
+        "reused": 13651,
+        "generated": 1,
+        "prefill_ms": 2528.57,
+        "decode_ms": 43.96,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "direct",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 10746,
+        "ok": true,
+        "names": [],
+        "input": 11846,
+        "reused": 0,
+        "generated": 2,
+        "prefill_ms": 10644.37,
+        "decode_ms": 68.2,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "weather",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 2663,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__get_weather"
+        ],
+        "input": 11838,
+        "reused": 10682,
+        "generated": 35,
+        "prefill_ms": 1801.04,
+        "decode_ms": 838.52,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "given",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 1938,
+        "ok": true,
+        "names": [],
+        "input": 11857,
+        "reused": 10682,
+        "generated": 2,
+        "prefill_ms": 1832.91,
+        "decode_ms": 67.46,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "environment",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 3158,
+        "ok": true,
+        "names": [
+          "studio_environment"
+        ],
+        "input": 11838,
+        "reused": 10682,
+        "generated": 50,
+        "prefill_ms": 1784.34,
+        "decode_ms": 1326.5,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "docs",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 3010,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__read_source"
+        ],
+        "input": 11844,
+        "reused": 10682,
+        "generated": 49,
+        "prefill_ms": 1782.21,
+        "decode_ms": 1187.31,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "record",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 2604,
+        "ok": false,
+        "names": [
+          "glob"
+        ],
+        "input": 11841,
+        "reused": 10682,
+        "generated": 29,
+        "prefill_ms": 1874.71,
+        "decode_ms": 704.09,
+        "finish": "tool_calls",
+        "glob_ok": true
+      },
+      {
+        "id": "review",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 2395,
+        "ok": true,
+        "names": [
+          "skill"
+        ],
+        "input": 11839,
+        "reused": 10682,
+        "generated": 25,
+        "prefill_ms": 1762.53,
+        "decode_ms": 609.98,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "archive",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 2795,
+        "ok": true,
+        "names": [
+          "mcp__local_recall__recall_chats"
+        ],
+        "input": 11838,
+        "reused": 10682,
+        "generated": 34,
+        "prefill_ms": 1910.86,
+        "decode_ms": 845.37,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "signed",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 1876,
+        "ok": true,
+        "names": [],
+        "input": 11862,
+        "reused": 10682,
+        "generated": 2,
+        "prefill_ms": 1789.89,
+        "decode_ms": 60.51,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "research",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 3152,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__search_sources"
+        ],
+        "input": 11845,
+        "reused": 10682,
+        "generated": 52,
+        "prefill_ms": 1860.34,
+        "decode_ms": 1248.46,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "deferred",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 3484,
+        "ok": true,
+        "names": [
+          "tool_search"
+        ],
+        "input": 11843,
+        "reused": 10682,
+        "generated": 65,
+        "prefill_ms": 1779.32,
+        "decode_ms": 1662.37,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "typo",
+        "model": "qwen4-local",
+        "arm": "compact",
+        "ms": 1885,
+        "ok": true,
+        "names": [],
+        "input": 11839,
+        "reused": 10682,
+        "generated": 1,
+        "prefill_ms": 1812.99,
+        "decode_ms": 36.67,
+        "finish": "stop",
+        "glob_ok": false
+      }
+    ],
+    "inkling": [
+      {
+        "id": "direct",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 51624,
+        "ok": true,
+        "names": [],
+        "input": 13924,
+        "reused": 0,
+        "generated": 38,
+        "prefill_ms": 49134.2,
+        "decode_ms": 2487.86,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "weather",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 20432,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__get_weather"
+        ],
+        "input": 13917,
+        "reused": 12288,
+        "generated": 88,
+        "prefill_ms": 8028.15,
+        "decode_ms": 12377.46,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "given",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 18629,
+        "ok": true,
+        "names": [],
+        "input": 13940,
+        "reused": 12288,
+        "generated": 173,
+        "prefill_ms": 9400.61,
+        "decode_ms": 9226.19,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "environment",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 10579,
+        "ok": true,
+        "names": [
+          "studio_environment"
+        ],
+        "input": 13916,
+        "reused": 12288,
+        "generated": 66,
+        "prefill_ms": 7226.93,
+        "decode_ms": 3349.83,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "docs",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 13025,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__read_source"
+        ],
+        "input": 13924,
+        "reused": 12288,
+        "generated": 119,
+        "prefill_ms": 7181.0,
+        "decode_ms": 5823.18,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "record",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 14076,
+        "ok": true,
+        "names": [
+          "read_file"
+        ],
+        "input": 13920,
+        "reused": 12288,
+        "generated": 143,
+        "prefill_ms": 7168.28,
+        "decode_ms": 6887.5,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "review",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 10208,
+        "ok": true,
+        "names": [
+          "skill"
+        ],
+        "input": 13917,
+        "reused": 12288,
+        "generated": 68,
+        "prefill_ms": 7130.07,
+        "decode_ms": 3055.77,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "archive",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 11784,
+        "ok": true,
+        "names": [
+          "mcp__local_recall__recall_chats"
+        ],
+        "input": 13919,
+        "reused": 12288,
+        "generated": 96,
+        "prefill_ms": 7213.07,
+        "decode_ms": 4546.3,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "signed",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 18762,
+        "ok": true,
+        "names": [],
+        "input": 13938,
+        "reused": 12288,
+        "generated": 237,
+        "prefill_ms": 7163.6,
+        "decode_ms": 11584.91,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "research",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 12522,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__search_sources"
+        ],
+        "input": 13923,
+        "reused": 12288,
+        "generated": 82,
+        "prefill_ms": 7418.47,
+        "decode_ms": 5101.36,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "deferred",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 10710,
+        "ok": true,
+        "names": [
+          "tool_search"
+        ],
+        "input": 13922,
+        "reused": 12288,
+        "generated": 71,
+        "prefill_ms": 7426.29,
+        "decode_ms": 3257.98,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "typo",
+        "model": "inkling2-mini-local",
+        "arm": "compact",
+        "ms": 8576,
+        "ok": true,
+        "names": [],
+        "input": 13919,
+        "reused": 12288,
+        "generated": 36,
+        "prefill_ms": 6978.06,
+        "decode_ms": 1596.25,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "direct",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 78738,
+        "ok": true,
+        "names": [],
+        "input": 18662,
+        "reused": 0,
+        "generated": 113,
+        "prefill_ms": 72479.1,
+        "decode_ms": 6256.97,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "weather",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 25042,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__get_weather"
+        ],
+        "input": 18655,
+        "reused": 14336,
+        "generated": 88,
+        "prefill_ms": 20364.2,
+        "decode_ms": 4676.08,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "given",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 25624,
+        "ok": true,
+        "names": [],
+        "input": 18678,
+        "reused": 14336,
+        "generated": 94,
+        "prefill_ms": 20696.06,
+        "decode_ms": 4925.88,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "environment",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 23505,
+        "ok": true,
+        "names": [
+          "studio_environment"
+        ],
+        "input": 18654,
+        "reused": 14336,
+        "generated": 66,
+        "prefill_ms": 20245.06,
+        "decode_ms": 3241.49,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "docs",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 26087,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__read_source"
+        ],
+        "input": 18662,
+        "reused": 14336,
+        "generated": 117,
+        "prefill_ms": 20199.08,
+        "decode_ms": 5886.01,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "record",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 27972,
+        "ok": true,
+        "names": [
+          "read_file"
+        ],
+        "input": 18658,
+        "reused": 14336,
+        "generated": 143,
+        "prefill_ms": 20476.87,
+        "decode_ms": 7477.52,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "review",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 23817,
+        "ok": true,
+        "names": [
+          "skill"
+        ],
+        "input": 18655,
+        "reused": 14336,
+        "generated": 70,
+        "prefill_ms": 20358.64,
+        "decode_ms": 3442.62,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "archive",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 25308,
+        "ok": true,
+        "names": [
+          "mcp__local_recall__recall_chats"
+        ],
+        "input": 18657,
+        "reused": 14336,
+        "generated": 96,
+        "prefill_ms": 20354.91,
+        "decode_ms": 4932.98,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "signed",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 28990,
+        "ok": true,
+        "names": [],
+        "input": 18676,
+        "reused": 14336,
+        "generated": 165,
+        "prefill_ms": 20512.21,
+        "decode_ms": 8452.39,
+        "finish": "stop",
+        "glob_ok": false
+      },
+      {
+        "id": "research",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 25167,
+        "ok": true,
+        "names": [
+          "mcp__local_workbench__search_sources"
+        ],
+        "input": 18661,
+        "reused": 14336,
+        "generated": 92,
+        "prefill_ms": 20461.8,
+        "decode_ms": 4685.75,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "deferred",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 25022,
+        "ok": true,
+        "names": [
+          "tool_search"
+        ],
+        "input": 18660,
+        "reused": 14336,
+        "generated": 92,
+        "prefill_ms": 20494.08,
+        "decode_ms": 4511.2,
+        "finish": "tool_calls",
+        "glob_ok": false
+      },
+      {
+        "id": "typo",
+        "model": "inkling2-mini-local",
+        "arm": "full",
+        "ms": 22803,
+        "ok": true,
+        "names": [],
+        "input": 18657,
+        "reused": 14336,
+        "generated": 50,
+        "prefill_ms": 20358.38,
+        "decode_ms": 2425.49,
+        "finish": "stop",
+        "glob_ok": false
+      }
+    ]
+  }
+}
