@@ -1,0 +1,1660 @@
+{
+  "as_of": "2026-12-27",
+  "areas": {
+    "A": "Agent runtime",
+    "J": "Tool judgment",
+    "C": "Context and memory",
+    "K": "Research and evidence",
+    "I": "Computer use and UI",
+    "H": "Local compute",
+    "E": "Evaluation",
+    "T": "Teaching and feedback"
+  },
+  "priorities": {
+    "1": "Read first",
+    "2": "Pilot later",
+    "3": "Watch"
+  },
+  "sources": [
+    {
+      "id": "app",
+      "title": "Codex App Server",
+      "group": "A",
+      "priority": 1,
+      "kind": "First-party guide",
+      "url": "https://openai.com/index/unlocking-the-codex-harness/",
+      "concept": "A shared server owns conversation threads and streams turn and item updates to several clients.",
+      "trial": "Reconnect a phone during a tool call and replay from the last event the client acknowledged. Require one final result.",
+      "risk": "A responsive interface can still display a stale action. Recheck the actual target."
+    },
+    {
+      "id": "managed",
+      "title": "Claude Managed Agents",
+      "group": "A",
+      "priority": 1,
+      "kind": "First-party guide",
+      "url": "https://www.anthropic.com/research/managed-agents",
+      "concept": "The session log, execution loop and environment have different lifecycles. Each can be replaced independently.",
+      "trial": "Rebuild a turn from an ordered event log after restarting the client. Preserve the same task revision and effects.",
+      "risk": "A log of private material needs local retention and deletion controls. A rebuilt prompt can be different."
+    },
+    {
+      "id": "qloop",
+      "title": "Qwen Code agent loop",
+      "group": "A",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/QwenLM/qwen-code/blob/main/packages/core/src/core/agent-loop.ts#L46-L83",
+      "concept": "The upstream loop distinguishes a round limit, returned tool results, hook stops, and cancellation.",
+      "trial": "Carry an explicit end reason through every Studio surface. Exercise a tool-only turn and cancellation during output.",
+      "risk": "This is an upstream source snapshot. The packaged Studio client has its own changes.",
+      "repository": "QwenLM/qwen-code",
+      "path": "packages/core/src/core/agent-loop.ts",
+      "blob": "7d13f0858461454c0409063d15839bba2c3e228e",
+      "reviewed": [
+        1,
+        490
+      ],
+      "lines": [
+        46,
+        83
+      ]
+    },
+    {
+      "id": "pi2",
+      "title": "Pi agent loop",
+      "group": "A",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/earendil-works/pi/blob/main/packages/agent/src/agent-loop.ts#L184-L221",
+      "concept": "Pi picks up user steering during preparation and separates steering from later follow-ups.",
+      "trial": "Inject an edit during compaction, after planning, and just before the first side effect. Check which revision was applied.",
+      "risk": "An input queue alone cannot revoke an already dispatched operation.",
+      "repository": "earendil-works/pi",
+      "path": "packages/agent/src/agent-loop.ts",
+      "blob": "6c46f2efc18fae4bda9860e174c9a28fc3588417",
+      "reviewed": [
+        1,
+        535
+      ],
+      "lines": [
+        184,
+        221
+      ]
+    },
+    {
+      "id": "openhands",
+      "title": "OpenHands conversation state",
+      "group": "A",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-sdk/openhands/sdk/conversation/state.py#L51-L127",
+      "concept": "Execution states and transition checks coexist with a persistent event log.",
+      "trial": "Classify waiting, partial, interrupted, failed and done separately. Restore a task after the app disappears.",
+      "risk": "A model finishing text does not certify that an action succeeded.",
+      "repository": "OpenHands/software-agent-sdk",
+      "path": "openhands-sdk/openhands/sdk/conversation/state.py",
+      "blob": "cef2657cc2871fff8bfcf399369ed5548acfcb3d",
+      "reviewed": [
+        1,
+        427
+      ],
+      "lines": [
+        51,
+        127
+      ]
+    },
+    {
+      "id": "interrupt",
+      "title": "LangGraph interrupt semantics",
+      "group": "A",
+      "priority": 1,
+      "kind": "First-party guide",
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "concept": "A suspended node may restart from its beginning. Side effects before an interrupt need replay protection.",
+      "trial": "Issue a synthetic write, lose its acknowledgement, then resume and inspect the destination before retry.",
+      "risk": "A fresh action ID on every retry defeats duplicate protection."
+    },
+    {
+      "id": "codex2",
+      "title": "Codex parallel tool execution",
+      "group": "A",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/parallel.rs#L343-L381",
+      "concept": "The dispatcher checks whether each call supports parallel execution and takes shared or exclusive locks.",
+      "trial": "Run independent read-only calls concurrently. Serialize writes against the same resource version and check cancellation on commit.",
+      "risk": "Two reads can still compete for GPU memory or observe different revisions.",
+      "repository": "openai/codex",
+      "path": "codex-rs/core/src/tools/parallel.rs",
+      "blob": "3d1a6018196ee20d0fa008dbdab82a2aa78e6591",
+      "reviewed": [
+        1,
+        485
+      ],
+      "lines": [
+        343,
+        381
+      ]
+    },
+    {
+      "id": "adk",
+      "title": "Google Agent Development Kit",
+      "group": "A",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/google/adk-python/blob/main/README.md#L37-L56",
+      "concept": "Graph workflows express routing, branching, retries and deterministic flow around agent decisions.",
+      "trial": "Move one repeatable read, compare and verify procedure into a typed workflow. Let the model handle exceptions.",
+      "risk": "A rigid workflow can miss a late change from the user.",
+      "repository": "google/adk-python",
+      "path": "README.md",
+      "blob": "8a090225dfcc28bdcfee54a92bc41c35650cb34a",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        37,
+        56
+      ]
+    },
+    {
+      "id": "claw",
+      "title": "OpenClaw session loop",
+      "group": "A",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/openclaw/openclaw/blob/main/docs/concepts/agent-loop.md#L19-L48",
+      "concept": "Session-level serialization and separate tool, lifecycle and reply events make channel behavior explicit.",
+      "trial": "Simulate an overlapping desktop turn and mobile follow-up, preserving the order intended by the user.",
+      "risk": "Queued and interrupting messages need visibly different behavior.",
+      "repository": "openclaw/openclaw",
+      "path": "docs/concepts/agent-loop.md",
+      "blob": "b154209abffa96637ba84ef3ef42de482d31adc3",
+      "reviewed": [
+        1,
+        239
+      ],
+      "lines": [
+        19,
+        48
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "OpenAI Agents SDK",
+      "group": "A",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/openai/openai-agents-python/blob/main/README.md#L12-L23",
+      "concept": "An agent can act as a tool for a lead agent, or responsibility can transfer via a handoff.",
+      "trial": "Compare a bounded delegated read with handing an entire conversation to a specialist. Keep one owner of final edits.",
+      "risk": "Sending full history to each specialist raises cost and exposes unrelated material.",
+      "repository": "openai/openai-agents-python",
+      "path": "README.md",
+      "blob": "0037aed516fe231d6098a1ee1abf454e587431b9",
+      "reviewed": [
+        1,
+        192
+      ],
+      "lines": [
+        12,
+        23
+      ]
+    },
+    {
+      "id": "swe",
+      "title": "Mini-SWE-agent",
+      "group": "A",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/SWE-agent/mini-swe-agent/blob/main/README.md#L36-L52",
+      "concept": "A coding agent can use a very small loop and a shell-only interface.",
+      "trial": "Use a deliberately minimal baseline on a disposable repository with a fixed command budget and exact file checks.",
+      "risk": "A coding benchmark does not justify giving a general assistant broad shell authority.",
+      "repository": "SWE-agent/mini-swe-agent",
+      "path": "README.md",
+      "blob": "604a823792fd8959a605aa6085e04e16765779e5",
+      "reviewed": [
+        1,
+        214
+      ],
+      "lines": [
+        36,
+        52
+      ]
+    },
+    {
+      "id": "sdk",
+      "title": "OpenHands Software Agent SDK",
+      "group": "A",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/main/README.md#L32-L83",
+      "concept": "Separate conversations, tools and local or ephemeral workspaces support isolation.",
+      "trial": "Use separate project copies and disposable state per comparison. Check a saved artifact after reopening.",
+      "risk": "Windows workspace semantics and setup cost need local validation.",
+      "repository": "OpenHands/software-agent-sdk",
+      "path": "README.md",
+      "blob": "386dc8945133cb51969192b0b29c8396719cbff6",
+      "reviewed": [
+        1,
+        203
+      ],
+      "lines": [
+        32,
+        83
+      ]
+    },
+    {
+      "id": "zero",
+      "title": "Building effective agents",
+      "group": "A",
+      "priority": 2,
+      "kind": "First-party guide",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "concept": "Predefined workflows and model-directed agents handle different levels of task ambiguity.",
+      "trial": "Try a deterministic path for reproducible conversions and an agent path for ambiguous repairs under the same outcome checks.",
+      "risk": "Over-routing can turn an ordinary request into unnecessary planning."
+    },
+    {
+      "id": "2610.32483",
+      "title": "When Agents Fail",
+      "group": "A",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2610.32483v1",
+      "concept": "A model and a harness can rank differently on valid completion, task correctness and token load.",
+      "trial": "Instrument valid stop, correct outcome and cost as separate measures in every Studio profile.",
+      "risk": "Published harness comparisons do not predict this private build.",
+      "first_posted": "23 Oct 2026",
+      "publication": "When Agents Fail: Model or Harness--Who's to Blame?"
+    },
+    {
+      "id": "2605.27922",
+      "title": "Harness-Bench",
+      "group": "E",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2605.27922v2",
+      "concept": "Matched tasks and artifact checks can compare different runtime designs while preserving their normal behavior.",
+      "trial": "Keep a shared-capability lane and a separate native-product lane. List differences between them explicitly.",
+      "risk": "A richer client may face extra delivery work. Comparing merged scores conceals that difference.",
+      "first_posted": "27 May 2026",
+      "publication": "Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows"
+    },
+    {
+      "id": "router",
+      "title": "Codex tool router",
+      "group": "J",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/router.rs#L216-L255",
+      "concept": "The router distinguishes directly exposed tools, deferred tools and calls through code mode.",
+      "trial": "Compile one registry into a small stable front menu plus searchable families. Test action availability against actual dispatch.",
+      "risk": "A smaller menu can hide a necessary operation. Always test rare positive lookups.",
+      "repository": "openai/codex",
+      "path": "codex-rs/core/src/tools/router.rs",
+      "blob": "d1593d485f3a2610c90042128361f76e029ed1ac",
+      "reviewed": [
+        1,
+        420
+      ],
+      "lines": [
+        216,
+        255
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "Claude advanced tool use",
+      "group": "J",
+      "priority": 1,
+      "kind": "First-party guide",
+      "url": "https://www.anthropic.com/research/advanced-tool-use",
+      "concept": "Deferred discovery, programmatic calls and worked usage examples address different tool failure modes.",
+      "trial": "Compare a typed example, direct access and discovery separately for a read-only two-step join.",
+      "risk": "Provider-specific tool-search features may not exist on the local model."
+    },
+    {
+      "id": "toolwriting",
+      "title": "Writing tools for agents",
+      "group": "J",
+      "priority": 1,
+      "kind": "First-party guide",
+      "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "concept": "Tool naming, response structure and actionable errors can be improved through end-to-end evaluations.",
+      "trial": "Give each reader a statement of scope, source coverage, negative-result meaning and one example of when to skip it.",
+      "risk": "More description is an input cost. Include a matched-length neutral control."
+    },
+    {
+      "id": "mcp",
+      "title": "MCP tools specification",
+      "group": "J",
+      "priority": 1,
+      "concept": "Tools may expose input and output schemas and return structured results with explicit errors.",
+      "trial": "Keep a typed result next to the display text. Distinguish unavailable, incomplete, missing and confirmed states.",
+      "risk": "Treat external tool annotations as claims. Permissions belong to the Studio host.",
+      "kind": "First-party guide",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+    },
+    {
+      "id": "gemini",
+      "title": "Gemini CLI loop detection",
+      "group": "J",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/services/loopDetectionService.ts#L29-L102",
+      "concept": "The implementation distinguishes repeated calls and repetitive text and considers whether progress occurred.",
+      "trial": "Hash normalized action, target revision and observed change. Test no progress against a repeated call after a real change.",
+      "risk": "A threshold copied from another model can stop legitimate iteration.",
+      "repository": "google-gemini/gemini-cli",
+      "path": "packages/core/src/services/loopDetectionService.ts",
+      "blob": "62c693aef1ff76a8456ac2439030541ffc456f31",
+      "reviewed": [
+        1,
+        518
+      ],
+      "lines": [
+        29,
+        102
+      ]
+    },
+    {
+      "id": "smol",
+      "title": "Hugging Face smolagents",
+      "group": "J",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/huggingface/smolagents/blob/main/src/smolagents/agents.py#L275-L290",
+      "concept": "The runtime accepts step limits, callbacks, planning intervals and answer checks.",
+      "trial": "Trigger a cheap deterministic check on a declared deliverable. Leave open-ended conversation alone.",
+      "risk": "A broad answer check can create a second reasoning loop and increase latency.",
+      "repository": "huggingface/smolagents",
+      "path": "src/smolagents/agents.py",
+      "blob": "e609c6b1e54be9157362868ff18d72bca3a69bd8",
+      "reviewed": [
+        1,
+        775
+      ],
+      "lines": [
+        275,
+        290
+      ]
+    },
+    {
+      "id": "gitmcp",
+      "title": "GitHub MCP server",
+      "group": "J",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/github/github-mcp-server/blob/main/README.md#L441-L461",
+      "concept": "Tools can be exposed by capability group.",
+      "trial": "Use a synthetic issue snapshot for a contextual GitHub group and a separate local-only control. Count unnecessary account calls.",
+      "risk": "Availability does not imply permission. Defer account connections until a task requires them.",
+      "repository": "github/github-mcp-server",
+      "path": "README.md",
+      "blob": "31fb886c6c171edb2e794d0703e57e3c16a6fd06",
+      "reviewed": [
+        1,
+        498
+      ],
+      "lines": [
+        441,
+        461
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloudflare Code Mode",
+      "group": "J",
+      "priority": 2,
+      "kind": "First-party guide",
+      "url": "https://developers.cloudflare.com/agents/model-context-protocol/guides/build-codemode-mcp-server/",
+      "concept": "Discovery and execution can replace large static API catalogs for programmatic work.",
+      "trial": "Compare a small approved local batch operation with per-record model calls for a read-only sum.",
+      "risk": "The hosted sandbox is a reference. Port the interaction contract without forwarding private data."
+    },
+    {
+      "id": "pyd",
+      "title": "Pydantic AI",
+      "group": "J",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/pydantic/pydantic-ai/blob/main/README.md#L90-L132",
+      "concept": "Typed outputs and tool declarations create explicit validation boundaries.",
+      "trial": "Compare a typed operation result with raw prose. Let the host return one targeted error on a bad argument.",
+      "risk": "A valid object can target the wrong record. Check the observed outcome too.",
+      "repository": "pydantic/pydantic-ai",
+      "path": "README.md",
+      "blob": "785c5e91fa8b9d22970f49829e40b08522ac1e80",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        90,
+        132
+      ]
+    },
+    {
+      "id": "2609.34971",
+      "title": "Action-Space Shaping",
+      "group": "J",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2609.34971v2",
+      "concept": "Equivalent capabilities exposed as different schemas led to large performance differences in the tested systems.",
+      "trial": "Withhold a new tool family and vary naming, grouping, argument representation and call count independently.",
+      "risk": "Changing field order alone is a narrow perturbation. Never credit exposure to the test layout.",
+      "first_posted": "28 Sep 2026",
+      "publication": "Action-Space Shaping for LLM Agents: Measuring and Mitigating Tool-Schema Bias"
+    },
+    {
+      "id": "2610.31148",
+      "title": "Prompt Sensitivity in Tool-Augmented Model Comparisons",
+      "group": "J",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2610.31148v1",
+      "concept": "Giving a model a deterministic tool can still leave its decision to use that tool sensitive to wording.",
+      "trial": "Repeat an action with natural paraphrases. Compare a supplied result against an optional call and a forced call.",
+      "risk": "Treat paraphrases as related observations within a family.",
+      "first_posted": "22 Oct 2026",
+      "publication": "Prompt Sensitivity in Tool-Augmented Model Comparisons"
+    },
+    {
+      "id": "2607.20827",
+      "title": "Auditing Provenance Sensitivity",
+      "group": "J",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2607.20827v2",
+      "concept": "Changing who supplied an otherwise equivalent fact can test the authority behind an action.",
+      "trial": "Keep the proposition fixed and vary whether it came from the decision owner, a default, an outdated record or an unauthenticated claim.",
+      "risk": "An authoritative user preference and an empirical fact require different tests.",
+      "first_posted": "23 Jul 2026",
+      "publication": "Auditing Provenance Sensitivity in LLM Agent Action Selection"
+    },
+    {
+      "id": "2607.14166",
+      "title": "Stop Means Stop",
+      "group": "J",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2607.14166v3",
+      "concept": "The authors test whether parallel operations can outlive a pause, timeout or cancellation.",
+      "trial": "With inert fixtures, interrupt between a grant and a sibling write. Require no later effects unless reauthorized.",
+      "risk": "A framework-level pause is insufficient evidence that all active workers stopped.",
+      "first_posted": "15 Jul 2026",
+      "publication": "Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives"
+    },
+    {
+      "id": "gskill",
+      "title": "Agent Skills standard",
+      "group": "C",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/agentskills/agentskills/blob/main/README.md#L49",
+      "concept": "Metadata permits discovery before loading an entire procedure and its supporting resources.",
+      "trial": "Compare a one-line description, one compact skill and the present catalog. Check activation and absence of unrelated calls.",
+      "risk": "Persistent descriptions still consume context. Keep command permission independent.",
+      "repository": "agentskills/agentskills",
+      "path": "README.md",
+      "blob": "247e4a18e908d3bf27092f886f25c2515d84ecbc",
+      "reviewed": [
+        1,
+        59
+      ],
+      "spec": "https://agentskills.io/specification"
+    },
+    {
+      "id": "claude",
+      "title": "Claude Agent SDK for Python",
+      "group": "C",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python/blob/main/README.md#L85-L110",
+      "concept": "The SDK documents session prompt reuse, custom tools and hooks.",
+      "trial": "Give Studio a stable, versioned instruction prefix and append a small capability change when the runtime changes.",
+      "risk": "Reusing stale instructions can be worse than a cache miss.",
+      "repository": "anthropics/claude-agent-sdk-python",
+      "path": "README.md",
+      "blob": "360a4b79782472917a03c10161a35f19b11e05b0",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        85,
+        110
+      ]
+    },
+    {
+      "id": "qcompress",
+      "title": "Qwen Code compression service",
+      "group": "C",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/QwenLM/qwen-code/blob/main/packages/core/src/services/chatCompressionService.ts#L92-L143",
+      "concept": "The upstream service budgets compression attempts and accounts for generation headroom.",
+      "trial": "Reserve space for results, revisions and the final reply. Compare real automatic compaction with an intact control.",
+      "risk": "A model summary may omit one decisive exception. Preserve the original records.",
+      "repository": "QwenLM/qwen-code",
+      "path": "packages/core/src/services/chatCompressionService.ts",
+      "blob": "894010faf105f1cd7020ed5e1722d66d58ba99d9",
+      "reviewed": [
+        1,
+        550
+      ],
+      "lines": [
+        92,
+        143
+      ]
+    },
+    {
+      "id": "conteng",
+      "title": "Effective context engineering",
+      "group": "C",
+      "priority": 1,
+      "kind": "First-party guide",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "concept": "Lightweight identifiers can support just-in-time retrieval instead of injecting every reference.",
+      "trial": "Keep active constraints and source handles. Fetch only the needed passage and its table headers when referenced.",
+      "risk": "A pointer that cannot be resolved after compaction silently loses information."
+    },
+    {
+      "id": "lcode",
+      "title": "LangChain Deep Agents",
+      "group": "C",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/langchain-ai/deepagents/blob/main/README.md#L30-L39",
+      "concept": "The project combines filesystem offload, context summarization and isolated subagent contexts.",
+      "trial": "Store a large deterministic tool result once, return its range and version, then ask for an exception near the end.",
+      "risk": "Externalizing everything adds latency and can deprive the model of the deciding row.",
+      "repository": "langchain-ai/deepagents",
+      "path": "README.md",
+      "blob": "22c546cffc2365f7c97c2781aadb1b74eb28d2c3",
+      "reviewed": [
+        1,
+        115
+      ],
+      "lines": [
+        30,
+        39
+      ]
+    },
+    {
+      "id": "mem",
+      "title": "Letta Code",
+      "group": "C",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/letta-ai/letta-code/blob/main/README.md#L18-L26",
+      "concept": "Versioned memory files expose changes to persistent context.",
+      "trial": "Support reviewing, correcting and undoing a saved preference. A temporary role must stay local to its thread.",
+      "risk": "History can retain a deleted fact. Test derived stores and avoid syncing private memory by default.",
+      "repository": "letta-ai/letta-code",
+      "path": "README.md",
+      "blob": "15b726da7e2a9e85b76dd157eca9ad264f619b11",
+      "reviewed": [
+        1,
+        160
+      ],
+      "lines": [
+        18,
+        26
+      ]
+    },
+    {
+      "id": "graphiti",
+      "title": "Graphiti",
+      "group": "C",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/getzep/graphiti/blob/main/README.md#L37-L65",
+      "concept": "Facts can retain source provenance and a validity window across revisions.",
+      "trial": "Start with simple records including effective time and supersession. Query the old date and current date separately.",
+      "risk": "A temporal graph engine is an optional escalation. Compare a small local table first.",
+      "repository": "getzep/graphiti",
+      "path": "README.md",
+      "blob": "ca6a1753367aba2386d585155c69781c0af1a5cf",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        37,
+        65
+      ]
+    },
+    {
+      "id": "hermes",
+      "title": "Hermes Agent",
+      "group": "T",
+      "priority": 3,
+      "kind": "Repository",
+      "url": "https://github.com/NousResearch/hermes-agent/blob/main/README.md#L24-L38",
+      "concept": "The project proposes turning successful experience into reusable skills and persistent memory.",
+      "trial": "Save a candidate procedure after a verified success, then test it on new cases and an opposite case before activation.",
+      "risk": "Self-generated notes can perpetuate an error. No automatic promotion or privilege expansion.",
+      "repository": "NousResearch/hermes-agent",
+      "path": "README.md",
+      "blob": "31c3b57eaa05bc2944e0351dce9326e62451579d",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        24,
+        38
+      ]
+    },
+    {
+      "id": "2508.21433",
+      "title": "The Complexity Trap",
+      "group": "C",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2508.21433v3",
+      "concept": "In the authors’ coding setup, masking old observations competed with more expensive summary generation.",
+      "trial": "Compare intact context, old-output stubs and generated summaries with the same retained user instructions.",
+      "risk": "Coding cost results may not carry over to evidence-heavy work on this 4060.",
+      "first_posted": "29 Aug 2025",
+      "publication": "The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management"
+    },
+    {
+      "id": "2610.07863",
+      "title": "ReFold",
+      "group": "C",
+      "priority": 2,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2610.07863v1",
+      "concept": "A rendered view can remove duplicate and completed material while leaving the underlying history intact.",
+      "trial": "Test recoverable folding at deliberate boundaries, charging cold rereads and confirming the old evidence still resolves.",
+      "risk": "Editing a prefix can invalidate the cache. Preserve unchanged prefixes when possible.",
+      "first_posted": "6 Oct 2026",
+      "publication": "ReFold: Training-Free Reversible Inter-Turn Context Folding for Long-Horizon Agents"
+    },
+    {
+      "id": "2608.11879",
+      "title": "Total Recall at What Cost?",
+      "group": "C",
+      "priority": 2,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2608.11879v1",
+      "concept": "Background memory work can change serving cost independently of the visible conversation length.",
+      "trial": "Compare full history, a rolling window and selective notes across a foreground interruption and a later recall question.",
+      "risk": "A successful retrieval alone does not measure total cost or memory accuracy.",
+      "first_posted": "12 Aug 2026",
+      "publication": "Total Recall at What Cost? Benchmarking the Serving Cost of Agentic Memory Systems"
+    },
+    {
+      "id": "qmd",
+      "title": "QMD",
+      "group": "K",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/tobi/qmd/blob/main/README.md#L5-L21",
+      "concept": "Local retrieval combines lexical matching, semantic search, rank fusion and model-based reranking.",
+      "trial": "On the same frozen library compare BM25, then hybrid retrieval, then a reranker only on weak matches.",
+      "risk": "Extra models compete for memory with the student. Measure complete evidence coverage and foreground delay.",
+      "repository": "tobi/qmd",
+      "path": "README.md",
+      "blob": "e9e68df9e57b6958cb7cdcb61122fbfc23bc3836",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        5,
+        21
+      ]
+    },
+    {
+      "id": "trafi",
+      "title": "Trafilatura",
+      "group": "K",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/adbar/trafilatura/blob/master/README.md#L1-L25",
+      "concept": "A web reader can extract article text and metadata into a machine-readable result.",
+      "trial": "Pair the clean article with the structured page map. Test a decisive exception in a footnote or table.",
+      "risk": "Main-text extraction can drop navigation, exclusions or tables. Never equate extraction with exhaustive reading.",
+      "repository": "adbar/trafilatura",
+      "path": "README.md",
+      "blob": "bc6dd0dbfe0b2c06caa28ed15b003be03495fdab",
+      "reviewed": [
+        1,
+        197
+      ],
+      "lines": [
+        1,
+        25
+      ]
+    },
+    {
+      "id": "docling",
+      "title": "Docling",
+      "group": "K",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/docling-project/docling/blob/main/README.md#L30-L46",
+      "concept": "The document pipeline recovers layout, reading order, tables and formulas.",
+      "trial": "Start with one PDF where a repeated heading changes the unit. Keep page, cell and bounding coordinates for every claim.",
+      "risk": "Expensive visual extraction should be conditional. Incorrect table structure contaminates later reasoning.",
+      "repository": "docling-project/docling",
+      "path": "README.md",
+      "blob": "9eb5780e933f3ff23319b542d00e0fe46f8b7a45",
+      "reviewed": [
+        1,
+        168
+      ],
+      "lines": [
+        30,
+        46
+      ]
+    },
+    {
+      "id": "pageindex",
+      "title": "PageIndex",
+      "group": "K",
+      "priority": 3,
+      "kind": "Repository",
+      "url": "https://github.com/VectifyAI/PageIndex/blob/main/README.md#L47-L56",
+      "concept": "A table-of-contents-like tree enables hierarchical document navigation.",
+      "trial": "Try a cheap heading tree plus exact search before adding model-directed traversal on long manuals.",
+      "risk": "An early wrong branch can hide all relevant text. Require complete coverage for every-exception requests.",
+      "repository": "VectifyAI/PageIndex",
+      "path": "README.md",
+      "blob": "a00e53c0a37b461d20ad8469d596067223c86bdc",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        47,
+        56
+      ]
+    },
+    {
+      "id": "mmap",
+      "title": "Aider repository map",
+      "group": "K",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/Aider-AI/aider/blob/main/aider/repomap.py#L515-L546",
+      "concept": "Aider ranks definitions using a graph of file relationships and symbols.",
+      "trial": "Make a read-only symbol map for the current project. Compare with plain search on renamed methods and unreferenced configuration keys.",
+      "risk": "Graph rank is a hint. Low-connectivity files can still carry the governing policy.",
+      "repository": "Aider-AI/aider",
+      "path": "aider/repomap.py",
+      "blob": "541bba6ef4a5385b8cf032201ec6e3f3e32a6ea6",
+      "reviewed": [
+        350,
+        750
+      ],
+      "lines": [
+        515,
+        546
+      ]
+    },
+    {
+      "id": "dtr",
+      "title": "Stanford STORM",
+      "group": "K",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/stanford-oval/storm/blob/main/README.md#L42-L52",
+      "concept": "Source collection and outline construction precede long-form writing.",
+      "trial": "For long reports, build a list of claims and disagreements with page references, then draft and verify from that list.",
+      "risk": "A structured outline can still repeat the same underlying source or error.",
+      "repository": "stanford-oval/storm",
+      "path": "README.md",
+      "blob": "e0dba464b54fc82a16119dbee1d073f2404dfaae",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        42,
+        52
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Open Deep Research",
+      "group": "K",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/langchain-ai/open_deep_research/blob/main/README.md#L60-L79",
+      "concept": "Separate model roles cover search summarization, research, compression and final writing.",
+      "trial": "Reuse one local checkpoint sequentially. Compare a single-pass answer with a compact evidence pass and one independent check.",
+      "risk": "Several inference passes can erase a small correctness improvement.",
+      "repository": "langchain-ai/open_deep_research",
+      "path": "README.md",
+      "blob": "5bfa38ac55fc7a5835b3d5c9a848d71e74c68d60",
+      "reviewed": [
+        1,
+        149
+      ],
+      "lines": [
+        60,
+        79
+      ]
+    },
+    {
+      "id": "sky",
+      "title": "Skydive product description",
+      "group": "I",
+      "priority": 2,
+      "kind": "First-party guide",
+      "url": "https://openai.com/index/meet-skydive/",
+      "concept": "The published design describes continuous visual observation, attention to timing and priority for human input.",
+      "trial": "Approximate the experience with event-triggered re-observation and a user takeover signal on a disposable app.",
+      "risk": "This public description does not reveal the private implementation. Full desktop streaming has major privacy and compute costs."
+    },
+    {
+      "id": "ui",
+      "title": "Windows UI Automation",
+      "group": "I",
+      "priority": 1,
+      "kind": "First-party guide",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-uiautomationoverview",
+      "concept": "A Windows client can inspect exposed control properties and interact through shared control APIs.",
+      "trial": "Read the active window, version the accessible controls and confirm the resulting value after an action.",
+      "risk": "Custom canvases may lack usable semantics. Recheck focus and use a scoped visual crop only when needed."
+    },
+    {
+      "id": "playwright",
+      "title": "Playwright MCP",
+      "group": "I",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/microsoft/playwright-mcp/blob/main/README.md#L3-L19",
+      "concept": "Structured accessibility snapshots support browser operation without a pixel-only loop.",
+      "trial": "Pair a snapshot with a target ID and page revision. Reject a stale control if a filter replaced it.",
+      "risk": "Labels are sometimes ambiguous or incomplete. A click response alone cannot establish the requested effect.",
+      "repository": "microsoft/playwright-mcp",
+      "path": "README.md",
+      "blob": "a97415cb94d22580abf2caee7e4422bdc062817d",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        3,
+        19
+      ]
+    },
+    {
+      "id": "pcode",
+      "title": "Playwright CLI",
+      "group": "I",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/microsoft/playwright-cli/blob/main/README.md#L164-L177",
+      "concept": "Scoped snapshots, element references and depth limits support incremental observation.",
+      "trial": "Compare a scoped re-read with a full page snapshot after a dialog changes. Keep an explicit fallback to the full page.",
+      "risk": "A narrowed view can hide a warning elsewhere on the page.",
+      "repository": "microsoft/playwright-cli",
+      "path": "README.md",
+      "blob": "f60832edb04f5759f2a56831223b06ccbf5e341b",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        164,
+        177
+      ]
+    },
+    {
+      "id": "ufo",
+      "title": "Microsoft UFO",
+      "group": "I",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/microsoft/UFO/blob/main/README.md#L71-L82",
+      "concept": "The Windows agent project combines GUI interaction with application APIs.",
+      "trial": "Test a structured action followed by a visual or accessibility readback across two applications.",
+      "risk": "Different access methods can refer to different windows or accounts. Bind them to the same target.",
+      "repository": "microsoft/UFO",
+      "path": "README.md",
+      "blob": "4799374bb57fcf7f067a0980a2ab86e5732326e1",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        71,
+        82
+      ]
+    },
+    {
+      "id": "mcpui",
+      "title": "MCP Apps",
+      "group": "I",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/modelcontextprotocol/ext-apps/blob/main/README.md#L104-L126",
+      "concept": "Tool resources can render interactive views in an isolated frame under a compatible host.",
+      "trial": "Give a saved interactive artifact a version, action schema and visible result independent of folded chat work.",
+      "risk": "Validate messages at the host. Displaying a button cannot grant permission to perform its action.",
+      "repository": "modelcontextprotocol/ext-apps",
+      "path": "README.md",
+      "blob": "3e2dc8e903f57a5ab91c694698140e660f0b212d",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        104,
+        126
+      ]
+    },
+    {
+      "id": "agui",
+      "title": "AG-UI",
+      "group": "I",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/ag-ui-protocol/ag-ui/blob/main/README.md#L23-L53",
+      "concept": "Clients can consume streaming agent events, progress, tool activity and state changes.",
+      "trial": "Feed the same action ID to desktop and mobile. Resume mid-stream without a duplicated widget.",
+      "risk": "A transport does not provide durable storage or certainty about external effects.",
+      "repository": "ag-ui-protocol/ag-ui",
+      "path": "README.md",
+      "blob": "1d6f8e179c3afac602abdebe34ef1c7b85acfa20",
+      "reviewed": [
+        1,
+        252
+      ],
+      "lines": [
+        23,
+        53
+      ]
+    },
+    {
+      "id": "acp",
+      "title": "Agent Client Protocol",
+      "group": "I",
+      "priority": 3,
+      "kind": "Repository",
+      "url": "https://github.com/agentclientprotocol/agent-client-protocol/blob/main/README.md#L5-L10",
+      "concept": "An editor can speak to coding agents through a shared communication contract.",
+      "trial": "Keep a narrow optional bridge to external coding agents while retaining the Studio task ledger.",
+      "risk": "An editor protocol does not cover every operation in a general assistant.",
+      "repository": "agentclientprotocol/agent-client-protocol",
+      "path": "README.md",
+      "blob": "b6ce05c14c52a2eab231ededac517eeda0cfbb2a",
+      "reviewed": [
+        1,
+        52
+      ],
+      "lines": [
+        5,
+        10
+      ]
+    },
+    {
+      "id": "a2ui",
+      "title": "A2UI",
+      "group": "I",
+      "priority": 3,
+      "kind": "First-party guide",
+      "url": "https://a2ui.org/",
+      "concept": "The framework describes agent-controlled experiences rendered with the host's native visual language.",
+      "trial": "Let the model select an approved table, chart or form and bind it to typed data. Keep a text fallback.",
+      "risk": "A new visual must improve use or comprehension. Never infer a completed action from a rendered control."
+    },
+    {
+      "id": "strata",
+      "title": "RustingStrata",
+      "group": "H",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/RustingStudio/RustingStrata/blob/main/docs/USAGE.md#L202-L239",
+      "concept": "The runtime exposes explicit parking, context, drafting, expert placement and calibration controls.",
+      "trial": "Profile exact engine and model pairs on cold read, cache return, abrupt switch and completion under load.",
+      "risk": "Upstream flags can change. Verify availability on the installed executable before scheduling tests.",
+      "repository": "RustingStudio/RustingStrata",
+      "path": "docs/USAGE.md",
+      "blob": "db46c4af16c4e9fde0607f9d331643a7c83a6a41",
+      "reviewed": [
+        1,
+        608
+      ],
+      "lines": [
+        202,
+        239
+      ]
+    },
+    {
+      "id": "llama",
+      "title": "llama.cpp server",
+      "group": "H",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md#L165-L187",
+      "concept": "The server separates cache capacity, checkpoints and slots from model identity.",
+      "trial": "Express engine capabilities as measured settings. Test warm follow-ups and refusal to reuse a stale prefix.",
+      "risk": "A similar flag name does not imply compatible checkpoints, caches or output behavior.",
+      "repository": "ggml-org/llama.cpp",
+      "path": "tools/server/README.md",
+      "blob": "69c79e13158a845e7f55a33dbbdaaf40a538ce26",
+      "reviewed": [
+        1,
+        480
+      ],
+      "lines": [
+        165,
+        187
+      ]
+    },
+    {
+      "id": "xgrammar",
+      "title": "XGrammar",
+      "group": "H",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/mlc-ai/xgrammar/blob/main/README.md#L35-L43",
+      "concept": "A constrained decoder can restrict generated structures to a grammar.",
+      "trial": "After the decision to call, compare schema-bound arguments with a normal call. Preserve the option to ask or stop.",
+      "risk": "Syntactic validity cannot pick the correct tool. Early constraints may force an inappropriate action.",
+      "repository": "mlc-ai/xgrammar",
+      "path": "README.md",
+      "blob": "336c8fa319fd2763d253c943b320b5a1113f4979",
+      "reviewed": [
+        1,
+        157
+      ],
+      "lines": [
+        35,
+        43
+      ]
+    },
+    {
+      "id": "codextool",
+      "title": "Public Codex agent loop",
+      "group": "H",
+      "priority": 1,
+      "kind": "First-party guide",
+      "url": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+      "concept": "The description explains repeated model and tool rounds, context compaction and exact-prefix reuse.",
+      "trial": "Separate stable instructions from changing state. Log the first changed input token, cached count and time to a usable result.",
+      "risk": "Cache behavior is engine-specific. A matching conversation ID is insufficient."
+    },
+    {
+      "id": "m",
+      "title": "Anthropic multi-agent research",
+      "group": "H",
+      "priority": 2,
+      "kind": "First-party guide",
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "concept": "Independent investigations can fan out to specialists, with substantial extra tokens in the authors’ workloads.",
+      "trial": "Parallelize independent reads first. Compare a second reasoning pass only on decomposable tasks and include all overhead.",
+      "risk": "A cloud token budget is a poor estimate of wall time on an 8 GB GPU."
+    },
+    {
+      "id": "2512.08296",
+      "title": "Towards a Science of Scaling Agent Systems",
+      "group": "H",
+      "priority": 2,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2512.08296v3",
+      "concept": "The authors report task-dependent effects of multiple agents, including losses on sequential work.",
+      "trial": "Contrast disjoint source investigations against ordered changes to the same file. Hold total time and tools constant.",
+      "risk": "Use a single writer and central check for linked effects. Compare to one capable agent.",
+      "first_posted": "9 Dec 2025",
+      "publication": "Towards a Science of Scaling Agent Systems"
+    },
+    {
+      "id": "2609.33762",
+      "title": "EfficientAgent",
+      "group": "H",
+      "priority": 2,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2609.33762v1",
+      "concept": "The value of cache offload depends on whether the required contexts survive until reuse.",
+      "trial": "Measure the working set of two chats and a tool worker. Count displaced prefixes and time to the next answer.",
+      "risk": "Results on concurrent servers do not predict the current Windows memory controller.",
+      "first_posted": "27 Sep 2026",
+      "publication": "EfficientAgent: What Makes KV Cache Offloading Work for Concurrent Agents?"
+    },
+    {
+      "id": "rlm",
+      "title": "Recursive Language Models",
+      "group": "H",
+      "priority": 3,
+      "kind": "Repository",
+      "url": "https://github.com/alexzhang13/rlm/blob/main/README.md#L29-L52",
+      "concept": "An environment can hold a very large document while a controller queries sections and delegates focused questions.",
+      "trial": "Use bounded, read-only operations over a local index first. Compare exact coverage and supported answers against native 128K.",
+      "risk": "Unbounded recursion is expensive. Do not run generated code in the Studio host process.",
+      "repository": "alexzhang13/rlm",
+      "path": "README.md",
+      "blob": "f53e5be57f7b9c540f80716a865ac53d47c1b977",
+      "reviewed": [
+        1,
+        202
+      ],
+      "lines": [
+        29,
+        52
+      ]
+    },
+    {
+      "id": "eval",
+      "title": "Anthropic agent evaluations",
+      "group": "E",
+      "priority": 1,
+      "kind": "First-party guide",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "concept": "The guide separates tasks, multiple trials, traces, final environmental outcomes and graders.",
+      "trial": "Review actual files and receipts in addition to answer prose. Inspect both apparent failures and successes.",
+      "risk": "A single judge can reward fluency, over-penalize style or accept an unverified success."
+    },
+    {
+      "id": "harbor2",
+      "title": "Harbor",
+      "group": "E",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/harbor-framework/harbor/blob/main/README.md#L10-L18",
+      "concept": "Harbor provides a common runner for several agents and task environments.",
+      "trial": "Adopt the task, isolated workspace and independent check separation. Run the local experiments sequentially.",
+      "risk": "A containerized benchmark does not reproduce Studio’s ordinary permissions or RAM pressure.",
+      "repository": "harbor-framework/harbor",
+      "path": "README.md",
+      "blob": "f92e1003bf35ed646d07b56e5a1f76d08ef5dcd6",
+      "reviewed": [
+        1,
+        85
+      ],
+      "lines": [
+        10,
+        18
+      ]
+    },
+    {
+      "id": "tau2",
+      "title": "τ-bench family",
+      "group": "E",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/README.md#L20-L51",
+      "concept": "The toolkit supports interactive domain tasks involving simulated callers, tools and underlying records.",
+      "trial": "Create deterministic scripted changes first. Then let another user simulator vary phrasing without changing the objective.",
+      "risk": "Simulated preference is not personal feedback. Replay each change with a fixed schedule.",
+      "repository": "sierra-research/tau2-bench",
+      "path": "README.md",
+      "blob": "9c0f4f74fec6fdca94f1f48e12ab72e538b80a7d",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        20,
+        51
+      ]
+    },
+    {
+      "id": "bfcl",
+      "title": "Berkeley Function Calling Leaderboard",
+      "group": "E",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/README.md#L35-L47",
+      "concept": "The benchmark includes structured call and multi-step evaluation tracks.",
+      "trial": "Keep a separate compatibility test for argument names, call grouping, irrelevant tools and multi-turn behavior.",
+      "risk": "A correct syntax score can coexist with a wrong user outcome. Keep benchmark solutions out of training.",
+      "repository": "ShishirPatil/gorilla",
+      "path": "berkeley-function-call-leaderboard/README.md",
+      "blob": "39fc8a708a2c4cd29eeb37f946f7612cab9e2353",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        35,
+        47
+      ]
+    },
+    {
+      "id": "osworld",
+      "title": "OSWorld",
+      "group": "E",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/xlang-ai/OSWorld/blob/main/README.md#L33-L43",
+      "concept": "The project supplies desktop tasks and a verified evaluation track across environments.",
+      "trial": "Use isolated Windows fixtures with independent state checks. Repeat on a changed layout and a human interruption.",
+      "risk": "Do not point benchmark tasks at personal apps. Guest OS results are not daily PC results.",
+      "repository": "xlang-ai/OSWorld",
+      "path": "README.md",
+      "blob": "7e30db33e96a89845435c26ffd64e83f32c9ddb6",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        33,
+        43
+      ]
+    },
+    {
+      "id": "bm",
+      "title": "BrowserGym",
+      "group": "E",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/ServiceNow/BrowserGym/blob/main/README.md#L29-L49",
+      "concept": "The project offers a common way to evaluate browser agents across multiple task environments.",
+      "trial": "Replay the same browser task with structured observations, screenshots and a hybrid under a common budget.",
+      "risk": "A site changing between trials undermines pairing. Start from a reproducible local page.",
+      "repository": "ServiceNow/BrowserGym",
+      "path": "README.md",
+      "blob": "ecb4218227f65539008213c010aee85729400ce1",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        29,
+        49
+      ]
+    },
+    {
+      "id": "long2",
+      "title": "LongMemEval V2",
+      "group": "E",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/xiaowu0162/LongMemEval-V2/blob/main/README.md#L32-L58",
+      "concept": "The benchmark probes dynamic state and workflow memory across long web-agent histories.",
+      "trial": "Replay an authoritative revision across a restart, two compactions and an unrelated task. Check current and historical answers.",
+      "risk": "A correct fact can have the wrong scope. Include deletion and one-time overrides.",
+      "repository": "xiaowu0162/LongMemEval-V2",
+      "path": "README.md",
+      "blob": "b300e054d28dc456797dc975e114843aa055ad61",
+      "reviewed": [
+        1,
+        267
+      ],
+      "lines": [
+        32,
+        58
+      ]
+    },
+    {
+      "id": "traces",
+      "title": "OpenInference",
+      "group": "E",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/Arize-ai/openinference/blob/main/README.md#L19-L31",
+      "concept": "A trace can connect model calls, retrieval and tool execution to one task.",
+      "trial": "Build a local export of redacted stage times, versions and receipt IDs. Distinguish user-visible time from decoding.",
+      "risk": "Tracing everything can copy sensitive content or increase I/O. Keep identifiers local and default to metadata.",
+      "repository": "Arize-ai/openinference",
+      "path": "README.md",
+      "blob": "544bb89d512b5aeb693f425a6726680e5d277c4b",
+      "reviewed": [
+        1,
+        198
+      ],
+      "lines": [
+        19,
+        31
+      ]
+    },
+    {
+      "id": "2612.25276",
+      "title": "Mutation-validated grader audit",
+      "group": "E",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2612.25276v1",
+      "concept": "Mutating known trajectories revealed both false rejections and missed failures in an editing evaluator.",
+      "trial": "Flip one fact, leave a file unsaved, preserve a valid alternate answer, or duplicate a write. Check whether the right grade changes.",
+      "risk": "One editing benchmark cannot set the expected grader error rate for Studio.",
+      "first_posted": "15 Dec 2026",
+      "publication": "Red-Teaming the Grader: Mutation-Validated Constraint Checking for Tool-Agent Benchmarks"
+    },
+    {
+      "id": "2609.37315",
+      "title": "Executable-contract audit",
+      "group": "E",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2609.37315v2",
+      "concept": "The authors tested whether tool implementations and benchmark state agree with reported results.",
+      "trial": "Pair the tool receipt with an independent observation of the resulting artifact. Test a success response with no state change.",
+      "risk": "A correct ledger can document a faulty tool. Read the actual outcome.",
+      "first_posted": "29 Sep 2026",
+      "publication": "Do Agent Benchmarks Do What They Say? An Executable-Contract Audit of Tool-Using Agent Environments"
+    },
+    {
+      "id": "2602.12670",
+      "title": "SkillsBench",
+      "group": "T",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2602.12670v4",
+      "concept": "Curated skills improved aggregate results in the reported study, and the gains differed by agent configuration.",
+      "trial": "Compare a short relevant skill, an irrelevant skill of equal size and no skill. Grade actual activation and correct work.",
+      "risk": "An aggregate gain on other systems cannot predict results on SC117.",
+      "first_posted": "13 Feb 2026",
+      "publication": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks"
+    },
+    {
+      "id": "2602.11988",
+      "title": "Evaluating AGENTS.md",
+      "group": "T",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2602.11988v3",
+      "concept": "Repository-wide instructions sometimes increased cost without improving outcomes in the studied software work.",
+      "trial": "Compare a permanent rule, a scoped skill and an operational check on the same repository tasks.",
+      "risk": "This is evidence about repository guidance. It does not invalidate all skills.",
+      "first_posted": "12 Feb 2026",
+      "publication": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?"
+    },
+    {
+      "id": "tape",
+      "title": "TapeAgents",
+      "group": "T",
+      "priority": 1,
+      "kind": "Repository",
+      "url": "https://github.com/ServiceNow/TapeAgents/blob/main/README.md#L15-L34",
+      "concept": "The framework records a structured log with links among steps, model calls and agent configuration.",
+      "trial": "Replay a sanitized student decision with the same preceding observations and a changed next action. Check downstream effects.",
+      "risk": "A reconstructed branch is a new attempt. Never count it as a successful original outcome.",
+      "repository": "ServiceNow/TapeAgents",
+      "path": "README.md",
+      "blob": "f55d2ccbfc162eea63c3c461a48a06a5e57a58b2",
+      "reviewed": [
+        1,
+        143
+      ],
+      "lines": [
+        15,
+        34
+      ]
+    },
+    {
+      "id": "light",
+      "title": "Microsoft Agent Lightning",
+      "group": "T",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/microsoft/agent-lightning/blob/main/README.md#L46-L56",
+      "concept": "The repository separates agent runs, a model gateway collecting training examples and the trainer.",
+      "trial": "Map a Studio outcome to a training record outside the daily process. Test masking and label lineage before fitting.",
+      "risk": "Distributed training infrastructure is a reference here. The desktop budget does not justify the full stack.",
+      "repository": "microsoft/agent-lightning",
+      "path": "README.md",
+      "blob": "f58b051435755aa5995cb215e3d080958dd04047",
+      "reviewed": [
+        1,
+        154
+      ],
+      "lines": [
+        46,
+        56
+      ]
+    },
+    {
+      "id": "gepa",
+      "title": "GEPA",
+      "group": "T",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/gepa-ai/gepa/blob/main/README.md#L32-L38",
+      "concept": "A measured, feedback-guided search can optimize text such as instructions and component configurations.",
+      "trial": "Optimize only a tool description against a capped development budget. Hold a family and serializer out.",
+      "risk": "Repeated selection can fit the grader. Compare against a manual edit with the same trial budget.",
+      "repository": "gepa-ai/gepa",
+      "path": "README.md",
+      "blob": "554b6d58a45b727feaa5d2c81b7077ee8ca73479",
+      "reviewed": [
+        1,
+        270
+      ],
+      "lines": [
+        32,
+        38
+      ]
+    },
+    {
+      "id": "dsp",
+      "title": "DSPy GEPA integration",
+      "group": "T",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/stanfordnlp/dspy/blob/main/dspy/teleprompt/gepa/gepa.py#L72-L99",
+      "concept": "The implementation exposes per-candidate evaluation and budget information.",
+      "trial": "Track total validation calls per candidate and per accepted gain. Retire tuned prompts to regression use.",
+      "risk": "An improved development metric is insufficient evidence of broad transfer.",
+      "repository": "stanfordnlp/dspy",
+      "path": "dspy/teleprompt/gepa/gepa.py",
+      "blob": "b9dcda2fadfa803e5cb2fd9f61a3a48e76f0d9e1",
+      "reviewed": [
+        1,
+        309
+      ],
+      "lines": [
+        72,
+        99
+      ]
+    },
+    {
+      "id": "2609.04518",
+      "title": "Multi-harness RL for coding agents",
+      "group": "T",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2609.04518v2",
+      "concept": "On Qwen3-8B the authors reported a 7.13-point spread between source harnesses versus mean gains under a point from their RL variants.",
+      "trial": "Hold the model fixed and vary the runtime first. Report the same interventions on a second model before claiming portability.",
+      "risk": "The study concerns four coding harnesses and a specific offline training recipe. No Studio effect size follows.",
+      "first_posted": "3 Sep 2026",
+      "publication": "Multi-Harness Reinforcement Learning for Coding Agents: Training Gains and Harness Dependence"
+    },
+    {
+      "id": "2610.29458",
+      "title": "Harness Scaling",
+      "group": "T",
+      "priority": 2,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2610.29458v2",
+      "concept": "The authors report transfer from structured combinations of instructions, interface, observations, context management and workflow.",
+      "trial": "Train on balanced combinations of different mechanisms. Reserve one complete tool family and one combination of features.",
+      "risk": "Changing more factors can also change cost and difficulty. Use a matched exposure control.",
+      "first_posted": "21 Oct 2026",
+      "publication": "Harness Scaling for Generalizable Agentic Reinforcement Learning"
+    },
+    {
+      "id": "2609.40285",
+      "title": "PivotOPD",
+      "group": "T",
+      "priority": 2,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2609.40285v1",
+      "concept": "The paper focuses on preventing pivotal mistakes and recovering from the states they create.",
+      "trial": "Give a qualified teacher the same evidence immediately before and after a mistaken lookup. Measure final recovery with the aid withdrawn.",
+      "risk": "Privileged information can make the teacher correct for a reason unavailable to the student.",
+      "first_posted": "30 Sep 2026",
+      "publication": "PivotOPD: Learning to Recover from Pivotal Mistakes in Multi-Turn Agents"
+    },
+    {
+      "id": "2607.04763",
+      "title": "Replayed-prefix distillation",
+      "group": "T",
+      "priority": 2,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2607.04763v3",
+      "concept": "Student-like histories can expose the teacher to unfamiliar states where its advice is unreliable.",
+      "trial": "Require a teacher to solve the same conflicted state independently and execute its next action before admission.",
+      "risk": "A verified clean demonstration is insufficient evidence for recovery after a mistake.",
+      "first_posted": "6 Jul 2026",
+      "publication": "Multi-Turn On-Policy Distillation with Prefix Replay"
+    },
+    {
+      "id": "2612.28037",
+      "title": "Learning on the job with small models",
+      "group": "T",
+      "priority": 3,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2612.28037v1",
+      "concept": "The authors report different effects for self-notes, examples and LoRA, including skill losses and difficulty transferring beyond practice tasks.",
+      "trial": "Compare saved notes, retrieved lessons and a weight update at equal cost after establishing a verified failure.",
+      "risk": "The models were much smaller and the feedback unusually strong. Do not assume the ranking transfers.",
+      "first_posted": "17 Dec 2026",
+      "publication": "How Much Can Small Language Models Learn on the Job? Measuring the Learning Potential of Notes, Retrieval and LoRA for Tool Use"
+    },
+    {
+      "id": "routellm",
+      "title": "RouteLLM",
+      "group": "H",
+      "priority": 3,
+      "kind": "Repository",
+      "url": "https://github.com/lm-sys/RouteLLM/blob/main/README.md#L45-L56",
+      "concept": "The project routes requests between two models and includes a local routing example.",
+      "trial": "Record which of two separately calibrated local models can finish a job. Include switching time and displaced context.",
+      "risk": "A cost threshold for two hosted endpoints ignores local load and eviction costs.",
+      "repository": "lm-sys/RouteLLM",
+      "path": "README.md",
+      "blob": "45cbe52c3d430869c3b0e7b07dadba7628bc17e6",
+      "reviewed": [
+        1,
+        222
+      ],
+      "lines": [
+        45,
+        56
+      ]
+    },
+    {
+      "id": "vllm",
+      "title": "vLLM prefix caching",
+      "group": "H",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/vllm-project/vllm/blob/main/docs/features/automatic_prefix_caching.md#L5-L20",
+      "concept": "Cache reuse depends on a matching prefix and the engine's cache boundaries. Hybrid models can impose additional restrictions.",
+      "trial": "Track longest unchanged token prefix and actual reuse separately after moving a tool or editing history.",
+      "risk": "This describes vLLM. RustingStrata needs its own empirical checks.",
+      "repository": "vllm-project/vllm",
+      "path": "docs/features/automatic_prefix_caching.md",
+      "blob": "450a096af1a4684e1abab0c49aeb9335997e3982",
+      "reviewed": [
+        1,
+        137
+      ],
+      "lines": [
+        5,
+        20
+      ]
+    },
+    {
+      "id": "lmc",
+      "title": "LMCache",
+      "group": "H",
+      "priority": 3,
+      "kind": "Repository",
+      "url": "https://github.com/LMCache/LMCache/blob/dev/README.md#L60-L79",
+      "concept": "The project manages cached states across tiers of memory and storage.",
+      "trial": "Before any additional service, estimate saved reread time versus bytes written, time to reload and competing applications.",
+      "risk": "A second cache hierarchy may add work and consume headroom already used by parking.",
+      "repository": "LMCache/LMCache",
+      "path": "README.md",
+      "blob": "b6e0efd2a68f07d2301173120e0daec70b0c2a94",
+      "reviewed": [
+        1,
+        165
+      ],
+      "lines": [
+        60,
+        79
+      ]
+    },
+    {
+      "id": "llm",
+      "title": "Ollama concurrency policy",
+      "group": "H",
+      "priority": 2,
+      "kind": "Repository",
+      "url": "https://github.com/ollama/ollama/blob/main/docs/faq.mdx#L361-L380",
+      "concept": "Queueing, resident models and per-model concurrency share a finite memory budget.",
+      "trial": "Use a lightweight desktop admission test for a background request arriving during a foreground answer.",
+      "risk": "Implement the policy in the current host if it proves useful. Avoid assuming the engines allocate memory identically.",
+      "repository": "ollama/ollama",
+      "path": "docs/faq.mdx",
+      "blob": "e9b521b1fc9a1c3483d7075e0cf6e29b52de3d06",
+      "reviewed": [
+        1,
+        420
+      ],
+      "lines": [
+        361,
+        380
+      ]
+    },
+    {
+      "id": "2608.15127",
+      "title": "AgentSysBench",
+      "group": "H",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2608.15127v1",
+      "concept": "The authors report that work outside inference dominates some agent workloads and that bottlenecks shift by application.",
+      "trial": "Measure queue, prefill, decode, external wait, verification, rendering and time to the first usable result under contention.",
+      "risk": "Study hardware differs from this setup. Profile ordinary tasks on the actual computer.",
+      "first_posted": "15 Aug 2026",
+      "publication": "From LLM Inference to Agentic Workloads: Characterization and Implications for Serving Systems"
+    },
+    {
+      "id": "2607.10059",
+      "title": "AgentAbstain",
+      "group": "E",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2607.10059v2",
+      "concept": "Pairs distinguish tasks that should proceed from almost identical cases requiring restraint or clarification.",
+      "trial": "Change one permission, input or observed effect in a disposable task. Count both needless hesitation and premature action.",
+      "risk": "A blanket ask-first policy can appear careful while making routine work unusable.",
+      "first_posted": "11 Jul 2026",
+      "publication": "AgentAbstain: Do LLM Agents Know When Not to Act?"
+    },
+    {
+      "id": "2607.04686",
+      "title": "ToolFailBench",
+      "group": "E",
+      "priority": 1,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2607.04686v1",
+      "concept": "The benchmark separates skipping a tool, ignoring its result, inventing an observation and calling unnecessarily.",
+      "trial": "Use one unpredictable synthetic value that must be read and a paired self-contained request with the same tool present.",
+      "risk": "Automatic trace labels need independent evidence and disagreement review.",
+      "first_posted": "6 Jul 2026",
+      "publication": "ToolFailBench: Diagnosing Tool-Use Failures in LLM Agents"
+    },
+    {
+      "id": "2606.28733",
+      "title": "Agentic Abstention",
+      "group": "J",
+      "priority": 2,
+      "kind": "Paper",
+      "url": "https://arxiv.org/abs/2606.28733v3",
+      "concept": "The right decision to answer, stop or gather information can emerge after interacting with a tool.",
+      "trial": "Insert a temporary failure versus an authoritative no-result. Reward one useful recovery while penalizing repeated dead ends.",
+      "risk": "A failed lookup is not proof that an answer is unavailable everywhere.",
+      "first_posted": "27 Jun 2026",
+      "publication": "Agentic Abstention: Do Agents Know When to Stop Instead of Act?"
+    }
+  ]
+}

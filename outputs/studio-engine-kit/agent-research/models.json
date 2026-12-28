@@ -1,0 +1,119 @@
+{
+  "candidates": [
+    {
+      "title": "Inkling 2 Mini",
+      "tag": "First trial",
+      "id": "control",
+      "context": "1,048,576 advertised",
+      "arch": "Looped MoE · 26.4B / 3.4B active",
+      "benefit": "A different architecture on a much smaller weight file. Strong candidate for source work and tool use.",
+      "caveat": "Repeated middle layers bring the weighted workload to about 5.4B activations per token. Multi-turn work needs direct checks.",
+      "runtime": "Inkling-specific forward path found in local 1.8.6. Test tools, cancellation, effort and image input separately.",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "config": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/main/config.json",
+      "edit": "https://huggingface.co/mrfakename/Inkling-2-Mini-abliterated-GGUF"
+    },
+    {
+      "title": "Gemma 4 26B A4B IT",
+      "tag": "Second trial",
+      "id": "gemma",
+      "context": "262,144 configured",
+      "arch": "Multimodal MoE · 26B / 4B active",
+      "benefit": "Use as the independent architecture and vision comparison, with its own projector.",
+      "caveat": "The local RustingStrata guide describes greedy decoding and host attention. Directly test function-call parsing and latency before enabling it.",
+      "runtime": "A Gemma 4 path exists. Exact artifact, tools and visual attachment handling unverified.",
+      "url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+      "config": "https://huggingface.co/google/gemma-4-26B-A4B-it/blob/main/config.json",
+      "edit": "https://huggingface.co/wangzhang/gemma-4-26B-A4B-it-abliterix-GGUF"
+    },
+    {
+      "title": "GLM-4.7-Flash",
+      "tag": "Coding comparison",
+      "id": "glm",
+      "context": "202,752 configured",
+      "arch": "MoE · 30B / 3B active",
+      "benefit": "Test function choice, repository edits, preservation of filenames and verification of actual repairs.",
+      "caveat": "The model configuration is glm4_moe_lite. GLM-5 support is not evidence of compatibility.",
+      "runtime": "No demonstrated path on Studio's installed engine. Validate an alternate backend in isolation.",
+      "url": "https://huggingface.co/zai-org/GLM-4.7-Flash",
+      "config": "https://huggingface.co/zai-org/GLM-4.7-Flash/blob/main/config.json",
+      "edit": "https://huggingface.co/ThalisAI/GLM-4.7-Flash-heretic"
+    },
+    {
+      "title": "Nemotron 3.5 Lightning 30B A3B",
+      "tag": "Backend qualification",
+      "id": "nvidia",
+      "context": "262,144 in reference config · up to 1M on card",
+      "arch": "Mamba-2, attention and MoE · 30B / 3B active",
+      "benefit": "An independent architecture for long evidence and reasoning-effort trials.",
+      "caveat": "The release card distinguishes deployment recipes. Do not assume advertised context, data-center throughput or an NVFP4 path on the 4060.",
+      "runtime": "A different Nemotron family is documented upstream. Qualify this exact checkpoint, template and cache path.",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "config": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/blob/main/config.json",
+      "edit": "https://huggingface.co/mlasli/Nemotron-3.5-Lightning-30B-A3B-Heretic-Uncensored-Q6_K-GGUF"
+    },
+    {
+      "title": "MiniCPM5 15B A2.5B",
+      "tag": "Extra candidate",
+      "id": "",
+      "context": "524,288 advertised",
+      "arch": "MoE · 15B / 2.5B active",
+      "benefit": "A smaller on-device agent candidate for quick file work, routing and focused research.",
+      "caveat": "No specific GGUF selected. This is a candidate to compare, with no performance credit yet.",
+      "runtime": "Local guide lists text support with MTP off. Confirm a compatible conversion and check the actual tool protocol.",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+    },
+    {
+      "title": "Gemma 4 E4B IT",
+      "tag": "Compact control",
+      "id": "e4b",
+      "context": "Test small first",
+      "arch": "Small instruction model",
+      "benefit": "Measure the minimum size that handles correspondence, exact identifiers, short edits and routine tools.",
+      "caveat": "A small file leaves headroom. Verify the cost of the visual encoder, cache, and runtime buffers.",
+      "runtime": "Family support alone does not establish E4B compatibility with the bundled engine.",
+      "url": "https://huggingface.co/google/gemma-4-E4B-it"
+    }
+  ],
+  "inkling_config": {
+    "num_hidden_layers": 24,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "swa_num_key_value_heads": 8,
+    "swa_head_dim": 128,
+    "local_layer_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "sliding_window_size": 1024,
+    "loop_config": {
+      "core_start": 6,
+      "core_end": 18,
+      "num_passes": 3,
+      "gate_rank": 64,
+      "is_varloop": false
+    },
+    "model_max_length": 1048576
+  },
+  "baseline_weight_bytes": 32036540704,
+  "measured_here": false,
+  "state": "Planning only. No candidate has been run in Studio."
+}
