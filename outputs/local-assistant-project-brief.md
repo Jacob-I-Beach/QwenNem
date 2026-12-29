@@ -1,6 +1,12 @@
 # Local Qwen research · current findings and open questions
 
-Updated December 28, 2026. [Master roadmap and all 125 items](local-AI-master-roadmap.md)
+Updated December 29, 2026. [Master roadmap and all 131 items](local-AI-master-roadmap.md)
+
+**[Studio Runtime 0.1](studio-runtime.md), December 29.** The model, agent and inference runtime have separate responsibilities, tests and release conditions. [Design](studio-engine-kit/runtime/design.md) · [49 technical references](studio-engine-kit/runtime/research.md) · [Interactive results](studio-engine-kit/runtime/index.html) · [Scenarios beyond the desktop](studio-engine-kit/runtime/outlook.md)
+
+RT0 ran 121 direct synthetic requests in 14 isolated worker launches on the 4060, two project families only. The 96-token Inkling screen failed. At 1,024 tokens, same-build 1.8.6 protection reduced time through interruptions 94.54 → 46.49 s but kept 1/2 complete. A separate bounded diagnostic suggests a short-lookup benefit. Native SC117 already parked the foreground and passed both families. Upstream 1.9.1 handled a resident edit but lost the working prefix across unrelated requests. The combined research build preserved both behaviors with the same standalone Rust state component. Both 1.9.1 routes delivered 2/2, 278.82 → 210.59 s overall and 122.25 → 47.67 s after interruptions. Edited and foreign returns declined the protected entry. No broad ability claim or deployment.
+
+Next run an isolated Studio integration with actual permission reviews, cancellation, conflict checks and fresh project families at the normal effort. Compare the new 1.9.1 binary with the feature disabled and enabled, in both orders. Keep Qwen native parking, Inkling 64K, both daily engines unchanged, R5 paused, D4 independent, the held-out release reserve closed and the stock laptop acceptance separate. No GPU work starts without an available window.
 
 **[Verified Local profiles and the 128K Inkling comparison](studio-portable-profiles.md), December 28, latest.** The Windows app detects two qualified local families, verifies exact bundles, preserves the active model on invalid switches, exposes public release leads and distinguishes family limits from local windows. Qwen remains default with both installed. Keep Inkling at 64K. Initial scan 36.616 s, warm identity scan 0.009 s. First-stage local Auto timeout 35 s unless set explicitly. Narrow exact-link stop repair. No change to weights or engines.
 

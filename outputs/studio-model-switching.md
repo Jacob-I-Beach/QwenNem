@@ -1,5 +1,7 @@
 # Changing models without losing the work
 
+**December 29 · [Studio Runtime](studio-runtime.md).** Keep model selection, task continuity, worker residency and compatible numeric state as separate decisions. See the [cross-model handoff](studio-engine-kit/runtime/design.md) and [profile contract](studio-engine-kit/runtime/contract.json). No automatic import of execution state or permissions across models.
+
 **Verified Local profiles, December 28.** [Engine controls, long reading and the new-chat selector](studio-portable-profiles.md). Studio owns tools and continuity. The installed profile sets the engine, approved files and supported capacities. Only complete local bundles qualify. Keep active and selected models distinct. [Qualification procedure](studio-engine-kit/portable-profiles/profiles.md)
 
 **Field follow-up, December 28.** [Chart recovery, capability routing and context qualification](studio-research-recovery.md). Inkling remains at 64K in daily use. A larger model header, a GPU allocation and usable evidence recall are separate measurements. CPU-verified larger fixtures are ready for the next GPU window.

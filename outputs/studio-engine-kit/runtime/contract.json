@@ -1,0 +1,121 @@
+{
+  "schema": "studio.runtime/0.1",
+  "stage": "research-only",
+  "max_concurrent_gpu_workers": 1,
+  "holding": [
+    "application owns user intent and tool effects",
+    "runtime owns worker leases",
+    "adapter owns opaque state",
+    "no cross-model cache transport"
+  ],
+  "worker_generation_binds": [
+    "worker instance",
+    "weights and ordered shards",
+    "adapter and projector",
+    "tokenizer",
+    "native chat template",
+    "backend revision",
+    "precision",
+    "position encoding",
+    "cache layout",
+    "execution configuration",
+    "device"
+  ],
+  "request": {
+    "required": [
+      "authenticated owner",
+      "conversation",
+      "revision",
+      "generation",
+      "job",
+      "purpose",
+      "deadline",
+      "ordered input",
+      "resource allowance"
+    ],
+    "purpose": [
+      "foreground",
+      "required review",
+      "optional check",
+      "background",
+      "render",
+      "restore"
+    ],
+    "deny": [
+      "client-supplied restore IDs",
+      "paths in model output",
+      "permissions stored with model state",
+      "unverified fallback alias"
+    ]
+  },
+  "profile_rules": [
+    {
+      "family": "Qwen4-35B-A3B",
+      "variant": "SC117 UD-IQ4_XS",
+      "context_tested": 135168,
+      "control": "native",
+      "return_mode": "existing 4096 MiB parking",
+      "new_slot": false,
+      "release": "keep existing"
+    },
+    {
+      "family": "Inkling 2 Mini",
+      "variant": "original IQ4_NL",
+      "context_tested": 65536,
+      "control": "temporary shared opening",
+      "return_mode": "one volatile task snapshot",
+      "new_slot": true,
+      "eligible": {
+        "minimum_prefix": 4096,
+        "maximum_prefix": 24576,
+        "max_payload_mib": 640,
+        "deadline_ms": 180000,
+        "media": false,
+        "speculation": false,
+        "complete_request_replay": false
+      },
+      "release": "experiment only"
+    },
+    {
+      "family": "other",
+      "control": "adapter qualification",
+      "return_mode": "recompute from authorized task record",
+      "new_slot": false,
+      "release": "no automatic activation"
+    }
+  ],
+  "checkpoints": {
+    "opaque_components": [
+      "global K/V rows in native format",
+      "sliding K/V rings",
+      "convolution history",
+      "repeated-pass position",
+      "token IDs",
+      "local layout header"
+    ],
+    "excludes": [
+      "credentials",
+      "user approval",
+      "tool execution state",
+      "final logits",
+      "model files",
+      "GPU pointers"
+    ],
+    "on_change": "discard task image, allow a separately verified earlier prefix; otherwise cold evaluation"
+  },
+  "recovery": {
+    "unknown_effect": "verify destination before retry",
+    "on_cancel": "stop admission and discard saved state",
+    "invalid_identity": "do not switch silently",
+    "unsupported_capacity": "preserve current worker and explain choices"
+  },
+  "promotion": [
+    "predeclared end-to-end gate",
+    "matched fresh families",
+    "permission, denial and cancellation controls",
+    "unchanged tool effects",
+    "memory and responsiveness",
+    "independent replication",
+    "rollback rehearsal"
+  ]
+}

@@ -87,7 +87,8 @@ def main():
                          ('studio-engine-kit/inkling', 'validate.py'),
                          ('studio-engine-kit/lean-opening', 'validate.py'),
                          ('studio-engine-kit/research-recovery', 'validate.py'),
-                         ('studio-engine-kit/portable-profiles', 'validate.py')]:
+                         ('studio-engine-kit/portable-profiles', 'validate.py'),
+                         ('studio-engine-kit/runtime', 'validate.py')]:
         location = OUT / area
         print(f'\n{area}', flush=True)
         subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],

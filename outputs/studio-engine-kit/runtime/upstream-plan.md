@@ -1,0 +1,5 @@
+# Independent upstream control
+
+Pinned Git tag v1.9.1 at 5090dc56fc3c2c7c2618be8ec08003255ce6c7ca. Compare the upstream release by itself using the wider cohort (1,024 generated tokens). It does not contain the private Studio opening-prompt modification. Treat the whole release as a separate baseline and do not attribute differences to any single change. Use a fresh single GPU process, the same original Inkling file, the same limits and fixture prompts, no custom runtime events. Retain all failures.
+
+Prediction from the serving loop in this tag. Resetting onto an independent helper will replace the active checkpoints. After the two interrupted cases, run a fresh Silk prompt immediately followed by its earlier-record edit with no helper. Expect some earlier blocks to survive that edit, a changed tray and no invented record. Compare the original installed 1.8.6 Studio path in the same consecutive-edit control. Keep that pair separate from the main endpoint and timing rule. If the latest release already preserves the foreground across an unrelated request with equivalent validity, use it before maintaining our own hook.

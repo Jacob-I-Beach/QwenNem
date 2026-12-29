@@ -4,7 +4,11 @@ Can an 8 GB GPU run a private general assistant that reads a long project, verif
 
 This repository collects research on a local Qwen agent running on an RTX 4060 with 32 GB of system memory. It includes the experimental code, synthetic tasks, per-run evidence, offline viewers and research roadmap. The main outcome is **correct work delivered per minute**, alongside errors, unintended changes and interruptions.
 
-[Browse the 55 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 125-item roadmap](outputs/local-AI-master-roadmap.md)
+[Browse the 55 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 131-item roadmap](outputs/local-AI-master-roadmap.md)
+
+## Studio Runtime
+
+[First hardware study](outputs/studio-runtime.md) · [Interactive results](outputs/studio-engine-kit/runtime/index.html) · [Architecture](outputs/studio-engine-kit/runtime/design.md) · [Research guide](outputs/studio-engine-kit/runtime/research.md) · [Standalone Rust component](outputs/studio-engine-kit/runtime/state.rs) · [Scenarios](outputs/studio-engine-kit/runtime/outlook.md)
 
 ## Windows Studio field check
 

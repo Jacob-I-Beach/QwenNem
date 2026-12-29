@@ -1,0 +1,7 @@
+# Combination control after the upstream study
+
+The unmodified v1.9.1 release completed both interrupted projects but retained zero input positions on each return. It recovered 7,589 on the uninterrupted record edit. The private 1.8.6 task slot did the reverse for its two base interruptions and correctly rejected an altered record. This suggests complementary mechanisms.
+
+Transfer the exact same standalone Rust module to a separate v1.9.1 source copy. Rebuild with identical compiler flags. Compare against the existing pinned upstream cohort at 1,024 total tokens with no extra internal cap. Keep the same input order, engine settings, published fixtures and regular helper count. No opening-file modification is ported to this new worker. Run a resident record edit without an interruption. Then try both a changed record across an interruption and an identity mismatch. All are exposed development cases.
+
+The adapter must discard overwritten native marks on the unrelated request and avoid restoring a stale native candidate over the protected one. It must retain native marks across ordinary turns. Require a verified restored prefix on both ordinary returns, the correct late edit, no stale protected entry on either negative control and at least the prior 20% interruption saving at equal complete delivery on the two base jobs. Keep startup, total time, prior failures and any changed outputs separate. This is a whole-build comparison with a separate compilation, not a new independent release test. If successful, it earns a fresh native integration trial only.
