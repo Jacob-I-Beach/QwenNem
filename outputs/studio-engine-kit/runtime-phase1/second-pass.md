@@ -1,0 +1,5 @@
+# Checking an observed limitation of a single return
+
+After the frozen runs, both the installed reference and the enabled experimental build used the same five tool names in order for the HTTP edit. Both had two independent checks. The reference reused 12,288 positions on the second return. The new engine had a zero on that return. Its input read took 60.889 seconds, compared with 18.400 on the reference.
+
+Repeat that specific HTTP job once with the revised policy after the forward lookup diagnostic. Require evidence of two actual reviews, the original task contract, independent byte verification and retained per-request classification. Predict a second native return and reduced input work if the observed path repeats. Record any changed path or failure even if the full job gets faster. If there is no second eligible interruption, the original mechanism remains untested on that attempt. No substitution for a first attempt or averaging across revisions. A fresh sample is necessary for promotion.

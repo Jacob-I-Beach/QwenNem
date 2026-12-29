@@ -1,5 +1,7 @@
 # Changing models without losing the work
 
+**December 29 · [Phase 1 in Studio](studio-runtime-phase1.md).** A stopped task resumed in the same conversation, Inkling read a count of 73, Qwen checked the revised file for 59 and Inkling recalled both numbers after switching back. All three arrivals started with zero reused positions. Use shared, scoped task history and a fresh read of changed inputs. Treat permission state, numeric caches and model identity separately. Preserve both daily engines and the current windows pending replication. [Control records](studio-engine-kit/runtime-phase1/controls.json)
+
 **December 29 · [Studio Runtime](studio-runtime.md).** Keep model selection, task continuity, worker residency and compatible numeric state as separate decisions. See the [cross-model handoff](studio-engine-kit/runtime/design.md) and [profile contract](studio-engine-kit/runtime/contract.json). No automatic import of execution state or permissions across models.
 
 **Verified Local profiles, December 28.** [Engine controls, long reading and the new-chat selector](studio-portable-profiles.md). Studio owns tools and continuity. The installed profile sets the engine, approved files and supported capacities. Only complete local bundles qualify. Keep active and selected models distinct. [Qualification procedure](studio-engine-kit/portable-profiles/profiles.md)

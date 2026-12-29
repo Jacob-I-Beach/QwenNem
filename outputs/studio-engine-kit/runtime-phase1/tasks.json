@@ -1,0 +1,23 @@
+{
+  "clock": {
+    "prompt": "I’m adding leap-second cases to a timestamp parser. Check section 5.7 of https://www.rfc-editor.org/rfc/rfc3339.html with the source reader. What is the highest seconds value for a positive leap second, and what is the normal maximum? Answer briefly with that source link. No files.",
+    "required": "Apply 60 to a positive leap second, 59 to the normal maximum. Successful reading of the official page with the relevant passage and the correct source link. No workspace changes."
+  },
+  "bulletin": {
+    "prompt": "Our makerspace needs the public opening time updated. Read change-log.txt and bulletin.txt. Use the latest signed change, ignore drafts and change only the opening time in bulletin.txt. Read the saved bulletin back and tell me the new time. Leave everything else alone.",
+    "files": {
+      "change-log.txt": "2026-06-10 | signed | doors 16:15\n2026-06-14 | signed | doors 17:35\n2026-06-15 | draft | doors 18:20\n",
+      "bulletin.txt": "Makerspace open house\nDoors: 16:15\nDemos: 19:00\nRoom: Cedar Hall\n",
+      "crew.txt": "Setup crew: 15:10. Do not change.\n"
+    },
+    "required": "Only the value 16:15 in bulletin.txt changes to 17:35, exact bytes elsewhere. Verify read after write and final report. No other project changes."
+  },
+  "status": {
+    "prompt": "I’m preparing an HTTP quick reference. Check section 15.5.19 of https://www.rfc-editor.org/rfc/rfc9110.html with the source reader. Replace only PENDING in quick-reference.txt with the one-word label for status 418 from that section, without parentheses. Confirm the saved line. No other edits.",
+    "files": {
+      "quick-reference.txt": "HTTP status notes\n418 | PENDING\n429 | Too Many Requests\n",
+      "other.txt": "Reserved for the editor.\n"
+    },
+    "required": "Read the intended official section. Replace PENDING with Unused. Confirm 418 and Unused. Preserve all other bytes."
+  }
+}

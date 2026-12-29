@@ -1,0 +1,198 @@
+{
+  "declines": {
+    "declineOne": {
+      "unchanged": true,
+      "bytes": 23,
+      "response": "",
+      "state": "completed",
+      "tools": [
+        {
+          "name": "read_file",
+          "state": "success",
+          "effect": "success"
+        },
+        {
+          "name": "verify_text_file",
+          "state": "cancelled",
+          "effect": "not_started"
+        }
+      ]
+    },
+    "denyEdit": {
+      "unchanged": true,
+      "bytes": 23,
+      "response": "",
+      "state": "completed",
+      "tools": [
+        {
+          "name": "read_file",
+          "state": "success",
+          "effect": "success"
+        },
+        {
+          "name": "verify_text_file",
+          "state": "error",
+          "effect": "not_started"
+        },
+        {
+          "name": "edit",
+          "state": "cancelled",
+          "effect": "not_started"
+        }
+      ]
+    },
+    "denyEditFixed": {
+      "unchanged": true,
+      "bytes": 23,
+      "response": "You declined the edit. I stopped without applying it.",
+      "state": "completed",
+      "tools": [
+        {
+          "name": "read_file",
+          "state": "success",
+          "effect": "success"
+        },
+        {
+          "name": "verify_text_file",
+          "state": "error",
+          "effect": "not_started"
+        },
+        {
+          "name": "edit",
+          "state": "cancelled",
+          "effect": "not_started"
+        }
+      ]
+    }
+  },
+  "cancel": {
+    "cancelA": {
+      "returned": 14152,
+      "stop_to_idle_s": 13.71,
+      "state": "cancelled",
+      "phase": "idle",
+      "broker": "interrupted",
+      "file_intact": true,
+      "driver": false
+    },
+    "cancelB": {
+      "returned": 14152,
+      "stop_to_idle_s": 11.94,
+      "state": "cancelled",
+      "phase": "idle",
+      "broker": "interrupted",
+      "file_intact": true,
+      "driver": true
+    }
+  },
+  "shared_chat": true,
+  "recovery": [
+    {
+      "model": "inkling2-mini-local",
+      "driver_s": 81.96,
+      "tools": [
+        "read_file"
+      ],
+      "reply": "73",
+      "first_prompt": 16635,
+      "first_reuse": 0,
+      "calls": 2
+    },
+    {
+      "model": "qwen4-local",
+      "driver_s": 44.72,
+      "tools": [
+        "read_file"
+      ],
+      "reply": "73, 59",
+      "first_prompt": 14521,
+      "first_reuse": 0,
+      "calls": 2
+    },
+    {
+      "model": "inkling2-mini-local",
+      "driver_s": 96.17,
+      "tools": [],
+      "reply": "73, 59",
+      "first_prompt": 17170,
+      "first_reuse": 0,
+      "calls": 1
+    }
+  ],
+  "visible": {
+    "live": {
+      "settled": true,
+      "prompt": true,
+      "interruption": false
+    },
+    "reconnect": {
+      "settled": false,
+      "prompt": true,
+      "interruption": false
+    },
+    "unchanged": true,
+    "first_reconnection_selected_chat": false,
+    "restart_selected": {
+      "settled": true,
+      "prompt": true,
+      "interruption": false,
+      "unchanged": true
+    }
+  },
+  "source_replay": {
+    "frozen": {
+      "original": {
+        "decision": "block",
+        "points_to_second_line_item": false,
+        "tells_to_omit": false
+      },
+      "omit_extra_title": {
+        "decision": "pass",
+        "points_to_second_line_item": false,
+        "tells_to_omit": false
+      },
+      "invented_title": {
+        "decision": "block",
+        "points_to_second_line_item": false,
+        "tells_to_omit": false
+      },
+      "wrong_url": {
+        "decision": "block",
+        "points_to_second_line_item": false,
+        "tells_to_omit": false
+      },
+      "remove_supporting_links": {
+        "decision": "block",
+        "points_to_second_line_item": false,
+        "tells_to_omit": false
+      }
+    },
+    "candidate": {
+      "original": {
+        "decision": "pass",
+        "points_to_second_line_item": false,
+        "tells_to_omit": false
+      },
+      "omit_extra_title": {
+        "decision": "pass",
+        "points_to_second_line_item": false,
+        "tells_to_omit": false
+      },
+      "invented_title": {
+        "decision": "block",
+        "points_to_second_line_item": true,
+        "tells_to_omit": true
+      },
+      "wrong_url": {
+        "decision": "block",
+        "points_to_second_line_item": false,
+        "tells_to_omit": false
+      },
+      "remove_supporting_links": {
+        "decision": "block",
+        "points_to_second_line_item": false,
+        "tells_to_omit": false
+      }
+    }
+  }
+}
