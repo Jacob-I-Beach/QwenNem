@@ -89,7 +89,8 @@ def main():
                          ('studio-engine-kit/research-recovery', 'validate.py'),
                          ('studio-engine-kit/portable-profiles', 'validate.py'),
                          ('studio-engine-kit/runtime', 'validate.py'),
-                         ('studio-engine-kit/runtime-phase1', 'validate.py')]:
+                         ('studio-engine-kit/runtime-phase1', 'validate.py'),
+                         ('studio-engine-kit/runtime-phase2', 'validate.py')]:
         location = OUT / area
         print(f'\n{area}', flush=True)
         subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],

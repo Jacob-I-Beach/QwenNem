@@ -1,6 +1,10 @@
 # Local Qwen research · current findings and open questions
 
-Updated December 29, 2026. [Master roadmap and all 131 items](local-AI-master-roadmap.md)
+Updated December 30, 2026. [Master roadmap and all 131 items](local-AI-master-roadmap.md)
+
+**[Studio Runtime Phase 2 · installed Windows search and Auto fixes](studio-runtime-phase2.md), December 30.** Seven completed 4060 conversations and one stopped product attempt. CPU search on 28 public queries reached the expected host with the chosen terms in 19 versus 5 cases. Two losses, median discovery 936 versus 545 ms. The three product trials ended in a stall after 32 results, partial disclosure and a correct attributed result in 103 seconds. Later CPU-only browser startup verification reached the manufacturer directly. Auto correctly retained 128K after a generated 1.3M-character nested image. Manual choices and actual text growth preserved. [Explorer](studio-engine-kit/runtime-phase2/index.html) · [Research](studio-engine-kit/runtime-phase2/research.md)
+
+The daily engines remain the installed versions. Four GeoJSON executions tested single and repeated recovery in the isolated 1.9.1 build, with and without the search change. All four succeeded. No other family has established the same timing effect. Next isolate evidence sufficiency, reranking and stopping when a critical field is absent. Preserve the authorized personal-service scope. Do not transfer it unreviewed to a commercial product. R5 paused, D4 independent, release families closed.
 
 **[Studio Runtime Phase 1](studio-runtime-phase1.md), December 29.** Real Studio tool and permission flows ran in a separate 4060 profile. The frozen three jobs took 450.893 seconds on the installed copy, 911.619 seconds with the combined engine disabled for task recovery and 447.851 with recovery enabled. Exact files and handoffs 2/3, 3/3 and 3/3. All nine central results correct. The installed build already reused 12,288 positions. Keep both daily engines unchanged. [Interactive results](studio-engine-kit/runtime-phase1/index.html) · [Methods](studio-engine-kit/runtime-phase1/methods.md)
 

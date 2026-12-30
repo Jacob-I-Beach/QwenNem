@@ -8,6 +8,8 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Studio Runtime
 
+[Phase 2 · web research and Auto](outputs/studio-runtime-phase2.md) · [Compare searches](outputs/studio-engine-kit/runtime-phase2/index.html) · [Provider research](outputs/studio-engine-kit/runtime-phase2/research.md) · [Offline checks](outputs/studio-engine-kit/runtime-phase2/README.md)
+
 [Phase 1 · live Studio jobs](outputs/studio-runtime-phase1.md) · [Permission and recovery explorer](outputs/studio-engine-kit/runtime-phase1/index.html) · [Offline checks](outputs/studio-engine-kit/runtime-phase1/README.md)
 
 [First hardware study](outputs/studio-runtime.md) · [Interactive results](outputs/studio-engine-kit/runtime/index.html) · [Architecture](outputs/studio-engine-kit/runtime/design.md) · [Research guide](outputs/studio-engine-kit/runtime/research.md) · [Standalone Rust component](outputs/studio-engine-kit/runtime/state.rs) · [Scenarios](outputs/studio-engine-kit/runtime/outlook.md)

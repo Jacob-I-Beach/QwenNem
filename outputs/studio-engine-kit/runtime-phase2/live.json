@@ -1,0 +1,944 @@
+{
+  "picture": {
+    "name": "picture",
+    "profile": "qwen4-local",
+    "condition": "repeat",
+    "task": "image",
+    "total_ms": 55626,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11886,
+        "cached": 0,
+        "generated": 77,
+        "finish": "tool_calls",
+        "prefill_ms": 22783,
+        "decode_ms": 1692,
+        "model_ms": 37698
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12999,
+        "cached": 0,
+        "generated": 39,
+        "finish": "stop",
+        "prefill_ms": 13026,
+        "decode_ms": 1139,
+        "model_ms": 16117
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "read_file",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 957
+      }
+    ],
+    "answer": "Left panel: red. Right panel: blue. (Both have a fine speckled noise texture, but the dominant colors are solid red on the left and solid blue on the right.)",
+    "image": {
+      "media_chars": 1308672,
+      "response_bytes": 1309011,
+      "previous_estimate": 390003,
+      "revised_estimate": 17786,
+      "max_actual": 12999,
+      "threshold": 92000,
+      "grew": false,
+      "started_256": false,
+      "encoded_shapes": [
+        "38x25"
+      ]
+    },
+    "unchanged": true,
+    "stops": 0
+  },
+  "oldOnce": {
+    "name": "oldOnce",
+    "profile": "inkling2-mini-local",
+    "condition": "old-once",
+    "task": "geo",
+    "total_ms": 204846,
+    "requests": [
+      {
+        "role": "main",
+        "event": 1,
+        "state": "complete",
+        "prompt": 13995,
+        "cached": 0,
+        "generated": 147,
+        "finish": "tool_calls",
+        "prefill_ms": 49345,
+        "decode_ms": 9130,
+        "model_ms": 64500
+      },
+      {
+        "role": "review",
+        "event": 2,
+        "state": "complete",
+        "prompt": 4132,
+        "cached": 0,
+        "generated": 85,
+        "finish": "stop",
+        "prefill_ms": 15490,
+        "decode_ms": 4445,
+        "model_ms": 19949
+      },
+      {
+        "role": "main",
+        "event": 3,
+        "state": "complete",
+        "prompt": 14520,
+        "cached": 13995,
+        "generated": 373,
+        "finish": "tool_calls",
+        "prefill_ms": 3779,
+        "decode_ms": 20206,
+        "model_ms": 24009
+      },
+      {
+        "role": "review",
+        "event": 0,
+        "state": "complete",
+        "prompt": 4237,
+        "cached": 0,
+        "generated": 78,
+        "finish": "stop",
+        "prefill_ms": 15517,
+        "decode_ms": 4081,
+        "model_ms": 19623
+      },
+      {
+        "role": "main",
+        "event": 1,
+        "state": "complete",
+        "prompt": 17212,
+        "cached": 0,
+        "generated": 121,
+        "finish": "stop",
+        "prefill_ms": 67579,
+        "decode_ms": 7012,
+        "model_ms": 74619
+      }
+    ],
+    "restores": [
+      13995
+    ],
+    "trace": [
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 20677,
+        "status": "found",
+        "quality": "weak",
+        "hosts": [
+          "www.rfc-editor.org",
+          "www54.sat.gob.mx",
+          "www.geeksforgeeks.org"
+        ],
+        "official_link": false
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 19991,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "14a199832db53142aca3a64394418ca4a14951dbd188d253424cc53d3c3a733f",
+        "returned_blocks": 9,
+        "host": "www.rfc-editor.org",
+        "position_order": true
+      }
+    ],
+    "image": null,
+    "unchanged": true,
+    "stops": 0,
+    "cited": true,
+    "longitude_first": true
+  },
+  "newRepeat": {
+    "name": "newRepeat",
+    "profile": "inkling2-mini-local",
+    "condition": "repeat",
+    "task": "geo",
+    "total_ms": 141239,
+    "requests": [
+      {
+        "role": "main",
+        "event": 1,
+        "state": "complete",
+        "prompt": 14015,
+        "cached": 0,
+        "generated": 144,
+        "finish": "tool_calls",
+        "prefill_ms": 48732,
+        "decode_ms": 8661,
+        "model_ms": 63091
+      },
+      {
+        "role": "review",
+        "event": 2,
+        "state": "complete",
+        "prompt": 4132,
+        "cached": 0,
+        "generated": 103,
+        "finish": "stop",
+        "prefill_ms": 15350,
+        "decode_ms": 5282,
+        "model_ms": 20641
+      },
+      {
+        "role": "main",
+        "event": 3,
+        "state": "complete",
+        "prompt": 14401,
+        "cached": 14015,
+        "generated": 242,
+        "finish": "tool_calls",
+        "prefill_ms": 3372,
+        "decode_ms": 13247,
+        "model_ms": 16637
+      },
+      {
+        "role": "review",
+        "event": 2,
+        "state": "complete",
+        "prompt": 4237,
+        "cached": 0,
+        "generated": 69,
+        "finish": "stop",
+        "prefill_ms": 15478,
+        "decode_ms": 3499,
+        "model_ms": 18986
+      },
+      {
+        "role": "main",
+        "event": 3,
+        "state": "complete",
+        "prompt": 16962,
+        "cached": 14401,
+        "generated": 123,
+        "finish": "stop",
+        "prefill_ms": 12463,
+        "decode_ms": 7076,
+        "model_ms": 19552
+      }
+    ],
+    "restores": [
+      14015,
+      14401
+    ],
+    "trace": [
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 21579,
+        "status": "found",
+        "quality": "strong",
+        "hosts": [
+          "docs.tomorrow.io"
+        ],
+        "official_link": false
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 19348,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "14a199832db53142aca3a64394418ca4a14951dbd188d253424cc53d3c3a733f",
+        "returned_blocks": 9,
+        "host": "www.rfc-editor.org",
+        "position_order": true
+      }
+    ],
+    "image": null,
+    "unchanged": true,
+    "stops": 0,
+    "cited": true,
+    "longitude_first": true
+  },
+  "newOnce": {
+    "name": "newOnce",
+    "profile": "inkling2-mini-local",
+    "condition": "once",
+    "task": "geo",
+    "total_ms": 196498,
+    "requests": [
+      {
+        "role": "main",
+        "event": 1,
+        "state": "complete",
+        "prompt": 14015,
+        "cached": 0,
+        "generated": 128,
+        "finish": "tool_calls",
+        "prefill_ms": 48889,
+        "decode_ms": 7889,
+        "model_ms": 62530
+      },
+      {
+        "role": "review",
+        "event": 2,
+        "state": "complete",
+        "prompt": 4132,
+        "cached": 0,
+        "generated": 85,
+        "finish": "stop",
+        "prefill_ms": 15445,
+        "decode_ms": 4464,
+        "model_ms": 19936
+      },
+      {
+        "role": "main",
+        "event": 3,
+        "state": "complete",
+        "prompt": 14385,
+        "cached": 14015,
+        "generated": 266,
+        "finish": "tool_calls",
+        "prefill_ms": 3251,
+        "decode_ms": 14298,
+        "model_ms": 17590
+      },
+      {
+        "role": "review",
+        "event": 0,
+        "state": "complete",
+        "prompt": 4237,
+        "cached": 0,
+        "generated": 76,
+        "finish": "stop",
+        "prefill_ms": 15422,
+        "decode_ms": 3957,
+        "model_ms": 19387
+      },
+      {
+        "role": "main",
+        "event": 1,
+        "state": "complete",
+        "prompt": 16970,
+        "cached": 0,
+        "generated": 161,
+        "finish": "stop",
+        "prefill_ms": 65896,
+        "decode_ms": 8965,
+        "model_ms": 74874
+      }
+    ],
+    "restores": [
+      14015
+    ],
+    "trace": [
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 20755,
+        "status": "found",
+        "quality": "strong",
+        "hosts": [
+          "docs.tomorrow.io"
+        ],
+        "official_link": false
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 19720,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "14a199832db53142aca3a64394418ca4a14951dbd188d253424cc53d3c3a733f",
+        "returned_blocks": 9,
+        "host": "www.rfc-editor.org",
+        "position_order": true
+      }
+    ],
+    "image": null,
+    "unchanged": true,
+    "stops": 0,
+    "cited": true,
+    "longitude_first": true
+  },
+  "oldRepeat": {
+    "name": "oldRepeat",
+    "profile": "inkling2-mini-local",
+    "condition": "old-repeat",
+    "task": "geo",
+    "total_ms": 148350,
+    "requests": [
+      {
+        "role": "main",
+        "event": 1,
+        "state": "complete",
+        "prompt": 13995,
+        "cached": 0,
+        "generated": 144,
+        "finish": "tool_calls",
+        "prefill_ms": 48739,
+        "decode_ms": 8703,
+        "model_ms": 63155
+      },
+      {
+        "role": "review",
+        "event": 2,
+        "state": "complete",
+        "prompt": 4132,
+        "cached": 0,
+        "generated": 85,
+        "finish": "stop",
+        "prefill_ms": 15554,
+        "decode_ms": 4339,
+        "model_ms": 19927
+      },
+      {
+        "role": "main",
+        "event": 3,
+        "state": "complete",
+        "prompt": 14517,
+        "cached": 13995,
+        "generated": 344,
+        "finish": "tool_calls",
+        "prefill_ms": 3835,
+        "decode_ms": 18676,
+        "model_ms": 22550
+      },
+      {
+        "role": "review",
+        "event": 2,
+        "state": "complete",
+        "prompt": 4237,
+        "cached": 0,
+        "generated": 97,
+        "finish": "stop",
+        "prefill_ms": 15600,
+        "decode_ms": 4803,
+        "model_ms": 20426
+      },
+      {
+        "role": "main",
+        "event": 3,
+        "state": "complete",
+        "prompt": 17180,
+        "cached": 14517,
+        "generated": 121,
+        "finish": "stop",
+        "prefill_ms": 12843,
+        "decode_ms": 7185,
+        "model_ms": 20052
+      }
+    ],
+    "restores": [
+      13995,
+      14517
+    ],
+    "trace": [
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 20724,
+        "status": "found",
+        "quality": "weak",
+        "hosts": [
+          "www.rfc-editor.org",
+          "www54.sat.gob.mx",
+          "www.geeksforgeeks.org"
+        ],
+        "official_link": false
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 20822,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "14a199832db53142aca3a64394418ca4a14951dbd188d253424cc53d3c3a733f",
+        "returned_blocks": 9,
+        "host": "www.rfc-editor.org",
+        "position_order": true
+      }
+    ],
+    "image": null,
+    "unchanged": true,
+    "stops": 0,
+    "cited": true,
+    "longitude_first": true
+  },
+  "restored": {
+    "name": "restored",
+    "profile": "qwen4-local",
+    "condition": "repeat",
+    "task": "gear",
+    "total_ms": 117984,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11957,
+        "cached": 0,
+        "generated": 108,
+        "finish": "tool_calls",
+        "prefill_ms": 23100,
+        "decode_ms": 2533,
+        "model_ms": 38098
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3988,
+        "cached": 0,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 6660,
+        "decode_ms": 187,
+        "model_ms": 6880
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12262,
+        "cached": 11953,
+        "generated": 77,
+        "finish": "tool_calls",
+        "prefill_ms": 1526,
+        "decode_ms": 1223,
+        "model_ms": 2802
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4077,
+        "cached": 2544,
+        "generated": 67,
+        "finish": "stop",
+        "prefill_ms": 2023,
+        "decode_ms": 1548,
+        "model_ms": 3608
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12911,
+        "cached": 12258,
+        "generated": 294,
+        "finish": "tool_calls",
+        "prefill_ms": 2069,
+        "decode_ms": 6079,
+        "model_ms": 8214
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4148,
+        "cached": 2544,
+        "generated": 88,
+        "finish": "tool_calls",
+        "prefill_ms": 2172,
+        "decode_ms": 1684,
+        "model_ms": 3894
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13786,
+        "cached": 12907,
+        "generated": 187,
+        "finish": "tool_calls",
+        "prefill_ms": 1952,
+        "decode_ms": 3378,
+        "model_ms": 5395
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4246,
+        "cached": 2544,
+        "generated": 95,
+        "finish": "tool_calls",
+        "prefill_ms": 2092,
+        "decode_ms": 1933,
+        "model_ms": 4053
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 14078,
+        "cached": 13782,
+        "generated": 89,
+        "finish": "tool_calls",
+        "prefill_ms": 1373,
+        "decode_ms": 1445,
+        "model_ms": 2854
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 14203,
+        "cached": 14167,
+        "generated": 262,
+        "finish": "tool_calls",
+        "prefill_ms": 530,
+        "decode_ms": 4789,
+        "model_ms": 5379
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4276,
+        "cached": 2544,
+        "generated": 111,
+        "finish": "tool_calls",
+        "prefill_ms": 2149,
+        "decode_ms": 2053,
+        "model_ms": 4221
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 14576,
+        "cached": 14199,
+        "generated": 394,
+        "finish": "tool_calls",
+        "prefill_ms": 1407,
+        "decode_ms": 7406,
+        "model_ms": 8852
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4368,
+        "cached": 2544,
+        "generated": 97,
+        "finish": "tool_calls",
+        "prefill_ms": 2116,
+        "decode_ms": 1789,
+        "model_ms": 3921
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 15093,
+        "cached": 14572,
+        "generated": 548,
+        "finish": "stop",
+        "prefill_ms": 1530,
+        "decode_ms": 10108,
+        "model_ms": 11679
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 7949,
+        "status": "found",
+        "quality": "strong",
+        "hosts": [
+          "prsguitars.com"
+        ]
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 4505,
+        "status": "passages",
+        "coverage": "indexed_excerpt",
+        "sha256": "aa34a5adef4f60cfae25a566021b128fb31ef3e5ab1b6b93f1105229171070f1",
+        "live_http_status": 403,
+        "live_fetch": false,
+        "returned_blocks": 3,
+        "host": "prsguitars.com",
+        "has_pickup": true
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 4057,
+        "status": "deep_article",
+        "coverage": "indexed_excerpt",
+        "sha256": "aa34a5adef4f60cfae25a566021b128fb31ef3e5ab1b6b93f1105229171070f1",
+        "live_http_status": 403,
+        "live_fetch": false,
+        "returned_blocks": 3,
+        "host": "prsguitars.com",
+        "has_pickup": true
+      },
+      {
+        "name": "browse_visual",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 6145,
+        "status": "error",
+        "host": "prsguitars.com",
+        "has_pickup": false
+      },
+      {
+        "name": "browser_use",
+        "outcome": "error",
+        "decision": "auto_accept",
+        "ms": 12
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 6032,
+        "status": "weak_matches",
+        "quality": "weak",
+        "hosts": []
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 4197,
+        "status": "blocked",
+        "coverage": "none",
+        "returned_blocks": 0,
+        "host": "prsguitars.com",
+        "has_pickup": false
+      }
+    ],
+    "image": null,
+    "unchanged": true,
+    "stops": 0,
+    "cited": true,
+    "mentions_index": true,
+    "has_pickup_family": true
+  },
+  "unicode": {
+    "name": "unicode",
+    "profile": "qwen4-local",
+    "condition": "repeat",
+    "task": "gear",
+    "total_ms": 103025,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11957,
+        "cached": 0,
+        "generated": 92,
+        "finish": "tool_calls",
+        "prefill_ms": 23224,
+        "decode_ms": 2207,
+        "model_ms": 38550
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3968,
+        "cached": 0,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 6659,
+        "decode_ms": 179,
+        "model_ms": 6874
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12356,
+        "cached": 11953,
+        "generated": 94,
+        "finish": "tool_calls",
+        "prefill_ms": 1558,
+        "decode_ms": 1587,
+        "model_ms": 3182
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4069,
+        "cached": 2544,
+        "generated": 79,
+        "finish": "tool_calls",
+        "prefill_ms": 2115,
+        "decode_ms": 1651,
+        "model_ms": 3799
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13044,
+        "cached": 12352,
+        "generated": 331,
+        "finish": "tool_calls",
+        "prefill_ms": 2236,
+        "decode_ms": 6855,
+        "model_ms": 9148
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4154,
+        "cached": 2544,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 2092,
+        "decode_ms": 177,
+        "model_ms": 2304
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13548,
+        "cached": 13040,
+        "generated": 196,
+        "finish": "tool_calls",
+        "prefill_ms": 1556,
+        "decode_ms": 3650,
+        "model_ms": 5244
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4198,
+        "cached": 2544,
+        "generated": 77,
+        "finish": "stop",
+        "prefill_ms": 2106,
+        "decode_ms": 1721,
+        "model_ms": 3843
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 14471,
+        "cached": 13544,
+        "generated": 352,
+        "finish": "tool_calls",
+        "prefill_ms": 2128,
+        "decode_ms": 6544,
+        "model_ms": 8720
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4238,
+        "cached": 2544,
+        "generated": 89,
+        "finish": "stop",
+        "prefill_ms": 2037,
+        "decode_ms": 1780,
+        "model_ms": 3851
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 14943,
+        "cached": 14467,
+        "generated": 473,
+        "finish": "stop",
+        "prefill_ms": 1467,
+        "decode_ms": 8547,
+        "model_ms": 10075
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 8232,
+        "status": "found",
+        "quality": "strong",
+        "hosts": [
+          "prsguitars.com",
+          "www.gearnews.com"
+        ]
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 4689,
+        "status": "passages",
+        "coverage": "indexed_excerpt",
+        "sha256": "aa34a5adef4f60cfae25a566021b128fb31ef3e5ab1b6b93f1105229171070f1",
+        "live_http_status": 403,
+        "live_fetch": false,
+        "returned_blocks": 3,
+        "host": "prsguitars.com",
+        "has_pickup": true
+      },
+      {
+        "name": "browse_visual",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 3247,
+        "status": "error",
+        "host": "prsguitars.com",
+        "has_pickup": false
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 5028,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "735c2242ace07c4048860892a272ce95296f21e065f0c8b57e1df8d6557cfa07",
+        "returned_blocks": 3,
+        "host": "www.gearnews.com",
+        "has_pickup": true
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "decision": "auto_accept",
+        "ms": 5431,
+        "status": "weak_matches",
+        "quality": "weak",
+        "hosts": []
+      }
+    ],
+    "image": null,
+    "unchanged": true,
+    "stops": 0,
+    "cited": true,
+    "mentions_index": true,
+    "has_pickup_family": true
+  }
+}
