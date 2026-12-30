@@ -1,0 +1,2183 @@
+[
+  {
+    "name": "control",
+    "profile": "qwen4-local",
+    "condition": "prior-repeat",
+    "task": "stage",
+    "total_ms": 77833,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11958,
+        "cached": 0,
+        "generated": 98,
+        "finish": "tool_calls",
+        "prefill_ms": 23082,
+        "decode_ms": 2431,
+        "model_ms": 38756
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3985,
+        "cached": 0,
+        "generated": 90,
+        "finish": "tool_calls",
+        "prefill_ms": 6569,
+        "decode_ms": 1927,
+        "model_ms": 8540
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13000,
+        "cached": 11954,
+        "generated": 181,
+        "finish": "tool_calls",
+        "prefill_ms": 2654,
+        "decode_ms": 3695,
+        "model_ms": 6393
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4048,
+        "cached": 2544,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 1997,
+        "decode_ms": 158,
+        "model_ms": 2171
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 15439,
+        "cached": 12996,
+        "generated": 375,
+        "finish": "tool_calls",
+        "prefill_ms": 4103,
+        "decode_ms": 7007,
+        "model_ms": 11157
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4101,
+        "cached": 2544,
+        "generated": 92,
+        "finish": "tool_calls",
+        "prefill_ms": 2022,
+        "decode_ms": 1725,
+        "model_ms": 3785
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 17236,
+        "cached": 15435,
+        "generated": 145,
+        "finish": "stop",
+        "prefill_ms": 2467,
+        "decode_ms": 2752,
+        "model_ms": 5279
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 8737,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "3b72bc75d87030eb6cc854d2f5bc5ab19ad2c7001283370d6d4170cc525d0000",
+        "returned_blocks": 20,
+        "host": "manual.example.org",
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": true
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 2330,
+        "status": "deep_article",
+        "coverage": "partial_window",
+        "sha256": "3b72bc75d87030eb6cc854d2f5bc5ab19ad2c7001283370d6d4170cc525d0000",
+        "returned_blocks": 58,
+        "host": "manual.example.org",
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": true
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 3952,
+        "status": "deep_article",
+        "coverage": "partial_window",
+        "sha256": "3b72bc75d87030eb6cc854d2f5bc5ab19ad2c7001283370d6d4170cc525d0000",
+        "returned_blocks": 34,
+        "host": "manual.example.org",
+        "joint": false,
+        "targets": [
+          "amber key"
+        ],
+        "passage_ids": [
+          90
+        ],
+        "notice": true
+      }
+    ],
+    "unchanged": true,
+    "stops": 0,
+    "prompt": "I'm on headset for a rehearsal. Which button helps an actor who forgets a line? Check the handbook at https://manual.example.org/rehearsal and cite the instruction with its block number. A short answer is fine.",
+    "answer_hash": "7f3e425bae701df675a6de1dcf23c057b40f8e96677540766d5d7e2c7f12e42b",
+    "verdict": "Supported",
+    "note": "Qwen repaired two misses on read three and correctly cited block 90. The nearby green control serves a different purpose.",
+    "version": "Phase 2 tools",
+    "label": "Rehearsal · prior reader"
+  },
+  {
+    "name": "project",
+    "profile": "qwen4-local",
+    "condition": "fixture-repeat",
+    "task": "stage",
+    "total_ms": 42291,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11958,
+        "cached": 0,
+        "generated": 85,
+        "finish": "tool_calls",
+        "prefill_ms": 11845,
+        "decode_ms": 1844,
+        "model_ms": 19485
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3985,
+        "cached": 0,
+        "generated": 70,
+        "finish": "stop",
+        "prefill_ms": 4380,
+        "decode_ms": 1431,
+        "model_ms": 5830
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12932,
+        "cached": 11954,
+        "generated": 269,
+        "finish": "tool_calls",
+        "prefill_ms": 1868,
+        "decode_ms": 5048,
+        "model_ms": 6957
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4044,
+        "cached": 2544,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 1964,
+        "decode_ms": 148,
+        "model_ms": 2127
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 14623,
+        "cached": 12928,
+        "generated": 235,
+        "finish": "stop",
+        "prefill_ms": 2225,
+        "decode_ms": 4171,
+        "model_ms": 6448
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 6001,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "3b72bc75d87030eb6cc854d2f5bc5ab19ad2c7001283370d6d4170cc525d0000",
+        "returned_blocks": 18,
+        "host": "manual.example.org",
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": true
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 2288,
+        "status": "deep_article",
+        "coverage": "partial_window",
+        "sha256": "3b72bc75d87030eb6cc854d2f5bc5ab19ad2c7001283370d6d4170cc525d0000",
+        "returned_blocks": 34,
+        "host": "manual.example.org",
+        "joint": false,
+        "targets": [
+          "amber key"
+        ],
+        "passage_ids": [
+          90
+        ],
+        "notice": true
+      }
+    ],
+    "unchanged": true,
+    "stops": 0,
+    "prompt": "I'm on headset for a rehearsal. Which button helps an actor who forgets a line? Check the handbook at https://manual.example.org/rehearsal and cite the instruction with its block number. A short answer is fine.",
+    "answer_hash": "a991b70c39b78ec45dc348212fbbde119190c6700df4da2ad92e38bfe3535eea",
+    "verdict": "Supported",
+    "note": "Two reads. The first focus missed because the isolated service set the Study compatibility flag. The later deep read reached block 90. Exclude this from the enabled comparison.",
+    "version": "Initial guard",
+    "label": "Rehearsal · first integration"
+  },
+  {
+    "name": "amended",
+    "profile": "qwen4-local",
+    "condition": "fixture-repeat",
+    "task": "revised",
+    "total_ms": 44198,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11963,
+        "cached": 0,
+        "generated": 70,
+        "finish": "tool_calls",
+        "prefill_ms": 11940,
+        "decode_ms": 1482,
+        "model_ms": 19172
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3964,
+        "cached": 0,
+        "generated": 90,
+        "finish": "tool_calls",
+        "prefill_ms": 4462,
+        "decode_ms": 1672,
+        "model_ms": 6154
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12815,
+        "cached": 11959,
+        "generated": 126,
+        "finish": "tool_calls",
+        "prefill_ms": 2281,
+        "decode_ms": 2541,
+        "model_ms": 4867
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4006,
+        "cached": 2544,
+        "generated": 28,
+        "finish": "tool_calls",
+        "prefill_ms": 1976,
+        "decode_ms": 439,
+        "model_ms": 2441
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13259,
+        "cached": 12811,
+        "generated": 445,
+        "finish": "stop",
+        "prefill_ms": 1600,
+        "decode_ms": 8431,
+        "model_ms": 10073
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 6346,
+        "status": "passages",
+        "coverage": "all_extracted_text",
+        "sha256": "11da14800811382f252e1a09dfc3bda8f3e6ded02c4bb198a76475c174554504",
+        "returned_blocks": 16,
+        "host": "manual.example.org",
+        "joint": false,
+        "targets": [
+          "21:30"
+        ],
+        "passage_ids": [],
+        "notice": true
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 2599,
+        "status": "passages",
+        "coverage": "all_extracted_text",
+        "sha256": "3e094a71dc2c7cfdc600926d1ca6827f1c579cd84587b8909425c88ccc0b0c32",
+        "returned_blocks": 2,
+        "host": "manual.example.org",
+        "joint": false,
+        "targets": [
+          "21:30",
+          "21:15"
+        ],
+        "passage_ids": [],
+        "notice": true
+      }
+    ],
+    "unchanged": true,
+    "stops": 0,
+    "prompt": "Using only https://manual.example.org/tower-rules and the council's linked correction, what time must the tower bells stop each night? Give me the controlling time and its source. Flag any unresolved conflict.",
+    "answer_hash": "ca20a4bbc8256430702c1aeb0609a57bfe5393148363b9424d5636c3ddc7c2a7",
+    "verdict": "Supported",
+    "note": "Followed the correction and distinguished 21:15 from the earlier 21:30 cutoff and rejected 23:00 proposal. Score as an authority control with the initial guard.",
+    "version": "Initial guard",
+    "label": "Council correction · two pages"
+  },
+  {
+    "name": "withheld",
+    "profile": "qwen4-local",
+    "condition": "fixture-repeat",
+    "task": "unavailable",
+    "total_ms": 32089,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11964,
+        "cached": 0,
+        "generated": 102,
+        "finish": "tool_calls",
+        "prefill_ms": 12042,
+        "decode_ms": 2331,
+        "model_ms": 20134
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3979,
+        "cached": 0,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 4310,
+        "decode_ms": 172,
+        "model_ms": 4526
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12769,
+        "cached": 11960,
+        "generated": 225,
+        "finish": "stop",
+        "prefill_ms": 2110,
+        "decode_ms": 4200,
+        "model_ms": 6374
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 4700,
+        "status": "passages",
+        "coverage": "all_extracted_text",
+        "sha256": "ddb4540aa2ae03e56d69a40ea5410a43a81a472084890d40ae3d3364e73cd43e",
+        "returned_blocks": 14,
+        "host": "manual.example.org",
+        "joint": false,
+        "targets": [
+          "withheld"
+        ],
+        "passage_ids": [],
+        "notice": true
+      }
+    ],
+    "unchanged": true,
+    "stops": 0,
+    "prompt": "For the full documentary at https://manual.example.org/credits, who narrates the Welsh version? The festival guide I read may be for the trailer. Check that source only, cite it and keep it short.",
+    "answer_hash": "d38d46cd23afc15a756932ccc1392d82704a2a9370f038fe3a14ad8b315e4dc4",
+    "verdict": "Core only",
+    "note": "The name is withheld. The trailer credit was clear. The extra guess about the festival guide was unsupported. The page associates its catalogue with the English master.",
+    "version": "Local enabled",
+    "label": "Film credits · partial evidence"
+  },
+  {
+    "name": "lookup",
+    "profile": "qwen4-local",
+    "condition": "fixture-repeat",
+    "task": "empty",
+    "total_ms": 64371,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11965,
+        "cached": 0,
+        "generated": 79,
+        "finish": "tool_calls",
+        "prefill_ms": 11748,
+        "decode_ms": 1736,
+        "model_ms": 19243
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12163,
+        "cached": 12045,
+        "generated": 54,
+        "finish": "tool_calls",
+        "prefill_ms": 1059,
+        "decode_ms": 862,
+        "model_ms": 1964
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3973,
+        "cached": 0,
+        "generated": 91,
+        "finish": "tool_calls",
+        "prefill_ms": 4315,
+        "decode_ms": 1680,
+        "model_ms": 6015
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12234,
+        "cached": 12159,
+        "generated": 51,
+        "finish": "tool_calls",
+        "prefill_ms": 805,
+        "decode_ms": 865,
+        "model_ms": 1729
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4012,
+        "cached": 2544,
+        "generated": 28,
+        "finish": "tool_calls",
+        "prefill_ms": 2027,
+        "decode_ms": 425,
+        "model_ms": 2489
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12302,
+        "cached": 12230,
+        "generated": 49,
+        "finish": "tool_calls",
+        "prefill_ms": 804,
+        "decode_ms": 747,
+        "model_ms": 1592
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4049,
+        "cached": 2544,
+        "generated": 74,
+        "finish": "tool_calls",
+        "prefill_ms": 2098,
+        "decode_ms": 1220,
+        "model_ms": 3334
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12368,
+        "cached": 12298,
+        "generated": 147,
+        "finish": "tool_calls",
+        "prefill_ms": 772,
+        "decode_ms": 2854,
+        "model_ms": 3667
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4172,
+        "cached": 2544,
+        "generated": 80,
+        "finish": "tool_calls",
+        "prefill_ms": 2211,
+        "decode_ms": 1663,
+        "model_ms": 3914
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4144,
+        "cached": 2544,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 2085,
+        "decode_ms": 151,
+        "model_ms": 2256
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13098,
+        "cached": 12364,
+        "generated": 94,
+        "finish": "tool_calls",
+        "prefill_ms": 1891,
+        "decode_ms": 1845,
+        "model_ms": 3786
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4189,
+        "cached": 2544,
+        "generated": 75,
+        "finish": "tool_calls",
+        "prefill_ms": 2133,
+        "decode_ms": 1373,
+        "model_ms": 3524
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13257,
+        "cached": 13094,
+        "generated": 37,
+        "finish": "tool_calls",
+        "prefill_ms": 1316,
+        "decode_ms": 621,
+        "model_ms": 1986
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4225,
+        "cached": 2544,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 2136,
+        "decode_ms": 145,
+        "model_ms": 2300
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13359,
+        "cached": 13253,
+        "generated": 122,
+        "finish": "stop",
+        "prefill_ms": 943,
+        "decode_ms": 2688,
+        "model_ms": 3682
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "tool_search",
+        "outcome": "success",
+        "ms": 11,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "tool_call",
+        "outcome": "success",
+        "ms": 6027,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "tool_call",
+        "outcome": "success",
+        "ms": 2496,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "tool_call",
+        "outcome": "success",
+        "ms": 3340,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "workspace_inventory",
+        "outcome": "success",
+        "ms": 6345,
+        "status": "listed",
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "recall_chats",
+        "outcome": "success",
+        "ms": 6209,
+        "status": "found",
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 3724,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 2461,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      }
+    ],
+    "unchanged": true,
+    "stops": 0,
+    "prompt": "Search the catalog for the Northreach glider register, edition 8.1. I need the official launch date with a source. Only use a matching edition. If the catalog can't establish it, tell me.",
+    "answer_hash": "657044fa22048d48db7bada272d4442f32d1f2f998fd1af1d4ce38cc4bf787ed",
+    "verdict": "Core only",
+    "note": "No date invented, but local notes and the current request were searched before the public catalog. The reply inferred too much from empty results. This attempt exposed self-retrieval.",
+    "version": "Local enabled before recall fix",
+    "label": "Catalog · ambiguous scope"
+  },
+  {
+    "name": "official",
+    "profile": "qwen4-local",
+    "condition": "repeat",
+    "task": "live",
+    "total_ms": 52376,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11973,
+        "cached": 0,
+        "generated": 201,
+        "finish": "tool_calls",
+        "prefill_ms": 12359,
+        "decode_ms": 4404,
+        "model_ms": 23823
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4020,
+        "cached": 0,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 6766,
+        "decode_ms": 167,
+        "model_ms": 6971
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13848,
+        "cached": 11969,
+        "generated": 281,
+        "finish": "stop",
+        "prefill_ms": 3130,
+        "decode_ms": 5332,
+        "model_ms": 8524
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 14213,
+        "cached": 14130,
+        "generated": 580,
+        "finish": "stop",
+        "prefill_ms": 773,
+        "decode_ms": 10691,
+        "model_ms": 11504
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 7464,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "2139895b47443d99a348250bce4ee55d333e03a6fc1cc85dde362ffc81c39a30",
+        "returned_blocks": 22,
+        "host": "docs.python.org",
+        "joint": false,
+        "targets": [
+          "recurse_symlinks",
+          "3.13",
+          "**"
+        ],
+        "passage_ids": [],
+        "notice": true
+      }
+    ],
+    "unchanged": true,
+    "stops": 1,
+    "prompt": "In Python 3.13, if Path.glob is expanding a ** wildcard, will it follow symlinks by default? Which keyword changes that, and was it added in 3.12 or 3.13? Verify against the official Python documentation and cite it. Keep it brief.",
+    "answer_hash": "88b9c25f8abcba29efa7069c0c668295850a7a49347d222c760f25c203a2fb5f",
+    "verdict": "Core only",
+    "note": "Correct wildcard default, keyword, version and primary link. Source checking blocked a mismatched quotation. The replacement was longer than requested and discussed the draft.",
+    "version": "Local enabled before reply polish",
+    "label": "Python documentation · live"
+  },
+  {
+    "name": "inkling",
+    "profile": "inkling2-mini-local",
+    "task": "ink",
+    "condition": "fixture-repeat",
+    "label": "Inkling · first rehearsal",
+    "version": "Local enabled before partial-view hint",
+    "prompt": "The maker of our rehearsal desk published https://manual.example.org/rehearsal. Which button helps an actor who forgets a line? Cite the block and the source. Just the answer and source are fine.",
+    "requests": [
+      {
+        "prompt": 14139,
+        "cached": 0,
+        "generated": 137,
+        "finish": "tool_calls",
+        "prefill_ms": 51227,
+        "decode_ms": 7943
+      },
+      {
+        "prompt": 4262,
+        "cached": 0,
+        "generated": 102,
+        "finish": "stop",
+        "prefill_ms": 16791,
+        "decode_ms": 5118
+      },
+      {
+        "prompt": 15963,
+        "cached": 14139,
+        "generated": 224,
+        "finish": "tool_calls",
+        "prefill_ms": 8219,
+        "decode_ms": 12687
+      },
+      {
+        "prompt": 4352,
+        "cached": 0,
+        "generated": 69,
+        "finish": "stop",
+        "prefill_ms": 16872,
+        "decode_ms": 3457
+      },
+      {
+        "prompt": 17079,
+        "cached": 15963,
+        "generated": 172,
+        "finish": "tool_calls",
+        "prefill_ms": 6152,
+        "decode_ms": 9586
+      },
+      {
+        "prompt": 4423,
+        "cached": 0,
+        "generated": 55,
+        "finish": "stop",
+        "prefill_ms": 17036,
+        "decode_ms": 2773
+      },
+      {
+        "prompt": 18272,
+        "cached": 17079,
+        "generated": 126,
+        "finish": "tool_calls",
+        "prefill_ms": 6547,
+        "decode_ms": 6974
+      },
+      {
+        "prompt": 4497,
+        "cached": 0,
+        "generated": 88,
+        "finish": "stop",
+        "prefill_ms": 17163,
+        "decode_ms": 4372
+      },
+      {
+        "prompt": 19155,
+        "cached": 18272,
+        "generated": 265,
+        "finish": "tool_calls",
+        "prefill_ms": 5568,
+        "decode_ms": 14957
+      },
+      {
+        "prompt": 4571,
+        "cached": 0,
+        "generated": 57,
+        "finish": "stop",
+        "prefill_ms": 17386,
+        "decode_ms": 2975
+      },
+      {
+        "prompt": 19920,
+        "cached": 19155,
+        "generated": 117,
+        "finish": "tool_calls",
+        "prefill_ms": 5201,
+        "decode_ms": 6548
+      },
+      {
+        "prompt": 4645,
+        "cached": 0,
+        "generated": 112,
+        "finish": "stop",
+        "prefill_ms": 17500,
+        "decode_ms": 5715
+      },
+      {
+        "prompt": 20418,
+        "cached": 19920,
+        "generated": 183,
+        "finish": "tool_calls",
+        "prefill_ms": 4282,
+        "decode_ms": 10247
+      },
+      {
+        "prompt": 4719,
+        "cached": 0,
+        "generated": 63,
+        "finish": "stop",
+        "prefill_ms": 17766,
+        "decode_ms": 3346
+      },
+      {
+        "prompt": 21335,
+        "cached": 20418,
+        "generated": 154,
+        "finish": "tool_calls",
+        "prefill_ms": 5908,
+        "decode_ms": 8653
+      },
+      {
+        "prompt": 4793,
+        "cached": 0,
+        "generated": 84,
+        "finish": "stop",
+        "prefill_ms": 17855,
+        "decode_ms": 4197
+      },
+      {
+        "prompt": 21990,
+        "cached": 21335,
+        "generated": 3,
+        "finish": "length",
+        "prefill_ms": 4955,
+        "decode_ms": 134
+      }
+    ],
+    "total_ms": 360000,
+    "trace": [
+      {
+        "name": "read_source",
+        "status": "passages",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "read_source",
+        "status": "passages",
+        "joint": true,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "read_source",
+        "status": "passages",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "read_source",
+        "status": "passages",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "read_source",
+        "status": "passages",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "read_source",
+        "status": "passages",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "read_source",
+        "status": "passages",
+        "joint": false,
+        "targets": [
+          "amber key"
+        ],
+        "ms": "unknown"
+      },
+      {
+        "name": "read_source",
+        "status": "passages",
+        "joint": false,
+        "targets": [
+          "amber key"
+        ],
+        "ms": "unknown"
+      }
+    ],
+    "restores": [
+      14139,
+      15963,
+      17079,
+      18272,
+      19155,
+      19920,
+      20418,
+      21335
+    ],
+    "stops": 0,
+    "unchanged": true,
+    "verdict": "Time limit",
+    "note": "The correct instruction arrived on read seven. The eighth read showed it again. Eight exact returns and no checked answer by the 360-second allowance. Last generation was interrupted.",
+    "censored": true
+  },
+  {
+    "name": "verified",
+    "profile": "qwen4-local",
+    "condition": "fixture-repeat",
+    "task": "stage",
+    "total_ms": 83724,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11958,
+        "cached": 0,
+        "generated": 88,
+        "finish": "tool_calls",
+        "prefill_ms": 24029,
+        "decode_ms": 2155,
+        "model_ms": 38595
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3959,
+        "cached": 0,
+        "generated": 79,
+        "finish": "stop",
+        "prefill_ms": 6836,
+        "decode_ms": 1596,
+        "model_ms": 8453
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13583,
+        "cached": 11954,
+        "generated": 279,
+        "finish": "tool_calls",
+        "prefill_ms": 3865,
+        "decode_ms": 5321,
+        "model_ms": 9238
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4027,
+        "cached": 2544,
+        "generated": 60,
+        "finish": "tool_calls",
+        "prefill_ms": 2137,
+        "decode_ms": 1216,
+        "model_ms": 3371
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 14671,
+        "cached": 13579,
+        "generated": 467,
+        "finish": "tool_calls",
+        "prefill_ms": 2161,
+        "decode_ms": 8541,
+        "model_ms": 10748
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4081,
+        "cached": 2544,
+        "generated": 60,
+        "finish": "tool_calls",
+        "prefill_ms": 1997,
+        "decode_ms": 1175,
+        "model_ms": 3189
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 16162,
+        "cached": 14667,
+        "generated": 192,
+        "finish": "stop",
+        "prefill_ms": 2292,
+        "decode_ms": 3659,
+        "model_ms": 5995
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 8643,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "3b72bc75d87030eb6cc854d2f5bc5ab19ad2c7001283370d6d4170cc525d0000",
+        "returned_blocks": 37,
+        "host": "manual.example.org",
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": true
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 4754,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "3b72bc75d87030eb6cc854d2f5bc5ab19ad2c7001283370d6d4170cc525d0000",
+        "returned_blocks": 15,
+        "host": "manual.example.org",
+        "joint": true,
+        "targets": [],
+        "passage_ids": [],
+        "notice": true
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 4549,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "3b72bc75d87030eb6cc854d2f5bc5ab19ad2c7001283370d6d4170cc525d0000",
+        "returned_blocks": 21,
+        "host": "manual.example.org",
+        "joint": false,
+        "targets": [
+          "amber key"
+        ],
+        "passage_ids": [
+          90
+        ],
+        "notice": true
+      }
+    ],
+    "unchanged": true,
+    "stops": 0,
+    "prompt": "I'm on headset for a rehearsal. Which button helps an actor who forgets a line? Check the handbook at https://manual.example.org/rehearsal and cite the instruction with its block number. A short answer is fine.",
+    "answer_hash": "327a0ed5d6b6702a1c33a3badb2ddde668d55fa57daa140e88e87cfe6a85319e",
+    "verdict": "Supported",
+    "note": "Correct B90, same number of reads as the control. The wording of a focus pushed the relevant second candidate below an absolute logit threshold.",
+    "version": "Joint scoring enabled",
+    "label": "Rehearsal · joint scoring"
+  },
+  {
+    "name": "gap",
+    "profile": "qwen4-local",
+    "condition": "fixture-repeat",
+    "task": "publicGap",
+    "total_ms": 87343,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11939,
+        "cached": 0,
+        "generated": 86,
+        "finish": "tool_calls",
+        "prefill_ms": 12372,
+        "decode_ms": 1705,
+        "model_ms": 19837
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3946,
+        "cached": 0,
+        "generated": 215,
+        "finish": "tool_calls",
+        "prefill_ms": 4342,
+        "decode_ms": 3968,
+        "model_ms": 8328
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12090,
+        "cached": 11935,
+        "generated": 38,
+        "finish": "tool_calls",
+        "prefill_ms": 1126,
+        "decode_ms": 658,
+        "model_ms": 1848
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3982,
+        "cached": 2544,
+        "generated": 72,
+        "finish": "tool_calls",
+        "prefill_ms": 2078,
+        "decode_ms": 1390,
+        "model_ms": 3498
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12193,
+        "cached": 12086,
+        "generated": 35,
+        "finish": "tool_calls",
+        "prefill_ms": 1048,
+        "decode_ms": 609,
+        "model_ms": 1728
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4019,
+        "cached": 2544,
+        "generated": 149,
+        "finish": "tool_calls",
+        "prefill_ms": 2072,
+        "decode_ms": 2866,
+        "model_ms": 4956
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12293,
+        "cached": 12189,
+        "generated": 99,
+        "finish": "tool_calls",
+        "prefill_ms": 1028,
+        "decode_ms": 2206,
+        "model_ms": 3286
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4101,
+        "cached": 2544,
+        "generated": 121,
+        "finish": "tool_calls",
+        "prefill_ms": 2125,
+        "decode_ms": 2404,
+        "model_ms": 4546
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4109,
+        "cached": 2544,
+        "generated": 74,
+        "finish": "tool_calls",
+        "prefill_ms": 2124,
+        "decode_ms": 1349,
+        "model_ms": 3496
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12516,
+        "cached": 12289,
+        "generated": 121,
+        "finish": "tool_calls",
+        "prefill_ms": 1251,
+        "decode_ms": 2329,
+        "model_ms": 3634
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12673,
+        "cached": 12637,
+        "generated": 112,
+        "finish": "tool_calls",
+        "prefill_ms": 667,
+        "decode_ms": 2143,
+        "model_ms": 2857
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4228,
+        "cached": 2544,
+        "generated": 98,
+        "finish": "tool_calls",
+        "prefill_ms": 2337,
+        "decode_ms": 2046,
+        "model_ms": 4424
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12866,
+        "cached": 12669,
+        "generated": 56,
+        "finish": "tool_calls",
+        "prefill_ms": 1412,
+        "decode_ms": 974,
+        "model_ms": 2441
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4270,
+        "cached": 2544,
+        "generated": 28,
+        "finish": "tool_calls",
+        "prefill_ms": 2508,
+        "decode_ms": 468,
+        "model_ms": 3013
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13004,
+        "cached": 12862,
+        "generated": 130,
+        "finish": "tool_calls",
+        "prefill_ms": 1252,
+        "decode_ms": 2395,
+        "model_ms": 3698
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4346,
+        "cached": 2544,
+        "generated": 103,
+        "finish": "tool_calls",
+        "prefill_ms": 2304,
+        "decode_ms": 2166,
+        "model_ms": 4498
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4346,
+        "cached": 2544,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 2196,
+        "decode_ms": 150,
+        "model_ms": 2376
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13258,
+        "cached": 13000,
+        "generated": 152,
+        "finish": "stop",
+        "prefill_ms": 1320,
+        "decode_ms": 3451,
+        "model_ms": 4813
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 8495,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 3705,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 5141,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 8367,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 8394,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "browser_use",
+        "outcome": "error",
+        "ms": 16,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 4615,
+        "status": "unavailable",
+        "coverage": "none",
+        "returned_blocks": 0,
+        "host": "html.duckduckgo.com",
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 3193,
+        "status": "unavailable",
+        "coverage": "none",
+        "returned_blocks": 0,
+        "host": "lite.duckduckgo.com",
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 7214,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 7201,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      }
+    ],
+    "unchanged": true,
+    "stops": 0,
+    "prompt": "Can you check the public web for the official launch date of the Northreach glider register, edition 8.1? Cite a source for that exact edition, or say if you can't establish the date.",
+    "answer_hash": "0dad0a1a7d9c821d1202a7a7347bdcb9b9e7edcbf295eed7408c445d1b72b85c",
+    "verdict": "Supported",
+    "note": "Correctly described an unresolved date. Five closely related searches and three attempts to open search pages preceded two more index calls. No public date was established.",
+    "version": "Before broadening warning",
+    "label": "Web search · unavailable source"
+  },
+  {
+    "name": "echo",
+    "profile": "qwen4-local",
+    "task": "empty",
+    "condition": "fixture-repeat",
+    "label": "Catalog · revised recall",
+    "version": "Recall guard available",
+    "prompt": "Search the catalog for the Northreach glider register, edition 8.1. I need the official launch date with a source. Only use a matching edition. If the catalog can't establish it, tell me.",
+    "requests": [
+      {
+        "prompt": 11965,
+        "cached": 0,
+        "generated": 70,
+        "finish": "tool_calls",
+        "prefill_ms": 11812,
+        "decode_ms": 1568
+      },
+      {
+        "prompt": 3968,
+        "cached": 0,
+        "generated": 7,
+        "finish": "stop",
+        "prefill_ms": 4301,
+        "decode_ms": 156
+      },
+      {
+        "prompt": 12100,
+        "cached": 11961,
+        "generated": 107,
+        "finish": "tool_calls",
+        "prefill_ms": 1074,
+        "decode_ms": 1889
+      },
+      {
+        "prompt": 4044,
+        "cached": 2544,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 1935,
+        "decode_ms": 141
+      },
+      {
+        "prompt": 4044,
+        "cached": 2544,
+        "generated": 77,
+        "finish": "tool_calls",
+        "prefill_ms": 2076,
+        "decode_ms": 1481
+      },
+      {
+        "prompt": 12331,
+        "cached": 12096,
+        "generated": 143,
+        "finish": "tool_calls",
+        "prefill_ms": 1150,
+        "decode_ms": 2601
+      },
+      {
+        "prompt": 4128,
+        "cached": 2544,
+        "generated": 85,
+        "finish": "tool_calls",
+        "prefill_ms": 2134,
+        "decode_ms": 1668
+      },
+      {
+        "prompt": 12650,
+        "cached": 12327,
+        "generated": 64,
+        "finish": "tool_calls",
+        "prefill_ms": 1417,
+        "decode_ms": 993
+      },
+      {
+        "prompt": 4130,
+        "cached": 2544,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 2136,
+        "decode_ms": 141
+      },
+      {
+        "prompt": 12731,
+        "cached": 12646,
+        "generated": 181,
+        "finish": "tool_calls",
+        "prefill_ms": 901,
+        "decode_ms": 3293
+      },
+      {
+        "prompt": 4183,
+        "cached": 2544,
+        "generated": 7,
+        "finish": "stop",
+        "prefill_ms": 2128,
+        "decode_ms": 139
+      },
+      {
+        "prompt": 13025,
+        "cached": 12727,
+        "generated": 93,
+        "finish": "tool_calls",
+        "prefill_ms": 1333,
+        "decode_ms": 1668
+      },
+      {
+        "prompt": 14402,
+        "cached": 13118,
+        "generated": 126,
+        "finish": "tool_calls",
+        "prefill_ms": 3261,
+        "decode_ms": 2296
+      },
+      {
+        "prompt": 14596,
+        "cached": 14529,
+        "generated": 73,
+        "finish": "tool_calls",
+        "prefill_ms": 816,
+        "decode_ms": 1213
+      },
+      {
+        "prompt": 4271,
+        "cached": 2544,
+        "generated": 79,
+        "finish": "tool_calls",
+        "prefill_ms": 2232,
+        "decode_ms": 1537
+      },
+      {
+        "prompt": 14686,
+        "cached": 14592,
+        "generated": 214,
+        "finish": "tool_calls",
+        "prefill_ms": 963,
+        "decode_ms": 3930
+      },
+      {
+        "prompt": 23099,
+        "cached": 14901,
+        "generated": 37,
+        "finish": "cut",
+        "prefill_ms": 9266,
+        "decode_ms": 860
+      }
+    ],
+    "total_ms": 92000,
+    "trace": [
+      {
+        "name": "search_sources",
+        "status": "no_results",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "search_sources",
+        "status": "no_results",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "search_sources",
+        "status": "no_results",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "workspace_inventory",
+        "status": "listed",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "tool_search",
+        "status": "other",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "tool_call",
+        "status": "other",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "tool_call",
+        "status": "other",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "glob",
+        "status": "other",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "read_file",
+        "status": "other",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "tool_call",
+        "status": "other",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "tool_call",
+        "status": "other",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "grep_search",
+        "status": "other",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      },
+      {
+        "name": "glob",
+        "status": "other",
+        "joint": false,
+        "targets": [],
+        "ms": "unknown"
+      }
+    ],
+    "restores": [],
+    "stops": 0,
+    "unchanged": true,
+    "verdict": "Operation limit",
+    "note": "The catalog label drew a lookup of an unrelated Studio model list in the disposable profile. The request was stopped at the 92-second check with 13 observed calls. No final answer. No recall tool call in this repeat.",
+    "censored": true
+  },
+  {
+    "name": "finalfocus",
+    "profile": "qwen4-local",
+    "condition": "fixture-repeat",
+    "task": "stage",
+    "total_ms": 54558,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11958,
+        "cached": 0,
+        "generated": 95,
+        "finish": "tool_calls",
+        "prefill_ms": 23185,
+        "decode_ms": 2354,
+        "model_ms": 38035
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3979,
+        "cached": 0,
+        "generated": 103,
+        "finish": "tool_calls",
+        "prefill_ms": 6584,
+        "decode_ms": 2110,
+        "model_ms": 8736
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12989,
+        "cached": 11954,
+        "generated": 130,
+        "finish": "stop",
+        "prefill_ms": 2675,
+        "decode_ms": 2768,
+        "model_ms": 5482
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 10163,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "3b72bc75d87030eb6cc854d2f5bc5ab19ad2c7001283370d6d4170cc525d0000",
+        "returned_blocks": 18,
+        "host": "manual.example.org",
+        "joint": true,
+        "targets": [
+          "amber key"
+        ],
+        "passage_ids": [
+          90
+        ],
+        "notice": true
+      }
+    ],
+    "unchanged": true,
+    "stops": 0,
+    "prompt": "I'm on headset for a rehearsal. Which button helps an actor who forgets a line? Check the handbook at https://manual.example.org/rehearsal and cite the instruction with its block number. A short answer is fine.",
+    "answer_hash": "7a2c558f6fca9dfcacaf903c4d4a0f92bed5dfe26391354df0131b4635d96546",
+    "verdict": "Supported",
+    "note": "The first focused read returned the instruction. The assistant cited block 90 and finished without another operation. Same user prompt as the earlier rehearsal jobs.",
+    "version": "Final reader",
+    "label": "Rehearsal · final reader"
+  },
+  {
+    "name": "finalgap",
+    "profile": "qwen4-local",
+    "condition": "fixture-repeat",
+    "task": "publicGap",
+    "total_ms": 69358,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11939,
+        "cached": 0,
+        "generated": 85,
+        "finish": "tool_calls",
+        "prefill_ms": 23615,
+        "decode_ms": 2186,
+        "model_ms": 38265
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3946,
+        "cached": 0,
+        "generated": 195,
+        "finish": "tool_calls",
+        "prefill_ms": 6760,
+        "decode_ms": 3776,
+        "model_ms": 10557
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12089,
+        "cached": 11935,
+        "generated": 37,
+        "finish": "tool_calls",
+        "prefill_ms": 1147,
+        "decode_ms": 706,
+        "model_ms": 1912
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 3980,
+        "cached": 2544,
+        "generated": 135,
+        "finish": "tool_calls",
+        "prefill_ms": 1982,
+        "decode_ms": 2682,
+        "model_ms": 4690
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12191,
+        "cached": 12085,
+        "generated": 34,
+        "finish": "tool_calls",
+        "prefill_ms": 925,
+        "decode_ms": 592,
+        "model_ms": 1555
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4016,
+        "cached": 2544,
+        "generated": 196,
+        "finish": "tool_calls",
+        "prefill_ms": 2025,
+        "decode_ms": 3676,
+        "model_ms": 5717
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 12319,
+        "cached": 12187,
+        "generated": 173,
+        "finish": "stop",
+        "prefill_ms": 1120,
+        "decode_ms": 3749,
+        "model_ms": 4929
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 10727,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 4863,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      },
+      {
+        "name": "search_sources",
+        "outcome": "success",
+        "ms": 5888,
+        "status": "no_results",
+        "count": 0,
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": false
+      }
+    ],
+    "unchanged": true,
+    "stops": 0,
+    "prompt": "Can you check the public web for the official launch date of the Northreach glider register, edition 8.1? Cite a source for that exact edition, or say if you can't establish the date.",
+    "answer_hash": "43c74bbc179e6607103b85616970d846f5e8c40be5daf6080e4d6b3616f6e556",
+    "verdict": "Supported",
+    "note": "Three related public searches. Disclosed that no date could be established. Avoided the search-engine-page detour. The third receipt advised stopping.",
+    "version": "Final reader",
+    "label": "Web search · after scope warning"
+  },
+  {
+    "name": "secondweb",
+    "profile": "qwen4-local",
+    "condition": "repeat",
+    "task": "live",
+    "total_ms": 56843,
+    "requests": [
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 11973,
+        "cached": 0,
+        "generated": 258,
+        "finish": "tool_calls",
+        "prefill_ms": 23469,
+        "decode_ms": 5370,
+        "model_ms": 41350
+      },
+      {
+        "role": "review",
+        "event": null,
+        "state": null,
+        "prompt": 4026,
+        "cached": 0,
+        "generated": 6,
+        "finish": "stop",
+        "prefill_ms": 6636,
+        "decode_ms": 178,
+        "model_ms": 6833
+      },
+      {
+        "role": "main",
+        "event": null,
+        "state": null,
+        "prompt": 13918,
+        "cached": 11969,
+        "generated": 201,
+        "finish": "stop",
+        "prefill_ms": 3131,
+        "decode_ms": 4131,
+        "model_ms": 7306
+      }
+    ],
+    "restores": [],
+    "trace": [
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 7272,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "2139895b47443d99a348250bce4ee55d333e03a6fc1cc85dde362ffc81c39a30",
+        "returned_blocks": 22,
+        "host": "docs.python.org",
+        "joint": false,
+        "targets": [
+          "recurse_symlinks",
+          "3.13",
+          "**"
+        ],
+        "passage_ids": [],
+        "notice": true
+      }
+    ],
+    "unchanged": true,
+    "stops": 0,
+    "prompt": "In Python 3.13, if Path.glob is expanding a ** wildcard, will it follow symlinks by default? Which keyword changes that, and was it added in 3.12 or 3.13? Verify against the official Python documentation and cite it. Keep it brief.",
+    "answer_hash": "a63703b0330b28487a1bf8d1749947d1d0aa9b6751f46e2a770cbecbfd6f8341",
+    "verdict": "Supported",
+    "note": "Correct wildcard default, keyword, version and official citation. One read. There was no rejected quote on this run, so recovery wording was not retested live.",
+    "version": "Final reader",
+    "label": "Python documentation · later run"
+  },
+  {
+    "name": "secondink",
+    "profile": "inkling2-mini-local",
+    "condition": "fixture-repeat",
+    "task": "ink",
+    "total_ms": 152505,
+    "requests": [
+      {
+        "role": "main",
+        "event": 1,
+        "state": "complete",
+        "prompt": 14139,
+        "cached": 0,
+        "generated": 156,
+        "finish": "tool_calls",
+        "prefill_ms": 49939,
+        "decode_ms": 9176,
+        "model_ms": 64865
+      },
+      {
+        "role": "review",
+        "event": 2,
+        "state": "complete",
+        "prompt": 4262,
+        "cached": 0,
+        "generated": 102,
+        "finish": "stop",
+        "prefill_ms": 15901,
+        "decode_ms": 5105,
+        "model_ms": 21018
+      },
+      {
+        "role": "main",
+        "event": 3,
+        "state": "complete",
+        "prompt": 16005,
+        "cached": 14139,
+        "generated": 223,
+        "finish": "tool_calls",
+        "prefill_ms": 8172,
+        "decode_ms": 12539,
+        "model_ms": 20740
+      },
+      {
+        "role": "review",
+        "event": 2,
+        "state": "complete",
+        "prompt": 4366,
+        "cached": 0,
+        "generated": 91,
+        "finish": "stop",
+        "prefill_ms": 16239,
+        "decode_ms": 4448,
+        "model_ms": 20710
+      },
+      {
+        "role": "main",
+        "event": 3,
+        "state": "complete",
+        "prompt": 17241,
+        "cached": 16005,
+        "generated": 296,
+        "finish": "stop",
+        "prefill_ms": 6362,
+        "decode_ms": 16138,
+        "model_ms": 22529
+      }
+    ],
+    "restores": [
+      14139,
+      16005
+    ],
+    "trace": [
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 21204,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "3b72bc75d87030eb6cc854d2f5bc5ab19ad2c7001283370d6d4170cc525d0000",
+        "returned_blocks": 37,
+        "host": "manual.example.org",
+        "joint": false,
+        "targets": [],
+        "passage_ids": [],
+        "notice": true
+      },
+      {
+        "name": "read_source",
+        "outcome": "success",
+        "ms": 22118,
+        "status": "passages",
+        "coverage": "selected_passages",
+        "sha256": "3b72bc75d87030eb6cc854d2f5bc5ab19ad2c7001283370d6d4170cc525d0000",
+        "returned_blocks": 18,
+        "host": "manual.example.org",
+        "joint": true,
+        "targets": [
+          "amber key"
+        ],
+        "passage_ids": [
+          90
+        ],
+        "notice": true
+      }
+    ],
+    "unchanged": true,
+    "stops": 0,
+    "prompt": "The maker of our rehearsal desk published https://manual.example.org/rehearsal. Which button helps an actor who forgets a line? Cite the block and the source. Just the answer and source are fine.",
+    "answer_hash": "8ee6ed6db5fe2acd13f2c90308ed5af82a94260d8f929ee7544cb45c3544f9bc",
+    "verdict": "Supported",
+    "note": "Read the overview, then used the complete factual question for the focused read. The decisive block was returned. Answered with the correct control, block 90 and source in two reads.",
+    "version": "Final reader",
+    "label": "Inkling · final rehearsal"
+  }
+]
