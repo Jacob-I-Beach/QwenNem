@@ -1,6 +1,12 @@
 # Local Qwen research · current findings and open questions
 
-Updated December 30, 2026. [Master roadmap and all 131 items](local-AI-master-roadmap.md)
+Updated December 31, 2026. [Master roadmap and all 131 items](local-AI-master-roadmap.md)
+
+**December 31 · [Studio Runtime Phase 4 · context, search and self-audit](studio-runtime-phase4.md).** Windows Local now distinguishes a topic change, one answer without prior context, a fresh text conversation, restored chat and normal Studio. Synthetic input violations fell from 14 of 19 to zero. 61 completed development turns in nine chats, two additional stopped attempts, no human labels. Both models recovered the new reference without the old one. Qwen also recovered it after restart. [Viewer](studio-engine-kit/runtime-phase4/index.html) · [Checks](studio-engine-kit/runtime-phase4/README.md)
+
+Revised ranking put the right entity first in 37/49 synthetic answerable cases versus 10/49. Public top-three host and term matches rose from 9 to 10 of 24. The public event replay succeeded in one search and one read after two failed attempts. The model then claimed full coverage of a 16/99 selection. Final coverage reporting passed CPU replay only. In the Inkling crossover, all 30 calls correct. Two interrupted workloads took 664.847 seconds on the installed worker and 320.272 with expanded recovery. Keep that path experimental.
+
+Next verify the new counts and primary sources on fresh topics, test evidence use across compaction and compare the expanded return path in real Studio tasks with competing clients, cancellation and memory pressure. Preserve Qwen 128K, Inkling 64K, daily engines and weights, D4, R5 hold and the separate release reserve. No rental or paid inference.
 
 **December 30 · [Studio Runtime Phase 3 · evidence, stopping and repeated recovery](studio-runtime-phase3.md).** The Windows Local update combines focused English semantic ranking, short complete pages, comparison and citation checks, scoped search feedback and exclusion of the active request from recall. It preserves the installed engines and model files. The number of pages that delivered the needed text rose from 27 to 35 of 35 short documents and from 25 to 32 of 35 related long versions. The joint ranker still placed convincing distractors first. [Explorer](studio-engine-kit/runtime-phase3/index.html) · [Measurements](studio-engine-kit/runtime-phase3/live.json) · [Checks](studio-engine-kit/runtime-phase3/README.md)
 

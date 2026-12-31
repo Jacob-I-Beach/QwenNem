@@ -1,5 +1,7 @@
 # Changing models without losing the work
 
+**December 31 · [Runtime Phase 4](studio-runtime-phase4.md).** Both Qwen and Inkling honored the new text boundary on the checked sequences. Only Qwen faced the restart trial. Expanded Inkling recovery improved two interrupted projects, with separate native binaries and no daily engine change. Test scope and current evidence through a model switch before extending the claim.
+
 **December 30 · [Research and repeated recovery](studio-runtime-phase3.md).** Both Local models share passage selection, scoped recall and research controls. The larger volatile state remains an isolated Inkling experiment. Its timing cannot be assigned to the native Qwen route. Keep both daily engines and window sizes unchanged until a wider matched test and installed comparison.
 
 **December 30 · [Shared web tools and Auto](studio-runtime-phase2.md).** The personal Local workbench is shared by both loaded families. Distinguish a provider lead from an indexed excerpt, a visual read and an actually verified field. Native Qwen uses typed media accounting before growth. Inkling remains limited to its qualified 64K. Repeated returns remain experimental. [Coverage](studio-engine-kit/runtime-phase2/README.md)

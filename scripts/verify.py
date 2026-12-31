@@ -91,7 +91,8 @@ def main():
                          ('studio-engine-kit/runtime', 'validate.py'),
                          ('studio-engine-kit/runtime-phase1', 'validate.py'),
                          ('studio-engine-kit/runtime-phase2', 'validate.py'),
-                         ('studio-engine-kit/runtime-phase3', 'validate.py')]:
+                         ('studio-engine-kit/runtime-phase3', 'validate.py'),
+                         ('studio-engine-kit/runtime-phase4', 'validate.py')]:
         location = OUT / area
         print(f'\n{area}', flush=True)
         subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],
