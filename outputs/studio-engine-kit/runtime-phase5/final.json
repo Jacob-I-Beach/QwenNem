@@ -1,0 +1,163 @@
+{
+  "cancellation": [
+    {
+      "stop": true,
+      "elapsed": 0.323,
+      "state": "cancelled",
+      "reason": "cancelled",
+      "phase": "idle",
+      "unchanged": true,
+      "native": [
+        "STUDIO_LANE armed=Ok(()) n=14079",
+        "STUDIO_GUARD bytes=338107589 capacity=1006632960 headroom=Some((4963409920, 19025080320)) admitted=true",
+        "STUDIO_LANE copy=Ok(338107589) ms=105",
+        "STUDIO_LANE return=14079 ms=35"
+      ],
+      "events": [
+        {
+          "role": "main",
+          "intent": 1,
+          "enabled": true,
+          "outcome": "complete",
+          "elapsed_ms": 70315
+        },
+        {
+          "role": "review",
+          "intent": 2,
+          "enabled": true,
+          "outcome": "complete",
+          "elapsed_ms": 27903
+        },
+        {
+          "role": "main",
+          "intent": 3,
+          "enabled": true,
+          "outcome": "interrupted",
+          "elapsed_ms": 233
+        }
+      ]
+    },
+    {
+      "stop": true,
+      "elapsed": 0.319,
+      "state": "cancelled",
+      "reason": "cancelled",
+      "phase": "idle",
+      "unchanged": true,
+      "native": [
+        "STUDIO_LANE armed=Ok(()) n=14079",
+        "STUDIO_GUARD bytes=338107589 capacity=1006632960 headroom=Some((5655052288, 19070005248)) admitted=true",
+        "STUDIO_LANE copy=Ok(338107589) ms=119",
+        "STUDIO_LANE return=14079 ms=35"
+      ],
+      "events": [
+        {
+          "role": "main",
+          "intent": 1,
+          "enabled": true,
+          "outcome": "complete",
+          "elapsed_ms": 74016
+        },
+        {
+          "role": "review",
+          "intent": 2,
+          "enabled": true,
+          "outcome": "complete",
+          "elapsed_ms": 28333
+        },
+        {
+          "role": "main",
+          "intent": 3,
+          "enabled": true,
+          "outcome": "interrupted",
+          "elapsed_ms": 645
+        },
+        {
+          "role": "main",
+          "intent": 1,
+          "enabled": true,
+          "outcome": "complete",
+          "elapsed_ms": 55087
+        }
+      ]
+    }
+  ],
+  "focus": {
+    "observed": {
+      "sent": 22,
+      "total": 618,
+      "mention": true,
+      "revision": false
+    },
+    "replayed": {
+      "sent": 16,
+      "total": 618,
+      "mention": true,
+      "revision": true
+    }
+  },
+  "second": {
+    "percent_correct": true,
+    "seconds": 62.09,
+    "cache": [
+      0
+    ],
+    "dialogs": 2
+  },
+  "read": [
+    {
+      "total_calls": 1,
+      "pages": 1,
+      "keyword_correct": true,
+      "cited": true,
+      "body_digest": "2139895b47443d99a348250bce4ee55d333e03a6fc1cc85dde362ffc81c39a30",
+      "shown": 22,
+      "total": 618,
+      "revision": false,
+      "seconds": 59.15,
+      "audit_seconds": 5.05,
+      "coverage": "selected_passages",
+      "unchanged": true,
+      "receipt_reply": "I made 1 page attempt and received 1 readable body — 22 of 618 extracted blocks (a focused selection, not a full-page read), so coverage was partial.",
+      "shell_exclusion": true
+    },
+    {
+      "total_calls": 1,
+      "pages": 1,
+      "keyword_correct": true,
+      "cited": true,
+      "body_digest": "2139895b47443d99a348250bce4ee55d333e03a6fc1cc85dde362ffc81c39a30",
+      "shown": 16,
+      "total": 618,
+      "revision": true,
+      "seconds": 60.18,
+      "audit_seconds": 6.59,
+      "coverage": "selected_passages",
+      "unchanged": true,
+      "receipt_reply": "I made one page read (a single live fetch, no cache) of the pathlib documentation page and received 16 selected passages out of 618 total extracted blocks — a partial coverage view, not a full-page read, though it did contain the exact `Path.glob` signature and the \"Changed in version 3.13: The recurse_symlinks parameter was added.\" line that answered the question.",
+      "shell_exclusion": true
+    }
+  ],
+  "review_effort": [
+    {
+      "model": "inkling2-mini-local",
+      "effort": "none",
+      "limit": 256
+    },
+    {
+      "model": "qwen4-local",
+      "effort": "none",
+      "limit": 256
+    },
+    {
+      "model": "inkling2-mini-local",
+      "effort": "none",
+      "limit": 256
+    },
+    {
+      "model": "qwen4-local",
+      "effort": "none",
+      "limit": 256
+    }
+  ]
+}

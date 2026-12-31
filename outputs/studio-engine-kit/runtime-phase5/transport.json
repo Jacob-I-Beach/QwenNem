@@ -1,0 +1,111 @@
+{
+ "prior": {
+  "source": "f531d396",
+  "python": "3.14.3",
+  "probe_sha256": "a018b787a450edaded74e253b4ebfcfa986365e251131b762871bd951791d8ce",
+  "workspace_files_sha256": {},
+  "scope": "CPU-only loopback broker with synthetic worker and fake provenance pins",
+  "real_model": false,
+  "measured_cache_hits": null,
+  "ran": 22,
+  "passed": 12,
+  "cases": {
+   "test_cancel_before_response_headers": "fail",
+   "test_cancel_before_watcher_tick": "fail",
+   "test_cancel_during_return": "pass",
+   "test_cancel_stalled_return": "fail",
+   "test_cancel_while_queued": "pass",
+   "test_changed_admission_early_edit": "pass",
+   "test_chunked_and_close_delimited_control": "pass",
+   "test_competing_clients": "pass",
+   "test_dead_worker_generation": "pass",
+   "test_deadline_not_extended_by_duplicate_review": "pass",
+   "test_declared_length_shortfall": "fail",
+   "test_denied_client_cannot_consume_pending_return": "pass",
+   "test_foreign_owner_and_new_session": "pass",
+   "test_incomplete_review_clears_worker": "pass",
+   "test_installed_missing_opening_refuses_load": "fail",
+   "test_installed_native_opening": "fail",
+   "test_repeated_reviews_log_requests_only": "pass",
+   "test_same_admission_early_edit_is_worker_decision": "pass",
+   "test_stream_length_shortfall": "fail",
+   "test_terminal_stream_cannot_mask_a_short_return": "fail",
+   "test_trial_launch_environment": "fail",
+   "test_verified_trial_arm_mapping_with_synthetic_pins": "error"
+  }
+ },
+ "revised": {
+  "source": "workspace",
+  "python": "3.14.3",
+  "probe_sha256": "a018b787a450edaded74e253b4ebfcfa986365e251131b762871bd951791d8ce",
+  "workspace_files_sha256": {
+   "engine_manager.py": "5e9adc2e4a92a99d1edabc1f9cfc8ab814ec933d77a82e245caae4751bc57baa",
+   "runtime_trial.py": "892091cb1de5e1b2e7d67c587dfb4f631d53a7f20e4f2ba88a6a95f939b5fd72",
+   "study.py": "f36d6c7408af2cbc71a4bc521bdbdc1f115d4189627c2adda4c9e9fdf53e0bb2"
+  },
+  "scope": "CPU-only loopback broker with synthetic worker and fake provenance pins",
+  "real_model": false,
+  "measured_cache_hits": null,
+  "ran": 22,
+  "passed": 22,
+  "cases": {
+   "test_cancel_before_response_headers": "pass",
+   "test_cancel_before_watcher_tick": "pass",
+   "test_cancel_during_return": "pass",
+   "test_cancel_stalled_return": "pass",
+   "test_cancel_while_queued": "pass",
+   "test_changed_admission_early_edit": "pass",
+   "test_chunked_and_close_delimited_control": "pass",
+   "test_competing_clients": "pass",
+   "test_dead_worker_generation": "pass",
+   "test_deadline_not_extended_by_duplicate_review": "pass",
+   "test_declared_length_shortfall": "pass",
+   "test_denied_client_cannot_consume_pending_return": "pass",
+   "test_foreign_owner_and_new_session": "pass",
+   "test_incomplete_review_clears_worker": "pass",
+   "test_installed_missing_opening_refuses_load": "pass",
+   "test_installed_native_opening": "pass",
+   "test_repeated_reviews_log_requests_only": "pass",
+   "test_same_admission_early_edit_is_worker_decision": "pass",
+   "test_stream_length_shortfall": "pass",
+   "test_terminal_stream_cannot_mask_a_short_return": "pass",
+   "test_trial_launch_environment": "pass",
+   "test_verified_trial_arm_mapping_with_synthetic_pins": "pass"
+  }
+ },
+ "timing": {
+  "repeats": 5,
+  "attempts": 45,
+  "failures": 0,
+  "cases": [
+   "test_cancel_before_response_headers",
+   "test_cancel_before_watcher_tick",
+   "test_cancel_during_return",
+   "test_cancel_stalled_return",
+   "test_cancel_while_queued",
+   "test_chunked_and_close_delimited_control",
+   "test_competing_clients",
+   "test_repeated_reviews_log_requests_only",
+   "test_terminal_stream_cannot_mask_a_short_return"
+  ],
+  "probe_sha256": "a018b787a450edaded74e253b4ebfcfa986365e251131b762871bd951791d8ce",
+  "source": "workspace",
+  "engine_manager_sha256": "5e9adc2e4a92a99d1edabc1f9cfc8ab814ec933d77a82e245caae4751bc57baa"
+ },
+ "before_chunks": {
+  "upstream_omitted_final_zero_chunk": true,
+  "client_http_status": 200,
+  "client_incomplete_read": false,
+  "client_saw_terminal_sse": true,
+  "broker_cleared_interrupted_worker": true,
+  "engine_manager_sha256": "6218d0564eb6e5c8dc481678008711f9f85be8d72236d5806b4b089befebcf56"
+ },
+ "after_chunks": {
+  "upstream_omitted_final_zero_chunk": true,
+  "client_http_status": 200,
+  "client_incomplete_read": true,
+  "client_saw_terminal_sse": true,
+  "broker_cleared_interrupted_worker": true,
+  "engine_manager_sha256": "5e9adc2e4a92a99d1edabc1f9cfc8ab814ec933d77a82e245caae4751bc57baa"
+ }
+}

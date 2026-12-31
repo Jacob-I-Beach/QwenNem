@@ -1,5 +1,7 @@
 # Changing models without losing the work
 
+**December 31 · [Phase 5 integrated trial](studio-runtime-phase5.md).** Three verified Inkling configurations now run through the same Studio service in a disposable Local installation. The ordinary native app retains its model selection and window defaults. Expanded recovery saved time on two projects. Keep it experimental pending longer mixed, multi-client and pressure testing.
+
 **December 31 · [Runtime Phase 4](studio-runtime-phase4.md).** Both Qwen and Inkling honored the new text boundary on the checked sequences. Only Qwen faced the restart trial. Expanded Inkling recovery improved two interrupted projects, with separate native binaries and no daily engine change. Test scope and current evidence through a model switch before extending the claim.
 
 **December 30 · [Research and repeated recovery](studio-runtime-phase3.md).** Both Local models share passage selection, scoped recall and research controls. The larger volatile state remains an isolated Inkling experiment. Its timing cannot be assigned to the native Qwen route. Keep both daily engines and window sizes unchanged until a wider matched test and installed comparison.
