@@ -1,0 +1,31 @@
+# Phase 7.0 experimental protocol
+
+Teleonomic · Asterwick Research · 31 December 2026
+
+Registered in the research branch before the CPU fits. These are diagnostic experiments using invented inputs and tiny numerical models. Neither experiment loads a chat model. They cannot establish a gain in Qwen, Inkling, an assistant, or a GPU runtime. The older D3 and Phase 6 reanalyses are retrospective. No release questions, personal data or hosted calls.
+
+## A. Does another receiver understand a learned message?
+
+Four independent fields can each take four values. A sender receives a resolved record and never receives the question. The receiver must be able to answer any one of four field queries. Score every field on each record and require all four to pass for the record score. A sender that transmitted a single preselected answer would fail the other questions.
+
+- Freeze all 256 field combinations. Use 192 with sum modulo four unequal to zero for learning and calibration, 64 with residue zero for evaluation. Each single value and pair is balanced within the evaluation split. The four questions about a record remain together. This is transfer to combinations within one artificial family.
+- The three exact controls use an unambiguous English sentence, a four-character string and a fixed one-byte layout. The same four values are available before encoding. A deterministic parser decodes each. This is an ideal control for known fields. It grants the sender clean facts and does not test finding them in a document. Report UTF-8 or packed bytes excluding a shared schema, framing, query and code costs.
+- Compare an eight-coordinate float32 channel with eight binary symbols packed in one byte. The input is a concatenation of four one-hot vectors. Sender and receiver are trained jointly to minimize cross-entropy for the four outputs. Use a tanh bottleneck, linear readout and a straight-through gradient for hard signs. Use seeds 11, 23, 37, 53, 71. Full-batch Adam, 800 steps at 0.03. No validation-based checkpoint selection.
+- Test paired receivers, zero input, valid unrelated messages (add one modulo four to each field), and all 20 directed swaps of independently fitted components. For continuous states only, fit an affine bridge from sender codes to the receiver's native codes on the 192 training records. Compare direct translation with translation through seed 11 as a common reference. Score all pairs and separately the 12 pairs excluding the reference as either endpoint. Report the learned parameters required in addition to message bytes.
+- Keep all five seeds and all pairs. The shared reference uses two fitted translations per non-reference system, versus one per directed pair. Do not count the 20 crossovers as independent tasks. The one-byte scheme reaches the zero-error information minimum for the full 256-record alphabet. The evaluation subset alone contains 64 records.
+
+**Prediction.** A paired continuous code can transmit the fields. Raw receiver swaps will lose information at the readout. A learned bridge may recover some of it. Call the bridge interesting only if field accuracy rises by at least 20 percentage points versus raw swaps on the non-reference subset. Exact fixed fields stay typed whenever the deterministic codec matches or beats it in fidelity and size. A benefit here licenses a harder research question, never a live action.
+
+## B. Does more internal computation solve a longer task?
+
+A four-position pointer starts at one of four locations. Each input instruction holds, advances by one modulo four, or interchanges positions zero and one. The last two operations do not commute. A small recurrent system reuses the same three learned transition matrices at each step. Eight internal values cross each step. A linear head predicts the position. No generated language, tools or private traces. An exact state machine provides the control.
+
+- Fit every four-operation sequence at each starting position, 324 sequences. Evaluate every seven-operation sequence with every start, 8,748 sequences. Recombination and length transfer only. Use the same five seeds and matched initial parameters. Full-batch Adam, 600 steps at 0.02. Compare loss on the final position alone with loss on all four intermediate outputs including the final one. The latter has more supervision. It does not receive labels as inputs.
+- Check four-step training success separately. On longer sequences score the normal final prediction, a readout after four steps, resetting the intermediate state to zero after four, and replacing it at that boundary with the state reached by a different start under the same prefix. Keep the three remaining instructions identical. A valid substitution should lead to the donor's answer. A zero state is outside the normal distribution. It is a weak control by itself.
+- Use final accuracy and donor-following rate for each seed. Treat an intervention as evidence of state use only when normal and donor-following accuracy both exceed 90% and the receiver's original answer falls by at least 50 points under substitution. The donor has a distinct answer because every instruction is a permutation. The readout at step four lacks three inputs, so the contrast cannot isolate depth at equal information.
+
+**Prediction.** Intermediate supervision can reduce ambiguity about the meaning of the repeatedly reused state. If both approaches already generalize, retain the simpler rule. Success establishes a causal test fixture. It does not establish that wordless inference outperforms an equally informed text model.
+
+## Reproduction and claims
+
+Use the recorded source revision, NumPy on one CPU thread and the final update only. Report discrete predictions, input split, exact control results, seed ranges, and all attempted runs. Include numerical dependencies with results. No retry selection. A strict offline replay regrades stored predictions without importing NumPy. Optional refits can differ across numerical libraries. These studies do not benchmark physical latency between processes. A future end-to-end trial must include serialization, projection, loading, transfer, output generation, rollback and measurement of the entire jobs.
