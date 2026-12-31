@@ -1,0 +1,33 @@
+running 18 tests
+test absent_checkpoint_and_configuration_drift ... missing or incompatible capture contexts=7 reads=0 writes=0
+ok
+test all_five_step_histories_follow_consume_once_contract ... five-step paths=59049 return checks=157464 allowed=1359 denied=156105
+ok
+test capacity::studio_capacity_checks::guards ... ok
+test failed_copies_consume_slot_and_next_clean_generation_recovers ... injected transfer failures=12 false returns=0 fresh generation recoveries=12
+ok
+test independent_budget_oracle ... budget cases=2700 admit=90 reject=2610
+ok
+test later_shortfall_discards_once ... late reserve probes=8
+ok
+test lifetime_key_and_full_prefix_boundaries ... changed positions at capture and return=4096 each, identity mismatches=12
+ok
+test malformed_events_and_disabled_paths_clear_saved_state ... malformed typed events=16 disabled paths=4 stale restores=0
+ok
+test repeated_helpers_then_renewal ... successive restores=128 interrupts=1024 capture calls=128 retired-key fallback=1
+ok
+test structural_damage_and_same_length_payload_behavior ... same-size mutations rejected before writes: 64
+structural rejects=22 device writes before rejects=0 same-length body mutation accepted=false
+ok
+test synthetic_pressure_transitions ... pressure traces=8 accepted captures=3 declines=5; later free bytes still exceed reserve
+ok
+test task_slot::tests::studio_budgets_and_copy_failure ... ok
+test task_slot::tests::studio_expiry_cancellation_and_replacement ... ok
+test task_slot::tests::studio_message_tags_are_typed ... ok
+test task_slot::tests::studio_no_changed_prefix ... ok
+test task_slot::tests::studio_no_foreign_state ... ok
+test task_slot::tests::studio_shared_return_is_single_use ... ok
+test transfer_boundaries_and_revision_overflow ... size transfer cases=7 disabled renewal=1 revision overflow=1
+ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.13s

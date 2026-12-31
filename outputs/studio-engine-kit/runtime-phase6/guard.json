@@ -1,0 +1,69 @@
+{
+ "before": {
+  "scope": "Synthetic CPU-only tests of expanded worker source",
+  "execution": "rustc --test. Original task slot, memory predicate, image methods and extracted worker dispatch, renewal and save/load blocks. Synthetic clock, physical and commit samples, checkpoints, device layouts, transfer callbacks and prompts.",
+  "baseline_passed": 7,
+  "added_passed": 10,
+  "total_passed": 17,
+  "failed": 0,
+  "excluded": [
+   "Real operating-system memory probe"
+  ],
+  "memory": {
+   "predicate_cases": 2700,
+   "admitted": 90,
+   "rejected": 2610,
+   "capture_traces": 8,
+   "captured": 3,
+   "declined": 5,
+   "policy": "Each physical and commit budget must retain 2 GiB after capture. Later pressure did not evict an existing image."
+  },
+  "sequences": {
+   "event_types": 9,
+   "events_per_history": 5,
+   "extra_return_per_history": 1,
+   "histories": 59049,
+   "returns": 157464,
+   "allowed": 1359,
+   "denied": 156105,
+   "oracle_disagreements": 0
+  },
+  "identity": {
+   "changed_token_positions_on_capture": 4096,
+   "changed_token_positions_on_return": 4096,
+   "foreign_field_cases": 12,
+   "malformed_typed_events": 16,
+   "disabled_paths": 4,
+   "missing_or_incompatible_capture_contexts": 7
+  },
+  "renewal": {
+   "helper_interruptions": 1024,
+   "captures": 128,
+   "consecutive_returns": 128,
+   "boundary_cases": 7,
+   "revision_overflow_rearmed": false,
+   "renewal_disabled_rearmed": false,
+   "above_limit": "A strict extension can consume an in-range image. It cannot be saved again if it exceeds the capture limit."
+  },
+  "transfers": {
+   "injected_read_failures": 6,
+   "injected_write_failures": 6,
+   "false_returns_after_failure": 0,
+   "successful_returns_with_new_generation": 12,
+   "structural_rejections": 22,
+   "writes_before_structural_rejection": 0,
+   "same_length_payload_bit_flip_accepted": true
+  },
+  "limits": [
+   "Header, token, shape and size validation did not detect a same-length body change in trusted process memory.",
+   "No service, wire parser, real worker binary, model, GPU, OS memory sampling, physical memory pressure or user-visible timing was tested."
+  ]
+ },
+ "after": {
+  "changed_bytes_rejected": 64,
+  "late_pressure_probes": 8,
+  "passed": 18,
+  "integrity": "In-process accidental change check only",
+  "receipt": "fddbf65ae55220943448f761df56833677017efcc70104062a62cb1500668ce3"
+ }
+}

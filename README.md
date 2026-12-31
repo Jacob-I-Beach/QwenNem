@@ -8,6 +8,10 @@ This repository collects research on a local Qwen agent running on an RTX 4060 w
 
 ## Studio Runtime
 
+**Try it on your own server.** The [single Python file](outputs/studio-engine-kit/runtime-phase6/interrupt.py) measures whether your assistant has to reread a project after another request. On one interrupted register, two runs with the same five correct answers took **381 s and 167 s**. The faster build used more device memory. Try the workload, examine the control and see which part of the timing transfers.
+
+[Phase 6 · What does an interruption cost?](outputs/studio-runtime-phase6.md) · [Run the local benchmark](outputs/studio-engine-kit/runtime-phase6/README.md) · [Compare results offline](outputs/studio-engine-kit/runtime-phase6/index.html)
+
 [Phase 5 · Studio runtime and research](outputs/studio-runtime-phase5.md) · [Compare real projects](outputs/studio-engine-kit/runtime-phase5/index.html) · [Offline verification](outputs/studio-engine-kit/runtime-phase5/README.md)
 
 [Phase 4 · context boundaries, entity search and recovery](outputs/studio-runtime-phase4.md) · [Explore the results](outputs/studio-engine-kit/runtime-phase4/index.html) · [Offline verification](outputs/studio-engine-kit/runtime-phase4/README.md)
