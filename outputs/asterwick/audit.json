@@ -1,0 +1,424 @@
+{
+  "d3": {
+    "arms": {
+      "base": {
+        "n": 32,
+        "core": 30,
+        "passed": 19,
+        "no_clock": 19,
+        "actual_within": 32,
+        "contract_only": 6,
+        "route_only": 4,
+        "no_route_or_contract": 29,
+        "length": 0
+      },
+      "frozen": {
+        "n": 32,
+        "core": 27,
+        "passed": 17,
+        "no_clock": 17,
+        "actual_within": 31,
+        "contract_only": 5,
+        "route_only": 5,
+        "no_route_or_contract": 27,
+        "length": 1
+      },
+      "varied": {
+        "n": 32,
+        "core": 26,
+        "passed": 17,
+        "no_clock": 17,
+        "actual_within": 32,
+        "contract_only": 5,
+        "route_only": 3,
+        "no_route_or_contract": 25,
+        "length": 0
+      }
+    },
+    "common_reads": [
+      "caption1",
+      "freight1",
+      "kiln1",
+      "seating1",
+      "valve1"
+    ],
+    "union": 22,
+    "at_least_one_core": 30,
+    "never": [
+      "caption0",
+      "caption1",
+      "freight1",
+      "kiln1",
+      "runners0",
+      "runners1",
+      "seating1",
+      "spools1",
+      "trains0",
+      "valve1"
+    ]
+  },
+  "memory": {
+    "runs": {
+      "control": {
+        "samples": 131,
+        "first_end_s": 137.637,
+        "peak_s": 197.23,
+        "first": 5503,
+        "later": 5504,
+        "later_excl_boundary": 5504,
+        "rebuild": [
+          36864
+        ],
+        "elapsed_ms": 403216,
+        "return_read_ms": 231103
+      },
+      "protected": {
+        "samples": 57,
+        "first_end_s": 134.393,
+        "peak_s": 11.92,
+        "first": 6232,
+        "later": 5857,
+        "later_excl_boundary": 5857,
+        "rebuild": [
+          18432
+        ],
+        "elapsed_ms": 175379,
+        "return_read_ms": 3328
+      },
+      "shorter": {
+        "samples": 21,
+        "first_end_s": 36.045,
+        "peak_s": 32.62,
+        "first": 6274,
+        "later": 6274,
+        "later_excl_boundary": 6274,
+        "rebuild": [],
+        "elapsed_ms": 65712,
+        "return_read_ms": 2176
+      },
+      "native": {
+        "samples": 34,
+        "first_end_s": 38.101,
+        "peak_s": 98.82,
+        "first": 6235,
+        "later": 6264,
+        "later_excl_boundary": 6264,
+        "rebuild": [],
+        "elapsed_ms": 106645,
+        "return_read_ms": 43190
+      },
+      "guarded12": {
+        "samples": 54,
+        "first_end_s": 133.749,
+        "peak_s": 42.45,
+        "first": 6396,
+        "later": 5690,
+        "later_excl_boundary": 5690,
+        "rebuild": [
+          27648
+        ],
+        "elapsed_ms": 167000,
+        "return_read_ms": 2801
+      },
+      "installed12": {
+        "samples": 124,
+        "first_end_s": 135.876,
+        "peak_s": 352.97,
+        "first": 5467,
+        "later": 5471,
+        "later_excl_boundary": 5471,
+        "rebuild": [
+          36864
+        ],
+        "elapsed_ms": 381105,
+        "return_read_ms": 210121
+      }
+    },
+    "pairs": [
+      {
+        "pair": [
+          "installed12",
+          "guarded12"
+        ],
+        "earlier_ms": 381105,
+        "checked_ms": 167000,
+        "saved_ms": 214105,
+        "saved_read_ms": 207320,
+        "keep_90pct_ms": 188410.5,
+        "peak_diff": 925,
+        "later_diff": 219
+      },
+      {
+        "pair": [
+          "control",
+          "protected"
+        ],
+        "earlier_ms": 403216,
+        "checked_ms": 175379,
+        "saved_ms": 227837,
+        "saved_read_ms": 227775,
+        "keep_90pct_ms": 198162.69999999998,
+        "peak_diff": 728,
+        "later_diff": 353
+      },
+      {
+        "pair": [
+          "native",
+          "shorter"
+        ],
+        "earlier_ms": 106645,
+        "checked_ms": 65712,
+        "saved_ms": 40933,
+        "saved_read_ms": 41014,
+        "keep_90pct_ms": 69805.29999999999,
+        "peak_diff": 10,
+        "later_diff": 10
+      }
+    ]
+  },
+  "earlier": {
+    "rows": 127008,
+    "each_bytes": 1749678080,
+    "space_under_4gib_if_two": 795611136,
+    "declines": [
+      {
+        "free": 672681472,
+        "short_bytes": 1076996608,
+        "one_removed_slack": 672681472
+      },
+      {
+        "free": 617251840,
+        "short_bytes": 1132426240,
+        "one_removed_slack": 617251840
+      }
+    ],
+    "evictions": 6,
+    "wall": {
+      "lend-inspection": [
+        147.567,
+        6.776,
+        144.544,
+        145.023
+      ],
+      "lend-fork": [
+        146.45,
+        6.75,
+        8.229,
+        9.733,
+        145.661,
+        143.728
+      ]
+    },
+    "inkling_startup_slots": {
+      "2048": 0,
+      "1024": 144,
+      "512": 251
+    }
+  },
+  "control": {
+    "by_length": {
+      "final": {
+        "correct": [
+          [
+            11,
+            36,
+            108,
+            324,
+            972,
+            2916,
+            8748,
+            26244
+          ],
+          [
+            7,
+            21,
+            39,
+            324,
+            298,
+            1471,
+            4099,
+            5367
+          ],
+          [
+            7,
+            34,
+            108,
+            324,
+            972,
+            2875,
+            7491,
+            14847
+          ],
+          [
+            1,
+            0,
+            6,
+            324,
+            15,
+            0,
+            334,
+            23513
+          ],
+          [
+            0,
+            31,
+            0,
+            324,
+            0,
+            2547,
+            27,
+            5988
+          ]
+        ],
+        "pct": [
+          43.333,
+          67.778,
+          48.333,
+          100.0,
+          46.44,
+          67.277,
+          47.323,
+          57.887
+        ]
+      },
+      "steps": {
+        "correct": [
+          [
+            12,
+            36,
+            108,
+            324,
+            972,
+            2916,
+            8748,
+            26244
+          ],
+          [
+            12,
+            36,
+            108,
+            324,
+            972,
+            2904,
+            8541,
+            24784
+          ],
+          [
+            12,
+            36,
+            108,
+            324,
+            972,
+            2916,
+            8746,
+            26204
+          ],
+          [
+            12,
+            36,
+            108,
+            324,
+            972,
+            2916,
+            8748,
+            26243
+          ],
+          [
+            12,
+            36,
+            108,
+            324,
+            972,
+            2916,
+            8726,
+            25967
+          ]
+        ],
+        "pct": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          99.918,
+          99.472,
+          98.645
+        ]
+      },
+      "cycle": {
+        "correct": [
+          [
+            12,
+            36,
+            108,
+            324,
+            972,
+            2916,
+            8748,
+            26244
+          ],
+          [
+            12,
+            36,
+            108,
+            324,
+            972,
+            2908,
+            8586,
+            25114
+          ],
+          [
+            12,
+            36,
+            108,
+            324,
+            972,
+            2916,
+            8748,
+            26244
+          ],
+          [
+            12,
+            36,
+            108,
+            324,
+            972,
+            2916,
+            8748,
+            26242
+          ],
+          [
+            12,
+            36,
+            108,
+            324,
+            972,
+            2916,
+            8716,
+            25086
+          ]
+        ],
+        "pct": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          99.945,
+          99.556,
+          98.255
+        ]
+      }
+    },
+    "semantic": {
+      "float32": [
+        3063,
+        762
+      ],
+      "binary": [
+        3072,
+        768
+      ]
+    }
+  }
+}

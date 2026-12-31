@@ -1,10 +1,21 @@
-# Qwen'Nem
+# Asterwick · Teleonomic
 
-Can an 8 GB GPU run a private general assistant that reads a long project, verifies its work, and knows when to ask for help?
+A private assistant should keep a project straight when the model changes, a second request interrupts it or the user changes their mind. We study how much can run on a consumer PC and which improvements survive a change of machine.
 
-This repository collects research on a local Qwen agent running on an RTX 4060 with 32 GB of system memory. It includes the experimental code, synthetic tasks, per-run evidence, offline viewers and research roadmap. The main outcome is **correct work delivered per minute**, alongside errors, unintended changes and interruptions.
+**Teleonomic** is the organization behind the research. **Asterwick** is the application and assistant. The current Windows build still uses the Qwen Studio name. Qwen and Inkling are models. The original Qwen'Nem repository address and historical measurements remain intact.
 
-[Browse the 55 study areas](docs/studies.md) · [Read the current brief](outputs/local-assistant-project-brief.md) · [Follow the 131-item roadmap](outputs/local-AI-master-roadmap.md)
+[Phase 7.0 findings](outputs/asterwick-phase7.md) · [Browse 56 study areas](docs/studies.md) · [Current brief](outputs/local-assistant-project-brief.md) · [154-item roadmap](outputs/local-AI-master-roadmap.md)
+
+## Start with a problem
+
+| What you’ve encountered | What you can try |
+|---|---|
+| My model keeps rereading a long project. | Run the [one-file interruption benchmark](outputs/studio-engine-kit/runtime-phase6/README.md) against a compatible local server. |
+| Two models give different answers after a handoff. | Inspect the [communication and length-transfer experiments](outputs/asterwick/README.md). They run on CPU with synthetic data. |
+| A promising improvement disappeared on my hardware. | Open the [offline register](outputs/asterwick/index.html) locally and filter 58 decisions by branch or trigger. |
+| I want to evaluate the underlying research. | Read [25 research references and competing explanations](outputs/asterwick/representations.md) and [the hardware and migration plan](outputs/asterwick/architecture.md). |
+
+To explore offline, clone or download this repository and open **OPEN.html**. To regrade the evidence, run `python -I -B -S scripts/verify.py` from the root. The live desktop application, account data and model files stay separate. The published measurements cover one computer. Independent reproductions are welcome.
 
 ## Studio Runtime
 

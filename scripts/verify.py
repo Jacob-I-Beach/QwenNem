@@ -49,7 +49,7 @@ def main():
     studies = set(re.findall(r'\]\(\.\./outputs/([^/()\s]+)/', index))
     linked = {url.split('/')[1] for url in catalog.links
               if url.startswith('outputs/') and url.count('/') >= 2}
-    ensure(studies == linked and len(studies) == catalog.studies == 55,
+    ensure(studies == linked and len(studies) == catalog.studies == 56,
            'Study index is incomplete.')
     for doc in [ROOT / 'README.md', ROOT / 'NOTICE.md', ROOT / 'CONTRIBUTING.md',
                 *(ROOT / 'docs').glob('*.md')]:
@@ -94,7 +94,8 @@ def main():
                          ('studio-engine-kit/runtime-phase3', 'validate.py'),
                          ('studio-engine-kit/runtime-phase4', 'validate.py'),
                          ('studio-engine-kit/runtime-phase5', 'validate.py'),
-                         ('studio-engine-kit/runtime-phase6', 'validate.py')]:
+                         ('studio-engine-kit/runtime-phase6', 'validate.py'),
+                         ('asterwick', 'validate.py')]:
         location = OUT / area
         print(f'\n{area}', flush=True)
         subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],

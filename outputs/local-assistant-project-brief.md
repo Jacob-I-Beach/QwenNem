@@ -1,6 +1,12 @@
-# Local Qwen research · current findings and open questions
+# Teleonomic · Asterwick research brief
 
-Updated December 31, 2026. [Master roadmap and all 131 items](local-AI-master-roadmap.md)
+Updated December 31, 2026. [Master roadmap and all 154 items](local-AI-master-roadmap.md)
+
+**31 December 2026 · [Asterwick Phase 7.0](asterwick-phase7.md).** Teleonomic is the research organization. Asterwick is the application and assistant. Qwen and Inkling retain their model identities. Glimmer and future profiles need qualification. No live rename or model change. Historical Qwen'Nem and Studio names describe the original experiments. [Interactive register](asterwick/index.html) · [58 decisions and triggers](asterwick/registry.json) · [Representation research](asterwick/representations.md) · [Architecture and migration](asterwick/architecture.md)
+
+**Next work.** Run 7A and an independent 7B question together. In 7A test actual worker release after review expiry, initial allocation versus task protection, and safe document-state replacement at 4 GiB. Peak device difference in the long historical pair was +925 MiB overall and +219 MiB after first responses. Screen for 90% of the prior time saving at +256 MiB or less under the same diagnostic, then require new work. In 7B test authority changes, unnecessary reads and non-software discovery against known-page controls. Removing time alone did not improve any of the three D3 counts. Do not repeat an experiment solely because it was the latest topic.
+
+**Fourth branch.** The [CPU pilots](asterwick/README.md) support explicit task records for facts, and a future D4 comparison of varied-length completed procedures against dense step supervision. In a four-position synthetic task, seven-step transfer averaged 47.32% with one fixed ending and about 99.5% with either richer curriculum. Swapped learned one-byte messages lost whole-record fidelity. No gain in a language model is claimed. Keep model, agent, runtime, and representation effects distinct. Preserve the 4060 efficiency floor, stock 5060 laptop validation, larger hardware profiles, learning controls, R5 hold and untouched evaluation reserve. No paid work.
 
 **December 31 · [Studio Runtime Phase 6 · permission review, interruption cost and source discovery](studio-runtime-phase6.md).** The 4060 ran eight direct conditions with 40 exact responses. On the long project with native opening reuse enabled, installed Inkling took 381.105 s and the checked worker 167.000 s. Peak device use rose 925 MiB. A changed owner and an early amendment each caused a correct fresh read. Keep the experimental worker isolated. [Explorer](studio-engine-kit/runtime-phase6/index.html) · [Run the benchmark](studio-engine-kit/runtime-phase6/README.md)
 

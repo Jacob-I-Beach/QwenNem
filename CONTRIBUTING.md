@@ -1,4 +1,4 @@
-# Working on Qwen'Nem
+# Contributing to Asterwick research
 
 Use a branch for changes. Preserve completed studies, especially their checksum lists and recorded decisions.
 

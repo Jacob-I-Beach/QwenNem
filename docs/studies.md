@@ -1,6 +1,10 @@
-# Research library
+# Teleonomic · Asterwick research library
 
-Browse the 55 study areas by topic. For a first pass, read the [unified baseline](../outputs/Qwen4-program/report.md), [reasoning trial](../outputs/Qwen4-phase-two/report.md), [adaptive replication](../outputs/Qwen4-evidence-policy/report.md), [live assessment](../outputs/Qwen4-live-assessment/report.md), [selective assessment](../outputs/Qwen4-selective-assessment/report.md), [Student R2](../outputs/Qwen4-student-r2/report.md), [Student R3](../outputs/Qwen4-student-r3/report.md), [Student R4](../outputs/Qwen4-student-r4/report.md), [the integrated comparison](../outputs/Qwen4-integrated/report.md), [sampling](../outputs/Qwen4-sampling/report.md) and [web retrieval](../outputs/Qwen4-web-research/report.md) in that order. Select **files** to inspect the directory. Download or clone the repository to use [the offline explorer](../OPEN.html).
+Browse the 56 study areas by topic. Start with [Phase 7.0](../outputs/asterwick-phase7.md) and the [offline decisions](../outputs/asterwick/index.html). For the historical sequence, read the [unified baseline](../outputs/Qwen4-program/report.md), [reasoning trial](../outputs/Qwen4-phase-two/report.md), [adaptive replication](../outputs/Qwen4-evidence-policy/report.md), [live assessment](../outputs/Qwen4-live-assessment/report.md), [selective assessment](../outputs/Qwen4-selective-assessment/report.md), [Student R2](../outputs/Qwen4-student-r2/report.md), [Student R3](../outputs/Qwen4-student-r3/report.md), [Student R4](../outputs/Qwen4-student-r4/report.md), [the integrated comparison](../outputs/Qwen4-integrated/report.md), [sampling](../outputs/Qwen4-sampling/report.md) and [web retrieval](../outputs/Qwen4-web-research/report.md) in that order. Select **files** to inspect the directory. Download or clone the repository to use [the offline explorer](../OPEN.html).
+
+## Current program
+
+[Research register and CPU studies](../outputs/asterwick/README.md) · [Architecture](../outputs/asterwick/architecture.md) · [Representations](../outputs/asterwick/representations.md) · [Primary protocol](../outputs/asterwick/protocol.md) · [Follow-up](../outputs/asterwick/followup.md)
 
 ## Guides and data
 

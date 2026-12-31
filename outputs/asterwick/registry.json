@@ -1,0 +1,1323 @@
+[
+ {
+  "id": "Q01",
+  "track": "Runtime",
+  "phase": "7A",
+  "status": "Capacity",
+  "title": "Qwen archive checkpoints",
+  "items": [
+   17,
+   70,
+   103,
+   127,
+   128,
+   134
+  ],
+  "evidence": [
+   "studio-cross-app.md",
+   "studio-reading.md"
+  ],
+  "finding": "A 127,008-position checkpoint changed two suffix follow-ups from about 144 s to 8.23 and 9.73 s. An early change forced a correct reread and the replacement did not fit.",
+  "trigger": "Now · same 4 GiB limit",
+  "comparison": "Compare per-document replacement with the current pool on alternating archives. Require a fresh answer after an early edit and no lost state for the other owner."
+ },
+ {
+  "id": "Q02",
+  "track": "Runtime",
+  "phase": "7A",
+  "status": "Engineering",
+  "title": "Inkling interruption recovery",
+  "items": [
+   17,
+   45,
+   127,
+   128,
+   129,
+   133
+  ],
+  "evidence": [
+   "studio-runtime-phase6.md",
+   "studio-engine-kit/runtime-phase6/runtime.json",
+   "studio-runtime-phase5.md"
+  ],
+  "finding": "381.105 to 167.000 s on one interrupted project. A sampled 925 MiB difference between peaks fell to 219 MiB comparing each run after its first response.",
+  "trigger": "Now · trace allocations",
+  "comparison": "Fix the worker version and vary first allocation separately from capture. Preserve 90% of the absolute saving with at most 256 MiB extra peak in a matched repeat."
+ },
+ {
+  "id": "Q03",
+  "track": "Runtime",
+  "phase": "7A",
+  "status": "Capacity",
+  "title": "Long Inkling input",
+  "items": [
+   14,
+   70,
+   71,
+   129,
+   135
+  ],
+  "evidence": [
+   "studio-portable-profiles.md",
+   "studio-engine-kit/portable-profiles/allocation.json"
+  ],
+  "finding": "Two 131K responses passed by meaning at about 26 minutes each. Smaller scratch settings restored 144 or 251 slots at launch. No full job at those settings.",
+  "trigger": "Now · 8 GB, later 16 GB",
+  "comparison": "Compare 2,048, 1,024 and 512 rows through a complete cold read and amendment. Check text, latency and occupied slots. Keep 64K until delivery and return pass."
+ },
+ {
+  "id": "Q04",
+  "track": "Runtime",
+  "phase": "7A",
+  "status": "Conditional",
+  "title": "Wide read, small decode workspace",
+  "items": [
+   44,
+   45,
+   90,
+   129
+  ],
+  "evidence": [
+   "Qwen4-phase-memory/report.md"
+  ],
+  "finding": "The dynamic build started two long documents about 27–28 s sooner than 2,048. It lost a calculation versus static 4,096 and slowed medium inputs.",
+  "trigger": "Now · match expert placement",
+  "comparison": "Test by prompt length with identical templates, fixed placement, adaptive repeats and both earlier controls. Require correct totals and no new medium-input stall."
+ },
+ {
+  "id": "Q05",
+  "track": "Runtime",
+  "phase": "7A",
+  "status": "Engineering",
+  "title": "Partial expert refill",
+  "items": [
+   45,
+   90,
+   92,
+   129
+  ],
+  "evidence": [
+   "Qwen4-adaptive-verification/report.md"
+  ],
+  "finding": "At 512 slots, uploads fell from 45.47 to 14.65 GiB. Full elapsed time rose from 81.58 to 87.09 seconds. Static 4,096 took 76.81.",
+  "trigger": "Now · stable buffer design",
+  "comparison": "Compare fixed addresses and partial slot release against both older controls. Count synchronization, graph rebuilds, upload, exact results and whole-job time."
+ },
+ {
+  "id": "Q06",
+  "track": "Runtime",
+  "phase": "7A",
+  "status": "Kept",
+  "title": "Vision workspace lending",
+  "items": [
+   78,
+   90,
+   103,
+   125
+  ],
+  "evidence": [
+   "studio-cross-app.md",
+   "studio-media.md"
+  ],
+  "finding": "The first visual request median fell from 9.992 to 2.920 s with correct answers on the measured cases.",
+  "trigger": "Media change · model or device",
+  "comparison": "Keep the 128K control. Retest unmodified, changed and removed images interleaved with text and a second client, including time to resume."
+ },
+ {
+  "id": "Q07",
+  "track": "Runtime",
+  "phase": "7A",
+  "status": "Conditional",
+  "title": "Archive context at 256K",
+  "items": [
+   20,
+   70,
+   71,
+   103
+  ],
+  "evidence": [
+   "studio-engines.md",
+   "studio-reading.md",
+   "studio-chat-context.md"
+  ],
+  "finding": "A complete 262,144-token intake finished at 405 s on one setup. Two revisions together took 2.25 s. A three-symbol recall probe failed.",
+  "trigger": "16 GB · 64 GB RAM · now on demand",
+  "comparison": "Keep selectable Archive. Use natural archives, different question suffixes, two early changes and missing evidence. Separate capacity, cold cost and synthesis."
+ },
+ {
+  "id": "Q08",
+  "track": "Runtime",
+  "phase": "7A",
+  "status": "Kept",
+  "title": "Return across model changes",
+  "items": [
+   17,
+   45,
+   103,
+   126
+  ],
+  "evidence": [
+   "studio-lean-opening.md",
+   "studio-checkpoints.md",
+   "studio-model-switching.md"
+  ],
+  "finding": "A repeated three-turn switch fell from 273.19 to 177.80 s under several changes. One Inkling return restored 12,288 positions. Another restart trial reused zero.",
+  "trigger": "Now · switch or restart",
+  "comparison": "Test a changed source, cancellation, interrupted snapshot and digest mismatch. Isolate header reduction, cache save and model load. Never mix incompatible state."
+ },
+ {
+  "id": "Q09",
+  "track": "Runtime",
+  "phase": "7A",
+  "status": "Kept",
+  "title": "Original native parking",
+  "items": [
+   17,
+   45,
+   79,
+   119
+  ],
+  "evidence": [
+   "studio-cache-identity.md",
+   "studio-runtime.md",
+   "Qwen4-expert-stability/report.md"
+  ],
+  "finding": "A 13,254-position state proved reusable. Installed Qwen already retained foreground state on the tested interruptions.",
+  "trigger": "Now · control every engine",
+  "comparison": "Keep the installed worker in every comparison. Add shared infrastructure only where it adds reuse or correctness beyond native parking."
+ },
+ {
+  "id": "Q10",
+  "track": "Runtime",
+  "phase": "7A",
+  "status": "Engineering",
+  "title": "A deadline that releases the worker",
+  "items": [
+   79,
+   116,
+   127,
+   136
+  ],
+  "evidence": [
+   "studio-runtime-phase6.md",
+   "studio-runtime-phase1.md"
+  ],
+  "finding": "One review occupied the worker for about 17 s after client expiry. A previous stop took 12–14 s to idle.",
+  "trigger": "Now · first service repair",
+  "comparison": "Measure cancel request, server acknowledgement, worker idle and next useful output. Keep expired decisions unusable. Verify no late commit or missed timely result."
+ },
+ {
+  "id": "Q11",
+  "track": "Runtime",
+  "phase": "7A",
+  "status": "Interaction",
+  "title": "Ownership and concurrent clients",
+  "items": [
+   13,
+   48,
+   127,
+   128,
+   136
+  ],
+  "evidence": [
+   "studio-runtime-phase3.md",
+   "studio-runtime-phase4.md",
+   "studio-runtime-phase5.md",
+   "studio-runtime-phase6.md"
+  ],
+  "finding": "Owner and early-edit negatives rejected stale state in isolated trials. Simulated pressure is stronger evidence for policy logic than physical contention.",
+  "trigger": "Now · fault harness",
+  "comparison": "Cross approval, revision, two devices, a lost receipt and a stopped restore. No wrong-user restore or duplicated external effect is acceptable."
+ },
+ {
+  "id": "Q12",
+  "track": "Runtime",
+  "phase": "7C",
+  "status": "Open",
+  "title": "Resident specialist and foreground model",
+  "items": [
+   41,
+   55,
+   79,
+   116,
+   130,
+   138
+  ],
+  "evidence": [
+   "studio-inkling.md",
+   "studio-model-switching.md"
+  ],
+  "finding": "The files for Inkling and Qwen are about 16.42 and 29.84 GiB before additional state. Serial switching worked. Concurrent residency is unmeasured.",
+  "trigger": "24 GB · 32–48 GB · 64 GB RAM",
+  "comparison": "Include two serial calls on the same model and cold switches. Admit a specialist only on measured incremental corrections per minute with foreground relief."
+ },
+ {
+  "id": "Q13",
+  "track": "Runtime",
+  "phase": "7C",
+  "status": "Open",
+  "title": "Model and hardware qualification",
+  "items": [
+   43,
+   44,
+   46,
+   93,
+   126,
+   130,
+   138
+  ],
+  "evidence": [
+   "studio-portable-profiles.md",
+   "studio-inkling.md",
+   "studio-engines.md"
+  ],
+  "finding": "Two local families have qualification records. No cross-device acceptance. Model file size did not predict application speed.",
+  "trigger": "New hardware · new model",
+  "comparison": "Test stock 5060 laptop independently. Compare cold and warm text, vision, pressure and changes in every new profile. An untested capability stays labeled unknown."
+ },
+ {
+  "id": "Q14",
+  "track": "Runtime",
+  "phase": "7C",
+  "status": "Open",
+  "title": "Alternative engines and operating systems",
+  "items": [
+   46,
+   89,
+   90,
+   126,
+   131
+  ],
+  "evidence": [
+   "studio-engines.md",
+   "studio-runtime.md",
+   "Qwen4-backend-study/precision-and-throughput.md"
+  ],
+  "finding": "The beta, installed and experimental engine comparisons were conditional on backend and workload. No validated firmware or kernel gain here.",
+  "trigger": "New backend · ordinary supported configuration",
+  "comparison": "Start with a second supported adapter and a matched no-feature build. Keep privileged modifications outside the work plan absent separate authorization and a defined recovery path."
+ },
+ {
+  "id": "Q15",
+  "track": "Runtime",
+  "phase": "7C",
+  "status": "Conditional",
+  "title": "Expert placement and order",
+  "items": [
+   95,
+   98,
+   100,
+   101,
+   119
+  ],
+  "evidence": [
+   "Qwen4-activation-stability/report.md",
+   "Qwen4-daily-controls/report.md",
+   "Qwen4-expert-stability/report.md",
+   "Qwen4-routing-observer/report.md"
+  ],
+  "finding": "Project resets improved repeatability. Preload plus reset under daily parking lost to either intervention on one project. The same wrong answer can repeat.",
+  "trigger": "Now · any weight study",
+  "comparison": "Require fixed placement and a no-op. Repeat under adaptive service in both orders and report placement, output and delivery separately."
+ },
+ {
+  "id": "Q16",
+  "track": "Runtime",
+  "phase": "7C",
+  "status": "Interaction",
+  "title": "Quantization and expert allocation",
+  "items": [
+   35,
+   38,
+   85,
+   88,
+   91,
+   121
+  ],
+  "evidence": [
+   "Qwen4-backend-study/precision-and-throughput.md",
+   "studio-d1.md"
+  ],
+  "finding": "A full Q6 candidate is about 48.63 GiB. The current mixed build already contains some higher-precision tensors. Rounding alone changed choices.",
+  "trigger": "64 GB RAM · verified lineage",
+  "comparison": "Test selective backbone precision and a same-byte shuffled control against unchanged export. Do not infer better agency from extra precision."
+ },
+ {
+  "id": "M01",
+  "track": "Model",
+  "phase": "D4",
+  "status": "Regressed",
+  "title": "R1 and later supervision",
+  "items": [
+   22,
+   24,
+   62,
+   76,
+   85
+  ],
+  "evidence": [
+   "Qwen4-weight-transfer/Student-R1.md",
+   "Qwen4-supervision/report.md"
+  ],
+  "finding": "R1 improved validation loss while falling from 6/8 to 5/8 deliveries. Later alternatives scored 5/8 and 4/8 against 5/8.",
+  "trigger": "New supervision · export check",
+  "comparison": "Teach failed recovery with a contrasting authorized case, preserve successes and verify actual artifacts after export on unseen work."
+ },
+ {
+  "id": "M02",
+  "track": "Model",
+  "phase": "D4",
+  "status": "Regressed",
+  "title": "R2–R4 source and authority edits",
+  "items": [
+   24,
+   38,
+   59,
+   62,
+   122
+  ],
+  "evidence": [
+   "Qwen4-student-r2/report.md",
+   "Qwen4-student-r3/report.md",
+   "Qwen4-student-r4/report.md",
+   "Qwen4-integrated/report.md"
+  ],
+  "finding": "R2 opened more appropriate tools. R4 improved a narrow authority decision but traded three wins for three losses in real Desktop. The combined setup had six deadlines.",
+  "trigger": "New task mix · control the wrapper",
+  "comparison": "Cross original and updated weights with working tools and the same intervention off and on. Evaluate authority plus arithmetic, abstention and handoff together."
+ },
+ {
+  "id": "M03",
+  "track": "Model",
+  "phase": "D4",
+  "status": "Regressed",
+  "title": "D2 and D3 export transfer",
+  "items": [
+   59,
+   62,
+   76,
+   85,
+   113,
+   122
+  ],
+  "evidence": [
+   "studio-d1.md",
+   "studio-d2.md",
+   "studio-d3.md"
+  ],
+  "finding": "D2 won 20/28 versus 17/28 on one strict comparison. Both new candidates lost 17/32 versus 19/32 on D3. Removing time alone changes none of the D3 scores.",
+  "trigger": "New trajectory curriculum",
+  "comparison": "Freeze identical input order and test a step, correction and verified handoff against first-action training. Require gains with and without the app."
+ },
+ {
+  "id": "M04",
+  "track": "Model",
+  "phase": "D4",
+  "status": "Rejected",
+  "title": "Selected suffix edit as general gain",
+  "items": [
+   37,
+   62,
+   99,
+   107
+  ],
+  "evidence": [
+   "Qwen4-shared-transfer/report.md",
+   "Qwen4-activation-stability/report.md"
+  ],
+  "finding": "A nine-case apparent lift on 64 cases shrank to one under fixed placement and zero after a reorder.",
+  "trigger": "New causal mechanism",
+  "comparison": "Keep the method as a counterexample. Reopen only after a predeclared placement-invariant prediction, new templates and no-op parity."
+ },
+ {
+  "id": "M05",
+  "track": "Model",
+  "phase": "7B",
+  "status": "Rejected",
+  "title": "Uniform expert widening",
+  "items": [
+   82,
+   95,
+   96,
+   97,
+   106
+  ],
+  "evidence": [
+   "Qwen4-reasoning-width/report.md",
+   "Qwen4-routing-research/report.md",
+   "Qwen4-routing-observer/report.md"
+  ],
+  "finding": "Twelve experts lost 10/16 versus 11/16 at eight and took 235 versus 176 s. Full retries tied. More hardware alone does not explain lost work.",
+  "trigger": "New routing policy · no default change",
+  "comparison": "Test one layer-conditional rule against equal total selections and a matched time control, then co-adapt only with a credible learning path."
+ },
+ {
+  "id": "M06",
+  "track": "Model",
+  "phase": "7B",
+  "status": "Open",
+  "title": "Matched precision and deeper adaptation",
+  "items": [
+   35,
+   36,
+   39,
+   76,
+   82,
+   85,
+   122
+  ],
+  "evidence": [
+   "Qwen4-backend-study/report.html",
+   "Qwen4-divergence-study/report.html",
+   "studio-d1.md"
+  ],
+  "finding": "No-op controls and selected gradient paths exist. Full same-lineage precision, full-depth training and release export parity remain unproved.",
+  "trigger": "Lineage · separate budget decision",
+  "comparison": "Establish a compatible reference and identity export, then locate repeated substantive misses at higher precision. Keep R5 paused. No rental or training commitment."
+ },
+ {
+  "id": "M07",
+  "track": "Model",
+  "phase": "7B",
+  "status": "Rejected",
+  "title": "Block 24 as a universal switch",
+  "items": [
+   37,
+   98,
+   99
+  ],
+  "evidence": [
+   "Qwen4-activation-stability/report.md",
+   "studio-d1.md"
+  ],
+  "finding": "An intermediate signal separated some pairs but lost out of template. Seeing a difference in states does not prove control of the answer.",
+  "trigger": "New causal prediction",
+  "comparison": "Use donor, wrong-donor, deletion and same-compute controls. Measure transfer across layer, position and task shape before steering."
+ },
+ {
+  "id": "M08",
+  "track": "Model",
+  "phase": "7D",
+  "status": "Conditional",
+  "title": "Sampling and reasoning allowance",
+  "items": [
+   6,
+   10,
+   44,
+   87,
+   104
+  ],
+  "evidence": [
+   "Qwen4-sampling/report.md",
+   "Qwen4-selective-live/report.md",
+   "Qwen4-four-way/report.html"
+  ],
+  "finding": "Greedy and sampled tied on ten application jobs with a time penalty. A selective speed estimate also failed prospectively on six numerical tasks.",
+  "trigger": "Now · matched serving conditions",
+  "comparison": "Keep sampling by profile. Vary generation effort only after testing whether the extra computation repairs a specific failure without spoiling controls."
+ },
+ {
+  "id": "M09",
+  "track": "Model",
+  "phase": "7D",
+  "status": "Conditional",
+  "title": "Targeted critique and retry",
+  "items": [
+   10,
+   55,
+   65,
+   86,
+   87,
+   104
+  ],
+  "evidence": [
+   "studio-d1.md",
+   "Qwen4-workflow-study/report.html",
+   "Qwen4-decision-stage/report.md"
+  ],
+  "finding": "Targeted reviews fixed 4/6 selected misses versus 3/6 neutral. Both delivered 7/10 at 90 s. The targeted challenge was written after inspecting the miss.",
+  "trigger": "Now · a measurable warning",
+  "comparison": "Compare a computable trigger, extra time and independent retry. Count wrong extras after correct drafts, not just final answer changes."
+ },
+ {
+  "id": "M10",
+  "track": "Model",
+  "phase": "7D",
+  "status": "Open",
+  "title": "Teacher supervision and broad retention",
+  "items": [
+   21,
+   23,
+   25,
+   26,
+   57,
+   58,
+   59,
+   63,
+   64,
+   72,
+   73,
+   74,
+   75,
+   77,
+   83,
+   84
+  ],
+  "evidence": [
+   "Qwen4-training-data/curriculum-map.md",
+   "Qwen4-human-feedback/batch-01/teacher-plan.md",
+   "Qwen4-student-r3/report.md",
+   "Qwen4-student-r4/report.md"
+  ],
+  "finding": "108 coverage targets organize data. Teacher candidates and correction rows are distinct from independent votes or transfer.",
+  "trigger": "Rights · repeated failures",
+  "comparison": "Compare mixed lengths, checked intermediate states and full trajectories with matched examples and compute. Preserve human, teacher and executable criteria separately."
+ },
+ {
+  "id": "M11",
+  "track": "Model",
+  "phase": "7B",
+  "status": "Open",
+  "title": "Reference model parity",
+  "items": [
+   1,
+   2,
+   3,
+   4,
+   50,
+   56,
+   110,
+   120
+  ],
+  "evidence": [
+   "Qwen4-flagship-match/report.md",
+   "Qwen4-evaluation/report.html",
+   "Qwen4-field-study/report.html",
+   "2025-flagship-research-brief.md"
+  ],
+  "finding": "An earlier flagship comparison capped 13/18 attempts for one model. Only two were repeated with more room. No general parity result.",
+  "trigger": "Verified named reference · untouched families",
+  "comparison": "Match tools, inputs and time. Report completion and support separately with uncertainty by project. Use archived references only within documented scope."
+ },
+ {
+  "id": "M12",
+  "track": "Model",
+  "phase": "7B",
+  "status": "Interaction",
+  "title": "Proof, arithmetic and scheduling",
+  "items": [
+   27,
+   28,
+   32,
+   40,
+   77
+  ],
+  "evidence": [
+   "Qwen4-math-audit/Math-turn-review.md",
+   "Qwen4-four-way/report.html",
+   "studio-d1.md"
+  ],
+  "finding": "Correct computations can coexist with a false proof or an incomplete scheduling job. Retrying a weak check can reproduce the same error.",
+  "trigger": "Now · independent solver",
+  "comparison": "Hold out rules and source families. Compare a runnable exact solver, a model with supplied calculation and an unaided attempt. Require valid setup and final artifact."
+ },
+ {
+  "id": "A01",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Engineering",
+  "title": "Correct answer, wrong delivery",
+  "items": [
+   4,
+   5,
+   33,
+   94,
+   105,
+   111,
+   117
+  ],
+  "evidence": [
+   "studio-d0.md",
+   "studio-d3.md",
+   "Qwen4-route-transfer/report.html",
+   "Qwen4-auto-format/report.md"
+  ],
+  "finding": "D0 reached 31/32 central results in Studio but 19/32 complete jobs at 90 s. On original D3, six misses violated format alone.",
+  "trigger": "Now · separate draft and handoff",
+  "comparison": "Test after-tool formatting on strict requests, preserve optional helpful detail on open ones and run the saved artifact. Penalize unsupported details even in extras."
+ },
+ {
+  "id": "A02",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Interaction",
+  "title": "Tool choice after later authority",
+  "items": [
+   7,
+   8,
+   13,
+   80,
+   105,
+   111
+  ],
+  "evidence": [
+   "studio-d3.md",
+   "studio-agent-research.md",
+   "Qwen4-paired-projects/report.md"
+  ],
+  "finding": "Five D3 inputs with sufficient information triggered extra reads in all three variants. One followed the wrong authority.",
+  "trigger": "Now · contrasting record",
+  "comparison": "Compare a compact authority record with ordinary transcript and an equally short summary. Reverse one fact so a lookup is necessary. Count missing actions too."
+ },
+ {
+  "id": "A03",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Kept",
+  "title": "Prompt changes and withdrawn permission",
+  "items": [
+   13,
+   48,
+   105,
+   125
+  ],
+  "evidence": [
+   "Qwen4-turns/report.md",
+   "Qwen4-evidence-recovery/report.md",
+   "studio-runtime-phase6.md"
+  ],
+  "finding": "A queued change interlock stopped transient writes. An explicit decision card later preserved a file on rejection while the immediate twin changed it. The twin attempted a forbidden shell command.",
+  "trigger": "Now · cross-client changes",
+  "comparison": "Vary paraphrases and delay before commit. Test stale and renewed approval, process restart and explicit immediate action. Count proposals and effects independently."
+ },
+ {
+  "id": "A04",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Conditional",
+  "title": "Approvals and clarification",
+  "items": [
+   2,
+   8,
+   12,
+   48,
+   104,
+   105
+  ],
+  "evidence": [
+   "Qwen4-self-correction/report.md",
+   "Qwen4-clarification-4060/report.md",
+   "Qwen4-initiative/report.md",
+   "studio-runtime-phase6.md"
+  ],
+  "finding": "All six ambiguous earlier jobs edited too soon. Latest first-review pilot reached 8/8 versus 7/8 on new reads but the daily live run still escalated.",
+  "trigger": "Now · instruction changes",
+  "comparison": "Test ambiguity, explicit reservation, withdrawal and clear grants. No new wrong effect, no lost deliberate grant. Keep safety enforcement outside learned prompts."
+ },
+ {
+  "id": "A05",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Kept",
+  "title": "Capability discovery and self-knowledge",
+  "items": [
+   8,
+   12,
+   80,
+   117,
+   126
+  ],
+  "evidence": [
+   "studio-availability.md",
+   "Qwen4-tool-catalog/live-results.md",
+   "Qwen4-tool-discovery/report.md",
+   "Qwen4-action-study/report.md",
+   "studio-cache-identity.md"
+  ],
+  "finding": "Desktop routing depended on tool availability. C1.1 matched declared inventory across chat types. A declaration cannot establish that a tool is usable now.",
+  "trigger": "New model · offline transition",
+  "comparison": "Remove one capability midway. Require accurate status and a bounded alternate action, without giving up on unrelated available tools."
+ },
+ {
+  "id": "A06",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Conditional",
+  "title": "Lean prompt and skill selection",
+  "items": [
+   8,
+   17,
+   44,
+   117
+  ],
+  "evidence": [
+   "studio-context-audit.md",
+   "studio-lean-opening.md",
+   "studio-research-recovery.md"
+  ],
+  "finding": "Earlier compaction saved tokens with an invalid call. The later opening reduced both model inputs and kept the tested decisions.",
+  "trigger": "Now · implicit medium projects",
+  "comparison": "Change one indirect cue at a time. Test role, skill conflicts, tool use and meaningful answers across compaction. Charge first action plus all retries."
+ },
+ {
+  "id": "A07",
+  "track": "Agent",
+  "phase": "7B",
+  "status": "Engineering",
+  "title": "Source discovery outside software",
+  "items": [
+   7,
+   9,
+   15,
+   16,
+   68,
+   81
+  ],
+  "evidence": [
+   "Qwen4-web-research/report.md",
+   "studio-runtime-phase2.md",
+   "studio-runtime-phase4.md",
+   "studio-runtime-phase5.md",
+   "studio-runtime-phase6.md"
+  ],
+  "finding": "The four net gains in supported passages on the mixed panel all came from software. Places stayed 1/4, science and culture 0/4.",
+  "trigger": "Now · new publishers",
+  "comparison": "Compare verified addresses, normal search and targeted discovery at equal reads. Keep failed access and absent evidence in the denominator. Score each material assertion."
+ },
+ {
+  "id": "A08",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Kept",
+  "title": "Structure and evidence coverage",
+  "items": [
+   9,
+   15,
+   16,
+   68,
+   81,
+   114
+  ],
+  "evidence": [
+   "Qwen4-source-verification/report.md",
+   "studio-research.md",
+   "studio-runtime-phase3.md",
+   "studio-runtime-phase4.md"
+  ],
+  "finding": "Structured data recovered ten fields that plain extraction had lost. A model later overstated a 16/99 read. The newest controlled self-audit identified 20/164 blocks.",
+  "trigger": "Now · unseen editions",
+  "comparison": "Test a table with changed headings, copied editions, a hidden exception and an incomplete source. Require evidence identity and truthful disclosure at answer time."
+ },
+ {
+  "id": "A09",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Conditional",
+  "title": "Knowing when to stop",
+  "items": [
+   7,
+   10,
+   79,
+   94,
+   104,
+   118
+  ],
+  "evidence": [
+   "Qwen4-decision-stage/report.md",
+   "Qwen4-selective-live/report.md",
+   "Qwen4-selective-answer/report.md",
+   "Qwen4-phase-two/report.md",
+   "Qwen4-evidence-policy/report.md",
+   "Qwen4-live-assessment/report.md",
+   "Qwen4-selective-assessment/report.md"
+  ],
+  "finding": "A simple intervention tied selective review at 16/16 on one study. Extra work slowed all three required follow-ups on another. A retrospective timing win failed live.",
+  "trigger": "Now · receipt already sufficient",
+  "comparison": "Pair a decisive answer with a missing check. Compare no extra call, a short reminder and a new review. Count unsupported gains and spoiled answers."
+ },
+ {
+  "id": "A10",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Kept",
+  "title": "Recovery after partial execution",
+  "items": [
+   12,
+   13,
+   48,
+   86,
+   111
+  ],
+  "evidence": [
+   "Qwen4-decision-replay/report.md",
+   "Qwen4-evidence-recovery/report.md",
+   "studio-runtime-phase1.md"
+  ],
+  "finding": "Six lost receipts did not cause duplicate changes in an early test. Restart, remote takeover and competing sends remain separate risks.",
+  "trigger": "Now · interruption injection",
+  "comparison": "Verify external state before retrying. Mutate the target while paused. Never claim success from an intention or resend an uncertain side effect."
+ },
+ {
+  "id": "A11",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Interaction",
+  "title": "Memory across projects and compactions",
+  "items": [
+   18,
+   19,
+   49,
+   79,
+   114,
+   116
+  ],
+  "evidence": [
+   "Qwen4-memory-study/report.md",
+   "Qwen4-chat-audit/report.md",
+   "studio-continuity.md",
+   "studio-runtime-phase4.md"
+  ],
+  "finding": "A scripted role once entered personal memory. Later isolated tests distinguished temporary and lasting rules. Manual compactions and project changes have separate results.",
+  "trigger": "Now · durable preference revised",
+  "comparison": "Use one long project through two natural compactions, a one-time override, supersession and deletion. Measure recall, actual use, background cost and wrong-project leakage."
+ },
+ {
+  "id": "A12",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Kept",
+  "title": "Browser and desktop operation",
+  "items": [
+   8,
+   12,
+   47,
+   48,
+   125
+  ],
+  "evidence": [
+   "studio-computer-use.md",
+   "studio-operator.md",
+   "studio-chat-computer.md",
+   "studio-browser-view.md",
+   "studio-task-control.md",
+   "studio-cross-app.md"
+  ],
+  "finding": "Four warm browser tasks stayed correct with manual decisions falling from nine to six. A human edit protected the destination during handoff.",
+  "trigger": "New app · takeover",
+  "comparison": "Verify the live target on a new app after layout changes, ambiguity and loss of control. Stop cleanly and require current observation before resuming."
+ },
+ {
+  "id": "A13",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Interaction",
+  "title": "Interactive artifacts as active tasks",
+  "items": [
+   33,
+   47,
+   94,
+   125
+  ],
+  "evidence": [
+   "studio-actions.md",
+   "studio-availability.md",
+   "studio-reading.md"
+  ],
+  "finding": "Two warm interactive chess replies were quick. Deeper positions exposed errors. A user edit survived a follow-up calculation and reload.",
+  "trigger": "Now · direct manipulation",
+  "comparison": "Test a silent game turn, an explanation request, user changes and switching models. Update only affected parts and retain the interactive view after restoration."
+ },
+ {
+  "id": "A14",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Kept",
+  "title": "Local media generation and understanding",
+  "items": [
+   47,
+   78,
+   93,
+   108,
+   116
+  ],
+  "evidence": [
+   "Local-image-models/README.md",
+   "Qwen4-local/Desktop-media.md",
+   "studio-media.md",
+   "studio-cross-app.md"
+  ],
+  "finding": "Both generation routes and synthetic visual input reached the application. A historical ready image failed its requested subject relationship.",
+  "trigger": "Media change · personal review only by choice",
+  "comparison": "Use new neutral scenes to check subject relations, variation continuity, visual grounding, video order, scheduling and text handoff separately. Keep personal media out."
+ },
+ {
+  "id": "A15",
+  "track": "Agent",
+  "phase": "7E",
+  "status": "Kept",
+  "title": "Native lifecycle and phone access",
+  "items": [
+   47,
+   48,
+   79,
+   125
+  ],
+  "evidence": [
+   "studio-status.md",
+   "studio-windows.md",
+   "studio-native-handoff.md",
+   "studio-chat-context.md"
+  ],
+  "finding": "A single Windows host replaced competing launch paths. The phone previously reached the composer. A PC listener check alone cannot prove a fresh phone handoff.",
+  "trigger": "Migration · new client",
+  "comparison": "Rehearse launch, wake, reconnect, model change, file delivery and shutdown. Retain pairing and rollback before changing visible names."
+ },
+ {
+  "id": "A16",
+  "track": "Agent",
+  "phase": "7D",
+  "status": "Open",
+  "title": "Human usefulness and conversational range",
+  "items": [
+   5,
+   23,
+   33,
+   49,
+   63,
+   94,
+   115,
+   124
+  ],
+  "evidence": [
+   "Qwen4-feedback-audit-01/report.md",
+   "Qwen4-feedback-batch-01/chat-cards.md",
+   "Qwen4-human-feedback/batch-01/review.md",
+   "Qwen4-program/report.md"
+  ],
+  "finding": "Five human reactions after the panel included appreciation for an optional rewrite. These were not blind preferences. AI agreement was incomplete.",
+  "trigger": "When two alternatives both work",
+  "comparison": "Ask which result a person would keep. Separate cadence, usefulness and interruption from truth. Keep ordinary voluntary cases separate from diagnostic failures."
+ },
+ {
+  "id": "A17",
+  "track": "Agent",
+  "phase": "7B",
+  "status": "Open",
+  "title": "Transfer across applications and domains",
+  "items": [
+   21,
+   25,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   54,
+   83,
+   84
+  ],
+  "evidence": [
+   "Qwen4-training-data/curriculum-map.md",
+   "Qwen4-program/audit-plan.md",
+   "studio-agent-research.md"
+  ],
+  "finding": "Existing teaching and benchmark catalogs have overlapping sources. The topic count is a coverage map. Individual skill gains can disappear in a combined task.",
+  "trigger": "Now · new composite families",
+  "comparison": "Compare component training with two-to-four-domain work and length-matched distractors. Split by source, template, project and underlying decision before variants."
+ },
+ {
+  "id": "A18",
+  "track": "Agent",
+  "phase": "7B",
+  "status": "Open",
+  "title": "From repeated success to a reusable skill",
+  "items": [
+   11,
+   26,
+   49,
+   54,
+   69,
+   113
+  ],
+  "evidence": [
+   "studio-engine-kit/agent-research/experiments.md",
+   "studio-runtime.md"
+  ],
+  "finding": "The agent study proposed turning verified repeated operations into skills. A successful training or deployment trial is missing.",
+  "trigger": "Now · repeated procedure",
+  "comparison": "Compare a learned procedure, a hand-built helper and ordinary model action. Include creation cost, a case where it must abstain, version change, removal and independent readback."
+ },
+ {
+  "id": "R01",
+  "track": "Representation",
+  "phase": "7D",
+  "status": "Kept",
+  "title": "One byte for four known fields",
+  "items": [
+   80,
+   103,
+   139,
+   141,
+   145
+  ],
+  "evidence": [
+   "asterwick/scores.json",
+   "asterwick/protocol.md"
+  ],
+  "finding": "The exact codec carried every four-field record in one byte. Raw learned signs collapsed from 1,280/1,280 paired fields to 1,248/5,120 across receivers.",
+  "trigger": "Now · prove richer semantics",
+  "comparison": "Start actual handoffs with versioned records, explicit abstention and owner checks. Test missing and conflicting facts. A codec pass says nothing about extraction."
+ },
+ {
+  "id": "R02",
+  "track": "Representation",
+  "phase": "7B",
+  "status": "Conditional",
+  "title": "Latent recurrence and length",
+  "items": [
+   42,
+   87,
+   143,
+   144,
+   148
+  ],
+  "evidence": [
+   "asterwick/protocol.md",
+   "asterwick/followup.md",
+   "asterwick/audit.json"
+  ],
+  "finding": "Length-seven accuracy was 47.3% with fixed terminal supervision, 99.5% with step loss and 99.6% with a cycling prefix. Same task, five seeds, extra targets.",
+  "trigger": "New family · hidden state control",
+  "comparison": "Compare varied completed tasks, state labels and an exact solver on a new instruction vocabulary. Hold information and validation cost constant. Retain worst seeds."
+ },
+ {
+  "id": "R03",
+  "track": "Representation",
+  "phase": "7B",
+  "status": "Open",
+  "title": "Continuous input and soft tokens",
+  "items": [
+   42,
+   73,
+   87,
+   142
+  ],
+  "evidence": [
+   "asterwick/representations.md",
+   "studio-d1.md"
+  ],
+  "finding": "Published research motivates feedback of hidden vectors or a token mixture. No demonstration for the deployed checkpoints.",
+  "trigger": "Isolated model · matching input path",
+  "comparison": "First test a one-token embedding against the native token path including auxiliary inputs. Compare fixed filler, plain decode and equal-time retries. Stop at incompatible state."
+ },
+ {
+  "id": "R04",
+  "track": "Representation",
+  "phase": "7B",
+  "status": "Open",
+  "title": "Compress teacher procedures",
+  "items": [
+   57,
+   60,
+   73,
+   76,
+   85,
+   144
+  ],
+  "evidence": [
+   "asterwick/representations.md",
+   "Qwen4-human-feedback/batch-01/teacher-plan.md"
+  ],
+  "finding": "Small-scale distillation results give a candidate, with no trainable large student assumed. Hosted output access alone cannot supply internal tensors.",
+  "trigger": "Lawful paired activations · budget decision",
+  "comparison": "Compare verified task steps, answer only and aligned latent supervision. Use exact evidence and equal data budgets. Verify export and test independent task families."
+ },
+ {
+  "id": "R05",
+  "track": "Representation",
+  "phase": "7B",
+  "status": "Conditional",
+  "title": "Direct and common latent translations",
+  "items": [
+   55,
+   109,
+   146,
+   147,
+   148
+  ],
+  "evidence": [
+   "asterwick/scores.json",
+   "asterwick/probe-results.json"
+  ],
+  "finding": "Across 12 non-reference directions, affine translations recovered some information. A common pivot delivered 46/768 entire records versus 157 direct. Exact typed relays won.",
+  "trigger": "New partner · uncertain evidence",
+  "comparison": "Measure full records, bytes, compute and mismatched input tests. Separate a paired head from a new partner, a smaller text baseline and a stronger single model."
+ },
+ {
+  "id": "R06",
+  "track": "Representation",
+  "phase": "7B",
+  "status": "Open",
+  "title": "Shared visual or retrieval anchors",
+  "items": [
+   37,
+   68,
+   108,
+   146,
+   147
+  ],
+  "evidence": [
+   "asterwick/representations.md",
+   "studio-computer-use.md"
+  ],
+  "finding": "Relative anchors, visual interfaces and learned translations are external approaches. Raw state sharing across unrelated models has no validated path here.",
+  "trigger": "New model · known shared anchors",
+  "comparison": "Compare fixed public anchors with direct calibration and one held-out recipient. Keep external effects gated on decoded evidence. Retain a text path on disagreement."
+ },
+ {
+  "id": "R07",
+  "track": "Representation",
+  "phase": "7D",
+  "status": "Interaction",
+  "title": "Cross-model task continuity",
+  "items": [
+   13,
+   18,
+   19,
+   47,
+   139,
+   141
+  ],
+  "evidence": [
+   "studio-lean-opening.md",
+   "studio-runtime-phase4.md",
+   "asterwick/architecture.md"
+  ],
+  "finding": "The prior order survived a model change. A mixed edit, authority reversal and approval transfer have not been qualified together.",
+  "trigger": "Now · new project and artifact",
+  "comparison": "Cross two models and a real compaction. Restore reference, intent and revision separately. Recheck permission before action. Never pass raw model state as authority."
+ },
+ {
+  "id": "R08",
+  "track": "Representation",
+  "phase": "7B",
+  "status": "Open",
+  "title": "Is a message doing useful work?",
+  "items": [
+   53,
+   87,
+   111,
+   148
+  ],
+  "evidence": [
+   "asterwick/representations.md",
+   "asterwick/protocol.md"
+  ],
+  "finding": "An informative donor changes the correct target in both pilots. Replacing it with zero alone is an incomplete causal test.",
+  "trigger": "Any learned communication trial",
+  "comparison": "Add a same-input sender, shuffled content, a valid wrong record, a private fact and a no-message control. Require improvement on an unseen family at equal cost."
+ },
+ {
+  "id": "A19",
+  "track": "Agent",
+  "phase": "7B",
+  "status": "Open",
+  "title": "Private library and live-first evidence",
+  "items": [
+   7,
+   15,
+   16,
+   67,
+   68,
+   69,
+   81,
+   137
+  ],
+  "evidence": [
+   "Qwen4-evidence-recovery/report.md",
+   "studio-research.md",
+   "studio-runtime-phase6.md"
+  ],
+  "finding": "A small fallback index and separate live paths exist. A large, rights-checked offline library and an exhaustive search guarantee do not.",
+  "trigger": "Now · structured source pack",
+  "comparison": "Use local evidence for private tasks. On public questions contrast current, stale, conflicting and missing sources. Distinguish no network, empty response and access denial."
+ },
+ {
+  "id": "A20",
+  "track": "Agent",
+  "phase": "7E",
+  "status": "Open",
+  "title": "Evaluate the evaluator",
+  "items": [
+   4,
+   51,
+   52,
+   66,
+   94,
+   115,
+   124,
+   150
+  ],
+  "evidence": [
+   "Qwen4-program/audit-plan.md",
+   "Qwen4-human-feedback/batch-01/review.md",
+   "studio-d3.md"
+  ],
+  "finding": "A useful answer may fail a literal checker. A plausible answer may hide a wrong action. The initial AI majority matched three of five individual reactions.",
+  "trigger": "Now · new grading contract",
+  "comparison": "Freeze alternative valid results and convincing wrong ones. Review blind to condition and time. Publish calibration, abstentions and reversals. Keep genuine human feedback separate."
+ },
+ {
+  "id": "M13",
+  "track": "Model",
+  "phase": "D4",
+  "status": "Open",
+  "title": "Domain knowledge or learned procedure",
+  "items": [
+   21,
+   25,
+   26,
+   61,
+   62,
+   74,
+   112
+  ],
+  "evidence": [
+   "Qwen4-training-data/research-guide.md",
+   "Qwen4-training-data/training-overlap.json"
+  ],
+  "finding": "Three early fit lists contained 222 occurrences but only 151 IDs and 183 distinct message-target pairs. More rows need not mean more independent problems.",
+  "trigger": "Source approval · verified knowledge gap",
+  "comparison": "Compare retrieval, supervised procedure and limited continued pretraining only if the same absence persists with sufficient evidence. Exclude related projects from exams."
+ },
+ {
+  "id": "Q17",
+  "track": "Runtime",
+  "phase": "7C",
+  "status": "Interaction",
+  "title": "Low-level acceleration with fidelity",
+  "items": [
+   89,
+   90,
+   91,
+   92,
+   93,
+   95,
+   101,
+   102,
+   123,
+   131
+  ],
+  "evidence": [
+   "Qwen4-activation-stability/report.md",
+   "studio-engines.md",
+   "studio-research-recovery.md"
+  ],
+  "finding": "Drafting and adaptive placement interact. Speed on a kernel or short opening has not established universal throughput for the finished agent.",
+  "trigger": "New kernel · matched precision and placement",
+  "comparison": "Control dispatch, driver and numerical drift. Compare off, each mechanism and both together on the same executable. Require correct work per minute and an intact rollback."
+ }
+]

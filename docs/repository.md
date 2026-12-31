@@ -1,12 +1,14 @@
 # What the repository contains
 
+**Current identity.** Teleonomic is the research organization. Asterwick is the application. See [Phase 7.0](../outputs/asterwick-phase7.md) and the [migration boundaries](../outputs/asterwick/architecture.md). The existing repository URL, earlier executable names and all original study IDs retain historical meaning.
+
 ## Origin
 
 The starting snapshot was prepared on December 15, 2026 from the Qwen'Nem research handoff. The review export was the base. Selected project source files, license notices and checksum lists were added from the local research copy. The original deployment and the Downloads handoff remain separate. This checkout has its own Git history. Changes in those other folders do not automatically appear here.
 
 ## Layout and verification
 
-The relative paths in the research tree preserve relationships between experiments. The most useful entry points are the [study map](studies.md), the [agent baseline](../outputs/Qwen4-program/report.md) and the [latest report](../outputs/Qwen4-evidence-policy/report.md).
+The relative paths in the research tree preserve relationships between experiments. The most useful entry points are the [study map](studies.md), the [agent baseline](../outputs/Qwen4-program/report.md) and the [evidence-policy report](../outputs/Qwen4-evidence-policy/report.md).
 
 - The [initial reasoning comparison](../outputs/Qwen4-phase-two/README.md), [adaptive replication](../outputs/Qwen4-evidence-policy/README.md) and [live assessment](../outputs/Qwen4-live-assessment/README.md) keep the exact bytes identified in their SHA-256 lists. The code inside a kit records the implementation tested. The corresponding working source can evolve independently.
 - The baseline verifier checks the released 720-entry catalog, its teaching labels and the experiment results. It reports that source-history verification is unavailable. The historical text examples and personal feedback exports were deliberately excluded.
