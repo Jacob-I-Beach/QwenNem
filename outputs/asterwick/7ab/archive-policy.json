@@ -1,0 +1,85 @@
+{
+  "recorded": {
+    "cached": {
+      "before": 0,
+      "interrupt": 0,
+      "after": 127008,
+      "unasked": 127008,
+      "revised": 0,
+      "repeat-change": 32
+    },
+    "declines": [
+      [
+        127008,
+        1749678080,
+        672681472
+      ],
+      [
+        127008,
+        1749678080,
+        617251840
+      ]
+    ],
+    "evictions": 6
+  },
+  "cpu_hypothesis_only": {
+    "cap_parked_payload_bytes": 4294967296,
+    "fixed": 67076096,
+    "per_row": 13248,
+    "system": 67500032,
+    "history": 1805107712,
+    "fork": 1749678080,
+    "peak_if_all_old_retained": [
+      5371963904,
+      5427393536
+    ],
+    "peak_after_separate_release": 3622285824,
+    "scope": "Synthetic identities and one byte per simulated position. No actual snapshots, model, allocator or timing."
+  },
+  "passed": 43,
+  "checks": [
+    "recorded fork",
+    "recorded declines",
+    "recorded reuse",
+    "integral positive fit",
+    "first occupancy",
+    "held-out second occupancy",
+    "neither permits full copy-on-write staging",
+    "unpark system then park a history would evict oldest fork",
+    "separate committed retirement",
+    "new fork fits",
+    "suffix-only change uses new fork",
+    "early edit before system reinsert",
+    "early edit after system reinsert",
+    "owner and shape gate exact lookup",
+    "last prefix byte matters",
+    "first suffix byte can change",
+    "fork receipt cannot remove history",
+    "explicit obsolete history frees space in second case",
+    "system state protected",
+    "no release on speculation",
+    "ambiguous retirement",
+    "preserve distinct owner",
+    "preserve distinct chat",
+    "preserve distinct document",
+    "preserve distinct revision",
+    "preserve distinct shape",
+    "preserve distinct pinned",
+    "preserve distinct kind",
+    "preserve distinct name",
+    "reject successor with changed owner",
+    "reject successor with changed chat",
+    "reject successor with changed document",
+    "reject successor with changed revision",
+    "reject successor with changed shape",
+    "reject missing chat",
+    "reject missing document",
+    "abort-before",
+    "allocation",
+    "abort-after-copy",
+    "two competing forks fit, third cannot displace either",
+    "independent document survives retirement",
+    "busy writer exact budget",
+    "busy writer one byte too many"
+  ]
+}

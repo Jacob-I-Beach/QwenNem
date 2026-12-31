@@ -4,12 +4,14 @@ A private assistant should keep a project straight when the model changes, a sec
 
 **Teleonomic** is the organization behind the research. **Asterwick** is the application and assistant. The current Windows build still uses the Qwen Studio name. Qwen and Inkling are models. The original Qwen'Nem repository address and historical measurements remain intact.
 
-[Phase 7.0 findings](outputs/asterwick-phase7.md) · [Browse 56 study areas](docs/studies.md) · [Current brief](outputs/local-assistant-project-brief.md) · [154-item roadmap](outputs/local-AI-master-roadmap.md)
+[Phase 7A + 7B findings](outputs/asterwick-7ab.md) · [Explore the 4060 trials](outputs/asterwick/7ab/index.html) · [Phase 7.0 findings](outputs/asterwick-phase7.md) · [Browse 56 study areas](docs/studies.md) · [Current brief](outputs/local-assistant-project-brief.md) · [154-item roadmap](outputs/local-AI-master-roadmap.md)
 
 ## Start with a problem
 
 | What you’ve encountered | What you can try |
 |---|---|
+| Why does my assistant keep consulting the wrong record? | Try [eight paired decisions on your own model](outputs/asterwick/7ab/README.md#h-try-a-reply-and-a-record-on-equal-terms). The default self-test works offline. |
+| How can I keep two revisions on the same PC? | Inspect the [archive comparison](outputs/asterwick/7ab/index.html#books) and the [admission rule](outputs/asterwick/7ab/coverage.rs). |
 | My model keeps rereading a long project. | Run the [one-file interruption benchmark](outputs/studio-engine-kit/runtime-phase6/README.md) against a compatible local server. |
 | Two models give different answers after a handoff. | Inspect the [communication and length-transfer experiments](outputs/asterwick/README.md). They run on CPU with synthetic data. |
 | A promising improvement disappeared on my hardware. | Open the [offline register](outputs/asterwick/index.html) locally and filter 58 decisions by branch or trigger. |

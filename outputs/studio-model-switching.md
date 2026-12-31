@@ -1,5 +1,7 @@
 # Changing models without losing the work
 
+**December 31 · [Asterwick 7A and 7B](asterwick-7ab.md).** Preserve the regular Qwen 128K and Inkling 64K profiles and exact model identities. The private planned Inkling worker recovered all 15,217 eligible positions on a streamed return and passed the long 12-tool diagnostic at the installed worker’s approximate peak memory. Keep it isolated. Of the two fresh Inkling 128K trials, 1,024 temporary rows fit the expert pool and completed the same 131,107-position correction faster than 512. Test it next on changed and interrupted projects. Every release must include stale-owner controls and background cancellation on the effective installed path. [Measurements and limits](asterwick/7ab/README.md)
+
 **31 December 2026 · [Asterwick model identity](asterwick/architecture.md).** Teleonomic builds Asterwick. Preserve model names, exact profiles, evidence, user decisions and reversible migration. Product identity, model identity and the inference worker are separate. Keep Windows and phone routes and original account scopes intact. A profile is available only after qualification.
 
 **December 31 · [Phase 6 qualification](studio-runtime-phase6.md).** Preserve everyday Qwen 128K and Inkling 64K. The isolated worker checked exact returns, a changed owner, an earlier revision and simulated pressure. Its task binding remains separate from native static opening reuse and from the one-file portable benchmark.

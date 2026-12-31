@@ -1,0 +1,185 @@
+{
+ "protocol": {
+  "engine": "e95659fc26a649e08c1c8c050f7bf1fa7c3960bf20594eb53cf25d02dfa18f30",
+  "fixture": "46abad0452ff5529e20830bb670b44dcf7fef3e2e8bd6be5bbfd233fc98f556f",
+  "driver": "567a0b648eaedf603125bb012a6d07884a26298473da4993ebb33eb62212c601",
+  "inputs": {
+   "opening": "b70bc6c03387652492fad7834d59fb0450510f78e7e3b39d93aea01711505c0b",
+   "new_route": "f86a5b1d164c85f025d8fd734e2b237f3b8ece0d5d4772a5bd0ec6c8878a6b15",
+   "revision": "908721121e64a08c45a93d342513d6c774d3bce57b3f140f9f566d14e50932d6",
+   "after_revision": "c730c2b1ee6d87825bab01146ef9d5328cb73f7cc238ee3051c7e26ca1c70174"
+  }
+ },
+ "runs": {
+  "kept": {
+   "condition": "kept",
+   "load_ms": 6940,
+   "rows": [
+    {
+     "condition": "kept",
+     "job": "opening",
+     "wall_ms": 147190,
+     "input": "b70bc6c03387652492fad7834d59fb0450510f78e7e3b39d93aea01711505c0b",
+     "correct": true,
+     "answer": "dover 27 swan",
+     "positions": 131197,
+     "generated": 6,
+     "status": "stop",
+     "reused": 0,
+     "forks": [
+      [
+       "127008",
+       "1749678080",
+       "310"
+      ]
+     ],
+     "host_free_mib": 5348,
+     "read_ms": 146817,
+     "decode_ms": 232,
+     "parking": {
+      "keep": 131192,
+      "resident_lengths": []
+     }
+    },
+    {
+     "condition": "kept",
+     "job": "new_route",
+     "wall_ms": 8666,
+     "input": "f86a5b1d164c85f025d8fd734e2b237f3b8ece0d5d4772a5bd0ec6c8878a6b15",
+     "correct": true,
+     "answer": "perth 64 crane",
+     "positions": 131197,
+     "generated": 6,
+     "status": "stop",
+     "reused": 127008,
+     "forks": [],
+     "host_free_mib": 3161,
+     "read_ms": 8233,
+     "decode_ms": 274,
+     "parking": {
+      "keep": 131192,
+      "resident_lengths": [
+       127008,
+       32
+      ]
+     }
+    },
+    {
+     "condition": "kept",
+     "job": "revision",
+     "wall_ms": 144488,
+     "input": "908721121e64a08c45a93d342513d6c774d3bce57b3f140f9f566d14e50932d6",
+     "correct": true,
+     "answer": "milan 27 swan",
+     "positions": 131197,
+     "generated": 6,
+     "status": "stop",
+     "reused": 32,
+     "forks": [],
+     "host_free_mib": 2684,
+     "read_ms": 144159,
+     "decode_ms": 173,
+     "parking": {
+      "keep": 131192,
+      "resident_lengths": [
+       127008,
+       131192,
+       32
+      ],
+      "declined": {
+       "rows": 127008,
+       "bytes": 1749678080,
+       "available": 672681472
+      }
+     }
+    },
+    {
+     "condition": "kept",
+     "job": "after_revision",
+     "wall_ms": 143313,
+     "input": "c730c2b1ee6d87825bab01146ef9d5328cb73f7cc238ee3051c7e26ca1c70174",
+     "correct": true,
+     "answer": "perth 64 crane",
+     "positions": 131197,
+     "generated": 6,
+     "status": "stop",
+     "reused": 32,
+     "forks": [],
+     "host_free_mib": 2599,
+     "read_ms": 143008,
+     "decode_ms": 147,
+     "parking": {
+      "keep": 131192,
+      "resident_lengths": [
+       32,
+       131192,
+       127008
+      ],
+      "declined": {
+       "rows": 127008,
+       "bytes": 1749678080,
+       "available": 617251840
+      }
+     }
+    }
+   ],
+   "exclusive": true
+  },
+  "clean": {
+   "condition": "clean",
+   "load_ms": 7322,
+   "rows": [
+    {
+     "condition": "clean",
+     "job": "revision",
+     "wall_ms": 145807,
+     "input": "908721121e64a08c45a93d342513d6c774d3bce57b3f140f9f566d14e50932d6",
+     "correct": true,
+     "answer": "milan 27 swan",
+     "positions": 131197,
+     "generated": 6,
+     "status": "stop",
+     "reused": 0,
+     "forks": [
+      [
+       "127008",
+       "1749678080",
+       "246"
+      ]
+     ],
+     "host_free_mib": 5447,
+     "read_ms": 145467,
+     "decode_ms": 178,
+     "parking": {
+      "keep": 131192,
+      "resident_lengths": []
+     }
+    },
+    {
+     "condition": "clean",
+     "job": "after_revision",
+     "wall_ms": 8266,
+     "input": "c730c2b1ee6d87825bab01146ef9d5328cb73f7cc238ee3051c7e26ca1c70174",
+     "correct": true,
+     "answer": "perth 64 crane",
+     "positions": 131197,
+     "generated": 6,
+     "status": "stop",
+     "reused": 127008,
+     "forks": [],
+     "host_free_mib": 3474,
+     "read_ms": 7854,
+     "decode_ms": 273,
+     "parking": {
+      "keep": 131192,
+      "resident_lengths": [
+       127008,
+       32
+      ]
+     }
+    }
+   ],
+   "exclusive": true
+  }
+ }
+}
