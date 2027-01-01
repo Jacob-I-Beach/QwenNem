@@ -2,6 +2,10 @@
 
 Use a branch for changes. Preserve completed studies, especially their checksum lists and recorded decisions.
 
+## Reproducing a result
+
+Use the [paired interruption guide](outputs/asterwick/7c/README.md) and [short reproduction form](docs/reproduction.md). A different result is useful. Keep local paths, identifying model labels, credentials, prompts and server logs private.
+
 ## Adding an experiment
 
 Record the question, comparison condition, exact model and app revision, placement, budget, source provenance, scoring rule and decision criterion before collecting results. Keep prompts and hidden grading material separate. Group related tasks before splitting them between development and evaluation.

@@ -1,0 +1,5 @@
+## Output-limit diagnostic
+
+After the first eight decisions on Daily, two different memo/record pairs showed a 192-position limit affecting one arm. The three lost-acknowledgment cases in the same family share the first request. A timeout on that request can therefore appear three times. Keep the original decisions and counts. This follow-up is exposed and exploratory.
+
+On Daily, select the first case with a length stop in either form for each project, in the fixed Daily order. Test the complete pair in its original form order on a fresh daily process. Raise only the output allowance to 768 positions per decision. Retain the same permitted actions, state and grading rule. If no case qualifies for a project, skip that project. Check freshness of the files and whether the cutoff disappears, request fingerprints apart from budget, complete delivery, wrong proposals and elapsed time. Never issue a real retry to a user's workspace. This diagnoses whether the short screen truncated an otherwise viable operation. It does not change the primary scores or certify a new default.

@@ -1,0 +1,164 @@
+{
+  "engines": {
+    "daily": "868bc1703b1c7073b922f1b5b7873cc8b2217cfbd7b662f027a9739acb7fcc4a",
+    "tail": "38d3b9978d2d7645ba550934590f15c3310116b4d65a2d78e388fcdacb962c0a",
+    "unsloth": "1bca7ca7728d4ab9e8d1a3e600d70d59971a64ace8c8e3bd8cd3bbe6fc930330"
+  },
+  "libraries": {
+    "ggml-cuda.dll": "4026e0b3de07d63edb48ce5a056da217f22bbc9680fa17f94933cf8cb72942d5",
+    "llama-server-impl.dll": "7387afcbf52b1f721ecce503664533b9f994aeee71f873731ede51b92d5d4716",
+    "llama.dll": "63d3a620d8185a891b74bb57325f04f8cba976560b8e86d1faf685d380d5357a"
+  },
+  "model_files": {
+    "mmproj-Q8_0.gguf": "e06be4b4d600cbb7a5f6cea9aabe17727d7db755ec6e7dc7c19dd4c25028acd6",
+    "Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00001-of-00002.gguf": "7cfc30e5159a67346061c2084cf4e65f068b2b0ad17c12f255903767acdf317f",
+    "Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00002-of-00002.gguf": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+  },
+  "protocol": "6c60f88f9aa5acaa259a397f4dd3048cb08602586f3c279588bb6ae4f9d593fd",
+  "jobs": [
+    {
+      "engine": "daily",
+      "config": {
+        "seed": 75327,
+        "rows": 680,
+        "family": "festival",
+        "model": "qwen4-local",
+        "profile": "strata",
+        "arm": "plain",
+        "max_tokens": 128
+      }
+    },
+    {
+      "engine": "daily",
+      "config": {
+        "seed": 75327,
+        "rows": 680,
+        "family": "festival",
+        "model": "qwen4-local",
+        "profile": "strata",
+        "arm": "interrupted",
+        "max_tokens": 128
+      }
+    },
+    {
+      "engine": "unsloth",
+      "config": {
+        "seed": 75327,
+        "rows": 680,
+        "family": "festival",
+        "model": "qwen4-local",
+        "profile": "llama",
+        "arm": "interrupted",
+        "max_tokens": 128
+      }
+    },
+    {
+      "engine": "unsloth",
+      "config": {
+        "seed": 75327,
+        "rows": 680,
+        "family": "festival",
+        "model": "qwen4-local",
+        "profile": "llama",
+        "arm": "plain",
+        "max_tokens": 128
+      }
+    },
+    {
+      "engine": "tail",
+      "config": {
+        "seed": 75327,
+        "rows": 680,
+        "family": "festival",
+        "model": "qwen4-local",
+        "profile": "strata",
+        "arm": "plain",
+        "max_tokens": 128
+      }
+    },
+    {
+      "engine": "tail",
+      "config": {
+        "seed": 75327,
+        "rows": 680,
+        "family": "festival",
+        "model": "qwen4-local",
+        "profile": "strata",
+        "arm": "interrupted",
+        "max_tokens": 128
+      }
+    },
+    {
+      "engine": "tail",
+      "config": {
+        "seed": 89341,
+        "rows": 1460,
+        "family": "exhibit",
+        "model": "qwen4-local",
+        "profile": "strata",
+        "arm": "interrupted",
+        "max_tokens": 128
+      }
+    },
+    {
+      "engine": "tail",
+      "config": {
+        "seed": 89341,
+        "rows": 1460,
+        "family": "exhibit",
+        "model": "qwen4-local",
+        "profile": "strata",
+        "arm": "plain",
+        "max_tokens": 128
+      }
+    },
+    {
+      "engine": "unsloth",
+      "config": {
+        "seed": 89341,
+        "rows": 1460,
+        "family": "exhibit",
+        "model": "qwen4-local",
+        "profile": "llama",
+        "arm": "plain",
+        "max_tokens": 128
+      }
+    },
+    {
+      "engine": "unsloth",
+      "config": {
+        "seed": 89341,
+        "rows": 1460,
+        "family": "exhibit",
+        "model": "qwen4-local",
+        "profile": "llama",
+        "arm": "interrupted",
+        "max_tokens": 128
+      }
+    },
+    {
+      "engine": "daily",
+      "config": {
+        "seed": 89341,
+        "rows": 1460,
+        "family": "exhibit",
+        "model": "qwen4-local",
+        "profile": "strata",
+        "arm": "interrupted",
+        "max_tokens": 128
+      }
+    },
+    {
+      "engine": "daily",
+      "config": {
+        "seed": 89341,
+        "rows": 1460,
+        "family": "exhibit",
+        "model": "qwen4-local",
+        "profile": "strata",
+        "arm": "plain",
+        "max_tokens": 128
+      }
+    }
+  ]
+}
