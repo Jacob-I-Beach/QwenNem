@@ -1,5 +1,7 @@
 # Changing models without losing the work
 
+**January 1 · [Response scope and source notes](asterwick-7b1.md).** The Windows Local delivery code applies to both registered model identities. It checks the native session, prompt and public tool history. Notes are part of the saved reply and next input, separate from generated token usage. The 11 native turns and 42 direct trials here used Qwen. Qualify another model with identical prompts, mixed file reads, an interrupted answer and a profile switch before assuming equivalent performance. Keep Qwen at 128K and Inkling at 64K.
+
 **December 31 · [Asterwick qualification](asterwick-7bc.md).** The Windows product name and artwork are Asterwick by Teleonomic. Registered model names, profile roots, model selection and Tailscale pairing retain their identities. Local and Connected remain separate. The effective host can now separate a new Inkling usage entry from a partial final line. Existing broken rows cannot establish completion.
 
 Keep the deployed Qwen 128K and Inkling 64K engines. A protected return improved timing on both new projects. A first reply failed on both workers even with the wider limit. The extra cost of switching owners and the 4,096-position capture floor remain real. The separate Qwen trial must preserve both version switching and cheap exact continuation. [Measurements](asterwick/7bc/index.html)
