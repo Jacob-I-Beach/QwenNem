@@ -1,6 +1,6 @@
 """Use observed read receipts, not prediction text, to measure repeated source accesses."""
 from pathlib import Path
-import json
+import json, math
 def evidence(root):
     read=lambda f:json.loads((root/f).read_bytes())
     out={}
@@ -27,13 +27,13 @@ def evidence(root):
             high_bound=None
             if ids and aligned and ids[0]+1<len(ordinary):high_bound=ordinary[ids[0]+1]['start_s']
             summary[k]=dict(requests=len(calls),ordinary=len(ordinary),helpers=len(calls)-len(ordinary),
-                helper_request_seconds=sum(q['end_s']-q['start_s']for q in calls if q['phase']=='auxiliary'),
+                helper_request_seconds=math.fsum(q['end_s']-q['start_s']for q in calls if q['phase']=='auxiliary'),
                 elapsed=e['wall_s'],groups=rounds,aligned=aligned,first_page_received_before_s=high_bound,
                 page_reads=n,repeated_page_passages=n-len({json.dumps(a,sort_keys=True)for a in visited}))
         out[tag]=dict(jobs=summary,parser_rows=len(d['channel']),requests=len(d['usage']),
              drafts=sum(v['draft_open']for v in d['channel']),different=sum(not v['same']for v in d['channel']),
              unclosed=sum(v['visible_open']>v['visible_close']for v in d['channel']),
-             seconds=sum(v['elapsed']for v in summary.values()),repeated=sum(v['repeated_page_passages']for v in summary.values()))
+             seconds=math.fsum(v['elapsed']for v in summary.values()),repeated=sum(v['repeated_page_passages']for v in summary.values()))
     return dict(variants=out,method='Group adjacent tool declarations until a result arrives. Use the next model request start as an upper bound on the time the first retrieved passage reached the agent when call groups align. A repeated URL with identical passages is a duplicate observation. It need not be an identical full request or pure wasted time. This is a descriptive measure.')
 if __name__=='__main__':
     from base28 import OUT,save

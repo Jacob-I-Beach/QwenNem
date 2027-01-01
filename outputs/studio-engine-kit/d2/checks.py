@@ -3,10 +3,10 @@ import json,statistics,math,hashlib
 from collections import Counter
 def mean(x):return statistics.mean(x)
 def estimate(w):
-    n2=sum(v['actual2']for v in w.values());r2=sum(v['base2']for v in w.values())
-    d2=sum(v['desired2']for v in w.values());dot=sum(v['dot']for v in w.values())
+    n2=math.fsum(v['actual2']for v in w.values());r2=math.fsum(v['base2']for v in w.values())
+    d2=math.fsum(v['desired2']for v in w.values());dot=math.fsum(v['dot']for v in w.values())
     return dict(changed=sum(v['changed']for v in w.values()),scales=sum(v['scales']for v in w.values()),
-                relative=math.sqrt(n2/r2),retained=dot/d2,cos=dot/math.sqrt(n2*d2),saved_error=1-sum(v['error2']for v in w.values())/d2)
+                relative=math.sqrt(n2/r2),retained=dot/d2,cos=dot/math.sqrt(n2*d2),saved_error=1-math.fsum(v['error2']for v in w.values())/d2)
 def signcheck(m):
     results=[]
     for part,key in [('base','original'),('active','adaptive')]:

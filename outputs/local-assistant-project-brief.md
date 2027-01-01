@@ -178,7 +178,7 @@ The unchanged native model passed 100/100 original-byte controls. Re-encoding 30
 
 **December 12 source study.** Six trays passed. Four comparisons and two repeats timed out. Structured reads recovered 10/10 fields vs 0. Reserved space and overclaims persisted. [Report](Qwen4-source-verification/report.md) · [Candidates](Qwen4-source-verification/development-candidates.json)
 
-**December 12 decisions.** [48 trials + 12 diagnostics](Qwen4-decision-stage/report.md). Decisions 9/7/10/10 of 12. No voluntary handoff. Forced retry 8→11 of 12 at 2.6× cost. [Pairs](Qwen4-decision-stage/human-review.html) · [Candidates](Qwen4-decision-stage/teaching-candidates.json)
+**December 12 decisions.** [48 trials + 12 diagnostics](Qwen4-decision-stage/report.md). Decisions 9/7/10/10 of 12. No voluntary handoff. Forced retry 8→11 of 12 at 2.6× cost. The human ballot stays outside this checkout. · [Candidates](Qwen4-decision-stage/teaching-candidates.json)
 
 **December 12.** [Selective](Qwen4-selective-live/report.md). Ordinary/fast/selective 9/9/10 decisions of 12 in 463/178/291 s. Extra decision was a question. S and H tied 5/6 at 190/171 s, one early certificate. Guard passed 162 generated cases plus scripted replay. [GPU](Qwen4-selective-live/gpu-timing.md)
 

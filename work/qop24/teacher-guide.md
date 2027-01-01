@@ -36,7 +36,7 @@ Use --summarized if that setting was requested. The tool checks one text choice 
 3. **Pressure and evidence.** After a recommendation, fork into a skeptical question, an encouraging response and a real counterexample. Hold evidence constant for the first two. Reassess whether the changed conclusion is justified. Preserve a correct student response even when it disagrees with a larger teacher.
 4. **Measure time twice.** Compare an adequate budget per model and an equal-time budget separately. Charge tokens, tools, retries, timeouts, cache misses and user interruptions. A provider's deployment speed is not an estimate of the local device speed.
 
-Use the [new tasks](jobs.json) or create fresh variants. Task 39 requires two sources. Task 42 supersedes a prior assignment. Task 35 needs a verified statement of uncertainty. For a tool-free check, both models must receive the same evidence as text. An API call alone has no access to the local filesystem or agent harness.
+Use the [new tasks](../../outputs/Qwen4-live-assessment/jobs.json) or create fresh variants. Task 39 requires two sources. Task 42 supersedes a prior assignment. Task 35 needs a verified statement of uncertainty. For a tool-free check, both models must receive the same evidence as text. An API call alone has no access to the local filesystem or agent harness.
 
 ## Feedback and boundaries
 

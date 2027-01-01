@@ -19,10 +19,10 @@ def compare(a,b,labels,margin='pass'):
     for _ in range(10000):
         idx=rng.choices(range(n),k=n)
         dv.append(sum(delta[j]for j in idx)/n)
-        tv.append(1-sum(y[j]for j in idx)/sum(x[j]for j in idx))
-    return dict(n=n,won=plus,lost=minus,net=sum(delta),paired_range=interval(dv),time_saved=1-sum(y)/sum(x),
+        tv.append(1-math.fsum(y[j]for j in idx)/math.fsum(x[j]for j in idx))
+    return dict(n=n,won=plus,lost=minus,net=sum(delta),paired_range=interval(dv),time_saved=1-math.fsum(y)/math.fsum(x),
         time_range=interval(tv),faster=sum(t<s for s,t in zip(x,y)),p=min(1,2*sum(math.comb(d,i)for i in range(min(len(plus),len(minus))+1))/2**d),
-        time_delta_by_topic={t:sum(s-r for k,s,r in zip(keys,x,y)if labels[k]['area']==t)for t in sorted(set(v['area']for v in labels.values()))})
+        time_delta_by_topic={t:math.fsum(s-r for k,s,r in zip(keys,x,y)if labels[k]['area']==t)for t in sorted(set(v['area']for v in labels.values()))})
 def one(row,judge):
     ev=row['attempt']['turns'];obs=row['telemetry']
     assert len(ev)==len(obs)
@@ -36,14 +36,14 @@ def one(row,judge):
     ops=[r for e in ev for r in e['actions']if 'op'in r]
     rs=[r for e in ev for r in e['actions']if 'result'in r]
     calls=[q for v in obs for q in v['calls']]
-    wall=sum(t['wall']for t in obs)
+    wall=math.fsum(t['wall']for t in obs)
     return dict(**judge,seconds=wall,first_s=obs[0]['first_text'],operations=len(ops),requests=len(calls),
         question=any(e['stop']=='question'or bool(e['questions'])for e in ev),permissions=any(e['stop']=='permission'for e in ev),
         deadline=any(e['stop']=='deadline'for e in ev),tool_errors=sum(r['error']for r in rs),
         unavailable=any(e['stop']in ['deadline','permission','error']for e in ev),
         transient=m['transient']is True,code_ok=m.get('checks',{}).get('passed'),
         generated=sum(c['engine']['completion_tokens']for c in calls),fresh_input=sum(c['engine']['prompt_tokens']-c['engine']['cached_tokens']for c in calls),
-        prefill=sum(c['engine']['prefill_ms']for c in calls)/1000,decode=sum(c['engine']['decode_ms']for c in calls)/1000,
+        prefill=math.fsum(c['engine']['prefill_ms']for c in calls)/1000,decode=math.fsum(c['engine']['decode_ms']for c in calls)/1000,
         helper=sum(q['phase']=='auxiliary'for q in calls),retry=sum(q['phase']=='read-retry'for q in calls),
         cues=sum(bool(v['cue'])for e in obs for v in e['choices']),
         direct=sum(q['phase']=='ordinary'and q['effort']=='none'for q in calls),
@@ -51,8 +51,9 @@ def one(row,judge):
 def stats(v):
     n=len(v);s={}
     for field in ['pass','core','deadline','permissions','question','unwanted','unsupported','avoidable','transient','requests','generated','operations','fresh_input','direct','extra_high','helper','retry','cues','tool_errors','prefill','decode']:
-        s[field]=sum(q[field] for q in v)
-    w=sorted(q['seconds']for q in v);t=sum(w)
+        add = math.fsum if field in ('prefill','decode') else sum
+        s[field]=add(q[field] for q in v)
+    w=sorted(q['seconds']for q in v);t=math.fsum(w)
     start=[q['first_s']for q in v if q['first_s']is not None]
     s.update(n=n,wall=t,median=statistics.median(w),p90=w[math.ceil(.9*n)-1],per_min=60*s['pass']/t,median_visible=statistics.median(start)if start else None,
         has_visible=len(start),clean=sum(x['pass']and not x['avoidable']for x in v),code_ok=sum(x['code_ok']is True for x in v))

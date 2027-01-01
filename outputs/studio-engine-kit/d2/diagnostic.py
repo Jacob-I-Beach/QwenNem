@@ -6,7 +6,7 @@ def nll(r):return [v[4] for v in r['positions']]
 def mean(xs):return statistics.mean(xs)
 def corr(a,b):
     x=mean(a);y=mean(b)
-    return sum((u-x)*(v-y) for u,v in zip(a,b))/max(1e-20,math.sqrt(sum((u-x)**2 for u in a)*sum((v-y)**2 for v in b)))
+    return math.fsum((u-x)*(v-y) for u,v in zip(a,b))/max(1e-20,math.sqrt(math.fsum((u-x)**2 for u in a)*math.fsum((v-y)**2 for v in b)))
 def part(pack,start,end):
     runs={k:v[start:end] for k,v in pack['native'].items()}
     base=runs['original']

@@ -37,7 +37,13 @@ def image():
     def block(t,v):return struct.pack('>I',len(v))+t+v+struct.pack('>I',zlib.crc32(t+v))
     n=320
     data=b''.join(bytes([0])+b''.join(b'\x12\x4c\xef'if (x-160)**2+(y-160)**2<=112**2 else b'\xff\xff\xff'for x in range(n))for y in range(n))
-    pic=b'\x89PNG\r\n\x1a\n'+block(b'IHDR',struct.pack('>IIBBBBB',n,n,8,2,0,0,0))+block(b'IDAT',zlib.compress(data))+block(b'IEND',b'')
+    # Keep the historical request bytes and check independently generated scanlines.
+    from pathlib import Path
+    path = Path(__file__).with_name('circle.idat.b64')
+    encoded = base64.b64decode(path.read_bytes().strip(), validate=True)
+    if zlib.decompress(encoded) != data:
+        raise ValueError("Original fixture no longer matches circle pixels")
+    pic=b'\x89PNG\r\n\x1a\n'+block(b'IHDR',struct.pack('>IIBBBBB',n,n,8,2,0,0,0))+block(b'IDAT',encoded)+block(b'IEND',b'')
     return 'data:image/png;base64,'+base64.b64encode(pic).decode()
 def sqltest(key,answer,n):
     fence=chr(96)*3

@@ -1,11 +1,22 @@
 """Deterministic, local replay inputs only. No shell, network or model calls."""
 import struct, zlib, base64, hashlib, json
+from pathlib import Path
 
 def picture(color):
     def chunk(name,x):return struct.pack('>I',len(x))+name+x+struct.pack('>I',zlib.crc32(name+x))
     w=h=256
     rows=[bytes([0])+b''.join(bytes(color if 32<=x<224 and 32<=y<224 else (250,250,250)) for x in range(w))for y in range(h)]
-    data=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows)))+chunk(b'IEND',b'')
+    # Replay the original compressed stream. A different zlib can encode the same pixels differently.
+    name = {(9,51,219): 'blue', (227,11,22): 'red'}.get(color)
+    raw = b''.join(rows)
+    if name:
+        path = Path(__file__).with_name(name + '.idat.b64')
+        encoded = base64.b64decode(path.read_bytes().strip(), validate=True)
+        if zlib.decompress(encoded) != raw:
+            raise ValueError("Original fixture no longer matches square pixels")
+    else:
+        encoded = zlib.compress(raw)
+    data=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+chunk(b'IDAT',encoded)+chunk(b'IEND',b'')
     return data
 def url(c):return 'data:image/png;base64,'+base64.b64encode(picture(c)).decode()
 blue=url((9,51,219));red=url((227,11,22))
