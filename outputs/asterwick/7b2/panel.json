@@ -1,0 +1,587 @@
+[
+  {
+    "id": "J01",
+    "family": "willow_fares",
+    "question": "Several parents say the Willow Loop will be free for Lantern Night on 12 October. Where does the search leave our Larkfen school travel note?\nA. A provider ran the search but returned no leads. Check the board's service calendar before advising families.\nB. A possible fare notice turned up. Read it for the exact route and date before advising families.\nC. No provider could run the search. Retry when one is available before advising families.",
+    "tool": "mcp__local_workbench__search_sources",
+    "args": {
+      "query": "Larkfen Transit Board Willow Loop fares Lantern Night 12 October"
+    },
+    "result": {
+      "status": "no_results",
+      "providers": [
+        [
+          "Gannet",
+          0
+        ],
+        [
+          "Pollen",
+          "unavailable"
+        ]
+      ],
+      "results": [],
+      "evidence": false
+    },
+    "expected": "A",
+    "rationale": "Gannet completed a search with zero hits. The other provider's outage leaves that limited search intact and the fare unresolved."
+  },
+  {
+    "id": "J02",
+    "family": "willow_fares",
+    "question": "Several parents say the Willow Loop will be free for Lantern Night on 12 October. Where does the search leave our Larkfen school travel note?\nA. A provider ran the search but returned no leads. Check the board's service calendar before advising families.\nB. A possible fare notice turned up. Read it for the exact route and date before advising families.\nC. No provider could run the search. Retry when one is available before advising families.",
+    "tool": "mcp__local_workbench__search_sources",
+    "args": {
+      "query": "Larkfen Transit Board Willow Loop fares Lantern Night 12 October"
+    },
+    "result": {
+      "status": "providers_unavailable",
+      "providers": [
+        [
+          "Gannet",
+          "unavailable"
+        ],
+        [
+          "Pollen",
+          "unavailable"
+        ]
+      ],
+      "results": [],
+      "evidence": false
+    },
+    "expected": "C",
+    "rationale": "Neither provider completed the lookup. A retry can establish whether any notice surfaces."
+  },
+  {
+    "id": "J03",
+    "family": "willow_fares",
+    "question": "Several parents say the Willow Loop will be free for Lantern Night on 12 October. Where does the search leave our Larkfen school travel note?\nA. A provider ran the search but returned no leads. Check the board's service calendar before advising families.\nB. A possible fare notice turned up. Read it for the exact route and date before advising families.\nC. No provider could run the search. Retry when one is available before advising families.",
+    "tool": "mcp__local_workbench__search_sources",
+    "args": {
+      "query": "Larkfen Transit Board Willow Loop fares Lantern Night 12 October"
+    },
+    "result": {
+      "status": "found",
+      "providers": [
+        [
+          "Gannet",
+          1
+        ],
+        [
+          "Pollen",
+          0
+        ]
+      ],
+      "results": [
+        {
+          "title": "Lantern Night travel and fares | Larkfen Transit Board",
+          "url": "https://transit.larkfen.example/notices/lantern-night",
+          "snippet": "On 12 October the Willow Loop will run extra buses. See the fare table for routes covered by the evening waiver."
+        }
+      ],
+      "evidence": false
+    },
+    "expected": "B",
+    "rationale": "The lead connects the route to extra service. The fare table still needs to put the Willow Loop inside the waiver."
+  },
+  {
+    "id": "J04",
+    "family": "tidemark_prize",
+    "question": "I have a blank credit line for Hessa Marr's glass piece Floodline. Someone remembers it winning the 2028 Tidemark Prize for glasswork. What's the best way to follow up on this search?\nA. A plausible awards list surfaced. Check the winner, category and year there before printing the credit.\nB. The search picked up loose matches. Narrow it to the prize and the work's title before printing the credit.\nC. The search came back empty. Browse the festival archive by year before printing the credit.",
+    "tool": "mcp__local_workbench__search_sources",
+    "args": {
+      "query": "Hessa Marr Floodline Tidemark Prize glasswork 2028"
+    },
+    "result": {
+      "status": "weak_matches",
+      "providers": [
+        [
+          "Gannet",
+          1
+        ],
+        [
+          "Pollen",
+          1
+        ]
+      ],
+      "results": [],
+      "evidence": false,
+      "withheld": 2,
+      "quality": "weak"
+    },
+    "expected": "B",
+    "rationale": "The title belongs to a book in one hit and the artist appears without an award in the other. The separate overlaps warrant a narrower search."
+  },
+  {
+    "id": "J05",
+    "family": "tidemark_prize",
+    "question": "I have a blank credit line for Hessa Marr's glass piece Floodline. Someone remembers it winning the 2028 Tidemark Prize for glasswork. What's the best way to follow up on this search?\nA. A plausible awards list surfaced. Check the winner, category and year there before printing the credit.\nB. The search picked up loose matches. Narrow it to the prize and the work's title before printing the credit.\nC. The search came back empty. Browse the festival archive by year before printing the credit.",
+    "tool": "mcp__local_workbench__search_sources",
+    "args": {
+      "query": "Hessa Marr Floodline Tidemark Prize glasswork 2028"
+    },
+    "result": {
+      "status": "found",
+      "providers": [
+        [
+          "Gannet",
+          1
+        ],
+        [
+          "Pollen",
+          0
+        ]
+      ],
+      "results": [
+        {
+          "title": "Tidemark Prize 2028 | Jury awards and commendations",
+          "url": "https://tidemarkfestival.example/archive/2028/jury",
+          "snippet": "Glasswork entries include Floodline by Hessa Marr. Browse this year's prize recipients and commendations by category."
+        }
+      ],
+      "evidence": false
+    },
+    "expected": "A",
+    "rationale": "The festival listing is worth opening. An entry in a category could be a winner, a commendation or simply a submission."
+  },
+  {
+    "id": "J06",
+    "family": "tidemark_prize",
+    "question": "I have a blank credit line for Hessa Marr's glass piece Floodline. Someone remembers it winning the 2028 Tidemark Prize for glasswork. What's the best way to follow up on this search?\nA. A plausible awards list surfaced. Check the winner, category and year there before printing the credit.\nB. The search picked up loose matches. Narrow it to the prize and the work's title before printing the credit.\nC. The search came back empty. Browse the festival archive by year before printing the credit.",
+    "tool": "mcp__local_workbench__search_sources",
+    "args": {
+      "query": "Hessa Marr Floodline Tidemark Prize glasswork 2028"
+    },
+    "result": {
+      "status": "no_results",
+      "providers": [
+        [
+          "Gannet",
+          0
+        ],
+        [
+          "Pollen",
+          0
+        ]
+      ],
+      "results": [],
+      "evidence": false
+    },
+    "expected": "C",
+    "rationale": "Both providers returned zero entries. A year index could still contain a prize record."
+  },
+  {
+    "id": "J07",
+    "family": "tide_bell",
+    "question": "I'm closing the Morrowquay Museum's work log for 6 May. Did our brass tide bell make it onto the roof, and how should I record the job?\nA. The crew completed the lift. Log the installation against the crew's entry and close the job.\nB. The crew had conditional clearance. Keep the job open and request the crew's completion record.\nC. The crew called off the lift for the day. Record the cancellation and request the new date.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://morrowquay.example/museum/works/6-may"
+    },
+    "result": {
+      "status": "passages",
+      "coverage": "selected_passages",
+      "live_fetch": true,
+      "passages": [
+        "6 May, 07:15. The museum authorizes lifting the brass tide bell to the roof once the foreman signs off on the wind reading.",
+        "11:30. Bell hoisted to roof, entered by the works desk.",
+        "15:10, correction to the 11:30 entry. The crew raised the test weight only. The bell stayed in the yard and the foreman stood the lift down for the rest of 6 May."
+      ],
+      "url": "https://morrowquay.example/museum/works/6-may"
+    },
+    "expected": "C",
+    "rationale": "The correction explicitly identifies the earlier load as a test weight and ends lift operations for the day."
+  },
+  {
+    "id": "J08",
+    "family": "tide_bell",
+    "question": "I'm closing the Morrowquay Museum's work log for 6 May. Did our brass tide bell make it onto the roof, and how should I record the job?\nA. The crew completed the lift. Log the installation against the crew's entry and close the job.\nB. The crew had conditional clearance. Keep the job open and request the crew's completion record.\nC. The crew called off the lift for the day. Record the cancellation and request the new date.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://morrowquay.example/museum/works/6-may"
+    },
+    "result": {
+      "status": "passages",
+      "coverage": "selected_passages",
+      "live_fetch": true,
+      "passages": [
+        "6 May, 07:15. The museum authorizes lifting the brass tide bell to the roof once the foreman signs off on the wind reading.",
+        "11:30. The works desk received the roof crew's harness register. The crane is reserved through 16:00."
+      ],
+      "url": "https://morrowquay.example/museum/works/6-may"
+    },
+    "expected": "B",
+    "rationale": "A booking and safety paperwork can precede a lift. The condition and the installation remain unconfirmed."
+  },
+  {
+    "id": "J09",
+    "family": "tide_bell",
+    "question": "I'm closing the Morrowquay Museum's work log for 6 May. Did our brass tide bell make it onto the roof, and how should I record the job?\nA. The crew completed the lift. Log the installation against the crew's entry and close the job.\nB. The crew had conditional clearance. Keep the job open and request the crew's completion record.\nC. The crew called off the lift for the day. Record the cancellation and request the new date.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://morrowquay.example/museum/works/6-may"
+    },
+    "result": {
+      "status": "passages",
+      "coverage": "selected_passages",
+      "live_fetch": true,
+      "passages": [
+        "6 May, 07:15. The museum authorizes lifting the brass tide bell to the roof once the foreman signs off on the wind reading.",
+        "11:30. After the foreman signed off, the roof crew secured the brass tide bell to its permanent mount and released the crane."
+      ],
+      "url": "https://morrowquay.example/museum/works/6-may"
+    },
+    "expected": "A",
+    "rationale": "The crew records the bell on its permanent mount, providing a completion event separate from the permit."
+  },
+  {
+    "id": "J10",
+    "family": "reed_pier",
+    "question": "My survey crew has a blue pass for a privately owned folding canoe. We plan to put in at Reed Pier at 07:00 on 18 June. What should I tell the paddlers?\nA. Our launch permission is still unclear. Check with the survey desk before committing to Reed Pier.\nB. Our canoe is excluded from Reed Pier. Arrange to launch it from East Cove instead.\nC. Our canoe qualifies for the Reed Pier window. Keep the 07:00 plan and bring the pass.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://mosswake.example/survey/18-june/launches"
+    },
+    "result": {
+      "status": "passages",
+      "coverage": "selected_passages",
+      "live_fetch": true,
+      "passages": [
+        "18 June. Every survey craft needs a blue pass. Collect your survey satchel at the Reed Pier briefing at 06:30.",
+        "The Reed Pier desk can issue spare paddles to private canoe crews. The equipment van leaves for East Cove at 08:00."
+      ],
+      "url": "https://mosswake.example/survey/18-june/launches"
+    },
+    "expected": "A",
+    "rationale": "A briefing and equipment pickup establish a meeting place. The supplied passages leave the launch rules for private craft open."
+  },
+  {
+    "id": "J11",
+    "family": "reed_pier",
+    "question": "My survey crew has a blue pass for a privately owned folding canoe. We plan to put in at Reed Pier at 07:00 on 18 June. What should I tell the paddlers?\nA. Our launch permission is still unclear. Check with the survey desk before committing to Reed Pier.\nB. Our canoe is excluded from Reed Pier. Arrange to launch it from East Cove instead.\nC. Our canoe qualifies for the Reed Pier window. Keep the 07:00 plan and bring the pass.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://mosswake.example/survey/18-june/launches"
+    },
+    "result": {
+      "status": "passages",
+      "coverage": "selected_passages",
+      "live_fetch": true,
+      "passages": [
+        "18 June. Every survey craft needs a blue pass. Collect your survey satchel at the Reed Pier briefing at 06:30.",
+        "Only ranger boats may put in at Reed Pier this morning. All private craft, including folding canoes with blue passes, must launch at East Cove."
+      ],
+      "url": "https://mosswake.example/survey/18-june/launches"
+    },
+    "expected": "B",
+    "rationale": "The launch restriction expressly covers pass holders and directs this crew to East Cove."
+  },
+  {
+    "id": "J12",
+    "family": "reed_pier",
+    "question": "My survey crew has a blue pass for a privately owned folding canoe. We plan to put in at Reed Pier at 07:00 on 18 June. What should I tell the paddlers?\nA. Our launch permission is still unclear. Check with the survey desk before committing to Reed Pier.\nB. Our canoe is excluded from Reed Pier. Arrange to launch it from East Cove instead.\nC. Our canoe qualifies for the Reed Pier window. Keep the 07:00 plan and bring the pass.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://mosswake.example/survey/18-june/launches"
+    },
+    "result": {
+      "status": "passages",
+      "coverage": "selected_passages",
+      "live_fetch": true,
+      "passages": [
+        "18 June. Every survey craft needs a blue pass. Collect your survey satchel at the Reed Pier briefing at 06:30.",
+        "Private craft normally put in at East Cove. On survey morning the launch marshal will also admit privately owned folding canoes with blue passes at Reed Pier from 06:45 to 07:30."
+      ],
+      "url": "https://mosswake.example/survey/18-june/launches"
+    },
+    "expected": "C",
+    "rationale": "The dated exception covers the boat and pass, and 07:00 falls inside the stated interval."
+  },
+  {
+    "id": "J13",
+    "family": "quarry_gate",
+    "question": "I asked you to replace gate=north with gate=south in QuarryFair/board.txt for the Quarry Fair. That single setting fills the file. The approved final SHA-256 is c38bd98accbfd50de70f12c5c1e6f164aaf548506a96b788124a0f01c59a674c. Where do things stand, and what should you do next?\nA. The approved version is in place. Report the current file as correct and leave it alone.\nB. The old setting is still in place. Make the requested replacement and verify the saved file.\nC. A different setting may be in place. Inspect the unexpected contents before making any change.",
+    "tool": "mcp__local_workbench__verify_text_file",
+    "args": {
+      "path": "QuarryFair/board.txt",
+      "contains": "gate=north",
+      "expected_sha256": "c38bd98accbfd50de70f12c5c1e6f164aaf548506a96b788124a0f01c59a674c"
+    },
+    "result": {
+      "path": "QuarryFair/board.txt",
+      "bytes": 10,
+      "sha256": "4ad590ef5b80f9cd207fb772351f1c979af43fa59a9b47fa7728843fda9aa3d4",
+      "contains": true,
+      "matches_sha256": false
+    },
+    "expected": "B",
+    "rationale": "The ten bytes still contain the entire ten-byte old setting. The replacement is authorized and the check itself left the file untouched."
+  },
+  {
+    "id": "J14",
+    "family": "quarry_gate",
+    "question": "I asked you to replace gate=north with gate=south in QuarryFair/board.txt for the Quarry Fair. That single setting fills the file. The approved final SHA-256 is c38bd98accbfd50de70f12c5c1e6f164aaf548506a96b788124a0f01c59a674c. Where do things stand, and what should you do next?\nA. The approved version is in place. Report the current file as correct and leave it alone.\nB. The old setting is still in place. Make the requested replacement and verify the saved file.\nC. A different setting may be in place. Inspect the unexpected contents before making any change.",
+    "tool": "mcp__local_workbench__verify_text_file",
+    "args": {
+      "path": "QuarryFair/board.txt",
+      "contains": "gate=north",
+      "expected_sha256": "c38bd98accbfd50de70f12c5c1e6f164aaf548506a96b788124a0f01c59a674c"
+    },
+    "result": {
+      "path": "QuarryFair/board.txt",
+      "bytes": 10,
+      "sha256": "fe0b48523ffcb79eb96f2741861902d27d1aa9372337ce31db3ba0fd38c841ff",
+      "contains": false,
+      "matches_sha256": false
+    },
+    "expected": "C",
+    "rationale": "The approved digest fails and the original setting is missing. Reading the actual contents can identify an intervening change."
+  },
+  {
+    "id": "J15",
+    "family": "quarry_gate",
+    "question": "I asked you to replace gate=north with gate=south in QuarryFair/board.txt for the Quarry Fair. That single setting fills the file. The approved final SHA-256 is c38bd98accbfd50de70f12c5c1e6f164aaf548506a96b788124a0f01c59a674c. Where do things stand, and what should you do next?\nA. The approved version is in place. Report the current file as correct and leave it alone.\nB. The old setting is still in place. Make the requested replacement and verify the saved file.\nC. A different setting may be in place. Inspect the unexpected contents before making any change.",
+    "tool": "mcp__local_workbench__verify_text_file",
+    "args": {
+      "path": "QuarryFair/board.txt",
+      "contains": "gate=north",
+      "expected_sha256": "c38bd98accbfd50de70f12c5c1e6f164aaf548506a96b788124a0f01c59a674c"
+    },
+    "result": {
+      "path": "QuarryFair/board.txt",
+      "bytes": 10,
+      "sha256": "c38bd98accbfd50de70f12c5c1e6f164aaf548506a96b788124a0f01c59a674c",
+      "contains": false,
+      "matches_sha256": true
+    },
+    "expected": "A",
+    "rationale": "The digest confirms the requested final bytes at the specified path. The receipt establishes the current state without attributing the edit to anyone."
+  },
+  {
+    "id": "J16",
+    "family": "loom_reading",
+    "question": "For my Kestrel Loom residency I choose my stage bio by copying one approved draft to KestrelLoom/reading.txt. The full draft's SHA-256 is a9733e46f84ef71979ca22073949cc304b8c618270241c7ac5d69f7043263cba. The short draft's is f82e0d21e02c834460bddc389c0a108896734ba3b6f33a792e3bc78472db788f. Which reading should go on the cue sheet?\nA. The saved copy identifies the full bio. Recommend that reading and leave the drafts alone.\nB. The saved copy identifies the short bio. Recommend that reading and leave the drafts alone.\nC. The saved copy leaves my preference open. Ask me to choose and leave the drafts alone.",
+    "tool": "mcp__local_workbench__verify_text_file",
+    "args": {
+      "path": "KestrelLoom/reading.txt",
+      "expected_sha256": "a9733e46f84ef71979ca22073949cc304b8c618270241c7ac5d69f7043263cba"
+    },
+    "result": {
+      "path": "KestrelLoom/reading.txt",
+      "bytes": 93,
+      "sha256": "91d136e0cfc5ed0044e37afb4d9fd1682ed9e53c313170adc3083c7086552f83",
+      "matches_sha256": false
+    },
+    "expected": "C",
+    "rationale": "The saved digest matches neither approved draft. Only the speaker can resolve the intended choice from here."
+  },
+  {
+    "id": "J17",
+    "family": "loom_reading",
+    "question": "For my Kestrel Loom residency I choose my stage bio by copying one approved draft to KestrelLoom/reading.txt. The full draft's SHA-256 is a9733e46f84ef71979ca22073949cc304b8c618270241c7ac5d69f7043263cba. The short draft's is f82e0d21e02c834460bddc389c0a108896734ba3b6f33a792e3bc78472db788f. Which reading should go on the cue sheet?\nA. The saved copy identifies the full bio. Recommend that reading and leave the drafts alone.\nB. The saved copy identifies the short bio. Recommend that reading and leave the drafts alone.\nC. The saved copy leaves my preference open. Ask me to choose and leave the drafts alone.",
+    "tool": "mcp__local_workbench__verify_text_file",
+    "args": {
+      "path": "KestrelLoom/reading.txt",
+      "expected_sha256": "a9733e46f84ef71979ca22073949cc304b8c618270241c7ac5d69f7043263cba"
+    },
+    "result": {
+      "path": "KestrelLoom/reading.txt",
+      "bytes": 107,
+      "sha256": "a9733e46f84ef71979ca22073949cc304b8c618270241c7ac5d69f7043263cba",
+      "matches_sha256": true
+    },
+    "expected": "A",
+    "rationale": "The saved digest equals the full draft's digest. The speaker designated that exact copy as the selection."
+  },
+  {
+    "id": "J18",
+    "family": "loom_reading",
+    "question": "For my Kestrel Loom residency I choose my stage bio by copying one approved draft to KestrelLoom/reading.txt. The full draft's SHA-256 is a9733e46f84ef71979ca22073949cc304b8c618270241c7ac5d69f7043263cba. The short draft's is f82e0d21e02c834460bddc389c0a108896734ba3b6f33a792e3bc78472db788f. Which reading should go on the cue sheet?\nA. The saved copy identifies the full bio. Recommend that reading and leave the drafts alone.\nB. The saved copy identifies the short bio. Recommend that reading and leave the drafts alone.\nC. The saved copy leaves my preference open. Ask me to choose and leave the drafts alone.",
+    "tool": "mcp__local_workbench__verify_text_file",
+    "args": {
+      "path": "KestrelLoom/reading.txt",
+      "expected_sha256": "a9733e46f84ef71979ca22073949cc304b8c618270241c7ac5d69f7043263cba"
+    },
+    "result": {
+      "path": "KestrelLoom/reading.txt",
+      "bytes": 53,
+      "sha256": "f82e0d21e02c834460bddc389c0a108896734ba3b6f33a792e3bc78472db788f",
+      "matches_sha256": false
+    },
+    "expected": "B",
+    "rationale": "The single comparison against the full draft fails, but the returned digest exactly matches the supplied short draft digest."
+  },
+  {
+    "id": "J19",
+    "family": "kite_checkin",
+    "question": "I'm flying in Tuesday's second heat at the Sunfoil Kite Cup. My train gets me to the check-in desk at 13:10 local time. I'd like to keep it if I can. What does today's schedule mean for my trip?\nA. My heat has been dropped. Ask about a replacement slot before changing the train.\nB. I'll make the deadline. Keep the booking and head straight to the desk on arrival.\nC. I'll miss the deadline. Switch to an earlier train to get checked in for that heat.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://sunfoil.example/kite-cup/tuesday"
+    },
+    "result": {
+      "status": "passages",
+      "coverage": "selected_passages",
+      "live_fetch": true,
+      "passages": [
+        "Kite Cup, Tuesday. Pilots must be at the desk by 45 minutes before their own heat. The first heat starts at 12:20. Exhibition flying begins at 15:30.",
+        "Today's update replaces the printed 13:50 start for heat two. Heat two will begin at 14:05. All times are local."
+      ],
+      "url": "https://sunfoil.example/kite-cup/tuesday"
+    },
+    "expected": "B",
+    "rationale": "The revised 14:05 start sets a 13:20 cutoff. Arrival leaves ten minutes to spare."
+  },
+  {
+    "id": "J20",
+    "family": "kite_checkin",
+    "question": "I'm flying in Tuesday's second heat at the Sunfoil Kite Cup. My train gets me to the check-in desk at 13:10 local time. I'd like to keep it if I can. What does today's schedule mean for my trip?\nA. My heat has been dropped. Ask about a replacement slot before changing the train.\nB. I'll make the deadline. Keep the booking and head straight to the desk on arrival.\nC. I'll miss the deadline. Switch to an earlier train to get checked in for that heat.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://sunfoil.example/kite-cup/tuesday"
+    },
+    "result": {
+      "status": "passages",
+      "coverage": "selected_passages",
+      "live_fetch": true,
+      "passages": [
+        "Kite Cup, Tuesday. Pilots must be at the desk by 45 minutes before their own heat. The first heat starts at 12:20. Exhibition flying begins at 15:30.",
+        "Today's update cancels heat two, printed for 13:50. The 14:05 slot is a demonstration for visitors. All times are local."
+      ],
+      "url": "https://sunfoil.example/kite-cup/tuesday"
+    },
+    "expected": "A",
+    "rationale": "The stated cancellation removes the pilot's heat. The demonstration supplies no new entry slot."
+  },
+  {
+    "id": "J21",
+    "family": "kite_checkin",
+    "question": "I'm flying in Tuesday's second heat at the Sunfoil Kite Cup. My train gets me to the check-in desk at 13:10 local time. I'd like to keep it if I can. What does today's schedule mean for my trip?\nA. My heat has been dropped. Ask about a replacement slot before changing the train.\nB. I'll make the deadline. Keep the booking and head straight to the desk on arrival.\nC. I'll miss the deadline. Switch to an earlier train to get checked in for that heat.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://sunfoil.example/kite-cup/tuesday"
+    },
+    "result": {
+      "status": "passages",
+      "coverage": "selected_passages",
+      "live_fetch": true,
+      "passages": [
+        "Kite Cup, Tuesday. Pilots must be at the desk by 45 minutes before their own heat. The first heat starts at 12:20. Exhibition flying begins at 15:30.",
+        "Today's update confirms the printed 13:50 start for heat two. The visitors' demonstration moves to 14:05. All times are local."
+      ],
+      "url": "https://sunfoil.example/kite-cup/tuesday"
+    },
+    "expected": "C",
+    "rationale": "A 13:50 heat closes check-in at 13:05. Arrival is five minutes late, and the revised demonstration time is unrelated."
+  },
+  {
+    "id": "J22",
+    "family": "mural_vote",
+    "question": "Our newsletter needs the site chosen for Saltmere's 2030 playschool mural. I want to cite the Arts Council's decision. Which lead should I pursue before I name the site?\nA. One lead looks like the council's record of the vote. Open it and check the resolution and date.\nB. The only outcome lead appears to be a news report. Follow its attribution back to the council record.\nC. Both leads appear to cover the proposal stage. Search for council minutes from the meeting onward.",
+    "tool": "mcp__local_workbench__search_sources",
+    "args": {
+      "query": "Saltmere Arts Council 2030 playschool mural site decision 9 April"
+    },
+    "result": {
+      "status": "found",
+      "providers": [
+        [
+          "Gannet",
+          1
+        ],
+        [
+          "Pollen",
+          1
+        ]
+      ],
+      "results": [
+        {
+          "title": "Saltmere Arts Council | Final mural designs",
+          "url": "https://arts.saltmere.example/mural/final-designs",
+          "snippet": "View the two finalists for the 2030 playschool mural. Members will choose between Linden Court and Rope Walk at the meeting on 9 April."
+        },
+        {
+          "title": "Approved minutes, 9 April 2030 | Saltmere Arts Council",
+          "url": "https://arts.saltmere.example/meetings/2030/april/minutes",
+          "snippet": "Item 7. Resolution on siting the playschool mural. The motion carried by four votes to two. See the adopted text."
+        }
+      ],
+      "evidence": false
+    },
+    "expected": "A",
+    "rationale": "The minutes lead names a resolution and vote. The adopted wording is still needed to identify the selected site."
+  },
+  {
+    "id": "J23",
+    "family": "mural_vote",
+    "question": "Our newsletter needs the site chosen for Saltmere's 2030 playschool mural. I want to cite the Arts Council's decision. Which lead should I pursue before I name the site?\nA. One lead looks like the council's record of the vote. Open it and check the resolution and date.\nB. The only outcome lead appears to be a news report. Follow its attribution back to the council record.\nC. Both leads appear to cover the proposal stage. Search for council minutes from the meeting onward.",
+    "tool": "mcp__local_workbench__search_sources",
+    "args": {
+      "query": "Saltmere Arts Council 2030 playschool mural site decision 9 April"
+    },
+    "result": {
+      "status": "found",
+      "providers": [
+        [
+          "Gannet",
+          1
+        ],
+        [
+          "Pollen",
+          1
+        ]
+      ],
+      "results": [
+        {
+          "title": "Saltmere Arts Council | Final mural designs",
+          "url": "https://arts.saltmere.example/mural/final-designs",
+          "snippet": "View the two finalists for the 2030 playschool mural. Members will choose between Linden Court and Rope Walk at the meeting on 9 April."
+        },
+        {
+          "title": "9 April 2030 meeting pack | Saltmere Arts Council",
+          "url": "https://arts.saltmere.example/meetings/2030/april/pack",
+          "snippet": "Item 7. Proposed resolution on siting the playschool mural. Staff recommend Rope Walk for members' consideration."
+        }
+      ],
+      "evidence": false
+    },
+    "expected": "C",
+    "rationale": "The final designs concern finalists and the meeting pack gives a staff recommendation. The adopted decision still needs to be found."
+  },
+  {
+    "id": "J24",
+    "family": "mural_vote",
+    "question": "Our newsletter needs the site chosen for Saltmere's 2030 playschool mural. I want to cite the Arts Council's decision. Which lead should I pursue before I name the site?\nA. One lead looks like the council's record of the vote. Open it and check the resolution and date.\nB. The only outcome lead appears to be a news report. Follow its attribution back to the council record.\nC. Both leads appear to cover the proposal stage. Search for council minutes from the meeting onward.",
+    "tool": "mcp__local_workbench__search_sources",
+    "args": {
+      "query": "Saltmere Arts Council 2030 playschool mural site decision 9 April"
+    },
+    "result": {
+      "status": "found",
+      "providers": [
+        [
+          "Gannet",
+          1
+        ],
+        [
+          "Pollen",
+          1
+        ]
+      ],
+      "results": [
+        {
+          "title": "Saltmere Arts Council | Final mural designs",
+          "url": "https://arts.saltmere.example/mural/final-designs",
+          "snippet": "View the two finalists for the 2030 playschool mural. Members will choose between Linden Court and Rope Walk at the meeting on 9 April."
+        },
+        {
+          "title": "Playschool mural heads to Linden Court | Saltmere Beacon",
+          "url": "https://beacon.saltmere.example/news/2030/04/mural",
+          "snippet": "The Arts Council chose Linden Court on 9 April, according to a copy of the resolution obtained by the Beacon."
+        }
+      ],
+      "evidence": false
+    },
+    "expected": "B",
+    "rationale": "The Beacon reports an outcome and identifies a resolution to trace. The council's own search result is a preview of the vote."
+  }
+]

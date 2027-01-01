@@ -1,0 +1,15 @@
+# Phase 7B.2 and 7A · pre-run comparison
+
+1 January 2027. One 8 GB RTX 4060 with 32 GB system memory. Use the verified edited Qwen4-35B-A3B SC117 local model. No new training, external model services or access to held release material.
+
+## 7A · The value of the most recent answer
+
+Compare the existing policy that skips a redundant full history with one optional exact continuation on each retained long-document prefix. One lab binary, same precision, model, budget, 135,168 positions and 4,096 MiB parked payload allowance. A suffix carries its own token identifiers, recent recurrent state, actual attention rows and previous n-gram state. Parent data cannot be reused unless the prefix and owner match, shapes are compatible and the shared GPU bytes match. Limit any one extension to one eighth of the configured budget. Decline admission on a mismatch or capacity shortage. Never evict a kept parent to admit an extension. No disk persistence or media support for extensions.
+
+The synthetic nursery ledger is a fresh development family. Start a 43K variant with extension enabled, then the skip policy. Reverse order at 131K+. Read a controlling assignment and two separated fields, change the requested subject, continue exactly, interrupt, revise the early field, then test the new version and return to old and new states. An extra early revision applies to the short variant. Release the owned worker after each run. Check actual prompt bytes, token reuse, reply, stop reason, elapsed request time and host budget. Require cold input for an early change, retained correctness, no stale return and no user or model-state changes. Require a working extension trace, better exact return times and no increase in aggregate duration for a candidate to progress. Preserve unchanged behavior as a negative finding if bytes differ. Even a successful diagnostic stays isolated pending new workloads and hardware.
+
+## 7B.2 · Evidence and decisions
+
+A separate author designed eight trios with search, reading, time or status, files and decisions. Freeze both model inputs and a host-generated status with no access to the question or target. Compare a base, a short general reminder, and an observation-specific record on the same information. Use one fixed model, effort and choice format. Balance which condition goes first. Separate activation, visible reply, exact choice, authority and information limits. Wrong moves after a correct read remain wrong. No text action can execute a tool in the fixture. In separate app runs, test native dispatch and the actual answer against controlled source outcomes. No broad rollout of unqualified interventions. Published probes are development examples only.
+
+Use host-side notes only at the managed foreground boundary. Never infer an unsuccessful result from the absence of a receipt or assert the user declined from a generic error. Test unknown identities, mismatched IDs, denied or malformed outcomes and ordinary answers without a tool. Confirm no additional authority, hidden model calls or history writes.

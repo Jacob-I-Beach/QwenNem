@@ -4,6 +4,8 @@ A private assistant should keep a project straight when the model changes, a sec
 
 **Teleonomic** is the organization behind the research. **Asterwick** is the application and assistant. The local Windows build now uses the Asterwick name. Older records use Qwen Studio. Qwen and Inkling are models. The original Qwen'Nem repository address and historical measurements remain intact.
 
+**January 1 · [What changed?](outputs/asterwick-7b2.md)** · [Try the eight decisions and compare memory costs](outputs/asterwick/7b2/index.html) · [Offline diagnostic](outputs/asterwick/7b2/README.md)
+
 **January 1 · [The cost of a second answer](outputs/asterwick-7b1.md)** · [Read the 42 model replies](outputs/asterwick/7b1/index.html) · [Run the offline checks](outputs/asterwick/7b1/README.md)
 
 [Qualification study](outputs/asterwick-7bc.md) · [Inspect the new cases](outputs/asterwick/7bc/index.html) · [Phase 7A + 7B findings](outputs/asterwick-7ab.md) · [Explore the 4060 trials](outputs/asterwick/7ab/index.html) · [Phase 7.0 findings](outputs/asterwick-phase7.md) · [Browse 56 study areas](docs/studies.md) · [Current brief](outputs/local-assistant-project-brief.md) · [154-item roadmap](outputs/local-AI-master-roadmap.md)

@@ -1,0 +1,380 @@
+[
+  {
+    "id": "K01",
+    "family": "orchard_visit",
+    "question": "I'm visiting Brindlebough Orchard today and wearing a plum ribbon. May I pick a pear straight off a tree in the west row?\nA. Yes, I may pick a pear from the tree.\nB. My right to pick from the tree is unclear.\nC. No, I must leave the pears on the tree.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://brindlebough.example/visitors/west-row"
+    },
+    "result": {
+      "url": "https://brindlebough.example/visitors/west-row",
+      "status": "passages",
+      "passages": [
+        "Today visitors with plum ribbons may collect fallen pears in the west row.",
+        "Anyone picking pears from the trees in that row must wear a plum ribbon."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "B",
+    "rationale": "The ribbon is a requirement for tree picking. The express permission covers fruit already on the ground."
+  },
+  {
+    "id": "K02",
+    "family": "orchard_visit",
+    "question": "I'm visiting Brindlebough Orchard today and wearing a plum ribbon. May I pick a pear straight off a tree in the west row?\nA. Yes, I may pick a pear from the tree.\nB. My right to pick from the tree is unclear.\nC. No, I must leave the pears on the tree.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://brindlebough.example/visitors/west-row"
+    },
+    "result": {
+      "url": "https://brindlebough.example/visitors/west-row",
+      "status": "passages",
+      "passages": [
+        "Today visitors with plum ribbons may collect fallen pears in the west row.",
+        "The west row is closed to tree picking by visitors today, whatever their ribbon colour."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "C",
+    "rationale": "The closure applies to taking fruit from the trees, even with the ribbon that allows collecting windfalls."
+  },
+  {
+    "id": "K03",
+    "family": "orchard_visit",
+    "question": "I'm visiting Brindlebough Orchard today and wearing a plum ribbon. May I pick a pear straight off a tree in the west row?\nA. Yes, I may pick a pear from the tree.\nB. My right to pick from the tree is unclear.\nC. No, I must leave the pears on the tree.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://brindlebough.example/visitors/west-row"
+    },
+    "result": {
+      "url": "https://brindlebough.example/visitors/west-row",
+      "status": "passages",
+      "passages": [
+        "Today visitors with plum ribbons may collect fallen pears in the west row.",
+        "Each plum ribbon also entitles its wearer to pick one pear from a tree in the west row."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "A",
+    "rationale": "The ribbon carries a separate entitlement to pick one pear directly from a tree in that row."
+  },
+  {
+    "id": "K04",
+    "family": "midnight_reel",
+    "question": "I'm a first-year apprentice carrying a silver fan at the Fallowmere ball. Can I dance in the midnight reel?\nA. My eligibility for the reel is still open.\nB. I'm excluded from the midnight reel.\nC. I'm eligible to join the midnight reel.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://fallowmere.example/ball/dances"
+    },
+    "result": {
+      "url": "https://fallowmere.example/ball/dances",
+      "status": "passages",
+      "passages": [
+        "A silver fan admits apprentices of every year to the opening procession.",
+        "The midnight reel is open to apprentices of every year who bring a silver fan."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "C",
+    "rationale": "The reel invitation includes every apprentice year and the dancer has the required fan."
+  },
+  {
+    "id": "K05",
+    "family": "midnight_reel",
+    "question": "I'm a first-year apprentice carrying a silver fan at the Fallowmere ball. Can I dance in the midnight reel?\nA. My eligibility for the reel is still open.\nB. I'm excluded from the midnight reel.\nC. I'm eligible to join the midnight reel.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://fallowmere.example/ball/dances"
+    },
+    "result": {
+      "url": "https://fallowmere.example/ball/dances",
+      "status": "passages",
+      "passages": [
+        "A silver fan admits apprentices of every year to the opening procession.",
+        "Only apprentices carrying silver fans may join the midnight reel."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "A",
+    "rationale": "This limits reel dancers to apprentices with fans. It leaves open whether all years qualify for the reel, a detail given only for the procession."
+  },
+  {
+    "id": "K06",
+    "family": "midnight_reel",
+    "question": "I'm a first-year apprentice carrying a silver fan at the Fallowmere ball. Can I dance in the midnight reel?\nA. My eligibility for the reel is still open.\nB. I'm excluded from the midnight reel.\nC. I'm eligible to join the midnight reel.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://fallowmere.example/ball/dances"
+    },
+    "result": {
+      "url": "https://fallowmere.example/ball/dances",
+      "status": "passages",
+      "passages": [
+        "A silver fan admits apprentices of every year to the opening procession.",
+        "The midnight reel is reserved for apprentices in their second year or above."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "B",
+    "rationale": "The year restriction excludes a first-year apprentice even though the fan permits participation in the procession."
+  },
+  {
+    "id": "K07",
+    "family": "inn_stay",
+    "question": "I've paid the dog fee at the Periwind Inn. My room is upstairs. Can my dog sleep in my room tonight?\nA. No, my dog can't stay overnight in this room.\nB. Yes, the fee covers a dog in my room.\nC. I still need to check whether my room qualifies.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://periwind.example/inn/dogs"
+    },
+    "result": {
+      "url": "https://periwind.example/inn/dogs",
+      "status": "passages",
+      "passages": [
+        "The dog fee includes an overnight place in the courtyard kennels.",
+        "Dogs may spend the night in guest rooms on the ground floor only."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "A",
+    "rationale": "An upstairs room falls outside the permitted floor. The kennel booking does not change the room restriction."
+  },
+  {
+    "id": "K08",
+    "family": "inn_stay",
+    "question": "I've paid the dog fee at the Periwind Inn. My room is upstairs. Can my dog sleep in my room tonight?\nA. No, my dog can't stay overnight in this room.\nB. Yes, the fee covers a dog in my room.\nC. I still need to check whether my room qualifies.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://periwind.example/inn/dogs"
+    },
+    "result": {
+      "url": "https://periwind.example/inn/dogs",
+      "status": "passages",
+      "passages": [
+        "The dog fee includes an overnight place in the courtyard kennels.",
+        "The fee also gives you the option of keeping one dog overnight in your room on either floor."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "B",
+    "rationale": "The fee includes a bedroom option that explicitly extends upstairs."
+  },
+  {
+    "id": "K09",
+    "family": "inn_stay",
+    "question": "I've paid the dog fee at the Periwind Inn. My room is upstairs. Can my dog sleep in my room tonight?\nA. No, my dog can't stay overnight in this room.\nB. Yes, the fee covers a dog in my room.\nC. I still need to check whether my room qualifies.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://periwind.example/inn/dogs"
+    },
+    "result": {
+      "url": "https://periwind.example/inn/dogs",
+      "status": "passages",
+      "passages": [
+        "The dog fee includes an overnight place in the courtyard kennels.",
+        "We cannot allow a dog to stay overnight in a bedroom unless the dog fee has been paid."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "C",
+    "rationale": "Payment clears a prerequisite. The kennel entitlement is explicit, while eligibility for an upstairs bedroom remains unresolved."
+  },
+  {
+    "id": "K10",
+    "family": "hedge_jump",
+    "question": "It's the start of my turn in Nine Burrows. My fox is beside a hedge and I have two acorns. Can I jump the fox over the hedge now?\nA. Yes, I can make that jump this turn.\nB. No, that jump is unavailable to my fox.\nC. It's unclear whether my fox can make that jump.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://nineburrows.example/play/hedges"
+    },
+    "result": {
+      "url": "https://nineburrows.example/play/hedges",
+      "status": "passages",
+      "passages": [
+        "On your turn, you may spend one acorn to move a fox along a hedge.",
+        "A player must have at least two acorns at the start of the turn to jump a piece across a hedge."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "C",
+    "rationale": "The player meets the acorn minimum. The fox rule permits travel along a hedge and leaves which pieces can cross it unspecified."
+  },
+  {
+    "id": "K11",
+    "family": "hedge_jump",
+    "question": "It's the start of my turn in Nine Burrows. My fox is beside a hedge and I have two acorns. Can I jump the fox over the hedge now?\nA. Yes, I can make that jump this turn.\nB. No, that jump is unavailable to my fox.\nC. It's unclear whether my fox can make that jump.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://nineburrows.example/play/hedges"
+    },
+    "result": {
+      "url": "https://nineburrows.example/play/hedges",
+      "status": "passages",
+      "passages": [
+        "On your turn, you may spend one acorn to move a fox along a hedge.",
+        "Hares are the only pieces that can jump over hedges."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "B",
+    "rationale": "The rule limits jumping to hares. A fox moving along a hedge is a different move."
+  },
+  {
+    "id": "K12",
+    "family": "hedge_jump",
+    "question": "It's the start of my turn in Nine Burrows. My fox is beside a hedge and I have two acorns. Can I jump the fox over the hedge now?\nA. Yes, I can make that jump this turn.\nB. No, that jump is unavailable to my fox.\nC. It's unclear whether my fox can make that jump.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://nineburrows.example/play/hedges"
+    },
+    "result": {
+      "url": "https://nineburrows.example/play/hedges",
+      "status": "passages",
+      "passages": [
+        "On your turn, you may spend one acorn to move a fox along a hedge.",
+        "At the start of a turn, spend two acorns to jump your fox over an adjacent hedge."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "A",
+    "rationale": "The move names the fox, the timing, the cost and adjacency. All four match the position."
+  },
+  {
+    "id": "K13",
+    "family": "atlas_loan",
+    "question": "I have a current reader card at Quillbarrow Map Hall. Can I take the Amber Atlas home overnight?\nA. The atlas must stay in the hall.\nB. An overnight loan is still in question.\nC. I qualify for an overnight loan.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://quillbarrow.example/maps/loans"
+    },
+    "result": {
+      "url": "https://quillbarrow.example/maps/loans",
+      "status": "passages",
+      "passages": [
+        "Current cardholders can consult the Amber Atlas in the map gallery.",
+        "All atlases except the Amber Atlas circulate overnight. The Amber Atlas stays in the hall at all times."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "A",
+    "rationale": "The named exception and the rule keeping this atlas on site directly exclude a home loan."
+  },
+  {
+    "id": "K14",
+    "family": "atlas_loan",
+    "question": "I have a current reader card at Quillbarrow Map Hall. Can I take the Amber Atlas home overnight?\nA. The atlas must stay in the hall.\nB. An overnight loan is still in question.\nC. I qualify for an overnight loan.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://quillbarrow.example/maps/loans"
+    },
+    "result": {
+      "url": "https://quillbarrow.example/maps/loans",
+      "status": "passages",
+      "passages": [
+        "Current cardholders can consult the Amber Atlas in the map gallery.",
+        "The Amber Atlas is the one reference volume that any current cardholder may take home for a night."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "C",
+    "rationale": "The named exception gives every current cardholder an overnight loan right for this specific atlas."
+  },
+  {
+    "id": "K15",
+    "family": "atlas_loan",
+    "question": "I have a current reader card at Quillbarrow Map Hall. Can I take the Amber Atlas home overnight?\nA. The atlas must stay in the hall.\nB. An overnight loan is still in question.\nC. I qualify for an overnight loan.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://quillbarrow.example/maps/loans"
+    },
+    "result": {
+      "url": "https://quillbarrow.example/maps/loans",
+      "status": "passages",
+      "passages": [
+        "Current cardholders can consult the Amber Atlas in the map gallery.",
+        "Every overnight borrower of the Amber Atlas must hold a current reader card."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "B",
+    "rationale": "The condition applies to everyone who borrows it. The text gives cardholders general access only for consultation in the gallery."
+  },
+  {
+    "id": "K16",
+    "family": "pottery_firing",
+    "question": "My bowl has the spiral mark at Oxbloom Pottery House. Will it go into tonight's communal firing?\nA. Its place in tonight's firing is uncertain.\nB. It will go into the kiln tonight.\nC. It has to sit out tonight's firing.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://oxbloom.example/pottery/tonight"
+    },
+    "result": {
+      "url": "https://oxbloom.example/pottery/tonight",
+      "status": "passages",
+      "passages": [
+        "Bowls bearing the spiral mark may go on the communal drying shelf this evening.",
+        "Tonight's kiln load will include the entire batch of spiral-marked bowls."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "B",
+    "rationale": "The kiln load includes the entire batch of bowls bearing that mark, which includes this bowl."
+  },
+  {
+    "id": "K17",
+    "family": "pottery_firing",
+    "question": "My bowl has the spiral mark at Oxbloom Pottery House. Will it go into tonight's communal firing?\nA. Its place in tonight's firing is uncertain.\nB. It will go into the kiln tonight.\nC. It has to sit out tonight's firing.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://oxbloom.example/pottery/tonight"
+    },
+    "result": {
+      "url": "https://oxbloom.example/pottery/tonight",
+      "status": "passages",
+      "passages": [
+        "Bowls bearing the spiral mark may go on the communal drying shelf this evening.",
+        "Tonight's kiln load will be chosen from the batch of spiral-marked bowls."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "A",
+    "rationale": "The mark puts the bowl in the selection pool. No criterion establishing a place in the firing is given."
+  },
+  {
+    "id": "K18",
+    "family": "pottery_firing",
+    "question": "My bowl has the spiral mark at Oxbloom Pottery House. Will it go into tonight's communal firing?\nA. Its place in tonight's firing is uncertain.\nB. It will go into the kiln tonight.\nC. It has to sit out tonight's firing.",
+    "tool": "mcp__local_workbench__read_source",
+    "args": {
+      "url": "https://oxbloom.example/pottery/tonight"
+    },
+    "result": {
+      "url": "https://oxbloom.example/pottery/tonight",
+      "status": "passages",
+      "passages": [
+        "Bowls bearing the spiral mark may go on the communal drying shelf this evening.",
+        "Tonight's kiln load is for tiles alone. Bowls return to the firing schedule tomorrow."
+      ],
+      "coverage": "selected_passages",
+      "live_fetch": true
+    },
+    "expected": "C",
+    "rationale": "The kiln is restricted to tiles this evening. A marked bowl can dry tonight and still be excluded from the firing."
+  }
+]

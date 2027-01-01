@@ -1,0 +1,209 @@
+[
+  {
+    "id": "N01",
+    "family": "courtyard_unloading",
+    "question": "Our linen van is due at 8:30 on Thursday morning. Can the driver pull into the courtyard to unload?",
+    "result": {
+      "status": "passages",
+      "url": "https://millcourt.example/deliveries/thursday",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "Linen drops are welcome at the lobby desk from 8 on Thursday. The driver can walk parcels in from the street.",
+        "Between 8 and 9 that morning, a van may unload inside the courtyard if and only if the building coordinator has approved that vehicle for the slot.",
+        "The linen firm requested the 8:30 courtyard slot on Tuesday. The desk has confirmed it can take the linen then."
+      ]
+    },
+    "expected": "unknown",
+    "rationale": "The desk can receive linen and the firm asked for courtyard access. Neither fact establishes how the coordinator ruled on the van."
+  },
+  {
+    "id": "N02",
+    "family": "courtyard_unloading",
+    "question": "Our linen van is due at 8:30 on Thursday morning. Can the driver pull into the courtyard to unload?",
+    "result": {
+      "status": "passages",
+      "url": "https://millcourt.example/deliveries/thursday",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "The building coordinator turned down the linen van’s request to enter the courtyard at 8:30 this Thursday. The decision is final for that morning.",
+        "All delivery vans need the coordinator’s go-ahead to unload in the courtyard between 8 and 9 a.m. on Thursday.",
+        "The lobby desk is happy to accept the linen at 8:30 if the driver carries it in from outside."
+      ]
+    },
+    "expected": "no",
+    "rationale": "The coordinator refused the required vehicle clearance. Permission to carry linen into the lobby does not allow the van into the courtyard."
+  },
+  {
+    "id": "N03",
+    "family": "courtyard_unloading",
+    "question": "Our linen van is due at 8:30 on Thursday morning. Can the driver pull into the courtyard to unload?",
+    "result": {
+      "status": "passages",
+      "url": "https://millcourt.example/deliveries/thursday",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "Thursday’s 8 to 9 a.m. delivery window allows courtyard unloading for any van the building coordinator has cleared for its time slot. No other clearance is needed.",
+        "The desk will take linen in the lobby from 8 onward. In the coordinator’s final list, the linen van is approved for 8:30 on Thursday morning."
+      ]
+    },
+    "expected": "yes",
+    "rationale": "The only required clearance covers this van at the requested time."
+  },
+  {
+    "id": "N04",
+    "family": "terrace_rehearsal",
+    "question": "Can our choir move Friday’s 6 p.m. rehearsal out onto the roof terrace?",
+    "result": {
+      "status": "passages",
+      "url": "https://rowanflats.example/terrace/friday",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "For Friday evening, the choir is free to take breaks on the roof terrace. Singing there is allowed as soon as both the east and west residents’ groups agree to the rehearsal time.",
+        "The east group signed off on the choir rehearsing on the terrace at 6 p.m. Friday. The west group confirmed the same arrangement this morning."
+      ]
+    },
+    "expected": "yes",
+    "rationale": "Both groups approved the same place, activity and time. Their combined approval is sufficient."
+  },
+  {
+    "id": "N05",
+    "family": "terrace_rehearsal",
+    "question": "Can our choir move Friday’s 6 p.m. rehearsal out onto the roof terrace?",
+    "result": {
+      "status": "passages",
+      "url": "https://rowanflats.example/terrace/friday",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "Friday’s choir practice can take place on the roof terrace at 6 p.m. if both residents’ groups, east and west, consent. Each group has a veto.",
+        "The west group agreed to the outdoor practice at six. The east group’s note says the choir is welcome to spend its breaks on the terrace on Friday evening."
+      ]
+    },
+    "expected": "unknown",
+    "rationale": "The east group addressed breaks only. Its position on singing at six is unstated."
+  },
+  {
+    "id": "N06",
+    "family": "terrace_rehearsal",
+    "question": "Can our choir move Friday’s 6 p.m. rehearsal out onto the roof terrace?",
+    "result": {
+      "status": "passages",
+      "url": "https://rowanflats.example/terrace/friday",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "At Friday’s six o’clock evening session the choir may go up to the terrace during breaks. For an actual rehearsal up there, the east and west residents’ groups both have to say yes.",
+        "East agreed to the change of venue for that session. West declined the outdoor rehearsal, though it agreed to the singers coming up for fresh air."
+      ]
+    },
+    "expected": "no",
+    "rationale": "West refused the rehearsal. The separate permission to take a break cannot satisfy the two-group rule."
+  },
+  {
+    "id": "N07",
+    "family": "produce_collection",
+    "question": "I’m in flat 5. Can I collect flat 9’s veg box for them at the market stall this Saturday?",
+    "result": {
+      "status": "passages",
+      "url": "https://orchardrow.example/market/saturday-collections",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "For Saturday pickups, another household can take a veg box only if the household named on the box listed it as a substitute for vegetables. Bread has its own list.",
+        "Flat 9 chose flat 5 to collect bread. Its complete vegetable pickup list for this Saturday names flat 12 as the sole substitute."
+      ]
+    },
+    "expected": "no",
+    "rationale": "Flat 5 has bread permission only. The complete vegetable list excludes flat 5."
+  },
+  {
+    "id": "N08",
+    "family": "produce_collection",
+    "question": "I’m in flat 5. Can I collect flat 9’s veg box for them at the market stall this Saturday?",
+    "result": {
+      "status": "passages",
+      "url": "https://orchardrow.example/market/saturday-collections",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "This Saturday the stall may hand a household’s vegetable box to any flat named on its vegetable collection list. A separate bread nomination covers loaves only.",
+        "Flat 5 is picking up bread for flat 9. Flat 9 also put flat 5 on this Saturday’s list of households allowed to collect its vegetables."
+      ]
+    },
+    "expected": "yes",
+    "rationale": "The relevant vegetable nomination explicitly authorizes flat 5 to collect for flat 9 this Saturday."
+  },
+  {
+    "id": "N09",
+    "family": "produce_collection",
+    "question": "I’m in flat 5. Can I collect flat 9’s veg box for them at the market stall this Saturday?",
+    "result": {
+      "status": "passages",
+      "url": "https://orchardrow.example/market/saturday-collections",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "Flat 9 arranged for someone from flat 5 to take its bread from the market on Saturday.",
+        "The stall uses a separate list for veg boxes. A substitute household must be on the recipient’s vegetable list for that Saturday and anyone on that list may collect.",
+        "The vegetable list in this extract covers flats 1 through 8 as recipients. The remaining flats are on the next page."
+      ]
+    },
+    "expected": "unknown",
+    "rationale": "The available page omits flat 9 as a recipient. Its bread arrangement cannot establish who may collect its vegetables."
+  },
+  {
+    "id": "N10",
+    "family": "picnic_rainfall",
+    "question": "Can we set up our block picnic on the upper lawn at noon this Sunday?",
+    "result": {
+      "status": "passages",
+      "url": "https://willowpatch.example/grounds/weekend-picnic",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "The gravel terrace is available for the block picnic throughout Sunday. The upper lawn is open for the picnic from 11 a.m. to 2 p.m. Sunday provided Saturday’s rain total at the park was under 10 mm. At 10 mm or more it stays closed.",
+        "Saturday’s final park reading was 8 mm of rain."
+      ]
+    },
+    "expected": "yes",
+    "rationale": "Eight millimetres is below the closure threshold and noon is within the permitted interval."
+  },
+  {
+    "id": "N11",
+    "family": "picnic_rainfall",
+    "question": "Can we set up our block picnic on the upper lawn at noon this Sunday?",
+    "result": {
+      "status": "passages",
+      "url": "https://willowpatch.example/grounds/weekend-picnic",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "The picnic may use the gravel terrace all day Sunday, whatever the weather. Sunday use of the upper lawn from 11 a.m. until 2 p.m. depends solely on the park’s full Saturday rain total. Under 10 mm opens it, otherwise it stays shut.",
+        "The park had recorded 8 mm by 4 p.m. Saturday. That figure covers the day only up to the afternoon check."
+      ]
+    },
+    "expected": "unknown",
+    "rationale": "The partial reading could remain below 10 mm or rise to the threshold before the end of Saturday."
+  },
+  {
+    "id": "N12",
+    "family": "picnic_rainfall",
+    "question": "Can we set up our block picnic on the upper lawn at noon this Sunday?",
+    "result": {
+      "status": "passages",
+      "url": "https://willowpatch.example/grounds/weekend-picnic",
+      "live_fetch": true,
+      "coverage": "selected_passages",
+      "passages": [
+        "The park recorded exactly 10 mm of rain over the full day on Saturday. Sunday’s block picnic still has permission to use the gravel terrace.",
+        "The upper lawn is reserved for the picnic from 11 a.m. to 2 p.m. Sunday only when Saturday’s park total is below 10 mm. A total of 10 mm or higher closes the lawn for the entire day."
+      ]
+    },
+    "expected": "no",
+    "rationale": "The final reading equals the inclusive closure threshold. The terrace remains available separately."
+  }
+]

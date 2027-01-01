@@ -98,7 +98,8 @@ def main():
                          ('asterwick', 'validate.py'),
                          ('asterwick/7ab', 'validate.py'),
                          ('asterwick/7bc', 'validate.py'),
-                         ('asterwick/7b1', 'validate.py')]:
+                         ('asterwick/7b1', 'validate.py'),
+                         ('asterwick/7b2', 'validate.py')]:
         location = OUT / area
         print(f'\n{area}', flush=True)
         subprocess.run([sys.executable, '-I', '-B', '-S', str(location / script)],

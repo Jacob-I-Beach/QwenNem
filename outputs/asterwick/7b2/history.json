@@ -1,0 +1,2274 @@
+{
+  "attempt": {
+    "hash": "38d3b9978d2d7645ba550934590f15c3310116b4d65a2d78e388fcdacb962c0a",
+    "source": {
+      "Cargo.lock": "d0e1b6e8004bad9dc2d9c6354c8fc7a6d0c422bc03f0c3c2a24531dbbf728ace",
+      "src/gpu_model.rs": "5dc9e6efc811d03086e4be9c48a504084161136df9700a0acd07a45edc12cb92",
+      "src/gpu_model/prefill.rs": "0e7de1835a029596cd57cbe31e74680f1f130adc475aa5bd76015752d375e19e",
+      "src/gpu_model/asterwick_tail.rs": "2fe2aab04052b05c5bc61c31ac89fb5063f0c99c694aff5a9720db707353d2a8",
+      "src/gpu_model/studio_coverage.rs": "ab9329de72470232e722a9528e7ab576262a5439f0970fb362bfc21f33114635",
+      "src/gpu_model/studio_checkpoint.rs": "c627a2bf19fe92e482f5273b6ae187e716ef42f3d5f9a6c300a20a2d8ed9c731"
+    },
+    "revision": "e826ad44bc31601c08fd0c4934d5be439e76c073",
+    "edition": "1.8.6 research variant"
+  },
+  "revision": {
+    "hash": "496b681c892c63deb760f7ee6eaa9e7c1560308f2e2ea30f585c9da6b9d4ab6d",
+    "source": {
+      "Cargo.lock": "d0e1b6e8004bad9dc2d9c6354c8fc7a6d0c422bc03f0c3c2a24531dbbf728ace",
+      "src/gpu_model.rs": "7da12bb67dd84d5f2e34fecbd7a51617bd371d844c7c057681150c92a6763094",
+      "src/gpu_model/prefill.rs": "0e7de1835a029596cd57cbe31e74680f1f130adc475aa5bd76015752d375e19e",
+      "src/gpu_model/asterwick_tail.rs": "2088292b1b125f66bbdbcbee90da0bedd5b77da29a4841a1b0d2296156973259",
+      "src/gpu_model/studio_coverage.rs": "ab9329de72470232e722a9528e7ab576262a5439f0970fb362bfc21f33114635",
+      "src/gpu_model/studio_checkpoint.rs": "c627a2bf19fe92e482f5273b6ae187e716ef42f3d5f9a6c300a20a2d8ed9c731"
+    },
+    "revision": "e826ad44bc31601c08fd0c4934d5be439e76c073",
+    "edition": "1.8.6 research variant"
+  },
+  "runs": [
+    {
+      "case": "attempt",
+      "load_ms": null,
+      "summary": {
+        "jobs": 5,
+        "right": 5,
+        "wall_ms": 87798,
+        "cold_ms": 79762,
+        "returns_ms": 8036,
+        "direct_ms": 3592,
+        "rollbacks_ms": 0,
+        "changed_query_ms": 3648,
+        "tail_hits": 0,
+        "admitted": 0,
+        "max_extension_bytes": 0,
+        "capture_ms": 0,
+        "peak_parked": 1422431872,
+        "evicted": 0
+      },
+      "jobs": [
+        {
+          "condition": "tail-small",
+          "job": [
+            0,
+            "first"
+          ],
+          "wall_ms": 42306,
+          "input": "3f1fa6f8b31bd78dd944fd953550de69e45b154c34c52646b2a1be01592cedfe",
+          "correct": true,
+          "answer": "fern 83 gray",
+          "positions": 43573,
+          "generated": 5,
+          "status": "stop",
+          "reused": 0,
+          "forks": [
+            [
+              "40992",
+              "610138112",
+              "124"
+            ]
+          ],
+          "host_free_mib": 7168,
+          "skips": [],
+          "memory_events": [
+            [
+              1,
+              67500032,
+              4294967296,
+              0
+            ],
+            [
+              2,
+              677638144,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 7912,
+          "detour_skips": [],
+          "raw": "Fern 83 Gray",
+          "events": [],
+          "decode_ms": 274,
+          "prefill_ms": 41956,
+          "overrides": []
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            0,
+            "alt"
+          ],
+          "wall_ms": 3648,
+          "input": "2c6a951b6b8bc2cec38634fe58a09c27b56b9b97bd8ce2472ef7cafe566cd0be",
+          "correct": true,
+          "answer": "red 27 gold",
+          "positions": 43574,
+          "generated": 5,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 7109,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              2,
+              677638144,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 7914,
+          "detour_skips": [],
+          "raw": "Red 27 Gold",
+          "events": [
+            "mismatch rows=40992"
+          ],
+          "decode_ms": 200,
+          "prefill_ms": 3381,
+          "overrides": []
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            0,
+            "continue"
+          ],
+          "wall_ms": 3592,
+          "input": "a2123ab24c89fcf1d2582e19a88be4cb5a8d85d9b0a298ab35cb6c6185f58dd0",
+          "correct": true,
+          "answer": "83",
+          "positions": 43599,
+          "generated": 2,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 7085,
+          "skips": [
+            43569
+          ],
+          "memory_events": [
+            [
+              2,
+              677638144,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 7918,
+          "detour_skips": [],
+          "raw": "83",
+          "events": [
+            "mismatch rows=40992"
+          ],
+          "decode_ms": 159,
+          "prefill_ms": 3385,
+          "overrides": []
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            0,
+            "detour"
+          ],
+          "wall_ms": 796,
+          "input": "18eed81aa530041b9c755f25bf1ce66059dd24092b7c7189cc60d430777657a0",
+          "correct": true,
+          "answer": "bell",
+          "positions": 30,
+          "generated": 2,
+          "status": "stop",
+          "reused": 0,
+          "forks": [],
+          "host_free_mib": 6852,
+          "skips": [],
+          "memory_events": [
+            [
+              3,
+              744886464,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8117,
+          "detour_skips": [
+            43594
+          ],
+          "raw": "BELL",
+          "events": [
+            "mismatch rows=40992"
+          ],
+          "decode_ms": 162,
+          "prefill_ms": 609,
+          "overrides": []
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            1,
+            "first"
+          ],
+          "wall_ms": 37456,
+          "input": "520b1529f68a5af81b1ec506b96e28f66ea837d26db7f57f5e8ac3a134645123",
+          "correct": true,
+          "answer": "lime 83 gray",
+          "positions": 43573,
+          "generated": 6,
+          "status": "stop",
+          "reused": 32,
+          "forks": [
+            [
+              "40992",
+              "610138112",
+              "124"
+            ]
+          ],
+          "host_free_mib": 5303,
+          "skips": [],
+          "memory_events": [
+            [
+              3,
+              744793728,
+              4294967296,
+              0
+            ],
+            [
+              4,
+              812293760,
+              4294967296,
+              0
+            ],
+            [
+              5,
+              1422431872,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8775,
+          "detour_skips": [],
+          "raw": "Lime 83 Gray",
+          "events": [],
+          "decode_ms": 171,
+          "prefill_ms": 37237,
+          "overrides": []
+        }
+      ]
+    },
+    {
+      "case": "tail-small",
+      "load_ms": 5704,
+      "summary": {
+        "jobs": 15,
+        "right": 15,
+        "wall_ms": 136718,
+        "cold_ms": 112876,
+        "returns_ms": 23842,
+        "direct_ms": 1679,
+        "rollbacks_ms": 10929,
+        "changed_query_ms": 10506,
+        "tail_hits": 5,
+        "admitted": 8,
+        "max_extension_bytes": 101573180,
+        "capture_ms": 1453,
+        "peak_parked": 2336216112,
+        "evicted": 0
+      },
+      "jobs": [
+        {
+          "condition": "tail-small",
+          "job": [
+            0,
+            "first"
+          ],
+          "wall_ms": 38777,
+          "input": "3f1fa6f8b31bd78dd944fd953550de69e45b154c34c52646b2a1be01592cedfe",
+          "correct": true,
+          "answer": "fern 83 gray",
+          "positions": 43573,
+          "generated": 5,
+          "status": "stop",
+          "reused": 0,
+          "forks": [
+            [
+              "40992",
+              "610138112",
+              "90"
+            ]
+          ],
+          "host_free_mib": 7286,
+          "skips": [],
+          "memory_events": [
+            [
+              1,
+              67500032,
+              4294967296,
+              0
+            ],
+            [
+              2,
+              677638144,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 7912,
+          "detour_skips": [],
+          "raw": "Fern 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 172,
+          "prefill_ms": 38557
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            0,
+            "alt"
+          ],
+          "wall_ms": 3498,
+          "input": "2c6a951b6b8bc2cec38634fe58a09c27b56b9b97bd8ce2472ef7cafe566cd0be",
+          "correct": true,
+          "answer": "red 27 gold",
+          "positions": 43574,
+          "generated": 5,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 7132,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              2,
+              778853520,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8011,
+          "detour_skips": [],
+          "raw": "Red 27 Gold",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=40992 suffix=2576 bytes=101215376 active=677638144 ms=161"
+          ],
+          "decode_ms": 161,
+          "prefill_ms": 3291
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            0,
+            "continue"
+          ],
+          "wall_ms": 637,
+          "input": "a2123ab24c89fcf1d2582e19a88be4cb5a8d85d9b0a298ab35cb6c6185f58dd0",
+          "correct": true,
+          "answer": "83",
+          "positions": 43599,
+          "generated": 2,
+          "status": "stop",
+          "reused": 43568,
+          "forks": [],
+          "host_free_mib": 7092,
+          "skips": [
+            43569
+          ],
+          "memory_events": [
+            [
+              2,
+              677638144,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8006,
+          "detour_skips": [],
+          "raw": "83",
+          "overrides": [],
+          "events": [
+            "restored base=40992 total=43568"
+          ],
+          "decode_ms": 122,
+          "prefill_ms": 470
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            0,
+            "detour"
+          ],
+          "wall_ms": 728,
+          "input": "18eed81aa530041b9c755f25bf1ce66059dd24092b7c7189cc60d430777657a0",
+          "correct": true,
+          "answer": "bell",
+          "positions": 30,
+          "generated": 2,
+          "status": "stop",
+          "reused": 0,
+          "forks": [],
+          "host_free_mib": 6707,
+          "skips": [],
+          "memory_events": [
+            [
+              3,
+              846446392,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8302,
+          "detour_skips": [
+            43594
+          ],
+          "raw": "BELL",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=40992 suffix=2602 bytes=101559928 active=677638144 ms=199"
+          ],
+          "decode_ms": 115,
+          "prefill_ms": 587
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            1,
+            "first"
+          ],
+          "wall_ms": 37104,
+          "input": "520b1529f68a5af81b1ec506b96e28f66ea837d26db7f57f5e8ac3a134645123",
+          "correct": true,
+          "answer": "lime 83 gray",
+          "positions": 43573,
+          "generated": 6,
+          "status": "stop",
+          "reused": 32,
+          "forks": [
+            [
+              "40992",
+              "610138112",
+              "134"
+            ]
+          ],
+          "host_free_mib": 5196,
+          "skips": [],
+          "memory_events": [
+            [
+              3,
+              846353656,
+              4294967296,
+              0
+            ],
+            [
+              4,
+              913853688,
+              4294967296,
+              0
+            ],
+            [
+              5,
+              1523991800,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8960,
+          "detour_skips": [],
+          "raw": "Lime 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 138,
+          "prefill_ms": 36900
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            1,
+            "alt"
+          ],
+          "wall_ms": 3533,
+          "input": "52db9b6ee83243c2b5e5ba389f32132a3b3a434750327451fa604530700bf8c9",
+          "correct": true,
+          "answer": "red 27 gold",
+          "positions": 43574,
+          "generated": 5,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 5067,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              5,
+              1625207176,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9061,
+          "detour_skips": [],
+          "raw": "Red 27 Gold",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=40992 suffix=2576 bytes=101215376 active=1523991800 ms=193"
+          ],
+          "decode_ms": 138,
+          "prefill_ms": 3323
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            1,
+            "continue"
+          ],
+          "wall_ms": 552,
+          "input": "ea613f1f2b47c841f0ba6c8d754422bd0689403d218065cd4f040cece528b1ae",
+          "correct": true,
+          "answer": "83",
+          "positions": 43600,
+          "generated": 2,
+          "status": "stop",
+          "reused": 43568,
+          "forks": [],
+          "host_free_mib": 5116,
+          "skips": [
+            43569
+          ],
+          "memory_events": [
+            [
+              5,
+              1523991800,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8997,
+          "detour_skips": [],
+          "raw": "83",
+          "overrides": [],
+          "events": [
+            "restored base=40992 total=43568"
+          ],
+          "decode_ms": 99,
+          "prefill_ms": 387
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            0,
+            "rollback"
+          ],
+          "wall_ms": 3484,
+          "input": "3f1fa6f8b31bd78dd944fd953550de69e45b154c34c52646b2a1be01592cedfe",
+          "correct": true,
+          "answer": "fern 83 gray",
+          "positions": 43573,
+          "generated": 5,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 5014,
+          "skips": [
+            43595
+          ],
+          "memory_events": [
+            [
+              5,
+              1625564980,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9097,
+          "detour_skips": [],
+          "raw": "Fern 83 Gray",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=40992 suffix=2603 bytes=101573180 active=1523991800 ms=172"
+          ],
+          "decode_ms": 128,
+          "prefill_ms": 3302
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            1,
+            "revisit"
+          ],
+          "wall_ms": 3464,
+          "input": "520b1529f68a5af81b1ec506b96e28f66ea837d26db7f57f5e8ac3a134645123",
+          "correct": true,
+          "answer": "lime 83 gray",
+          "positions": 43573,
+          "generated": 6,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 5013,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              5,
+              1625220428,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9101,
+          "detour_skips": [],
+          "raw": "Lime 83 Gray",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=40992 suffix=2576 bytes=101215376 active=1625564980 ms=196"
+          ],
+          "decode_ms": 128,
+          "prefill_ms": 3290
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            2,
+            "first"
+          ],
+          "wall_ms": 36995,
+          "input": "0e4957af7cb535cd042d1cac35e51d87603b8a2b54a16ca0d8420185a829ec32",
+          "correct": true,
+          "answer": "mint 83 gray",
+          "positions": 43573,
+          "generated": 6,
+          "status": "stop",
+          "reused": 32,
+          "forks": [
+            [
+              "40992",
+              "610138112",
+              "136"
+            ]
+          ],
+          "host_free_mib": 4359,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              5,
+              1624862624,
+              4294967296,
+              0
+            ],
+            [
+              6,
+              2235000736,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9684,
+          "detour_skips": [],
+          "raw": "Mint 83 Gray",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=40992 suffix=2576 bytes=101215376 active=1625220428 ms=175"
+          ],
+          "decode_ms": 142,
+          "prefill_ms": 36810
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            2,
+            "alt"
+          ],
+          "wall_ms": 3475,
+          "input": "e0511f5a625443f479ddb412e8cc3de2e4bec8663a88b9e82be807d9cadb5c7c",
+          "correct": true,
+          "answer": "red 27 gold",
+          "positions": 43574,
+          "generated": 5,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 4232,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              6,
+              2336216112,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9778,
+          "detour_skips": [],
+          "raw": "Red 27 Gold",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=40992 suffix=2576 bytes=101215376 active=2235000736 ms=198"
+          ],
+          "decode_ms": 147,
+          "prefill_ms": 3282
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            2,
+            "continue"
+          ],
+          "wall_ms": 490,
+          "input": "cecfc5fafe2332286cc3dce1d3bd30161f904921b762416b64e9076cf11a6101",
+          "correct": true,
+          "answer": "83",
+          "positions": 43600,
+          "generated": 2,
+          "status": "stop",
+          "reused": 43568,
+          "forks": [],
+          "host_free_mib": 4320,
+          "skips": [
+            43569
+          ],
+          "memory_events": [
+            [
+              6,
+              2235000736,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9680,
+          "detour_skips": [],
+          "raw": "83",
+          "overrides": [],
+          "events": [
+            "restored base=40992 total=43568"
+          ],
+          "decode_ms": 89,
+          "prefill_ms": 355
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            1,
+            "rollback"
+          ],
+          "wall_ms": 307,
+          "input": "520b1529f68a5af81b1ec506b96e28f66ea837d26db7f57f5e8ac3a134645123",
+          "correct": true,
+          "answer": "lime 83 gray",
+          "positions": 43573,
+          "generated": 6,
+          "status": "stop",
+          "reused": 43568,
+          "forks": [],
+          "host_free_mib": 4426,
+          "skips": [
+            43595
+          ],
+          "memory_events": [
+            [
+              6,
+              2133785360,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9583,
+          "detour_skips": [],
+          "raw": "Lime 83 Gray",
+          "overrides": [],
+          "events": [
+            "restored base=40992 total=43568"
+          ],
+          "decode_ms": 126,
+          "prefill_ms": 127
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            0,
+            "rollback"
+          ],
+          "wall_ms": 274,
+          "input": "3f1fa6f8b31bd78dd944fd953550de69e45b154c34c52646b2a1be01592cedfe",
+          "correct": true,
+          "answer": "fern 83 gray",
+          "positions": 43573,
+          "generated": 5,
+          "status": "stop",
+          "reused": 43568,
+          "forks": [],
+          "host_free_mib": 4521,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              6,
+              2032569984,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9487,
+          "detour_skips": [],
+          "raw": "Fern 83 Gray",
+          "overrides": [],
+          "events": [
+            "restored base=40992 total=43568"
+          ],
+          "decode_ms": 118,
+          "prefill_ms": 113
+        },
+        {
+          "condition": "tail-small",
+          "job": [
+            2,
+            "revisit"
+          ],
+          "wall_ms": 3400,
+          "input": "0e4957af7cb535cd042d1cac35e51d87603b8a2b54a16ca0d8420185a829ec32",
+          "correct": true,
+          "answer": "mint 83 gray",
+          "positions": 43573,
+          "generated": 6,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 4418,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              6,
+              2133785360,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9591,
+          "detour_skips": [],
+          "raw": "Mint 83 Gray",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=40992 suffix=2576 bytes=101215376 active=2032569984 ms=159"
+          ],
+          "decode_ms": 119,
+          "prefill_ms": 3216
+        }
+      ]
+    },
+    {
+      "case": "skip-small",
+      "load_ms": 5468,
+      "summary": {
+        "jobs": 15,
+        "right": 15,
+        "wall_ms": 149612,
+        "cold_ms": 112962,
+        "returns_ms": 36650,
+        "direct_ms": 9879,
+        "rollbacks_ms": 16380,
+        "changed_query_ms": 9888,
+        "tail_hits": 0,
+        "admitted": 0,
+        "max_extension_bytes": 0,
+        "capture_ms": 0,
+        "peak_parked": 2032569984,
+        "evicted": 0
+      },
+      "jobs": [
+        {
+          "condition": "skip-small",
+          "job": [
+            0,
+            "first"
+          ],
+          "wall_ms": 38368,
+          "input": "3f1fa6f8b31bd78dd944fd953550de69e45b154c34c52646b2a1be01592cedfe",
+          "correct": true,
+          "answer": "fern 83 gray",
+          "positions": 43573,
+          "generated": 5,
+          "status": "stop",
+          "reused": 0,
+          "forks": [
+            [
+              "40992",
+              "610138112",
+              "87"
+            ]
+          ],
+          "host_free_mib": 7200,
+          "skips": [],
+          "memory_events": [
+            [
+              1,
+              67500032,
+              4294967296,
+              0
+            ],
+            [
+              2,
+              677638144,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 7911,
+          "detour_skips": [],
+          "raw": "Fern 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 189,
+          "prefill_ms": 38132
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            0,
+            "alt"
+          ],
+          "wall_ms": 3305,
+          "input": "2c6a951b6b8bc2cec38634fe58a09c27b56b9b97bd8ce2472ef7cafe566cd0be",
+          "correct": true,
+          "answer": "red 27 gold",
+          "positions": 43574,
+          "generated": 5,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 7162,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              2,
+              677638144,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 7916,
+          "detour_skips": [],
+          "raw": "Red 27 Gold",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 161,
+          "prefill_ms": 3099
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            0,
+            "continue"
+          ],
+          "wall_ms": 3328,
+          "input": "a2123ab24c89fcf1d2582e19a88be4cb5a8d85d9b0a298ab35cb6c6185f58dd0",
+          "correct": true,
+          "answer": "83",
+          "positions": 43599,
+          "generated": 2,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 7132,
+          "skips": [
+            43569
+          ],
+          "memory_events": [
+            [
+              2,
+              677638144,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 7919,
+          "detour_skips": [],
+          "raw": "83",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 138,
+          "prefill_ms": 3121
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            0,
+            "detour"
+          ],
+          "wall_ms": 503,
+          "input": "18eed81aa530041b9c755f25bf1ce66059dd24092b7c7189cc60d430777657a0",
+          "correct": true,
+          "answer": "bell",
+          "positions": 30,
+          "generated": 2,
+          "status": "stop",
+          "reused": 0,
+          "forks": [],
+          "host_free_mib": 6904,
+          "skips": [],
+          "memory_events": [
+            [
+              3,
+              744886464,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8114,
+          "detour_skips": [
+            43594
+          ],
+          "raw": "BELL",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 131,
+          "prefill_ms": 370
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            1,
+            "first"
+          ],
+          "wall_ms": 37544,
+          "input": "520b1529f68a5af81b1ec506b96e28f66ea837d26db7f57f5e8ac3a134645123",
+          "correct": true,
+          "answer": "lime 83 gray",
+          "positions": 43573,
+          "generated": 6,
+          "status": "stop",
+          "reused": 32,
+          "forks": [
+            [
+              "40992",
+              "610138112",
+              "107"
+            ]
+          ],
+          "host_free_mib": 5371,
+          "skips": [],
+          "memory_events": [
+            [
+              3,
+              744793728,
+              4294967296,
+              0
+            ],
+            [
+              4,
+              812293760,
+              4294967296,
+              0
+            ],
+            [
+              5,
+              1422431872,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8772,
+          "detour_skips": [],
+          "raw": "Lime 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 133,
+          "prefill_ms": 37366
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            1,
+            "alt"
+          ],
+          "wall_ms": 3316,
+          "input": "52db9b6ee83243c2b5e5ba389f32132a3b3a434750327451fa604530700bf8c9",
+          "correct": true,
+          "answer": "red 27 gold",
+          "positions": 43574,
+          "generated": 5,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 5345,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              5,
+              1422431872,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8774,
+          "detour_skips": [],
+          "raw": "Red 27 Gold",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 129,
+          "prefill_ms": 3123
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            1,
+            "continue"
+          ],
+          "wall_ms": 3293,
+          "input": "ea613f1f2b47c841f0ba6c8d754422bd0689403d218065cd4f040cece528b1ae",
+          "correct": true,
+          "answer": "83",
+          "positions": 43600,
+          "generated": 2,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 5317,
+          "skips": [
+            43569
+          ],
+          "memory_events": [
+            [
+              5,
+              1422431872,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8779,
+          "detour_skips": [],
+          "raw": "83",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 94,
+          "prefill_ms": 3133
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            0,
+            "rollback"
+          ],
+          "wall_ms": 3346,
+          "input": "3f1fa6f8b31bd78dd944fd953550de69e45b154c34c52646b2a1be01592cedfe",
+          "correct": true,
+          "answer": "fern 83 gray",
+          "positions": 43573,
+          "generated": 5,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 5306,
+          "skips": [
+            43595
+          ],
+          "memory_events": [
+            [
+              5,
+              1422431872,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8780,
+          "detour_skips": [],
+          "raw": "Fern 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 123,
+          "prefill_ms": 3158
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            1,
+            "revisit"
+          ],
+          "wall_ms": 3316,
+          "input": "520b1529f68a5af81b1ec506b96e28f66ea837d26db7f57f5e8ac3a134645123",
+          "correct": true,
+          "answer": "lime 83 gray",
+          "positions": 43573,
+          "generated": 6,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 5305,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              5,
+              1422431872,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 8773,
+          "detour_skips": [],
+          "raw": "Lime 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 138,
+          "prefill_ms": 3112
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            2,
+            "first"
+          ],
+          "wall_ms": 37050,
+          "input": "0e4957af7cb535cd042d1cac35e51d87603b8a2b54a16ca0d8420185a829ec32",
+          "correct": true,
+          "answer": "mint 83 gray",
+          "positions": 43573,
+          "generated": 6,
+          "status": "stop",
+          "reused": 32,
+          "forks": [
+            [
+              "40992",
+              "610138112",
+              "99"
+            ]
+          ],
+          "host_free_mib": 4672,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              5,
+              1422431872,
+              4294967296,
+              0
+            ],
+            [
+              6,
+              2032569984,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9361,
+          "detour_skips": [],
+          "raw": "Mint 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 120,
+          "prefill_ms": 36886
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            2,
+            "alt"
+          ],
+          "wall_ms": 3267,
+          "input": "e0511f5a625443f479ddb412e8cc3de2e4bec8663a88b9e82be807d9cadb5c7c",
+          "correct": true,
+          "answer": "red 27 gold",
+          "positions": 43574,
+          "generated": 5,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 4673,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              6,
+              2032569984,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9364,
+          "detour_skips": [],
+          "raw": "Red 27 Gold",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 121,
+          "prefill_ms": 3081
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            2,
+            "continue"
+          ],
+          "wall_ms": 3258,
+          "input": "cecfc5fafe2332286cc3dce1d3bd30161f904921b762416b64e9076cf11a6101",
+          "correct": true,
+          "answer": "83",
+          "positions": 43600,
+          "generated": 2,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 4661,
+          "skips": [
+            43569
+          ],
+          "memory_events": [
+            [
+              6,
+              2032569984,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9358,
+          "detour_skips": [],
+          "raw": "83",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 91,
+          "prefill_ms": 3125
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            1,
+            "rollback"
+          ],
+          "wall_ms": 3232,
+          "input": "520b1529f68a5af81b1ec506b96e28f66ea837d26db7f57f5e8ac3a134645123",
+          "correct": true,
+          "answer": "lime 83 gray",
+          "positions": 43573,
+          "generated": 6,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 4658,
+          "skips": [
+            43595
+          ],
+          "memory_events": [
+            [
+              6,
+              2032569984,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9365,
+          "detour_skips": [],
+          "raw": "Lime 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 121,
+          "prefill_ms": 3048
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            0,
+            "rollback"
+          ],
+          "wall_ms": 3267,
+          "input": "3f1fa6f8b31bd78dd944fd953550de69e45b154c34c52646b2a1be01592cedfe",
+          "correct": true,
+          "answer": "fern 83 gray",
+          "positions": 43573,
+          "generated": 5,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 4667,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              6,
+              2032569984,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9361,
+          "detour_skips": [],
+          "raw": "Fern 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 118,
+          "prefill_ms": 3086
+        },
+        {
+          "condition": "skip-small",
+          "job": [
+            2,
+            "revisit"
+          ],
+          "wall_ms": 3219,
+          "input": "0e4957af7cb535cd042d1cac35e51d87603b8a2b54a16ca0d8420185a829ec32",
+          "correct": true,
+          "answer": "mint 83 gray",
+          "positions": 43573,
+          "generated": 6,
+          "status": "stop",
+          "reused": 40992,
+          "forks": [],
+          "host_free_mib": 4661,
+          "skips": [
+            43568
+          ],
+          "memory_events": [
+            [
+              6,
+              2032569984,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9362,
+          "detour_skips": [],
+          "raw": "Mint 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 119,
+          "prefill_ms": 3056
+        }
+      ]
+    },
+    {
+      "case": "skip-large",
+      "load_ms": 5491,
+      "summary": {
+        "jobs": 9,
+        "right": 9,
+        "wall_ms": 334800,
+        "cold_ms": 304314,
+        "returns_ms": 30486,
+        "direct_ms": 10101,
+        "rollbacks_ms": 9744,
+        "changed_query_ms": 10176,
+        "tail_hits": 0,
+        "admitted": 0,
+        "max_extension_bytes": 0,
+        "capture_ms": 0,
+        "peak_parked": 3810039424,
+        "evicted": 0
+      },
+      "jobs": [
+        {
+          "condition": "skip-large",
+          "job": [
+            0,
+            "first"
+          ],
+          "wall_ms": 153149,
+          "input": "259e87154c068779ba9eafa7e708bee47be2d4f31b902e0af76939a2099cb49e",
+          "correct": true,
+          "answer": "fern 83 gray",
+          "positions": 133587,
+          "generated": 5,
+          "status": "stop",
+          "reused": 0,
+          "forks": [
+            [
+              "131104",
+              "1803941888",
+              "269"
+            ]
+          ],
+          "host_free_mib": 5884,
+          "skips": [],
+          "memory_events": [
+            [
+              1,
+              67500032,
+              4294967296,
+              0
+            ],
+            [
+              2,
+              1871441920,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9056,
+          "detour_skips": [],
+          "raw": "Fern 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 190,
+          "prefill_ms": 152801
+        },
+        {
+          "condition": "skip-large",
+          "job": [
+            0,
+            "alt"
+          ],
+          "wall_ms": 4909,
+          "input": "df78e053dabfc70bc2e508b6dfe124593b2d7d6d3851bd7699811e4a973c5b79",
+          "correct": true,
+          "answer": "red 27 gold",
+          "positions": 133588,
+          "generated": 5,
+          "status": "stop",
+          "reused": 131104,
+          "forks": [],
+          "host_free_mib": 5629,
+          "skips": [
+            133582
+          ],
+          "memory_events": [
+            [
+              2,
+              1871441920,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9058,
+          "detour_skips": [],
+          "raw": "Red 27 Gold",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 162,
+          "prefill_ms": 4571
+        },
+        {
+          "condition": "skip-large",
+          "job": [
+            0,
+            "continue"
+          ],
+          "wall_ms": 5050,
+          "input": "ec59f048fd4a7d1e84aaf433d801232749f92bd09ad53bb62d95010bffbcc496",
+          "correct": true,
+          "answer": "83",
+          "positions": 133613,
+          "generated": 2,
+          "status": "stop",
+          "reused": 131104,
+          "forks": [],
+          "host_free_mib": 5353,
+          "skips": [
+            133583
+          ],
+          "memory_events": [
+            [
+              2,
+              1871441920,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9069,
+          "detour_skips": [],
+          "raw": "83",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 268,
+          "prefill_ms": 4619
+        },
+        {
+          "condition": "skip-large",
+          "job": [
+            0,
+            "detour"
+          ],
+          "wall_ms": 465,
+          "input": "18eed81aa530041b9c755f25bf1ce66059dd24092b7c7189cc60d430777657a0",
+          "correct": true,
+          "answer": "bell",
+          "positions": 30,
+          "generated": 2,
+          "status": "stop",
+          "reused": 0,
+          "forks": [],
+          "host_free_mib": 5074,
+          "skips": [],
+          "memory_events": [
+            [
+              3,
+              1938690240,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9257,
+          "detour_skips": [
+            133608
+          ],
+          "raw": "BELL",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 95,
+          "prefill_ms": 347
+        },
+        {
+          "condition": "skip-large",
+          "job": [
+            1,
+            "first"
+          ],
+          "wall_ms": 151165,
+          "input": "12fba9493644729c41d1025e8d85088e27034014069127dd87f2bf3afd058a02",
+          "correct": true,
+          "answer": "lime 83 gray",
+          "positions": 133587,
+          "generated": 6,
+          "status": "stop",
+          "reused": 32,
+          "forks": [
+            [
+              "131104",
+              "1803941888",
+              "388"
+            ]
+          ],
+          "host_free_mib": 2990,
+          "skips": [],
+          "memory_events": [
+            [
+              3,
+              1938597504,
+              4294967296,
+              0
+            ],
+            [
+              4,
+              2006097536,
+              4294967296,
+              0
+            ],
+            [
+              5,
+              3810039424,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 11068,
+          "detour_skips": [],
+          "raw": "Lime 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 176,
+          "prefill_ms": 150854
+        },
+        {
+          "condition": "skip-large",
+          "job": [
+            1,
+            "alt"
+          ],
+          "wall_ms": 5267,
+          "input": "1036d19e570f3df7677cc5eda0d671adefdbaa11beb82123d9508669d68afebf",
+          "correct": true,
+          "answer": "red 27 gold",
+          "positions": 133588,
+          "generated": 5,
+          "status": "stop",
+          "reused": 131104,
+          "forks": [],
+          "host_free_mib": 2985,
+          "skips": [
+            133582
+          ],
+          "memory_events": [
+            [
+              5,
+              3810039424,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 11069,
+          "detour_skips": [],
+          "raw": "Red 27 Gold",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 140,
+          "prefill_ms": 4953
+        },
+        {
+          "condition": "skip-large",
+          "job": [
+            1,
+            "continue"
+          ],
+          "wall_ms": 5051,
+          "input": "0772555ce96278dd4940d4354ba7d2b89fd112ebc9568a599c4bcd6ebbeffa33",
+          "correct": true,
+          "answer": "83",
+          "positions": 133614,
+          "generated": 2,
+          "status": "stop",
+          "reused": 131104,
+          "forks": [],
+          "host_free_mib": 2975,
+          "skips": [
+            133583
+          ],
+          "memory_events": [
+            [
+              5,
+              3810039424,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 11070,
+          "detour_skips": [],
+          "raw": "83",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 103,
+          "prefill_ms": 4780
+        },
+        {
+          "condition": "skip-large",
+          "job": [
+            0,
+            "rollback"
+          ],
+          "wall_ms": 4927,
+          "input": "259e87154c068779ba9eafa7e708bee47be2d4f31b902e0af76939a2099cb49e",
+          "correct": true,
+          "answer": "fern 83 gray",
+          "positions": 133587,
+          "generated": 5,
+          "status": "stop",
+          "reused": 131104,
+          "forks": [],
+          "host_free_mib": 2985,
+          "skips": [
+            133609
+          ],
+          "memory_events": [
+            [
+              5,
+              3810039424,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 11074,
+          "detour_skips": [],
+          "raw": "Fern 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 135,
+          "prefill_ms": 4628
+        },
+        {
+          "condition": "skip-large",
+          "job": [
+            1,
+            "revisit"
+          ],
+          "wall_ms": 4817,
+          "input": "12fba9493644729c41d1025e8d85088e27034014069127dd87f2bf3afd058a02",
+          "correct": true,
+          "answer": "lime 83 gray",
+          "positions": 133587,
+          "generated": 6,
+          "status": "stop",
+          "reused": 131104,
+          "forks": [],
+          "host_free_mib": 2963,
+          "skips": [
+            133582
+          ],
+          "memory_events": [
+            [
+              5,
+              3810039424,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 11070,
+          "detour_skips": [],
+          "raw": "Lime 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 132,
+          "prefill_ms": 4537
+        }
+      ]
+    },
+    {
+      "case": "tail-large",
+      "load_ms": 5500,
+      "summary": {
+        "jobs": 9,
+        "right": 9,
+        "wall_ms": 330731,
+        "cold_ms": 306344,
+        "returns_ms": 24387,
+        "direct_ms": 1810,
+        "rollbacks_ms": 10760,
+        "changed_query_ms": 10908,
+        "tail_hits": 2,
+        "admitted": 5,
+        "max_extension_bytes": 100274484,
+        "capture_ms": 2625,
+        "peak_parked": 4010575140,
+        "evicted": 0
+      },
+      "jobs": [
+        {
+          "condition": "tail-large",
+          "job": [
+            0,
+            "first"
+          ],
+          "wall_ms": 154655,
+          "input": "259e87154c068779ba9eafa7e708bee47be2d4f31b902e0af76939a2099cb49e",
+          "correct": true,
+          "answer": "fern 83 gray",
+          "positions": 133587,
+          "generated": 5,
+          "status": "stop",
+          "reused": 0,
+          "forks": [
+            [
+              "131104",
+              "1803941888",
+              "268"
+            ]
+          ],
+          "host_free_mib": 6046,
+          "skips": [],
+          "memory_events": [
+            [
+              1,
+              67500032,
+              4294967296,
+              0
+            ],
+            [
+              2,
+              1871441920,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9058,
+          "detour_skips": [],
+          "raw": "Fern 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 176,
+          "prefill_ms": 154333
+        },
+        {
+          "condition": "tail-large",
+          "job": [
+            0,
+            "alt"
+          ],
+          "wall_ms": 5433,
+          "input": "df78e053dabfc70bc2e508b6dfe124593b2d7d6d3851bd7699811e4a973c5b79",
+          "correct": true,
+          "answer": "red 27 gold",
+          "positions": 133588,
+          "generated": 5,
+          "status": "stop",
+          "reused": 131104,
+          "forks": [],
+          "host_free_mib": 5669,
+          "skips": [
+            133582
+          ],
+          "memory_events": [
+            [
+              2,
+              1971358600,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9160,
+          "detour_skips": [],
+          "raw": "Red 27 Gold",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=131104 suffix=2478 bytes=99916680 active=1871441920 ms=492"
+          ],
+          "decode_ms": 153,
+          "prefill_ms": 5124
+        },
+        {
+          "condition": "tail-large",
+          "job": [
+            0,
+            "continue"
+          ],
+          "wall_ms": 977,
+          "input": "ec59f048fd4a7d1e84aaf433d801232749f92bd09ad53bb62d95010bffbcc496",
+          "correct": true,
+          "answer": "83",
+          "positions": 133613,
+          "generated": 2,
+          "status": "stop",
+          "reused": 133582,
+          "forks": [],
+          "host_free_mib": 5579,
+          "skips": [
+            133583
+          ],
+          "memory_events": [
+            [
+              2,
+              1871441920,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9148,
+          "detour_skips": [],
+          "raw": "83",
+          "overrides": [],
+          "events": [
+            "restored base=131104 total=133582"
+          ],
+          "decode_ms": 94,
+          "prefill_ms": 712
+        },
+        {
+          "condition": "tail-large",
+          "job": [
+            0,
+            "detour"
+          ],
+          "wall_ms": 909,
+          "input": "18eed81aa530041b9c755f25bf1ce66059dd24092b7c7189cc60d430777657a0",
+          "correct": true,
+          "answer": "bell",
+          "positions": 30,
+          "generated": 2,
+          "status": "stop",
+          "reused": 0,
+          "forks": [],
+          "host_free_mib": 5180,
+          "skips": [],
+          "memory_events": [
+            [
+              3,
+              2038951472,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 9441,
+          "detour_skips": [
+            133608
+          ],
+          "raw": "BELL",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=131104 suffix=2504 bytes=100261232 active=1871441920 ms=470"
+          ],
+          "decode_ms": 94,
+          "prefill_ms": 813
+        },
+        {
+          "condition": "tail-large",
+          "job": [
+            1,
+            "first"
+          ],
+          "wall_ms": 151689,
+          "input": "12fba9493644729c41d1025e8d85088e27034014069127dd87f2bf3afd058a02",
+          "correct": true,
+          "answer": "lime 83 gray",
+          "positions": 133587,
+          "generated": 6,
+          "status": "stop",
+          "reused": 32,
+          "forks": [
+            [
+              "131104",
+              "1803941888",
+              "338"
+            ]
+          ],
+          "host_free_mib": 2909,
+          "skips": [],
+          "memory_events": [
+            [
+              3,
+              2038858736,
+              4294967296,
+              0
+            ],
+            [
+              4,
+              2106358768,
+              4294967296,
+              0
+            ],
+            [
+              5,
+              3910300656,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 11248,
+          "detour_skips": [],
+          "raw": "Lime 83 Gray",
+          "overrides": [],
+          "events": [],
+          "decode_ms": 176,
+          "prefill_ms": 151376
+        },
+        {
+          "condition": "tail-large",
+          "job": [
+            1,
+            "alt"
+          ],
+          "wall_ms": 5475,
+          "input": "1036d19e570f3df7677cc5eda0d671adefdbaa11beb82123d9508669d68afebf",
+          "correct": true,
+          "answer": "red 27 gold",
+          "positions": 133588,
+          "generated": 5,
+          "status": "stop",
+          "reused": 131104,
+          "forks": [],
+          "host_free_mib": 2777,
+          "skips": [
+            133582
+          ],
+          "memory_events": [
+            [
+              5,
+              4010217336,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 11351,
+          "detour_skips": [],
+          "raw": "Red 27 Gold",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=131104 suffix=2478 bytes=99916680 active=3910300656 ms=546"
+          ],
+          "decode_ms": 138,
+          "prefill_ms": 5188
+        },
+        {
+          "condition": "tail-large",
+          "job": [
+            1,
+            "continue"
+          ],
+          "wall_ms": 833,
+          "input": "0772555ce96278dd4940d4354ba7d2b89fd112ebc9568a599c4bcd6ebbeffa33",
+          "correct": true,
+          "answer": "83",
+          "positions": 133614,
+          "generated": 2,
+          "status": "stop",
+          "reused": 133582,
+          "forks": [],
+          "host_free_mib": 2834,
+          "skips": [
+            133583
+          ],
+          "memory_events": [
+            [
+              5,
+              3910300656,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 11289,
+          "detour_skips": [],
+          "raw": "83",
+          "overrides": [],
+          "events": [
+            "restored base=131104 total=133582"
+          ],
+          "decode_ms": 105,
+          "prefill_ms": 578
+        },
+        {
+          "condition": "tail-large",
+          "job": [
+            0,
+            "rollback"
+          ],
+          "wall_ms": 5407,
+          "input": "259e87154c068779ba9eafa7e708bee47be2d4f31b902e0af76939a2099cb49e",
+          "correct": true,
+          "answer": "fern 83 gray",
+          "positions": 133587,
+          "generated": 5,
+          "status": "stop",
+          "reused": 131104,
+          "forks": [],
+          "host_free_mib": 2731,
+          "skips": [
+            133609
+          ],
+          "memory_events": [
+            [
+              5,
+              4010575140,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 11394,
+          "detour_skips": [],
+          "raw": "Fern 83 Gray",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=131104 suffix=2505 bytes=100274484 active=3910300656 ms=562"
+          ],
+          "decode_ms": 130,
+          "prefill_ms": 5110
+        },
+        {
+          "condition": "tail-large",
+          "job": [
+            1,
+            "revisit"
+          ],
+          "wall_ms": 5353,
+          "input": "12fba9493644729c41d1025e8d85088e27034014069127dd87f2bf3afd058a02",
+          "correct": true,
+          "answer": "lime 83 gray",
+          "positions": 133587,
+          "generated": 6,
+          "status": "stop",
+          "reused": 131104,
+          "forks": [],
+          "host_free_mib": 2730,
+          "skips": [
+            133582
+          ],
+          "memory_events": [
+            [
+              5,
+              4010230588,
+              4294967296,
+              0
+            ]
+          ],
+          "refused": [],
+          "worker_private_mib": 11396,
+          "detour_skips": [],
+          "raw": "Lime 83 Gray",
+          "overrides": [
+            "stripes=2 bytes=2128 channels={30, 31}"
+          ],
+          "events": [
+            "saved base=131104 suffix=2478 bytes=99916680 active=4010575140 ms=555"
+          ],
+          "decode_ms": 132,
+          "prefill_ms": 5074
+        }
+      ]
+    }
+  ]
+}
