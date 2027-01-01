@@ -1,5 +1,9 @@
 # Changing models without losing the work
 
+**December 31 · [Asterwick qualification](asterwick-7bc.md).** The Windows product name and artwork are Asterwick by Teleonomic. Registered model names, profile roots, model selection and Tailscale pairing retain their identities. Local and Connected remain separate. The effective host can now separate a new Inkling usage entry from a partial final line. Existing broken rows cannot establish completion.
+
+Keep the deployed Qwen 128K and Inkling 64K engines. A protected return improved timing on both new projects. A first reply failed on both workers even with the wider limit. The extra cost of switching owners and the 4,096-position capture floor remain real. The separate Qwen trial must preserve both version switching and cheap exact continuation. [Measurements](asterwick/7bc/index.html)
+
 **December 31 · [Asterwick 7A and 7B](asterwick-7ab.md).** Preserve the regular Qwen 128K and Inkling 64K profiles and exact model identities. The private planned Inkling worker recovered all 15,217 eligible positions on a streamed return and passed the long 12-tool diagnostic at the installed worker’s approximate peak memory. Keep it isolated. Of the two fresh Inkling 128K trials, 1,024 temporary rows fit the expert pool and completed the same 131,107-position correction faster than 512. Test it next on changed and interrupted projects. Every release must include stale-owner controls and background cancellation on the effective installed path. [Measurements and limits](asterwick/7ab/README.md)
 
 **31 December 2026 · [Asterwick model identity](asterwick/architecture.md).** Teleonomic builds Asterwick. Preserve model names, exact profiles, evidence, user decisions and reversible migration. Product identity, model identity and the inference worker are separate. Keep Windows and phone routes and original account scopes intact. A profile is available only after qualification.

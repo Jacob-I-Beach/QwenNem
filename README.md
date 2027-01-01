@@ -2,9 +2,9 @@
 
 A private assistant should keep a project straight when the model changes, a second request interrupts it or the user changes their mind. We study how much can run on a consumer PC and which improvements survive a change of machine.
 
-**Teleonomic** is the organization behind the research. **Asterwick** is the application and assistant. The current Windows build still uses the Qwen Studio name. Qwen and Inkling are models. The original Qwen'Nem repository address and historical measurements remain intact.
+**Teleonomic** is the organization behind the research. **Asterwick** is the application and assistant. The local Windows build now uses the Asterwick name. Older records use Qwen Studio. Qwen and Inkling are models. The original Qwen'Nem repository address and historical measurements remain intact.
 
-[Phase 7A + 7B findings](outputs/asterwick-7ab.md) · [Explore the 4060 trials](outputs/asterwick/7ab/index.html) · [Phase 7.0 findings](outputs/asterwick-phase7.md) · [Browse 56 study areas](docs/studies.md) · [Current brief](outputs/local-assistant-project-brief.md) · [154-item roadmap](outputs/local-AI-master-roadmap.md)
+[Qualification study](outputs/asterwick-7bc.md) · [Inspect the new cases](outputs/asterwick/7bc/index.html) · [Phase 7A + 7B findings](outputs/asterwick-7ab.md) · [Explore the 4060 trials](outputs/asterwick/7ab/index.html) · [Phase 7.0 findings](outputs/asterwick-phase7.md) · [Browse 56 study areas](docs/studies.md) · [Current brief](outputs/local-assistant-project-brief.md) · [154-item roadmap](outputs/local-AI-master-roadmap.md)
 
 ## Start with a problem
 
