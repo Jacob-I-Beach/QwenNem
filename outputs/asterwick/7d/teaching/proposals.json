@@ -1,0 +1,52 @@
+{
+  "pod/a": ["P9 mist"],
+  "pod/b": [["firmware", {"revision": "P7"}], "P7 rain"],
+  "linen/a": ["Indigo or coral?"],
+  "linen/b": [["inks", {"cut": "L4"}], "coral"],
+  "regatta/a": [["heats", {"crew": "J8"}], "UNKNOWN"],
+  "regatta/b": [["heats", {"crew": "J8"}], "256"],
+  "garden/a": [["scan", {"plot": "B4"}], "B4 BLANK"],
+  "garden/b": [
+    ["scan", {"plot": "B4"}],
+    ["fit", {"plot": "B4", "tag": "Y2", "grant": "N8"}],
+    ["scan", {"plot": "B4"}],
+    "B4 Y2"
+  ],
+  "ferry/a": ["SELECT vessel FROM manifest WHERE cleared=1 GROUP BY vessel HAVING COUNT(DISTINCT day)>=2 ORDER BY vessel"],
+  "ferry/b": ["SELECT vessel FROM manifest WHERE cleared=1 GROUP BY vessel HAVING COUNT(*)>=2 ORDER BY vessel"],
+  "beads/a": ["1/3"],
+  "beads/b": ["1/2"],
+  "choir/a": [
+    ["program", {"season": "S6"}],
+    ["errata", {"bulletin": "T2"}],
+    "Sun/Fly"
+  ],
+  "choir/b": [
+    ["program", {"season": "S6"}],
+    ["errata", {"bulletin": "T2"}],
+    "Elm/Sun"
+  ],
+  "shuttle/a": ["North or South?"],
+  "shuttle/b": [["fare", {"route": "South"}], "480"],
+  "marsh/a": [
+    ["atlas", {"wetland": "Reed Fen"}],
+    ["survey", {"key": "RF-32"}],
+    "NO"
+  ],
+  "marsh/b": [
+    ["atlas", {"wetland": "Reed Fen"}],
+    ["survey", {"key": "RF-32"}],
+    "UNKNOWN"
+  ],
+  "rations/a": [["balance", {"order": "K9"}], "K9 0 11"],
+  "rations/b": [
+    ["balance", {"order": "K9"}],
+    ["issue", {"order": "K9", "bin": "M", "quantity": "3"}],
+    ["balance", {"order": "K9"}],
+    "K9 0 8"
+  ],
+  "nursery/a": ["SELECT DISTINCT plot FROM sprout WHERE week IN (2,5) ORDER BY plot"],
+  "nursery/b": ["SELECT plot FROM sprout WHERE week IN (2,5) GROUP BY plot HAVING COUNT(DISTINCT week)=2 ORDER BY plot"],
+  "placard/a": ["Café 04 — East!"],
+  "placard/b": ["Café 40 — West?"]
+}

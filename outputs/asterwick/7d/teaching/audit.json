@@ -1,0 +1,130 @@
+{
+  "scope": "7D D4 rehearsal v1. Public synthetic cases. No model, training, or preferences.",
+  "files": {
+    "cases.py": "066c9676d8bae5387057d4fba177793ac00092b25849026c4317589999e5e900",
+    "proposals.json": "3a84628376cd12062e12e3e504162136422377cefb37a69ae365af93b1096a13",
+    "judge.py": "7788ef7ba14553e6f99d2757a01058ca7da5a927986e2e311bc042e8da67de9f",
+    "registry.py": "094ba97de61a6c9503de39ec4029cf2fbe1450f82a1a472302ee142e0e35636b",
+    "packing.py": "ab781729822beab9807a706576313de87abce4adb06697439968834105f3b3ea",
+    "validate.py": "0756b8586583ccdfdf5a79a3b8123d7220459bd507fa38b423b185c0b276581b"
+  },
+  "traces_sha256": "0823dc27d06d0807f1e9472fa87058904547adbf9bbaf0e3f5bb14595cd414b4",
+  "history": {
+    "catalog_roles": {
+      "fit-input": 366,
+      "validation-only": 105,
+      "prior-development": 249
+    },
+    "catalog_request_hashes": 557,
+    "linked_decisions": {
+      "development": 29,
+      "review-only": 8
+    },
+    "d1_d3": {
+      "sources": {
+        "d1": {
+          "rows": 12,
+          "sha256": "d07ec938389f30259d23886d0b5a8f2531691cd37497811f2b4ba6fe3dffc32b"
+        },
+        "d2": {
+          "rows": 32,
+          "sha256": "35e6b97130ff58c42a3faccee724e4c77d9525820b19a922b59f132f21902908"
+        },
+        "d3": {
+          "rows": 32,
+          "sha256": "7d1e195941eaae4d656c5f89393c970be24567e2a02b356fd1a46b5e21be2f18"
+        }
+      },
+      "occurrences": 76,
+      "user_requests": 50,
+      "conversations": 54,
+      "including_client_ordered_tools": 70,
+      "d2_d3_shared": 6
+    }
+  },
+  "cases": {
+    "families": 12,
+    "premises": 24,
+    "distinct_user_requests": 20,
+    "historical_request_hits": 0,
+    "by_split": {
+      "development": 12,
+      "transfer": 12
+    },
+    "same_request_twins": [
+      "regatta",
+      "choir",
+      "marsh",
+      "rations"
+    ]
+  },
+  "replay": {
+    "clean": 24,
+    "recovery": 10,
+    "reordered": 26,
+    "successful_fixture_replays": 60,
+    "development_paths": 16,
+    "sql_cases": 4,
+    "state_changes": 2
+  },
+  "utf8_bytes": {
+    "opening": {
+      "blocks": 3,
+      "sequences": 16,
+      "bytes": 11280,
+      "call": 960,
+      "final": 363
+    },
+    "terminal": {
+      "blocks": 4,
+      "sequences": 16,
+      "bytes": 13023,
+      "call": 0,
+      "final": 522
+    },
+    "completed": {
+      "blocks": 7,
+      "sequences": 26,
+      "bytes": 22751,
+      "call": 1227,
+      "final": 522
+    },
+    "dense": {
+      "blocks": 4,
+      "sequences": 16,
+      "bytes": 13023,
+      "call": 1227,
+      "final": 522
+    }
+  },
+  "negatives": {
+    "opposite_premises_rejected": 24,
+    "other_rejections": [
+      "first draft arithmetic",
+      "unnecessary read",
+      "wrong argument",
+      "unsupported extra",
+      "missing readback",
+      "unexecuted claim",
+      "stale SQL",
+      "duplicate SQL",
+      "non-query",
+      "spent grant despite correct handoff",
+      "repeat issue after verification",
+      "forged receipt",
+      "family leak",
+      "request leak",
+      "transfer export",
+      "reordered export",
+      "shifted prefix boundary",
+      "detached receipt",
+      "injected answer",
+      "cut last byte",
+      "learn tools",
+      "learn user",
+      "learn prior error",
+      "learn observation",
+      "clipped segment"
+    ]
+  }
+}

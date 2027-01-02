@@ -4,6 +4,8 @@
 
 How much work does a local assistant lose when another chat interrupts it? What happens when you change the document before you return? This repository contains runnable diagnostics, anonymized results and engineering notes from a Windows assistant running on a consumer PC.
 
+**Phase 7D · [Resume a job after a lost reply](outputs/asterwick/7d/README.md)** · [Interactive casebook](outputs/asterwick/7d/index.html) · [Results](outputs/asterwick-7d.md) · [Decision tests](outputs/asterwick/7d/assessment/README.md)
+
 **[Run the paired interruption test](outputs/asterwick/7c/README.md)** · [Read the results](outputs/asterwick-7c.md) · [Explore the timings offline](outputs/asterwick/7c/index.html) · [Report a reproduction](docs/reproduction.md)
 
 [![Paired return timings and answer checks](docs/return-time.png)](outputs/asterwick/7c/index.html)
@@ -19,6 +21,17 @@ python -I -B -S scripts/recovery.py
 The default run uses synthetic fixtures and makes no network calls. For a real measurement, the [guide](outputs/asterwick/7c/README.md) uses two fresh runs of a compatible local server. It separates side-question time, cost of returning, changes to the source and answer accuracy. The optional report works without a hosted service.
 
 **What you get here.** Teleonomic is the research organization and Asterwick is the assistant. Qwen and Inkling are models used in the trials. The public research kit includes the tests and findings. The daily Windows application, models, accounts and personal history stay separate. Qwen Studio and Qwen'Nem are historical names.
+
+## One interrupted save
+
+Two clients try to resume the same change. A signed revision replaces the original value and a manual edit arrives after a lost acknowledgment. The offline example checks the journal after two compactions. It uses disposable files. The result distinguishes a proposed change from its observed effect.
+
+```sh
+python -I -B -S outputs/asterwick/7d/replay.py
+python -I -B -S outputs/asterwick/7d/replay.py --events outputs/asterwick/7d/example.json
+```
+
+[Try a different future](outputs/asterwick/7d/research/README.md) · [Check the source edition](outputs/asterwick/7d/evidence/README.md) · [Compare candidate model profiles](outputs/asterwick/7d/product/README.md) · [Plan independent tests](outputs/asterwick/7d/assessment/plan.md)
 
 ## Start with a problem
 

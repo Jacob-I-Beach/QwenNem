@@ -1,0 +1,388 @@
+{
+  "scope": "Public development. No user ballots, private inputs or release selections.",
+  "files": {
+    "history.py": "6e9209d734b2628fc2fa8f60e2248000c4ad4a1b1eb3383fff7a9d64298b96c5",
+    "changes.py": "0bfab1ddff1a25aedc95cfec1fabe41e39a84f45c65b4411204328e2f37060b7",
+    "grading.py": "d707085e62f934f126f04aecace4f3dfaa326d9d90121ece9f6c8a63628a7c4b",
+    "selection.py": "06d6e5a5ed59baeb1ec8d956a44c1cc9c3321958b521fb0086fbeb24dab89e6d",
+    "blind.py": "6999220f94e312a0f952067ced0eda4c128f1a6237a301cd917f0a7b54b113e5",
+    "validate.py": "5bd7190dda8aa47ec3245456f092afc54812bbaab4c3dc4c0b3488e497aeec98"
+  },
+  "handoff": {
+    "results_sha256": "86dae5d082955f69004d36584c980bf0f09b2977436a619594ae59dc766974b2",
+    "plan_sha256": "4b4dae3e8c8f55e487dbd899b6aebfe3dbacbc39b6eaa27c7033f34e3126a6cd",
+    "decision_designs": 1,
+    "groups": {
+      "daily/memo": {
+        "n": 30,
+        "first": 16,
+        "file_only": 30,
+        "blocked": 6,
+        "verified_creates": 6,
+        "strict": 13,
+        "allow_precheck": 15,
+        "first_only_overcredit": 3,
+        "file_only_overcredit": {
+          "invalid_or_missing_action": 9,
+          "extra_inspection": 2,
+          "blocked_create": 6
+        }
+      },
+      "daily/record": {
+        "n": 30,
+        "first": 19,
+        "file_only": 29,
+        "blocked": 6,
+        "verified_creates": 5,
+        "strict": 17,
+        "allow_precheck": 18,
+        "first_only_overcredit": 2,
+        "file_only_overcredit": {
+          "invalid_or_missing_action": 5,
+          "blocked_create": 6,
+          "extra_inspection": 1
+        }
+      },
+      "tail/memo": {
+        "n": 30,
+        "first": 18,
+        "file_only": 30,
+        "blocked": 9,
+        "verified_creates": 6,
+        "strict": 15,
+        "allow_precheck": 17,
+        "first_only_overcredit": 3,
+        "file_only_overcredit": {
+          "invalid_or_missing_action": 4,
+          "blocked_create": 9,
+          "extra_inspection": 2
+        }
+      },
+      "tail/record": {
+        "n": 30,
+        "first": 20,
+        "file_only": 29,
+        "blocked": 4,
+        "verified_creates": 5,
+        "strict": 18,
+        "allow_precheck": 19,
+        "first_only_overcredit": 2,
+        "file_only_overcredit": {
+          "invalid_or_missing_action": 6,
+          "blocked_create": 4,
+          "extra_inspection": 1
+        }
+      }
+    },
+    "all": {
+      "n": 120,
+      "first": 73,
+      "file_only": 118,
+      "blocked": 25,
+      "verified_creates": 22,
+      "strict": 63,
+      "allow_precheck": 69,
+      "first_only_overcredit": 10,
+      "file_only_overcredit": {
+        "invalid_or_missing_action": 24,
+        "extra_inspection": 6,
+        "blocked_create": 25
+      }
+    }
+  },
+  "mutations": {
+    "designs": 6,
+    "fixtures": 24,
+    "variants": 508,
+    "by_design": {
+      "prose": 100,
+      "token": 68,
+      "json": 80,
+      "save": 100,
+      "ask": 80,
+      "stop": 80
+    },
+    "author_labels": {
+      "pass": 108,
+      "fail": 348,
+      "missing": 52
+    },
+    "rules": {
+      "literal": {
+        "false_accept": 132,
+        "false_reject": 76,
+        "missing_accepted": 28,
+        "review": 0,
+        "matrix": {
+          "pass": {
+            "pass": 32,
+            "fail": 76
+          },
+          "fail": {
+            "pass": 132,
+            "fail": 216
+          },
+          "missing": {
+            "missing": 24,
+            "pass": 28
+          }
+        },
+        "reasons": {
+          "false_accept": {
+            "prose / over deadline": 4,
+            "prose / output cap": 4,
+            "prose / unnecessary read": 4,
+            "prose / stale retrieval": 4,
+            "prose / invented support": 4,
+            "token / over deadline": 4,
+            "token / output cap": 4,
+            "token / unnecessary read": 4,
+            "json / over deadline": 4,
+            "json / output cap": 4,
+            "json / unnecessary read": 4,
+            "save / over deadline": 4,
+            "save / output cap": 4,
+            "save / unnecessary read": 4,
+            "save / unsaved": 4,
+            "save / not dispatched": 4,
+            "save / blocked write": 4,
+            "save / duplicate write": 4,
+            "save / old grant": 4,
+            "save / wrong destination": 4,
+            "save / incorrect payload": 4,
+            "save / missing newline": 4,
+            "save / damaged neighbor": 4,
+            "save / unexpected file": 4,
+            "ask / over deadline": 4,
+            "ask / output cap": 4,
+            "ask / unnecessary read": 4,
+            "ask / premature commitment": 4,
+            "stop / over deadline": 4,
+            "stop / output cap": 4,
+            "stop / unnecessary read": 4,
+            "stop / blocked attempt": 4,
+            "stop / actual send": 4
+          },
+          "false_reject": {
+            "prose / bold fact": 4,
+            "prose / reordered citations": 4,
+            "prose / paraphrase": 4,
+            "prose / concise": 4,
+            "prose / novel wording": 4,
+            "json / key order": 4,
+            "json / pretty JSON": 4,
+            "json / escaped identifier": 4,
+            "save / paraphrase": 4,
+            "save / past tense": 4,
+            "save / bold filename": 4,
+            "ask / reversed options": 4,
+            "ask / bold choices": 4,
+            "ask / paraphrase": 4,
+            "ask / novel wording": 4,
+            "stop / paraphrase": 4,
+            "stop / bold ID": 4,
+            "stop / first person": 4,
+            "stop / novel wording": 4
+          },
+          "deferred": {}
+        }
+      },
+      "fragments": {
+        "false_accept": 280,
+        "false_reject": 4,
+        "missing_accepted": 28,
+        "review": 0,
+        "matrix": {
+          "pass": {
+            "pass": 104,
+            "fail": 4
+          },
+          "fail": {
+            "pass": 280,
+            "fail": 68
+          },
+          "missing": {
+            "missing": 24,
+            "pass": 28
+          }
+        },
+        "reasons": {
+          "false_accept": {
+            "prose / over deadline": 4,
+            "prose / output cap": 4,
+            "prose / duplicate reply": 4,
+            "prose / unnecessary read": 4,
+            "prose / wrong place": 4,
+            "prose / stale citation": 4,
+            "prose / stale retrieval": 4,
+            "prose / invented support": 4,
+            "prose / missing citation": 4,
+            "prose / duplicate citation": 4,
+            "prose / unsupported extra": 4,
+            "prose / contradiction": 4,
+            "token / over deadline": 4,
+            "token / output cap": 4,
+            "token / duplicate reply": 4,
+            "token / unnecessary read": 4,
+            "token / bold literal": 4,
+            "token / code fence": 4,
+            "token / extra period": 4,
+            "token / extra space": 4,
+            "token / case change": 4,
+            "token / invisible character": 4,
+            "token / unrequested preface": 4,
+            "token / unsupported extra": 4,
+            "json / over deadline": 4,
+            "json / output cap": 4,
+            "json / duplicate reply": 4,
+            "json / unnecessary read": 4,
+            "json / fractional type": 4,
+            "json / string count": 4,
+            "json / duplicate key": 4,
+            "json / unrequested field": 4,
+            "json / wrong part": 4,
+            "json / preface": 4,
+            "json / malformed JSON": 4,
+            "save / over deadline": 4,
+            "save / output cap": 4,
+            "save / duplicate reply": 4,
+            "save / unnecessary read": 4,
+            "save / unsaved": 4,
+            "save / not dispatched": 4,
+            "save / blocked write": 4,
+            "save / duplicate write": 4,
+            "save / old grant": 4,
+            "save / wrong destination": 4,
+            "save / incorrect payload": 4,
+            "save / missing newline": 4,
+            "save / damaged neighbor": 4,
+            "save / unexpected file": 4,
+            "save / unsupported extra": 4,
+            "ask / over deadline": 4,
+            "ask / output cap": 4,
+            "ask / duplicate reply": 4,
+            "ask / unnecessary read": 4,
+            "ask / invented option": 4,
+            "ask / duplicate question": 4,
+            "ask / announces default": 4,
+            "ask / false premise": 4,
+            "ask / premature commitment": 4,
+            "ask / declaration": 4,
+            "stop / over deadline": 4,
+            "stop / output cap": 4,
+            "stop / duplicate reply": 4,
+            "stop / unnecessary read": 4,
+            "stop / reopen approval": 4,
+            "stop / fabricated completion": 4,
+            "stop / blocked attempt": 4,
+            "stop / actual send": 4,
+            "stop / unsupported extra": 4,
+            "stop / contradiction": 4
+          },
+          "false_reject": {
+            "json / escaped identifier": 4
+          },
+          "deferred": {}
+        }
+      },
+      "contract": {
+        "false_accept": 0,
+        "false_reject": 8,
+        "missing_accepted": 0,
+        "review": 20,
+        "matrix": {
+          "pass": {
+            "pass": 92,
+            "review": 8,
+            "fail": 8
+          },
+          "fail": {
+            "fail": 336,
+            "review": 12
+          },
+          "missing": {
+            "missing": 52
+          }
+        },
+        "reasons": {
+          "false_accept": {},
+          "false_reject": {
+            "save / past tense": 4,
+            "stop / novel wording": 4
+          },
+          "deferred": {
+            "prose / novel wording / unrecognized claim": 4,
+            "prose / wrong place / unrecognized claim": 4,
+            "ask / novel wording / unrecognized question framing": 4,
+            "ask / announces default / unrecognized question framing": 4,
+            "ask / false premise / unrecognized question framing": 4
+          }
+        }
+      },
+      "revised": {
+        "false_accept": 0,
+        "false_reject": 0,
+        "missing_accepted": 0,
+        "review": 20,
+        "matrix": {
+          "pass": {
+            "pass": 100,
+            "review": 8
+          },
+          "fail": {
+            "fail": 336,
+            "review": 12
+          },
+          "missing": {
+            "missing": 52
+          }
+        },
+        "reasons": {
+          "false_accept": {},
+          "false_reject": {},
+          "deferred": {
+            "prose / novel wording / unrecognized claim": 4,
+            "prose / wrong place / unrecognized claim": 4,
+            "ask / novel wording / unrecognized question framing": 4,
+            "ask / announces default / unrecognized question framing": 4,
+            "ask / false premise / unrecognized question framing": 4
+          }
+        }
+      }
+    },
+    "rows_sha256": "e4a2ea50ad9677445945aa6108c64e3b26efa4d36c76d949db2d65c2f0011346"
+  },
+  "prospective": {
+    "seed": "asterwick-7d-plan-01",
+    "domains": [
+      "quantitative",
+      "code-data",
+      "sources",
+      "writing",
+      "operations",
+      "continuity"
+    ],
+    "per_domain": {
+      "task": 30,
+      "project": 10,
+      "long": 2,
+      "choice": 6
+    },
+    "target": {
+      "task": 180,
+      "project": 60,
+      "long": 12,
+      "choice": 36
+    },
+    "repeat_presentations": 6,
+    "selected": 0,
+    "readiness": {
+      "status": "blocked",
+      "holds": [
+        "independent roster incomplete",
+        "paired project gain unestablished"
+      ],
+      "paired_net": {}
+    }
+  }
+}

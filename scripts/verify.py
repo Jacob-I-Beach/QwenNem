@@ -82,6 +82,7 @@ STUDIES = [
     ('asterwick/7b1', 'validate.py'),
     ('asterwick/7b2', 'validate.py'),
     ('asterwick/7c', 'validate.py'),
+    ('asterwick/7d', 'validate.py'),
 ]
 
 

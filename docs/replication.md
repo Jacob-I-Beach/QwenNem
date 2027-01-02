@@ -10,6 +10,10 @@
 | Check app behavior | Inspect the [7B.2 cases](../outputs/asterwick/7b2/index.html) and [study methods](../outputs/asterwick/7b2/protocol.md) | Historical observations and a replay of grading. The private Windows app is separate. |
 | Explore the hardware decisions | See the [register](../outputs/asterwick/index.html) and [contract](../outputs/asterwick/architecture.md) | Decisions with explicit reasons, limits and conditions for repeating experiments. |
 
+## End-to-end CPU replay
+
+[Phase 7D](../outputs/asterwick/7d/README.md) includes two database clients, a new Python interpreter, shifted source editions, mistaken graders, model-profile decisions, a small rule library and a timing observer. Run the [complete offline check](../outputs/asterwick/7d/validate.py) or the [short example](../outputs/asterwick/7d/replay.py). The casebook replays outcomes with supplied observations. It cannot infer what a model would have said after an unobserved change.
+
 ## Verification boundaries
 
 The [workflow](../.github/workflows/verify.yml) runs the Python standard library checks on Windows and Ubuntu using Python 3.11, 3.12 and 3.14. It requires read-only repository access. The jobs report every failing study, including failures after an earlier one. Each study runs in its own Python process. An isolated Python invocation still executes code, so review a checkout before running it.

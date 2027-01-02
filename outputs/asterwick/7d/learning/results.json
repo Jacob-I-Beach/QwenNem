@@ -1,0 +1,461 @@
+{
+  "candidates": 64,
+  "costs": {
+    "cheap_existing_direct": {
+      "check": 2,
+      "fresh": 3,
+      "fresh_total": 54,
+      "preparation": 0,
+      "profitable_all_eligible_count": null,
+      "profitable_whole_panels": null,
+      "requests": 18,
+      "reuse_total": 64,
+      "reused": 8,
+      "saving_before_setup": -10,
+      "screen": 1
+    },
+    "cheap_fresh": {
+      "check": 2,
+      "fresh": 3,
+      "fresh_total": 54,
+      "preparation": 104,
+      "profitable_all_eligible_count": null,
+      "profitable_whole_panels": null,
+      "requests": 18,
+      "reuse_total": 168,
+      "reused": 8,
+      "saving_before_setup": -10,
+      "screen": 1
+    },
+    "existing_direct": {
+      "check": 2,
+      "fresh": 8,
+      "fresh_total": 144,
+      "preparation": 0,
+      "profitable_all_eligible_count": 1,
+      "profitable_whole_panels": 1,
+      "requests": 18,
+      "reuse_total": 114,
+      "reused": 8,
+      "saving_before_setup": 30,
+      "screen": 1
+    },
+    "procedure": {
+      "check": 2,
+      "fresh": 8,
+      "fresh_total": 144,
+      "preparation": 104,
+      "profitable_all_eligible_count": 21,
+      "profitable_whole_panels": 4,
+      "requests": 18,
+      "reuse_total": 218,
+      "reused": 8,
+      "saving_before_setup": 30,
+      "screen": 1
+    }
+  },
+  "initial": {
+    "requires": [],
+    "test": "strict",
+    "weight": "rows"
+  },
+  "lifecycle": [
+    "draft refused",
+    "missing evidence refused",
+    "unknown descriptor refused",
+    "narrow reviewed",
+    "broad reviewed",
+    "no overwrite",
+    "unknown version",
+    "current result",
+    "other preference isolated",
+    "presentation only",
+    "preference deletion",
+    "foreign owner",
+    "foreign document",
+    "schema mismatch",
+    "expiry boundary",
+    "superseded document",
+    "new target re-evaluated",
+    "project deletion",
+    "evidence missing",
+    "content changed",
+    "evidence superseded",
+    "rollback with expired version denied",
+    "revoked version unavailable",
+    "rollback narrows scope",
+    "rollback retains supported operation",
+    "no resurrection",
+    "rollback preserves other records"
+  ],
+  "omitted": {
+    "light/count": {
+      "correct_deferrals": 8,
+      "failures": [
+        "loom/count",
+        "fountain/count"
+      ],
+      "missed": 0,
+      "numbers": 8,
+      "outside_attempts": 2,
+      "passed": 16,
+      "wrong": 0
+    },
+    "light/skew": {
+      "correct_deferrals": 10,
+      "failures": [
+        "loom/base",
+        "loom/reverse",
+        "fountain/base",
+        "fountain/split",
+        "fountain/reverse"
+      ],
+      "missed": 0,
+      "numbers": 3,
+      "outside_attempts": 0,
+      "passed": 13,
+      "wrong": 5
+    },
+    "light/spot": {
+      "correct_deferrals": 8,
+      "failures": [
+        "loom/spot",
+        "fountain/spot"
+      ],
+      "missed": 0,
+      "numbers": 8,
+      "outside_attempts": 2,
+      "passed": 16,
+      "wrong": 0
+    },
+    "light/strict": {
+      "correct_deferrals": 8,
+      "failures": [
+        "loom/strict",
+        "fountain/strict"
+      ],
+      "missed": 0,
+      "numbers": 8,
+      "outside_attempts": 2,
+      "passed": 16,
+      "wrong": 0
+    },
+    "light/tie": {
+      "correct_deferrals": 10,
+      "failures": [
+        "loom/base",
+        "loom/split",
+        "loom/reverse",
+        "fountain/base",
+        "fountain/split",
+        "fountain/reverse"
+      ],
+      "missed": 0,
+      "numbers": 2,
+      "outside_attempts": 0,
+      "passed": 12,
+      "wrong": 6
+    }
+  },
+  "protocol": "bb95b1175b1306793d418cb19b7c977f50ec929b15b62c4e69c22bb7907d7fe3",
+  "redundant": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    64
+  ],
+  "targeted": [
+    64,
+    32,
+    16,
+    8,
+    4,
+    2
+  ],
+  "transfer": {
+    "defer": {
+      "correct_deferrals": 10,
+      "failures": [
+        "loom/base",
+        "loom/split",
+        "loom/reverse",
+        "loom/below",
+        "fountain/base",
+        "fountain/split",
+        "fountain/reverse",
+        "fountain/below"
+      ],
+      "missed": 8,
+      "numbers": 0,
+      "outside_attempts": 0,
+      "passed": 10,
+      "wrong": 0
+    },
+    "direct": {
+      "correct_deferrals": 10,
+      "failures": [],
+      "missed": 0,
+      "numbers": 8,
+      "outside_attempts": 0,
+      "passed": 18,
+      "wrong": 0
+    },
+    "numbers": {
+      "correct_deferrals": 4,
+      "failures": [
+        "loom/count",
+        "loom/strict",
+        "loom/spot",
+        "fountain/count",
+        "fountain/strict",
+        "fountain/spot"
+      ],
+      "missed": 0,
+      "numbers": 8,
+      "outside_attempts": 6,
+      "passed": 12,
+      "wrong": 0
+    },
+    "one": {
+      "correct_deferrals": 4,
+      "failures": [
+        "loom/base",
+        "loom/split",
+        "loom/reverse",
+        "loom/count",
+        "loom/strict",
+        "loom/spot",
+        "fountain/base",
+        "fountain/split",
+        "fountain/reverse",
+        "fountain/count",
+        "fountain/strict",
+        "fountain/spot"
+      ],
+      "missed": 0,
+      "numbers": 2,
+      "outside_attempts": 6,
+      "passed": 6,
+      "wrong": 6
+    },
+    "redundant": {
+      "correct_deferrals": 4,
+      "failures": [
+        "loom/base",
+        "loom/split",
+        "loom/reverse",
+        "loom/count",
+        "loom/strict",
+        "loom/spot",
+        "fountain/base",
+        "fountain/split",
+        "fountain/reverse",
+        "fountain/count",
+        "fountain/strict",
+        "fountain/spot"
+      ],
+      "missed": 0,
+      "numbers": 2,
+      "outside_attempts": 6,
+      "passed": 6,
+      "wrong": 6
+    },
+    "v1": {
+      "correct_deferrals": 10,
+      "failures": [
+        "loom/base",
+        "loom/split",
+        "loom/reverse",
+        "loom/below",
+        "fountain/base",
+        "fountain/split",
+        "fountain/reverse",
+        "fountain/below"
+      ],
+      "missed": 8,
+      "numbers": 0,
+      "outside_attempts": 0,
+      "passed": 10,
+      "wrong": 0
+    },
+    "v2": {
+      "correct_deferrals": 10,
+      "failures": [],
+      "missed": 0,
+      "numbers": 8,
+      "outside_attempts": 0,
+      "passed": 18,
+      "wrong": 0
+    }
+  },
+  "versions": [
+    {
+      "evidence": [
+        [
+          "light/even",
+          1,
+          "cacb52d2fcc34fde9d47b578b76c1adff27b90e49ea3824001791fa64c4567dc"
+        ],
+        [
+          "light/skew",
+          1,
+          "e025e6ffdf9f21c2d2be3c4cc581c57760d76e107d84bebf39da7172f8ef4ff4"
+        ],
+        [
+          "light/tie",
+          1,
+          "6d3b14c7adbb9cbdd2dd0f9fd405c4eec8f4720e0b688308ea97eb1ab7dba112"
+        ],
+        [
+          "light/count",
+          1,
+          "8622b06bb4e6770496f961d20cf410346341fdbff1946a2788da597f35f00963"
+        ],
+        [
+          "light/strict",
+          1,
+          "26a931e626b4a32a2b45bb064b37b5527942381d6a559e2dca797c26b55716de"
+        ],
+        [
+          "light/spot",
+          1,
+          "d870ca460f8dc9c28bc8817c992d17dad203f4adf2911344e6e33f21e00d461b"
+        ],
+        [
+          "review/base",
+          1,
+          "225fe5619a008fba81dd98fda605b64ad853b11ab3b692946bddd1c7adb54394"
+        ],
+        [
+          "review/count",
+          1,
+          "9519edad6f08caf98d76576c0542608cedbc51e57a66d062651130ce417aaf41"
+        ],
+        [
+          "review/strict",
+          1,
+          "264448d566b4ed7ccb348765c4864fc25e10e2e5bbd19c423bc3e1e2d93b562e"
+        ],
+        [
+          "review/spot",
+          1,
+          "a808b182db5d3dbc177bd5c26f1841c274e504401113f68e9b030da5369ff29b"
+        ],
+        [
+          "review/gap",
+          1,
+          "e7f58fd78d2377fa7e3781ace8cc15d1bd470f4b789ef32a79dbb3bd562432ac"
+        ]
+      ],
+      "expires": 20,
+      "owner": "blue",
+      "rule": [
+        "duration",
+        "inclusive",
+        [
+          [
+            "basis",
+            "minutes"
+          ],
+          [
+            "relation",
+            "at-least"
+          ],
+          [
+            "signal",
+            "held"
+          ],
+          [
+            "domain",
+            "light"
+          ]
+        ]
+      ],
+      "schema": "held-intervals/1",
+      "version": 1
+    },
+    {
+      "evidence": [
+        [
+          "light/even",
+          1,
+          "cacb52d2fcc34fde9d47b578b76c1adff27b90e49ea3824001791fa64c4567dc"
+        ],
+        [
+          "light/skew",
+          1,
+          "e025e6ffdf9f21c2d2be3c4cc581c57760d76e107d84bebf39da7172f8ef4ff4"
+        ],
+        [
+          "light/tie",
+          1,
+          "6d3b14c7adbb9cbdd2dd0f9fd405c4eec8f4720e0b688308ea97eb1ab7dba112"
+        ],
+        [
+          "light/count",
+          1,
+          "8622b06bb4e6770496f961d20cf410346341fdbff1946a2788da597f35f00963"
+        ],
+        [
+          "light/strict",
+          1,
+          "26a931e626b4a32a2b45bb064b37b5527942381d6a559e2dca797c26b55716de"
+        ],
+        [
+          "light/spot",
+          1,
+          "d870ca460f8dc9c28bc8817c992d17dad203f4adf2911344e6e33f21e00d461b"
+        ],
+        [
+          "review/base",
+          1,
+          "225fe5619a008fba81dd98fda605b64ad853b11ab3b692946bddd1c7adb54394"
+        ],
+        [
+          "review/count",
+          1,
+          "9519edad6f08caf98d76576c0542608cedbc51e57a66d062651130ce417aaf41"
+        ],
+        [
+          "review/strict",
+          1,
+          "264448d566b4ed7ccb348765c4864fc25e10e2e5bbd19c423bc3e1e2d93b562e"
+        ],
+        [
+          "review/spot",
+          1,
+          "a808b182db5d3dbc177bd5c26f1841c274e504401113f68e9b030da5369ff29b"
+        ],
+        [
+          "review/gap",
+          1,
+          "e7f58fd78d2377fa7e3781ace8cc15d1bd470f4b789ef32a79dbb3bd562432ac"
+        ]
+      ],
+      "expires": 10,
+      "owner": "blue",
+      "rule": [
+        "duration",
+        "inclusive",
+        [
+          [
+            "basis",
+            "minutes"
+          ],
+          [
+            "relation",
+            "at-least"
+          ],
+          [
+            "signal",
+            "held"
+          ]
+        ]
+      ],
+      "schema": "held-intervals/1",
+      "version": 2
+    }
+  ]
+}

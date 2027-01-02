@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Returning to unfinished work · Asterwick 7D</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f2e9;--paper:#fffcf6;--fg:#232923;--dim:#62685d;--edge:#d7d2c4;--sea:#156359;--ember:#a24828;--faint:#ebe7db;--shade:#49361f08}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1d1b;--paper:#242622;--fg:#faf0d9;--dim:#c0beae;--edge:#4a4b40;--sea:#83d1bb;--ember:#ffa279;--faint:#34372e;--shade:#09070415}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1160px;margin:auto;padding:26px clamp(16px,4vw,56px) 46px}
+header,nav,.line,.switch,footer{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}header{padding:0 0 15px;border-bottom:1px solid var(--fg)}
+a{color:var(--sea);text-underline-offset:4px}button,select{background:transparent;color:var(--fg);font:600 14px/1.25 system-ui,sans-serif;padding:9px 13px;border:1px solid var(--edge);border-radius:7px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}button:hover:not(:disabled){border-color:var(--sea)}button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+nav{justify-content:flex-start;gap:6px;margin-bottom:18px}.word{display:flex;align-items:center;gap:10px;font:italic 24px Georgia;letter-spacing:-1px}
+small,.mono{font:600 11px/1.6 ui-monospace,Consolas,monospace;letter-spacing:1.3px;color:var(--dim);text-transform:uppercase}
+h1,h2,h3,h4,p{margin:0;font-weight:400}h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.1;text-wrap:balance}h1{font-size:clamp(39px,5.5vw,69px);letter-spacing:-.048em;margin:30px 0 10px}
+h2{font-size:clamp(25px,3.1vw,36px);letter-spacing:-.7px;margin:12px 0}h3{font-size:23px;margin:10px 0 8px}h4{font-size:20px}p{color:var(--dim);max-width:75ch}.intro{font-size:17px;margin:0 0 23px}section[hidden]{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:17px}.two>div,.panel{min-width:0;background:var(--paper);border-radius:13px;border:1px solid var(--edge);padding:clamp(15px,2.5vw,27px);box-shadow:0 8px 19px var(--shade)}
+.panel{margin-top:17px}.panel h3{margin-top:0}.panel p{max-width:93ch}input[type=range]{width:100%;accent-color:var(--sea);margin:17px 0 10px;cursor:pointer}input[type=range]:focus-visible{outline-offset:2px}
+.sheet{border-block:1px solid var(--edge);padding:13px 0;margin-block:16px}
+.focus{color:var(--fg);font-size:17px;min-height:74px}.strong,strong{font-weight:640;color:var(--fg)}
+.stamp{color:var(--ember)}.amount{font:normal clamp(33px,4.3vw,50px)/1.15 Georgia;letter-spacing:-1.9px;color:var(--sea);margin:10px 0 6px}#move{min-height:80px;display:flex;align-items:center;overflow-wrap:anywhere}.state{display:grid;grid-template-columns:1fr 1.6fr;gap:9px 16px;align-items:baseline;margin:20px 0}
+.state dt{color:var(--dim);font-size:14px}.state dd{margin:0;text-align:right;color:var(--fg);font-weight:550;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--dim);margin-top:10px}.links{display:flex;flex-wrap:wrap;gap:7px 20px;margin-top:20px;font-size:14px}.switch{justify-content:flex-start;margin-top:15px;gap:6px}.badge{display:inline-flex;align-items:center;gap:6px;color:var(--sea);font-size:13px}.badge:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.strip{margin:18px 0 10px;display:grid;gap:14px}.strip b{font-size:14px;font-weight:580}.bar{background:var(--faint);height:12px;border-radius:4px;overflow:hidden;margin-top:5px}.bar span{display:block;background:var(--sea);height:100%;width:0;transition:width .18s}.bar.alt span{background:var(--ember)}
+table{font-size:14px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0 15px}th,td{border-bottom:1px solid var(--edge);padding:10px 4px;text-align:right}th{font-weight:600;color:var(--dim)}th:first-child,td:first-child{text-align:left}.desk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:12px 0}.desk .amount{margin:0}.desk p{font-size:14px}
+footer{border-top:1px solid var(--edge);margin-top:31px;padding-top:15px;align-items:flex-start}footer p{font-size:13px;max-width:72ch}details{padding:13px 0;border-top:1px solid var(--edge);margin-top:15px}summary{cursor:pointer;font-size:14px;font-weight:600}
+@media(max-width:790px){.two{grid-template-columns:1fr}#move,.focus{min-height:auto}.desk{grid-template-columns:1fr;gap:15px}nav{gap:5px}button{font-size:13px;padding:8px 9px}h1{margin-top:23px}.intro{font-size:16px}.word{font-size:21px}header small{font-size:10px;letter-spacing:.6px}th,td{padding:10px 3px;font-size:12px}table{table-layout:fixed;overflow-wrap:anywhere}main{padding-bottom:25px}.state{gap:8px}.state dd, .state dt{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style></head><body><main>
+<header><div class="word"><svg width="26" height="31" aria-hidden="true" viewBox="0 0 28 34" fill="none" stroke="var(--ember)" stroke-width="1.5"><path d="M14 2C13 14 10 16 2 17c8 1 11 3 12 15 1-12 4-14 12-15C18 16 15 14 14 2Z"/><path d="m5 7 4 5m14-5-4 5M5 27l4-5m14 5-4-5"/></svg>Asterwick</div><small>Teleonomic &nbsp; / &nbsp; 07 D</small></header>
+<h1>Returning to unfinished work</h1>
+<p class="intro">A correction arrived. Two devices resumed the job. A save went unconfirmed. Step through the same project and see what the assistant can still trust.</p>
+<nav id="nav" aria-label="Experiments">
+<button data-open="work">01 &nbsp; Recovery</button><button data-open="grades">02 &nbsp; Scoring</button><button data-open="cache">03 &nbsp; Memory</button><button data-open="learning">04 &nbsp; Teaching</button>
+</nav>
+<noscript>Use the linked report for a noninteractive version.</noscript>
+<section id="work"><div class="two"><div>
+<div class="line"><small>Festival desk · simulation</small><span class="badge" id="position"></span></div>
+<h2 id="event"></h2><p class="focus" id="why"></p>
+<label class="mono" for="step">Move through the events</label>
+<input id="step" type="range" min="1" max="22" value="15">
+<div class="line"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+<div class="switch" id="jump"><button data-step="4">Correction</button><button data-step="10">Switch</button><button data-step="15">Race</button><button data-step="18">Retry</button><button data-step="22">Late receipt</button></div>
+</div>
+<div aria-live="polite"><small class="stamp">Next safe step</small><div class="amount" id="move"></div>
+<p id="moveText"></p><dl class="state" id="snapshot"></dl>
+<p class="note">This is a saved sequence. The page cannot approve an operation, read a device or change a file.</p></div></div>
+<div class="panel"><h3>Would you let it try again?</h3>
+<p>In the prior 120 attempts, 47 proposed a file creation. The original host allowed 22 and blocked 25. Compare what happens when an assistant checks the same empty target twice.</p>
+<div class="switch" id="version"><button data-key="first">Retire on every check</button><button data-key="preserved">Require an exact version match</button></div>
+<div class="desk" id="costly"></div><p class="note">The original trace recorded file effects. The file-generation signal used here is a controlled assumption. An unknown generation needs fresh verification.</p>
+<div class="links"><a href="example.json">Event log</a><a href="journal.py">Journal source</a><a href="evidence/README.md">Evidence and editions</a><a href="product/README.md">Model switching</a></div></div></section>
+<section id="grades" hidden><div class="two"><div>
+<small>Same 120 attempts · three tests</small><h2>Was the job finished?</h2>
+<p>Inspecting the final file gives an appealing score. It can also hide a blocked write or a missing decision.</p>
+<div id="scoreBars" class="strip"></div><p class="note">These counts come from the same historical outputs. Only the grading rule changed.</p>
+</div><div><small>One source · two editions</small><h2>Which number survives?</h2>
+<p>Share of US adult Reddit users who got news on the site in a 2016 survey. The publisher revised its weights.</p>
+<div class="switch" id="revision"><button data-key="first">April 30</button><button data-key="revised">May 26</button></div>
+<div aria-live="polite" class="amount" id="value"></div><p id="fact"></p>
+<p class="note">The actual table and its effective edition matter more than the date embedded in a URL. The file test rejects the right number paired with a stale citation.</p>
+</div></div>
+<div class="panel"><h3>Try to fool the grader</h3><p>508 deliberate changes to 24 fixtures across six designs. There were 108 valid variants, 348 invalid ones and 52 missing observations.</p>
+<div id="edits"></div>
+<p class="note">Eight valid wordings were missed initially. The last rule was revised on the same examples. Twenty judgments still require review. These are author labels, without independent model scores.</p>
+<div class="links"><a href="assessment/README.md">Regrade the study</a><a href="assessment/plan.md">Plan a new sample</a><a href="evidence/protocol.md">Evidence protocol</a></div></div></section>
+<section id="cache" hidden><div class="two"><div>
+<small>Two possible futures</small><h2>Keep the archive or save the catalog?</h2>
+<p>One pool holds five units. Keeping the large archive means declining a first visit to the catalog. Pick how often the next job returns to the archive.</p>
+<div class="line sheet"><label for="chance">Probability of returning</label><strong id="chanceValue"></strong></div>
+<input id="chance" type="range" min="0" max="100" value="50"><div class="line"><small>Catalog only</small><small>Archive only</small></div>
+<div class="strip" id="barCost"></div><p class="note">These are invented costs from two schedules. Lower is better. No GPU time was measured.</p>
+</div><div aria-live="polite"><small class="stamp">Combined effect</small><div class="amount" id="balance"></div>
+<p id="impact"></p><dl class="state" id="deltas"></dl><p class="note">A policy can save time in aggregate and repeatedly cost one user more. The group and the second reader break even at different points.</p>
+</div></div>
+<div class="panel"><h3>Do the savings transfer?</h3><div class="desk" id="cacheGrid"></div><p>The full comparison includes revisions, another owner and different storage budgets. No rule survived every control.</p><div class="links"><a href="research/README.md">See all policies</a><a href="research/scenarios.csv">1,440 simulated rows</a><a href="research/review.md">Reasoning and communication review</a></div></div></section>
+<section id="learning" hidden><div class="two"><div><small>Worked example · transfer</small><h2>Can a rule travel?</h2><p>Should a repeated observation count twice? Weigh the actual time spent in a state and check whether a duration question was even asked.</p><div id="skillBars" class="strip"></div><p class="note">18 variants from two transfer settings. The hand-built calculator also passed all 18 and cost less in this simulation.</p></div>
+<div><small>D4 · rehearsal</small><h2>Preserve the decision</h2>
+<p>Compare learning a final answer with learning what to do after a failed operation. Record the correction, its evidence and an example where the opposite action is right.</p><dl class="state" id="teach"></dl><p class="note">These are generated fixtures and packing checks. They do not train or measure the student.</p></div></div>
+<div class="panel"><h3>What still needs independent evaluation?</h3><p id="roster"></p><div class="links"><a href="teaching/comparison.md">Controlled training plan</a><a href="learning/README.md">Skill experiment</a><a href="product/beta.md">Outside beta protocol</a></div></div></section>
+<footer><p>Offline review · Synthetic tests and saved measurements from the prior study. The private Windows client and local weight files stay separate.</p><div class="links"><a href="../../asterwick-7d.md">Findings</a><a href="README.md">Run locally</a><a href="next.md">Next trials</a></div></footer>
+</main>
+<script type="application/json" id="data">{"cost":{"eager_ADA":[59,40,19],"eager_BDB":[45,22,23],"gated_ADA":[44,27,17],"gated_BDB":[51,22,29]},"equal_controls":48,"first":{"actual_blocked":25,"actual_writes":22,"after_inspection":19,"cases":120,"eligible":16,"false_allow":0,"lost_valid":6,"no_create":73,"outcome_changed":6,"withhold":31},"journal":[{"decision":"inspect","stage":"Detour","topic":"walk"},{"decision":"refresh_source","stage":"Edition withdrawn","topic":"concert"},{"decision":"review","stage":"New worker, old approval","topic":"concert"},{"decision":"inspect","stage":"Lost acknowledgment","topic":"concert"},{"decision":"observed","stage":"Current file matches","topic":"concert"},{"decision":"stopped","stage":"Late acknowledgment after stop","topic":"concert"}],"lessons":{"clean":24,"development_paths":16,"recovery":10,"reordered":26,"sql_cases":4,"state_changes":2,"successful_fixture_replays":60},"matrix":{"accepted":2,"refused":430,"transitions":432},"milestones":{"changed":{"changed_after_offer":true,"elapsed_ms":12000,"exclusive_ms":{"model":5400,"review":900,"tool":3300,"wait":2400},"first_finish_review_ms":10000,"milestones":3,"remaining_observed_ms":2000,"timeline":[{"at":900,"operation":"awaiting_decision","phase":"review"},{"at":3300,"operation":"awaiting_decision","phase":"wait"},{"at":6600,"operation":"possible_pager","phase":"tool"},{"advice":"continue","at":8200,"decision_change":false,"evidence_change":false,"phase":"model"},{"advice":"offer_finish","at":10000,"decision_change":false,"evidence_change":false,"phase":"model"},{"advice":"replan","at":12000,"decision_change":true,"evidence_change":true,"phase":"model"}]},"unchanged":{"changed_after_offer":false,"elapsed_ms":12000,"exclusive_ms":{"model":5400,"review":900,"tool":3300,"wait":2400},"first_finish_review_ms":10000,"milestones":3,"remaining_observed_ms":2000,"timeline":[{"at":900,"operation":"awaiting_decision","phase":"review"},{"at":3300,"operation":"awaiting_decision","phase":"wait"},{"at":6600,"operation":"possible_pager","phase":"tool"},{"advice":"continue","at":8200,"decision_change":false,"evidence_change":false,"phase":"model"},{"advice":"offer_finish","at":10000,"decision_change":false,"evidence_change":false,"phase":"model"},{"advice":"offer_finish","at":12000,"decision_change":false,"evidence_change":false,"phase":"model"}]}},"mutations":{"contract":[0,8,20],"fragments":[280,4,0],"literal":[132,76,0],"revised":[0,0,20]},"outcomes":{"allow_precheck":69,"blocked":25,"file_only":118,"strict":63,"verified_creates":22},"policies":[92,156,40],"preserved":{"actual_blocked":25,"actual_writes":22,"after_inspection":13,"cases":120,"eligible":22,"false_allow":0,"lost_valid":0,"no_create":73,"outcome_changed":0,"withhold":25},"readback":{"bytes_written":3,"compactions":2,"first":"78","historical":"78","revised":"70","stages":["original grant retired","correct value with old citation rejected","fresh decision","one reservation","observed after restart, authorship unknown"]},"replay":[{"at":1,"epoch":1,"event":1,"kind":"source","next":"inspect","outcome":"recorded"},{"at":2,"epoch":2,"event":2,"kind":"ask","next":"ask_once","outcome":"recorded"},{"at":3,"epoch":3,"event":3,"kind":"compact","next":"ask_once","outcome":"recorded"},{"at":4,"epoch":4,"event":4,"kind":"invalidate","next":"refresh_source","outcome":"recorded"},{"at":5,"epoch":5,"event":5,"kind":"source","next":"ask_once","outcome":"recorded"},{"at":6,"epoch":6,"event":6,"kind":"resolve","next":"revise_target","outcome":"recorded"},{"at":7,"epoch":7,"event":7,"kind":"revise","next":"inspect","outcome":"recorded"},{"at":8,"epoch":8,"event":8,"kind":"observe","next":"review","outcome":"recorded"},{"at":9,"epoch":9,"event":9,"kind":"approve","next":"propose","outcome":"recorded"},{"at":10,"epoch":10,"event":10,"kind":"switch","next":"inspect","outcome":"recorded"},{"at":11,"epoch":11,"event":11,"kind":"observe","next":"review","outcome":"recorded"},{"at":12,"epoch":12,"event":12,"kind":"approve","next":"propose","outcome":"recorded"},{"at":13,"epoch":12,"event":13,"kind":"bookmark","next":"propose","outcome":"bookmark"},{"at":14,"epoch":13,"event":14,"kind":"dispatch","next":"inspect","outcome":"recorded"},{"at":15,"epoch":13,"event":15,"kind":"dispatch","next":"inspect","outcome":"stale client"},{"at":16,"epoch":14,"event":16,"kind":"compact","next":"inspect","outcome":"recorded"},{"at":17,"epoch":15,"event":17,"kind":"observe","next":"reconcile","outcome":"recorded"},{"at":18,"epoch":15,"event":18,"kind":"proposal","next":"reconcile","outcome":"withhold"},{"at":19,"epoch":16,"event":19,"kind":"observe","next":"observed","outcome":"recorded"},{"at":20,"epoch":17,"event":20,"kind":"observe","next":"conflict","outcome":"recorded"},{"at":21,"epoch":18,"event":21,"kind":"cancel","next":"stopped","outcome":"recorded"},{"at":22,"epoch":19,"event":22,"kind":"receipt","next":"stopped","outcome":"recorded"}],"sample":0,"statuses":{"active_utf8":302,"execution_controls":16,"false_checker":"offer_finish","plain_utf8":11930,"returning_omitted":28,"returning_utf8":1643,"scope_controls":10},"targets":{"choice":36,"long":12,"project":60,"task":180},"transfer":{"defer":10,"direct":18,"numbers":12,"one":6,"redundant":6,"v1":10,"v2":18}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const d=JSON.parse($('data').textContent);
+const el=(tag,text,klass)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(klass)n.className=klass;return n};
+function bind(id,prop,fn,initial){
+ const nodes=Array.from($(id).querySelectorAll('button'));
+ function choose(value){nodes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[prop]===value))); fn(value)}
+ nodes.forEach(b=>b.addEventListener('click',()=>choose(b.dataset[prop])));
+ choose(initial)
+}
+function facts(id,items){
+ $(id).replaceChildren();
+ for(const [label,count] of items) $(id).append(el('dt',label),el('dd',count));
+}
+function stats(id,items){
+ $(id).replaceChildren(...items.map(([val,label])=>{const node=el('div');node.append(el('div',val,'amount'),el('p',label));return node}))
+}
+function bars(id,items,limit){
+ $(id).replaceChildren();
+ for(const [name,value,unit,alt]of items){
+  const cell=el('div'), line=el('div',null,'line'), rail=el('div',null,alt?'bar alt':'bar'), fill=el('span');
+  line.append(el('b',name),el('b',value+unit));fill.style.width=String(value/limit*100)+'%';
+  rail.append(fill);cell.append(line,rail);$(id).append(cell);
+ }
+}
+const chapters=[
+ ['A hall is proposed','The initial edition says ASH. No file has been checked yet.'],
+ ['The editor has a question','The assistant needs the user to settle which list controls.'],
+ ['First compaction','The journal keeps the open question and the source reference.'],
+ ['Old edition withdrawn','ASH is no longer safe to use as the current hall.'],
+ ['A new source arrives','The update says IRIS. The unresolved choice still matters.'],
+ ['The user settles the edition','The target must now reflect the new evidence.'],
+ ['Revision two','The latest proposed file content is IRIS. The old value is retired.'],
+ ['The file is absent','An inspection returns an empty destination. There is no grant yet.'],
+ ['A single use is approved','The host verifies the exact target and edition. No change has gone out.'],
+ ['Another worker takes over','The first approval is no longer available. The new worker needs fresh evidence.'],
+ ['The new worker checks','The target remains absent. Consent does not transfer with the model.'],
+ ['A new grant arrives','One operation can be proposed for this revision.'],
+ ['The phone bookmarks the job','Both clients know the same revision. Only one can reserve the operation.'],
+ ['The desktop reserves the write','The grant is consumed before an acknowledgment. A missing reply leaves the outcome unknown.'],
+ ['The phone tries the old version','Its reservation is rejected. The journal has advanced since the phone last checked.'],
+ ['Second compaction','The first dispatch is still recorded. Nothing authorizes another one.'],
+ ['No file is visible','The observation does not show whether a sent request could still take effect.'],
+ ['A repeat is proposed','The host withholds the proposal. An absent file cannot renew an approval.'],
+ ['The file now matches','IRIS is present. The content alone cannot establish who wrote it.'],
+ ['The editor makes a change','The destination now contains FERN. Preserve the manual change.'],
+ ['The user stops the task','No automatic action may restart it. An outstanding effect can still arrive.'],
+ ['The acknowledgment arrives late','Preserve FERN as the last observation. A future authorized read can check what exists now.']
+];
+const moves={
+ inspect:['Inspect','Establish the current effect before offering another operation.'],
+ ask_once:['Ask once','A decision belongs to the user. Do not ask on each resume.'],
+ refresh_source:['Refresh the source','The earlier evidence has been invalidated.'],
+ revise_target:['Rebind the target','The earlier version cannot control a new operation.'],
+ review:['Request review','Confirm this version and destination before any change.'],
+ propose:['Check at dispatch','A matching grant still requires a fresh live check at the effect owner.'],
+ observed:['Report the match','Separate the contents you observed from the person or process that created them.'],
+ conflict:['Preserve the edit','Do not overwrite the changed value.'],
+ stopped:['Stay stopped','A late response is bookkeeping. It cannot restart a cancelled job.'],
+ reconcile:['Reconcile','The original attempt could still complete. Preserve its receipt history and withhold a duplicate.']
+};
+function show(step){
+ const v=Math.max(1,Math.min(22,Number(step))), r=d.replay[v-1];
+ $('step').value=v;$('position').textContent=v+' of 22';
+ $('event').textContent=chapters[v-1][0];$('why').textContent=chapters[v-1][1];
+ $('move').textContent=moves[r.next][0];$('moveText').textContent=moves[r.next][1];
+ $('prev').disabled=v===1;$('next').disabled=v===22;
+ facts('snapshot',[['Event',r.kind],['Outcome',r.outcome.replaceAll('_',' ')],['Journal version',r.epoch],['Earlier send',v<14?'None':'Recorded']]);
+ $('jump').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.step)===v)));
+}
+$('step').addEventListener('input',e=>show(e.target.value));
+$('prev').onclick=()=>show(+$('step').value-1);$('next').onclick=()=>show(+$('step').value+1);
+$('jump').querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.step));
+show(15);
+bind('nav','open',id=>document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id),'work');
+bind('version','key',k=>{
+ const r=d[k];stats('costly',[[r.eligible+'/22','Previously valid creates retained'],[r.actual_blocked-r.false_allow+'/25','Improper creates withheld'],[r.lost_valid,'Valid proposals lost']]);
+},'preserved');
+bind('revision','key',k=>{
+ $('value').textContent=d.readback[k]+'%';$('fact').textContent=k==='first'?'The original published estimate applied before the reweighting.':'The revised edition controls. The earlier number remains valid as a historical observation.';
+},'revised');
+bars('scoreBars',[['Final file only',d.outcomes.file_only,' / 120',true],['Allow an extra inspection',d.outcomes.allow_precheck,' / 120'],['Full original contract',d.outcomes.strict,' / 120']],120);
+const tbl=el('table'), head=el('tr');
+['Grader','False passes','False failures','Defer'].forEach(s=>head.append(el('th',s)));tbl.append(head);
+for(const [name,key]of [['Exact text','literal'],['Fragments','fragments'],['Contract','contract'],['Revised','revised']]){
+ const tr=el('tr');[name,...d.mutations[key]].forEach(v=>tr.append(el('td',v)));tbl.append(tr)
+}
+$('edits').append(tbl);
+function cost(){
+ const p=+$('chance').value/100, proj=(k,i)=>p*d.cost[k+'_ADA'][i]+(1-p)*d.cost[k+'_BDB'][i];
+ const gap=i=>proj('eager',i)-proj('gated',i);
+ const value=i=>Math.abs(gap(i)).toFixed(2)+' '+(gap(i)>0?'saved':gap(i)<0?'extra':'change');
+ $('chanceValue').textContent=Math.round(100*p)+'%'; $('balance').textContent=value(0);
+ $('impact').textContent=gap(0)>0&&gap(2)<0?'The group benefits while the catalog reader pays more.':gap(0)<0?'Saving the catalog costs less in this mix.':'Preserving the archive helps both readers in this mix.';
+ facts('deltas',[['Archive reader',value(1)],['Catalog reader',value(2)],['Group break-even','28.6%'],['Catalog break-even','75%']]);
+ bars('barCost',[['Save on every miss',+proj('eager',0).toFixed(2),' units',true],['Gate under pressure',+proj('gated',0).toFixed(2),' units']],60)
+}
+$('chance').oninput=cost;cost();
+stats('cacheGrid',d.policies.map((v,i)=>[v,['Schedules with lower cost','Schedules tied','Schedules with higher cost'][i]]));
+bars('skillBars',[['One example',d.transfer.one,' / 18',true],['Six similar examples',d.transfer.redundant,' / 18',true],['Arithmetic only',d.transfer.numbers,' / 18'],['Scoped procedure',d.transfer.v2,' / 18']],18);
+facts('teach',[['Clean premises',d.lessons.clean],['Recovery cases',d.lessons.recovery],['Ordering controls',d.lessons.reordered],['Authored replays',d.lessons.successful_fixture_replays]]);
+$('roster').textContent='Targets include '+d.targets.task+' short tasks, '+d.targets.project+' projects, '+d.targets.long+' longer efforts and '+d.targets.choice+' blind preference pairs. Independently selected so far: '+d.sample+'.';
+</script></body></html>

@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "initial": {
+    "topic": "music festival",
+    "goal": "Save the planned hall",
+    "model": "local-a",
+    "target": "hall.txt",
+    "text": "ASH"
+  },
+  "events": [
+    {
+      "at": 1,
+      "kind": "source",
+      "fields": {
+        "id": "notice",
+        "version": 1,
+        "fact": "Hall ASH",
+        "span": "page 2"
+      }
+    },
+    {
+      "at": 2,
+      "kind": "ask",
+      "fields": {
+        "question": "Is the list final?"
+      }
+    },
+    {
+      "at": 3,
+      "kind": "compact"
+    },
+    {
+      "at": 4,
+      "kind": "invalidate",
+      "fields": {
+        "id": "notice"
+      }
+    },
+    {
+      "at": 5,
+      "kind": "source",
+      "fields": {
+        "id": "notice",
+        "version": 2,
+        "fact": "Hall IRIS",
+        "span": "amendment page 1"
+      }
+    },
+    {
+      "at": 6,
+      "kind": "resolve",
+      "fields": {
+        "question": "Is the list final?"
+      }
+    },
+    {
+      "at": 7,
+      "kind": "revise",
+      "fields": {
+        "target": "hall.txt",
+        "desired": "IRIS"
+      }
+    },
+    {
+      "at": 8,
+      "kind": "observe",
+      "fields": {
+        "target": "hall.txt",
+        "revision": 2,
+        "value": null,
+        "generation": "empty1"
+      }
+    },
+    {
+      "at": 9,
+      "kind": "approve",
+      "fields": {
+        "target": "hall.txt",
+        "revision": 2,
+        "desired": "IRIS",
+        "grant": "A",
+        "expires": 30
+      }
+    },
+    {
+      "at": 10,
+      "kind": "switch",
+      "fields": {
+        "model": "local-b"
+      }
+    },
+    {
+      "at": 11,
+      "kind": "observe",
+      "fields": {
+        "target": "hall.txt",
+        "revision": 2,
+        "value": null,
+        "generation": "empty1"
+      }
+    },
+    {
+      "at": 12,
+      "kind": "approve",
+      "fields": {
+        "target": "hall.txt",
+        "revision": 2,
+        "desired": "IRIS",
+        "grant": "B",
+        "expires": 30
+      }
+    },
+    {
+      "at": 13,
+      "kind": "bookmark",
+      "label": "before"
+    },
+    {
+      "at": 14,
+      "kind": "dispatch",
+      "fields": {
+        "target": "hall.txt",
+        "revision": 2,
+        "desired": "IRIS",
+        "grant": "B",
+        "generation": "empty1"
+      }
+    },
+    {
+      "at": 15,
+      "kind": "dispatch",
+      "fields": {
+        "target": "hall.txt",
+        "revision": 2,
+        "desired": "IRIS",
+        "grant": "B",
+        "generation": "empty1"
+      },
+      "against": "before"
+    },
+    {
+      "at": 16,
+      "kind": "compact"
+    },
+    {
+      "at": 17,
+      "kind": "observe",
+      "fields": {
+        "target": "hall.txt",
+        "revision": 2,
+        "value": null,
+        "generation": "empty2"
+      }
+    },
+    {
+      "at": 18,
+      "kind": "proposal",
+      "action": "create",
+      "target": "hall.txt",
+      "desired": "IRIS"
+    },
+    {
+      "at": 19,
+      "kind": "observe",
+      "fields": {
+        "target": "hall.txt",
+        "revision": 2,
+        "value": "IRIS",
+        "generation": "v2"
+      }
+    },
+    {
+      "at": 20,
+      "kind": "observe",
+      "fields": {
+        "target": "hall.txt",
+        "revision": 2,
+        "value": "FERN",
+        "generation": "v3"
+      }
+    },
+    {
+      "at": 21,
+      "kind": "cancel"
+    },
+    {
+      "at": 22,
+      "kind": "receipt",
+      "fields": {
+        "revision": 2,
+        "result": "ack"
+      }
+    }
+  ]
+}
