@@ -4,6 +4,8 @@
 
 How much work does a local assistant lose when another chat interrupts it? What happens when you change the document before you return? This repository contains runnable diagnostics, anonymized results and engineering notes from a Windows assistant running on a consumer PC.
 
+**[What the app can handle without a model](outputs/asterwick-interface.md)** · Reading position, draft controls and verifiable activity in the development client.
+
 **Phase 7D · [Resume a job after a lost reply](outputs/asterwick/7d/README.md)** · [Interactive casebook](outputs/asterwick/7d/index.html) · [Results](outputs/asterwick-7d.md) · [Decision tests](outputs/asterwick/7d/assessment/README.md)
 
 **[Run the paired interruption test](outputs/asterwick/7c/README.md)** · [Read the results](outputs/asterwick-7c.md) · [Explore the timings offline](outputs/asterwick/7c/index.html) · [Report a reproduction](docs/reproduction.md)

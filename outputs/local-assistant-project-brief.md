@@ -1,6 +1,8 @@
 # Teleonomic · Asterwick research brief
 
-Updated January 1, 2027 · Phase 7D. [Master roadmap and all 162 items](local-AI-master-roadmap.md)
+Updated January 2, 2027 · Phase 7D interface. [Master roadmap and all 164 items](local-AI-master-roadmap.md)
+
+**January 2, 2027 · [Asterwick interface and reading continuity](asterwick-interface.md).** Items 5, 33, 47, 94, 139, 150, 155, 158 and 163–164. The development client adds a first-send transition, expanded drafts, action status, search in wide chats, local section navigation with Back and independent appearance controls. Simulated sessions only. Keep the daily installation, models, engine profiles, training holds and [7D live queue](asterwick/7d/next.md) unchanged. Verify actual Windows and phone use before promotion.
 
 **January 1, 2027 · [Asterwick 7D · What survives a handoff?](asterwick-7d.md)** Items 4–10, 12–19, 22–26, 33, 43–50, 53–55, 73–76, 79–81, 94, 103–105, 109–116, 119, 125–154 and 155–162. [Offline casebook](asterwick/7d/index.html) · [Replay](asterwick/7d/README.md) · [Agent design](asterwick/7d/design.md) · [Future qualification](asterwick/7d/next.md). The private development client adds broker-owned worker attribution, session binding, safer monitoring, repository titles, topic, depth and shell status handling. Mock and focused source tests only. Never treat the installed app as upgraded until package verification, a live user turn and successful rollback.
 
