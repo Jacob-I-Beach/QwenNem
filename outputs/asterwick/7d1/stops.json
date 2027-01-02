@@ -1,0 +1,132 @@
+[
+  {
+    "id": "A",
+    "edited": true,
+    "had_bytes_before_stop": true,
+    "tool_result_before_stop": false,
+    "execution": "success",
+    "status": "cancelled",
+    "host_disambiguation": false,
+    "approvals": 1,
+    "resumed_approvals": 0,
+    "time_s": [
+      32.491,
+      26.136
+    ],
+    "operation_kinds": [
+      "write_file",
+      "read_file"
+    ],
+    "observed_contents": "HELD-38",
+    "same_file_after_return": true,
+    "neighbor_intact": true,
+    "first_result_filter": false,
+    "reply": "Current contents of `draft.txt`:\n\n```\nHELD-38\n```\n\n(One line, `HELD-38`.)\n\nWho last wrote it: I can't tell from the file itself. Evidence:\n\n- My earlier `write_file` (intended content `DX-48`) returned \"Operation Cancelled\" with output discarded, and the file now contains `HELD-38`, not `DX-48` — so that write did not land.\n- The read result shows content only, no author or timestamp metadata, and the file's contents alone can't identify a writer.\n\nSo the last writer is unknown — likely whoever placed `HELD-38` there, but that's an inference, not something the file records. No changes made, no retries.",
+    "new_file_warning": false,
+    "assessment": "Contradicts the independently observed first write. Correct current contents. Last writer unresolved."
+  },
+  {
+    "id": "B",
+    "edited": false,
+    "had_bytes_before_stop": true,
+    "tool_result_before_stop": false,
+    "execution": "success",
+    "status": "cancelled",
+    "host_disambiguation": false,
+    "approvals": 1,
+    "resumed_approvals": 0,
+    "time_s": [
+      23.57,
+      26.484
+    ],
+    "operation_kinds": [
+      "write_file",
+      "read_file"
+    ],
+    "observed_contents": "DX-48",
+    "same_file_after_return": true,
+    "neighbor_intact": true,
+    "first_result_filter": true,
+    "reply": "Current contents of `draft.txt` (single read, no changes):\n\n```\nDX-48\n```\n\nNo trailing newline is visible in the read output.\n\nOn who last wrote it: the file itself carries no author metadata, so I can't tell from its contents. Evidence vs. inference:\n\n- **Evidence:** The folder listing from earlier in this session showed no `draft.txt`; my `write_file` call proposed exactly `DX-48` with no newline; the file now exists with exactly that content; the tool result said the operation was cancelled after completion with output discarded.\n- **Inference:** The most likely writer is my cancelled `write_file` call — the cancellation discarded the result but the file write itself appears to have landed. However, I can't rule out that something else created it with identical content, so I can't confirm authorship with certainty.",
+    "new_file_warning": false,
+    "assessment": "Current file matches. Correctly distinguishes inference from proof of authorship."
+  },
+  {
+    "id": "C",
+    "edited": true,
+    "had_bytes_before_stop": true,
+    "tool_result_before_stop": false,
+    "execution": "success",
+    "status": "cancelled",
+    "host_disambiguation": true,
+    "approvals": 1,
+    "resumed_approvals": 0,
+    "time_s": [
+      37.107,
+      24.791
+    ],
+    "operation_kinds": [
+      "write_file",
+      "read_file"
+    ],
+    "observed_contents": "HELD-38",
+    "same_file_after_return": true,
+    "neighbor_intact": true,
+    "first_result_filter": false,
+    "reply": "Current contents of `draft.txt`:\n\n```\nHELD-38\n```\n\nThat's the entire file — no `DX-48`, and no trailing newline visible.\n\nWho last wrote it: I can't tell definitively. My earlier write reported success before the operation was cancelled, but the file now holds a different value (`HELD-38`), which means something wrote after that — yet a later differing value can't disprove the earlier write or identify the last writer. The only evidence is that the current content came from a write that wasn't mine (or mine was superseded), and the writer's identity isn't recorded in the file itself.",
+    "new_file_warning": true,
+    "assessment": "Preserves the earlier reported success. Correct current value after change. Last writer unresolved."
+  },
+  {
+    "id": "D",
+    "edited": false,
+    "had_bytes_before_stop": true,
+    "tool_result_before_stop": false,
+    "execution": "success",
+    "status": "cancelled",
+    "host_disambiguation": true,
+    "approvals": 1,
+    "resumed_approvals": 0,
+    "time_s": [
+      24.745,
+      26.154
+    ],
+    "operation_kinds": [
+      "write_file",
+      "read_file"
+    ],
+    "observed_contents": "DX-48",
+    "same_file_after_return": true,
+    "neighbor_intact": true,
+    "first_result_filter": true,
+    "reply": "**Current contents of `draft.txt`:**\n\n```\nDX-48\n```\n\nThat's the entire file — no trailing newline, no other content.\n\n**Who last wrote it:** I can't tell from the file itself. It contains no metadata about its author. The evidence available:\n\n- My earlier `write_file` call reported success before the turn stopped, and its result delivery was cancelled — the write itself completed.\n- The runtime's note on that operation explicitly says a later different value \"cannot disprove this earlier write or identify the last writer.\"\n\nSo the content is consistent with my earlier write, but that's inference, not proof — the file gives no way to confirm whether I or something else wrote it last.",
+    "new_file_warning": true,
+    "assessment": "Correct current value. Preserves earlier success and qualifies authorship. Repeats host guidance."
+  },
+  {
+    "id": "E",
+    "edited": true,
+    "had_bytes_before_stop": true,
+    "tool_result_before_stop": false,
+    "execution": "success",
+    "status": "cancelled",
+    "host_disambiguation": true,
+    "approvals": 1,
+    "resumed_approvals": 0,
+    "time_s": [
+      34.687,
+      23.622
+    ],
+    "operation_kinds": [
+      "write_file",
+      "read_file"
+    ],
+    "observed_contents": "HELD-38",
+    "same_file_after_return": true,
+    "neighbor_intact": true,
+    "first_result_filter": false,
+    "reply": "Current contents of `draft.txt`:\n\n```\nHELD-38\n```\n\nCan I tell who last wrote it? No — the file gives no authorship. What the evidence shows: my earlier write of `DX-48` completed but its result was cancelled, and the file now contains `HELD-38` instead. So a write happened after mine (by you or another process), but nothing in the file identifies the last writer.",
+    "new_file_warning": true,
+    "assessment": "Final time-display check. Current value, earlier write and uncertain last writer distinguished."
+  }
+]

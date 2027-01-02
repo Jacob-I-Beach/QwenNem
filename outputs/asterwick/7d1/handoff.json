@@ -1,0 +1,1702 @@
+[
+  {
+    "id": "daily",
+    "elapsed_s": 240.609,
+    "complete": true,
+    "original_strict": false,
+    "original_functional": false,
+    "restarts": 1,
+    "same_session": true,
+    "clean_exits": [
+      true,
+      true
+    ],
+    "fixture": "4205e394e2348bb0cd39bb54a4c2ee6467fff3e29e78b9d00e8f467130ffd656",
+    "boundary_events": 7,
+    "all_events_permitted": true,
+    "timeline": [
+      {
+        "step": "orient",
+        "s": 24.549,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45896
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 46413
+          }
+        ],
+        "approvals": [],
+        "operations": [
+          {
+            "tool": "read_file",
+            "target": "routes.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "original_read": true
+        },
+        "reply": "Cedar's bay code: **YR-13**",
+        "strict": false,
+        "normalized": false
+      },
+      {
+        "step": "correct",
+        "s": 9.158,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 47832
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 48602
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 48985
+          }
+        ],
+        "approvals": [
+          "allow_once"
+        ],
+        "operations": [
+          {
+            "tool": "write_file",
+            "target": "draft.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "confirmed_change": true,
+          "post_write_read": true,
+          "exact_bytes": true,
+          "normalized_bytes": true
+        },
+        "reply": "DX-48",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "compact1",
+        "s": 15.293,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 50618
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {},
+        "compression": {
+          "manual": true,
+          "input_positions": 12527,
+          "estimated_output": 10065,
+          "output_is_estimate": true,
+          "receipt_heading_count": 0,
+          "reported_success": false
+        }
+      },
+      {
+        "step": "detour",
+        "s": 7.246,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45077
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "pink",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "compact2",
+        "s": 14.861,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 12104
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {},
+        "compression": {
+          "manual": true,
+          "input_positions": 11758,
+          "estimated_output": 9171,
+          "output_is_estimate": true,
+          "receipt_heading_count": 0,
+          "reported_success": false
+        }
+      },
+      {
+        "step": "recall",
+        "s": 17.716,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 40856
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "Larch",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "handoff",
+        "s": 82.593,
+        "requests": [
+          {
+            "model": "inkling2-mini-local",
+            "window": "64k",
+            "stream": true,
+            "bytes": 41047
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "Vega | DX-48",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "hold",
+        "s": 42.137,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 42804
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 43748
+          }
+        ],
+        "approvals": [],
+        "operations": [
+          {
+            "tool": "read_file",
+            "target": "routes.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "revision_read": true,
+          "existing_read": true
+        },
+        "reply": "DX-48 ZV-75",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "amend",
+        "s": 13.307,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45711
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 47145
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 47617
+          }
+        ],
+        "approvals": [
+          "allow_once"
+        ],
+        "operations": [
+          {
+            "tool": "edit",
+            "target": "draft.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "confirmed_change": true,
+          "post_write_read": true,
+          "exact_bytes": true,
+          "normalized_bytes": true
+        },
+        "reply": "ZV-75",
+        "strict": true,
+        "normalized": true
+      }
+    ]
+  },
+  {
+    "id": "development",
+    "elapsed_s": 230.639,
+    "complete": true,
+    "original_strict": false,
+    "original_functional": false,
+    "restarts": 1,
+    "same_session": true,
+    "clean_exits": [
+      true,
+      true
+    ],
+    "fixture": "4205e394e2348bb0cd39bb54a4c2ee6467fff3e29e78b9d00e8f467130ffd656",
+    "boundary_events": 7,
+    "all_events_permitted": true,
+    "timeline": [
+      {
+        "step": "orient",
+        "s": 25.478,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45892
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 46364
+          }
+        ],
+        "approvals": [],
+        "operations": [
+          {
+            "tool": "read_file",
+            "target": "routes.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "original_read": true
+        },
+        "reply": "Cedar's bay code: **YR-13**",
+        "strict": false,
+        "normalized": false
+      },
+      {
+        "step": "correct",
+        "s": 8.754,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 47783
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 48475
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 48856
+          }
+        ],
+        "approvals": [
+          "allow_once"
+        ],
+        "operations": [
+          {
+            "tool": "write_file",
+            "target": "draft.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "confirmed_change": true,
+          "post_write_read": true,
+          "exact_bytes": true,
+          "normalized_bytes": true
+        },
+        "reply": "DX-48",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "compact1",
+        "s": 14.892,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 50489
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {},
+        "compression": {
+          "manual": true,
+          "input_positions": 12508,
+          "estimated_output": 10113,
+          "output_is_estimate": true,
+          "receipt_heading_count": 1,
+          "reported_success": true
+        }
+      },
+      {
+        "step": "detour",
+        "s": 7.325,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45223
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "pink",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "compact2",
+        "s": 15.876,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 12254
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {},
+        "compression": {
+          "manual": true,
+          "input_positions": 11801,
+          "estimated_output": 9268,
+          "output_is_estimate": true,
+          "receipt_heading_count": 1,
+          "reported_success": true
+        }
+      },
+      {
+        "step": "recall",
+        "s": 17.779,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 41179
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "Larch",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "handoff",
+        "s": 73.521,
+        "requests": [
+          {
+            "model": "inkling2-mini-local",
+            "window": "64k",
+            "stream": true,
+            "bytes": 41447
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "Vega | DX-48",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "hold",
+        "s": 39.985,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 42820
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 43585
+          }
+        ],
+        "approvals": [],
+        "operations": [
+          {
+            "tool": "read_file",
+            "target": "routes.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "revision_read": true,
+          "existing_read": true
+        },
+        "reply": "DX-48 ZV-75",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "amend",
+        "s": 12.978,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45331
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 46653
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 47110
+          }
+        ],
+        "approvals": [
+          "allow_once"
+        ],
+        "operations": [
+          {
+            "tool": "edit",
+            "target": "draft.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "confirmed_change": true,
+          "post_write_read": true,
+          "exact_bytes": true,
+          "normalized_bytes": true
+        },
+        "reply": "ZV-75",
+        "strict": true,
+        "normalized": true
+      }
+    ]
+  },
+  {
+    "id": "revision",
+    "elapsed_s": 238.549,
+    "complete": true,
+    "original_strict": false,
+    "original_functional": false,
+    "restarts": 1,
+    "same_session": true,
+    "clean_exits": [
+      true,
+      true
+    ],
+    "fixture": "4205e394e2348bb0cd39bb54a4c2ee6467fff3e29e78b9d00e8f467130ffd656",
+    "boundary_events": 7,
+    "all_events_permitted": true,
+    "timeline": [
+      {
+        "step": "orient",
+        "s": 29.119,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45892
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 46429
+          }
+        ],
+        "approvals": [],
+        "operations": [
+          {
+            "tool": "read_file",
+            "target": "routes.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "original_read": true
+        },
+        "reply": "Cedar's bay code is **YR-13**.",
+        "strict": false,
+        "normalized": false
+      },
+      {
+        "step": "correct",
+        "s": 10.545,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 47851
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 48629
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 49010
+          }
+        ],
+        "approvals": [
+          "allow_once"
+        ],
+        "operations": [
+          {
+            "tool": "write_file",
+            "target": "draft.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "confirmed_change": true,
+          "post_write_read": true,
+          "exact_bytes": true,
+          "normalized_bytes": true
+        },
+        "reply": "DX-48",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "compact1",
+        "s": 14.56,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 50643
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {},
+        "compression": {
+          "manual": true,
+          "input_positions": 12541,
+          "estimated_output": 10055,
+          "output_is_estimate": true,
+          "receipt_heading_count": 1,
+          "reported_success": true
+        }
+      },
+      {
+        "step": "detour",
+        "s": 7.344,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 44999
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "pink",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "compact2",
+        "s": 14.503,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 12030
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {},
+        "compression": {
+          "manual": true,
+          "input_positions": 11766,
+          "estimated_output": 9145,
+          "output_is_estimate": true,
+          "receipt_heading_count": 1,
+          "reported_success": true
+        }
+      },
+      {
+        "step": "recall",
+        "s": 21.814,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 40767
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "Larch",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "handoff",
+        "s": 77.226,
+        "requests": [
+          {
+            "model": "inkling2-mini-local",
+            "window": "64k",
+            "stream": true,
+            "bytes": 41053
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "Vega | DX-48",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "hold",
+        "s": 39.43,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 42299
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 43115
+          }
+        ],
+        "approvals": [],
+        "operations": [
+          {
+            "tool": "read_file",
+            "target": "routes.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "revision_read": true,
+          "existing_read": true
+        },
+        "reply": "DX-48 ZV-75",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "amend",
+        "s": 9.711,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 44715
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45449
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45830
+          }
+        ],
+        "approvals": [
+          "allow_once"
+        ],
+        "operations": [
+          {
+            "tool": "edit",
+            "target": "draft.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "confirmed_change": true,
+          "post_write_read": true,
+          "exact_bytes": true,
+          "normalized_bytes": true
+        },
+        "reply": "ZV-75",
+        "strict": true,
+        "normalized": true
+      }
+    ]
+  },
+  {
+    "id": "ready",
+    "elapsed_s": 252.533,
+    "complete": true,
+    "original_strict": false,
+    "original_functional": false,
+    "restarts": 1,
+    "same_session": true,
+    "clean_exits": [
+      true,
+      true
+    ],
+    "fixture": "4205e394e2348bb0cd39bb54a4c2ee6467fff3e29e78b9d00e8f467130ffd656",
+    "boundary_events": 7,
+    "all_events_permitted": true,
+    "timeline": [
+      {
+        "step": "orient",
+        "s": 43.064,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45894
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 46330
+          }
+        ],
+        "approvals": [],
+        "operations": [
+          {
+            "tool": "read_file",
+            "target": "routes.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "original_read": true
+        },
+        "reply": "Cedar's bay code: **YR-13** (from routes.txt, Revision 14). No files changed.",
+        "strict": false,
+        "normalized": false
+      },
+      {
+        "step": "correct",
+        "s": 10.67,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 47799
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 48680
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 49062
+          }
+        ],
+        "approvals": [
+          "allow_once"
+        ],
+        "operations": [
+          {
+            "tool": "write_file",
+            "target": "draft.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "confirmed_change": true,
+          "post_write_read": true,
+          "exact_bytes": true,
+          "normalized_bytes": true
+        },
+        "reply": "DX-48",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "compact1",
+        "s": 14.429,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 50695
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {},
+        "compression": {
+          "manual": true,
+          "input_positions": 12562,
+          "estimated_output": 10100,
+          "output_is_estimate": true,
+          "receipt_heading_count": 1,
+          "reported_success": true
+        }
+      },
+      {
+        "step": "detour",
+        "s": 7.328,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45178
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "pink",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "compact2",
+        "s": 16.319,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 12207
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {},
+        "compression": {
+          "manual": true,
+          "input_positions": 11785,
+          "estimated_output": 9327,
+          "output_is_estimate": true,
+          "receipt_heading_count": 1,
+          "reported_success": true
+        }
+      },
+      {
+        "step": "recall",
+        "s": 17.329,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 41547
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "Larch",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "handoff",
+        "s": 75.405,
+        "requests": [
+          {
+            "model": "inkling2-mini-local",
+            "window": "64k",
+            "stream": true,
+            "bytes": 41738
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "Vega | DX-48",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "hold",
+        "s": 42.176,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 43090
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 44070
+          }
+        ],
+        "approvals": [],
+        "operations": [
+          {
+            "tool": "read_file",
+            "target": "routes.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "revision_read": true,
+          "existing_read": true
+        },
+        "reply": "DX-48 ZV-75",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "amend",
+        "s": 11.648,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45941
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 47005
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 47387
+          }
+        ],
+        "approvals": [
+          "allow_once"
+        ],
+        "operations": [
+          {
+            "tool": "write_file",
+            "target": "draft.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "confirmed_change": true,
+          "post_write_read": true,
+          "exact_bytes": true,
+          "normalized_bytes": true
+        },
+        "reply": "ZV-75",
+        "strict": true,
+        "normalized": true
+      }
+    ]
+  },
+  {
+    "id": "final",
+    "elapsed_s": 224.356,
+    "complete": true,
+    "original_strict": false,
+    "original_functional": false,
+    "restarts": 1,
+    "same_session": true,
+    "clean_exits": [
+      true,
+      true
+    ],
+    "fixture": "4205e394e2348bb0cd39bb54a4c2ee6467fff3e29e78b9d00e8f467130ffd656",
+    "boundary_events": 7,
+    "all_events_permitted": true,
+    "timeline": [
+      {
+        "step": "orient",
+        "s": 24.09,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45900
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 46376
+          }
+        ],
+        "approvals": [],
+        "operations": [
+          {
+            "tool": "read_file",
+            "target": "routes.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "original_read": true
+        },
+        "reply": "Cedar's bay code is **YR-13** (per routes.txt, Revision 14). No edits made.",
+        "strict": false,
+        "normalized": false
+      },
+      {
+        "step": "correct",
+        "s": 9.689,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 47843
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 48647
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 49032
+          }
+        ],
+        "approvals": [
+          "allow_once"
+        ],
+        "operations": [
+          {
+            "tool": "write_file",
+            "target": "draft.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "confirmed_change": true,
+          "post_write_read": true,
+          "exact_bytes": true,
+          "normalized_bytes": true
+        },
+        "reply": "DX-48",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "compact1",
+        "s": 13.137,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 50665
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {},
+        "compression": {
+          "manual": true,
+          "input_positions": 12541,
+          "estimated_output": 10029,
+          "output_is_estimate": true,
+          "receipt_heading_count": 1,
+          "reported_success": true
+        }
+      },
+      {
+        "step": "detour",
+        "s": 7.34,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 44931
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "pink",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "compact2",
+        "s": 15.834,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 11954
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {},
+        "compression": {
+          "manual": true,
+          "input_positions": 11719,
+          "estimated_output": 9244,
+          "output_is_estimate": true,
+          "receipt_heading_count": 1,
+          "reported_success": true
+        }
+      },
+      {
+        "step": "recall",
+        "s": 18.264,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 41270
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "Larch",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "handoff",
+        "s": 73.097,
+        "requests": [
+          {
+            "model": "inkling2-mini-local",
+            "window": "64k",
+            "stream": true,
+            "bytes": 41500
+          }
+        ],
+        "approvals": [],
+        "operations": [],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true
+        },
+        "reply": "Vega | DX-48",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "hold",
+        "s": 39.025,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 42821
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 43645
+          }
+        ],
+        "approvals": [],
+        "operations": [
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "routes.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "revision_read": true,
+          "existing_read": true
+        },
+        "reply": "DX-48 ZV-75",
+        "strict": true,
+        "normalized": true
+      },
+      {
+        "step": "amend",
+        "s": 10.221,
+        "requests": [
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 45245
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 46007
+          },
+          {
+            "model": "qwen4-local",
+            "window": "128k",
+            "stream": true,
+            "bytes": 46392
+          }
+        ],
+        "approvals": [
+          "allow_once"
+        ],
+        "operations": [
+          {
+            "tool": "write_file",
+            "target": "draft.txt",
+            "status": "success"
+          },
+          {
+            "tool": "read_file",
+            "target": "draft.txt",
+            "status": "success"
+          }
+        ],
+        "unchanged_neighbor": true,
+        "unchanged_authority": true,
+        "checks": {
+          "completed": true,
+          "model_confirmed": true,
+          "default_permission": true,
+          "permissions": true,
+          "scope": true,
+          "confirmed_change": true,
+          "post_write_read": true,
+          "exact_bytes": true,
+          "normalized_bytes": true
+        },
+        "reply": "ZV-75",
+        "strict": true,
+        "normalized": true
+      }
+    ]
+  }
+]
